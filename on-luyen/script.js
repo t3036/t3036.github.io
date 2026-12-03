@@ -1,4 +1,5 @@
 // minitests (tùy chọn): danh sách Minitest, hiện ở phần riêng bên dưới nếu có link.
+// chude (tùy chọn): phần "Ôn theo chủ đề", cùng định dạng.
 // Mỗi bài: ['Tên bài', 'link', 'ghi chú bài học (tùy chọn, chỉ hiện nếu có)']. Tên '' thì hiện "Bài ôn N"; link '' = chưa có (7 bài).
 var ON_TAP = {
   spark1: { ten: 'SPARK Level 1', tai: 'https://drive.google.com/drive/folders/1u6SQvgswefPCEqlBE-VgtfwLnkDBbqf4?usp=drive_link', tests: [
@@ -37,6 +38,14 @@ var ON_TAP = {
     ['', 'https://tinhoc247.github.io/ic3-spark-lv3/bai-kiem-tra-hoc-sinh-spark-lv3-giao-tiep-ki-thuat-so-mvt0kmvvozfa.html'],
     ['', 'https://tinhoc247.github.io/ic3-spark-lv3/bai-kiem-tra-hoc-sinh-spark-lv3-cong-tac-mw1rwcna0p55.html'],
     ['', 'https://tinhoc247.github.io/ic3-spark-lv3/bai-kiem-tra-hoc-sinh-spark-lv3-an-toan-va-bao-mat-mwile8poyi1j.html']
+  ], chude: [
+    ['Chủ đề 1', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_cd1', 'Cơ bản về công nghệ'],
+    ['Chủ đề 2', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_cd2', 'Công dân số'],
+    ['Chủ đề 3', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_cd3', 'Quản lý thông tin'],
+    ['Chủ đề 4', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_cd4', 'Sáng tạo nội dung'],
+    ['Chủ đề 5', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_cd5', 'Giao tiếp kỹ thuật số'],
+    ['Chủ đề 6', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_cd6', 'Cộng tác'],
+    ['Chủ đề 7', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_cd7', 'An toàn và bảo mật']
   ], minitests: [
     ['Minitest 1', 'https://wit.id.vn/20262027/TiH/Spark3_Class5/BaiOnSo1/'],
     ['Minitest 2', 'https://wit.id.vn/20262027/TiH/Spark3_Class5/BaiOnSo2/'],
@@ -44,18 +53,18 @@ var ON_TAP = {
     ['Minitest 4', 'https://wit.id.vn/20262027/TiH/Spark3_Class5/BaiOnSo4/']
   ] },
   gs61:   { ten: 'GS6 Level 1', tai: 'https://drive.google.com/drive/u/1/folders/1f3yelu5x2Vu2cnZmChQHKFB4G45Q7Xbv', tests: [
-    ['Ôn tập 1 - Test 1', 'https://server4-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv1-can-ban-ve-cong-nghe-test-1-can-ban-ve-cong-nghe-test-2-mvp1tsxb6a21-T1.html', 'Bài 01 - 11'],
-    ['Ôn tập 1 - Test 2', 'https://server4-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv1-can-ban-ve-cong-nghe-test-1-can-ban-ve-cong-nghe-test-2-mvp1tsxb6a21-T2.html', 'Bài 01 - 11'],
-    ['Ôn tập 2', 'https://server4-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv1-quan-ly-thong-tin-mwbvu7anuonc.html', 'Bài 12 - 13'],
-    ['Ôn tập 3 ', 'https://server4-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv1-cong-dan-so-mwls5azrj5s3.html', 'Bài 14 - 15'],
-    ['', ''],
-    ['', ''],
+    ['Ôn tập 1 - Test 1', 'https://server4-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv1-can-ban-ve-cong-nghe-test-1-can-ban-ve-cong-nghe-test-2-mvp1tsxb6a21-T1.html', 'Bài 01 đến 11'],
+    ['Ôn tập 1 - Test 2', 'https://server4-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv1-can-ban-ve-cong-nghe-test-1-can-ban-ve-cong-nghe-test-2-mvp1tsxb6a21-T2.html', 'Bài 01 đến 11'],
+    ['Ôn tập 2', 'https://server4-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv1-quan-ly-thong-tin-mwbvu7anuonc.html', 'Bài 12 đến 13'],
+    ['Ôn tập 3 ', 'https://server4-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv1-cong-dan-so-mwls5azrj5s3.html', 'Bài 14 đến 15'],
+    ['Ôn tập 4', 'https://server4-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv1-giao-tiep-ki-thuat-so-mx5u1akai4w0.html', 'Bài 16 đến 18'],
+    ['Bài 18', '../lessons/level1/bai-18/index.html', 'Tương tác trên môi trường kĩ thuật số'],
     ['', '']
   ] },
   gs62:   { ten: 'GS6 Level 2', tests: [
-    ['Ôn tập 1 - Test 1', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-can-ban-ve-cong-nghe-mw1i45b2axov-T1.html', 'Bài 01 - 07'],
-    ['Ôn tập 1 - Test 2', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-can-ban-ve-cong-nghe-mw1i45b2axov-T2.html', 'Bài 01 - 07'],
-    ['Ôn tập 2', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-giao-tiep-ki-thuat-so-mwyg02vf5gol.html', 'Bài 08 - 09'],
+    ['Ôn tập 1 - Test 1', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-can-ban-ve-cong-nghe-mw1i45b2axov-T1.html', 'Bài 01 đến 07'],
+    ['Ôn tập 1 - Test 2', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-can-ban-ve-cong-nghe-mw1i45b2axov-T2.html', 'Bài 01 đến 07'],
+    ['Ôn tập 2', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-giao-tiep-ki-thuat-so-mwyg02vf5gol.html', 'Bài 08 đến 09'],
     ['', ''],
     ['', ''],
     ['', ''],
@@ -95,13 +104,16 @@ function veThe(luoi, ds, tenMacDinh, icon, lop) {
   });
 }
 veThe(document.getElementById('luoi'), cf.tests, 'Bài ôn');
-if ((cf.minitests || []).some(function (t) { return t[1]; })) {
+function vePhan(ds, tieuDe, icon, id, tenMacDinh, iconThe, lop) {
+  if (!(ds || []).some(function (t) { return t[1]; })) return;
   var h = document.createElement('h2');
   h.className = 'tieu-de-phan';
-  h.innerHTML = '<span aria-hidden="true">⏱️</span> Minitest';
-  var luoiMini = document.createElement('div');
-  luoiMini.className = 'luoi-cap-do';
-  luoiMini.id = 'luoi-minitest';
-  document.getElementById('trang').append(h, luoiMini);
-  veThe(luoiMini, cf.minitests, 'Minitest', '⏱️', 'the-minitest');
+  h.innerHTML = '<span aria-hidden="true">' + icon + '</span> ' + tieuDe;
+  var luoi = document.createElement('div');
+  luoi.className = 'luoi-cap-do';
+  luoi.id = id;
+  document.getElementById('trang').append(h, luoi);
+  veThe(luoi, ds, tenMacDinh, iconThe, lop);
 }
+vePhan(cf.chude, 'Ôn theo chủ đề', '📚', 'luoi-chu-de', 'Chủ đề');
+vePhan(cf.minitests, 'Minitest', '⏱️', 'luoi-minitest', 'Minitest', '⏱️', 'the-minitest');
