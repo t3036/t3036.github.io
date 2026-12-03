@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 29 – Giao tiếp và ứng xử trên môi trường số</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:700 22px/1.5 Nunito,Arial,sans-serif;background:#ffd23f radial-gradient(#f0b400 15%,transparent 17%) 0 0/18px 18px;color:#141414;min-height:100vh;padding:18px 2vw 40px}
+.book{max-width:1240px;margin:auto}
+header{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+a.back{background:#fff;color:#141414;border:3px solid #141414;padding:5px 14px;text-decoration:none;box-shadow:4px 4px 0 #141414}
+h1,h2{font-weight:900;line-height:1.35}
+h1{font-size:clamp(1.3rem,2.3vw,1.9rem);background:#fff;border:3px solid #141414;padding:8px 18px;box-shadow:5px 5px 0 #e63946}
+.dots{display:flex;gap:6px;margin:18px 0}
+.dots i{flex:1;height:14px;background:#fff;border:2px solid #141414}
+.dots i.on{background:#e63946}
+.page{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px;align-items:stretch;animation:turn .35s}
+@keyframes turn{from{opacity:0;transform:translateX(40px)}}
+.page.end{display:block;text-align:center}
+.card{background:#fff;border:5px solid #141414;box-shadow:9px 9px 0 #141414;padding:22px}
+h2{font-size:2rem;background:#e63946;color:#fff;display:inline-block;padding:0 16px;border:3px solid #141414;transform:rotate(-1deg);margin-bottom:16px}
+.page>.card:first-child{display:flex;flex-direction:column}
+h2{align-self:flex-start}
+.figs{flex:1;display:flex;flex-direction:column;gap:14px}
+.figs figure{flex:auto}
+figure{display:flex;align-items:center;gap:26px;border:4px solid #141414;background:#bde0fe;padding:14px}
+figure:nth-child(2){background:#d8b4fe}
+figure:nth-child(3){background:#bbf7d0}
+figure .pics{flex:0 0 40%;display:flex}
+figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border:3px solid #141414}
+figcaption{flex:1;position:relative;background:#fff;border:3px solid #141414;border-radius:24px;padding:14px 18px}
+figcaption::before{content:"";position:absolute;right:100%;top:50%;margin-top:-10px;border:10px solid transparent;border-right:18px solid #141414}
+.note{border:4px solid #141414;background:#fff;box-shadow:4px 4px 0 #e63946;padding:12px 18px;margin-top:18px}
+.end img{display:block;margin:0 auto 16px;max-width:min(100%,300px)}
+mark{background:#ffe566;padding:0 4px}
+button{font:inherit;cursor:pointer;border:3px solid #141414;background:#fff;color:#141414;padding:10px 16px;box-shadow:3px 3px 0 #141414}
+button:focus-visible,a:focus-visible{outline:4px dashed #1d4ed8;outline-offset:3px}
+button[disabled]{cursor:default}
+.task p{font-size:1.4rem;margin-bottom:6px}
+.o{display:block;width:100%;text-align:left;margin-top:12px}
+.o.sel{background:#bde0fe}
+.o.ok{background:#9ef01a}
+.o.no{background:#ff9aa2}
+.row{border-bottom:2px solid #14141433;padding:12px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row b{flex:1 1 100%;font-weight:700}
+.row .o{flex:1;text-align:center;margin:0}
+.go{font-weight:900;font-size:1.2rem;background:#1d4ed8;color:#fff;margin-top:18px;padding:6px 26px;box-shadow:4px 4px 0 #141414}
+.task .go{display:block;margin-left:auto}
+button.go[disabled]{opacity:.4}
+.msg{margin-top:12px}
+.msg.win{background:#dbeafe;color:#141414;border:3px solid #141414;box-shadow:4px 4px 0 #141414;padding:10px 16px;font-weight:900}
+nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:26px}
+nav .go{margin:0}
+#num{background:#fff;border:3px solid #141414;padding:4px 14px}
+@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){figure{flex-direction:column;align-items:stretch}figure .pics{flex:none}figcaption{flex:none}figcaption::before{right:auto;left:30px;top:auto;bottom:100%;margin:0;border:9px solid transparent;border-bottom:18px solid #141414}}
+/* trang 3 hình: hình 1-2 một hàng, hình 3 cùng hàng với câu hỏi */
+@media(min-width:901px){.page:has(figure:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}.page:has(figure:nth-child(3)) :is(.card:first-child,.figs){display:contents}.page:has(figure:nth-child(3)) h2{grid-column:1/-1;justify-self:start;margin:0}}
+/* wide: truyện nằm ngang, câu hỏi bên dưới */
+.page.wide{grid-template-columns:minmax(0,1fr)}
+@media(min-width:901px){.page.wide .figs{flex-direction:row}.page.wide .figs figure{flex:1}.page.wide .row{flex-wrap:nowrap}.page.wide .row b{flex:1}.page.wide .row .o{flex:0 0 240px}}
+/* thử thách (1 hình): ảnh truyện nhỏ hơn */
+@media(min-width:561px){figure:only-child .pics{flex-basis:170px}}
+.page.big figure{flex-direction:column;justify-content:center}
+.page.big figure .pics{flex:none;width:min(100%,300px)}
+.page.big figcaption{flex:none;align-self:stretch}
+.page.big figcaption::before{right:auto;left:30px;top:auto;bottom:100%;margin:0;border:9px solid transparent;border-bottom:18px solid #141414}
+figure{position:relative}
+.locked>:not(.open){visibility:hidden}
+.open{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;border-radius:40px;padding:12px 24px;font-weight:900;background:#1d4ed8;color:#fff}
+#restart{margin:0 0 0 auto}
+.open.wait{background:#fff;color:#141414;opacity:.6}
+.task{position:relative}
+@media(min-width:901px){.page.big .row{flex-wrap:nowrap}.page.big .row b{flex:1}.page.big .row .o{flex:0 0 80px;padding:8px 4px}}
+.page.solo{grid-template-columns:minmax(0,820px);justify-content:center}
+.row.miss{background:#fff3bf}
+.page.big .note,.page:has(figure:nth-child(3)) .note{grid-column:1/-1;order:1;margin:0}
+.page.wide{gap:18px}.page.wide .card{padding:14px 22px}.page.wide h2{margin-bottom:10px}.page.wide figure{padding:10px}.page.wide figcaption{font-size:20px;line-height:1.4;padding:8px 14px}.page.wide .row{padding:6px 0}.page.wide .row .o{padding:6px 10px}.page.wide .go{margin-top:10px}
+@media(max-width:560px){figure .pics{width:min(100%,240px);align-self:center}}
+@media(prefers-reduced-motion:reduce){.page{animation:none}}
+</style>
+</head>
+<body>
+<div class="book">
+  <header><a class="back" href="../../../spark-lv1.html">⬅ Danh sách bài học</a><h1>Bài 29 · Giao tiếp và ứng xử trên môi trường số</h1><button class="go" id="restart">↺ Làm lại</button></header>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <main id="page"></main>
+  <nav><button class="go" id="prev">⬅ Trang trước</button><span id="num" aria-live="polite"></span><button class="go" id="next">Trang sau ➡</button></nav>
+</div>
+
+<script>
+const pick=(q,o,a,why)=>({type:'pick',q,o,a:[].concat(a),why});
+/* figs: [lời giảng, [[ảnh, mô tả]]] */
+const PAGES=[{title:'Trên mạng, em trò chuyện với ai?',
+  note:'Em chỉ nên kết bạn với <mark>người em quen biết ngoài đời</mark>.',
+  figs:[['Khi lên mạng, em có thể nhắn tin, gọi video với <mark>người thân trong gia đình</mark>.',[['gia-dinh.jpg','Gia đình vui vẻ']]],
+   ['Em cũng có thể trò chuyện, học bài cùng <mark>thầy cô và bạn bè</mark>.',[['thay-ban.jpg','Cô giáo và các bạn']]],
+   ['Nhưng trên mạng còn có <mark>người lạ</mark> và <mark>người ẩn danh</mark> (người giấu tên thật).',[['an-danh.jpg','Người trùm đầu đeo mặt nạ']]]],
+  task:pick('Em nên kết bạn trên mạng với ai?',['Người em quen biết ngoài đời','Người lạ em gặp khi chơi game trên mạng','Người giao hàng đến nhà em'],0,'Chỉ kết bạn với người em quen biết ngoài đời.')},
+ {title:'Người ẩn danh trên mạng',
+  note:'Em hãy luôn <mark>đối xử tôn trọng</mark> với mọi người và <mark>không nói chuyện với người lạ</mark>.',
+  figs:[['Người ẩn danh <mark>không dùng tên thật</mark>. Có người làm vậy để thoải mái, tự tin hơn.',[['an-danh.jpg','Người trùm đầu đeo mặt nạ']]],
+   ['Có người lại cư xử thô lỗ vì nghĩ không ai biết mình.',[['tuc-gian.svg','Bạn nhỏ giận dữ nhắn lời xấu']]]],
+  task:pick('Em có thể nói chuyện với người lạ trực tuyến khi nào?',['Không bao giờ','Bất cứ lúc nào','Ban ngày','Cuối tuần'],0,'Lúc nào người lạ trực tuyến cũng có thể không an toàn.')},
+ {title:'Thông tin nhận dạng cá nhân',wide:true,
+  figs:[['Thông tin nhận dạng cá nhân gồm <mark>họ tên, ngày sinh, địa chỉ nhà, số điện thoại</mark>…',[['the-thong-tin.svg','Thẻ thông tin của em']]],
+   ['Đừng chia sẻ cho người lạ, để bảo vệ em, gia đình và bạn bè.',[['giu-kin.svg','Bạn nhỏ giữ bí mật thông tin']]]],
+  task:{type:'sort',q:'Mỗi thông tin dưới đây có cần giữ kín không?',labels:['Không cần giữ kín','Cần giữ kín'],why:'Thông tin nhận ra em thì phải giữ kín.',items:[['Địa chỉ nhà của em',1],['Số điện thoại của bố mẹ',1],['Họ tên và ngày sinh của em',1],['Câu “Trái Đất quay quanh Mặt Trời”',0]]}},
+ {title:'Quyền riêng tư (Privacy)',
+  figs:[['Quyền riêng tư là việc <mark>bảo vệ thông tin cá nhân</mark> khi dùng thiết bị hoặc tham gia trực tuyến.',[['rieng-tu.svg','Khiên khóa bảo vệ máy tính bảng']]],
+   ['Ví dụ: <mark>đăng xuất</mark> sau khi dùng, mỗi tài khoản một <mark>mật khẩu khác nhau</mark>.',[['mat-khau.svg','Mật khẩu, chìa khóa và nút đăng xuất']]]],
+  task:pick('Quyền riêng tư kĩ thuật số là gì?',['Bảo vệ thông tin được lưu trữ hoặc chia sẻ trực tuyến','Cho mọi người biết mật khẩu của em','Đăng địa chỉ nhà lên mạng cho mọi người xem','Không bao giờ đăng xuất khi dùng máy chung'],0,'Em nhớ đăng xuất và giữ kín mật khẩu nhé.')},
+ {title:'Upstander và Bystander',wide:true,
+  figs:[['<mark>Upstander</mark> (người bênh vực) dám đứng lên bảo vệ, giúp người bị bắt nạt trực tuyến.',[['upstander.jpg','Siêu anh hùng giơ tay ngăn lại']]],
+   ['<mark>Bystander</mark> (người đứng nhìn) là người ngoài cuộc: thấy bạn bị bắt nạt nhưng mặc kệ.',[['bystander.jpg','Bạn khoanh tay mặc kệ bạn đang khóc']]]],
+  task:{type:'sort',q:'Bạn trong tình huống là ai?',labels:['Upstander','Bystander'],why:'Hãy chọn làm Upstander nhé!',items:[['Minh thấy bạn bị chê cười trong nhóm nên báo cô giáo',0],['Lan đọc bình luận xúc phạm bạn rồi lướt qua',1],['Bo nhắn tin động viên bạn bị bắt nạt',0],['Tí đứng xem mọi người trêu bạn và không làm gì',1]]}},
+ {title:'Thử thách 1',big:true,
+  figs:[['Một bạn trong lớp đang bị nhiều người <mark>trêu chọc trên mạng</mark>.',[['ban-buon.jpg','Bạn nhỏ khóc vì lời trêu chọc']]]],
+  task:pick('Em sẽ làm gì để giúp bạn?',['Thả mặt cười theo mọi người','Động viên bạn và báo người lớn tin cậy','Giả vờ không thấy'],1,'Đó là hành động của một Upstander.')},
+ {title:'Thử thách 2',big:true,
+  figs:[['Có những thông tin giúp người khác <mark>nhận ra và tìm đến em</mark>. Em cần giữ kín.',[['the-thong-tin.jpg','Khiên khóa bảo vệ thông tin cá nhân']]]],
+  task:pick('Đâu là thông tin nhận dạng cá nhân?',['Địa chỉ nhà','Màu của bầu trời','Số điện thoại','Tên một loài hoa'],[0,2],'Địa chỉ và số điện thoại giúp người khác tìm ra em.')},
+ {title:'Thử thách 3',big:true,
+  figs:[],
+  task:{type:'sort',q:'Câu nào đúng, câu nào sai?',labels:['Đúng','Sai'],why:'Em đã nắm chắc bài!',items:[['Em nên tôn trọng mọi người khi trực tuyến',0],['Người ẩn danh luôn dùng tên thật',1],['Dùng máy chung xong, em nên đăng xuất tài khoản',0],['Bystander là người giúp đỡ bạn',1]]}}
+];
+
+const $=s=>document.querySelector(s);
+const el=(tag,cls,html)=>{const e=document.createElement(tag);e.className=cls;if(html!=null)e.innerHTML=html;if(tag==='button')e.type='button';return e;};
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const KEY='spark1-b29-solved-v2';
+let solved={},opened={},cur=0;try{solved=JSON.parse(localStorage.getItem(KEY))||{};cur=Math.min(Math.max(parseInt(localStorage.getItem(KEY+'-page'),10)||0,0),PAGES.length);opened=JSON.parse(localStorage.getItem(KEY+'-open'))||{};}catch(e){}
+
+/* Vẽ một thử thách; đúng hết mới gọi onWin. data-ok đánh dấu đáp án đúng. */
+function challenge(t,onWin){
+  const box=el('section','task',`<p><b>${t.q}</b>${t.a&&t.a.length>1?' (Chọn '+t.a.length+')':''}</p>`);
+  const msg=el('div','msg'),check=el('button','go','Kiểm tra!');
+  msg.setAttribute('role','status');
+  const choose=(parent,b,multi)=>{parent.classList.remove('miss');if(!multi)parent.querySelectorAll('.o').forEach(x=>{x.classList.remove('sel','no');x.setAttribute('aria-pressed',false);});b.classList.remove('no');b.setAttribute('aria-pressed',b.classList.toggle('sel',!multi||!b.classList.contains('sel')));};
+  let grade;
+  if(t.type==='pick'){
+    const bs=mix(t.o.map((s,i)=>{const b=el('button','o',s);if(t.a.includes(i))b.dataset.ok=1;b.onclick=()=>choose(box,b,t.a.length>1);return b;}));
+    box.append(...bs);
+    grade=()=>bs.every(b=>b.classList.contains('sel')===!!b.dataset.ok);
+  }else{
+    const rows=mix(t.items).map(([s,k])=>{const r=el('div','row',`<b>${s}</b>`);t.labels.forEach((l,i)=>{const b=el('button','o',l);if(i===k)b.dataset.ok=1;b.onclick=()=>choose(r,b);r.append(b);});box.append(r);return r;});
+    grade=()=>rows.every(r=>r.querySelector('.sel[data-ok]'));
+  }
+  const lock=()=>{box.querySelectorAll('.o').forEach(x=>{x.disabled=true;if(x.dataset.ok)x.classList.add('ok');});check.remove();msg.classList.add('win');msg.textContent='Chính xác! '+t.why;};
+  const todo=()=>{
+    if(!box.querySelector('.sel'))return 'Em hãy chọn đáp án trước nhé!';
+    const miss=[...box.querySelectorAll('.row')].filter(r=>!r.querySelector('.sel'));
+    miss.forEach(r=>r.classList.add('miss'));
+    if(miss.length)return 'Em còn câu chưa chọn.';
+    if(t.type==='pick'&&box.querySelectorAll('.sel').length<t.a.length)return `Em hãy chọn đủ ${t.a.length} đáp án nhé!`;
+  };
+  check.onclick=()=>{
+    const hint=todo();
+    if(hint){msg.textContent=hint;return;}
+    if(grade()){lock();onWin();}
+    else{msg.textContent='Chưa đúng, thử lại nhé!';box.querySelectorAll('.sel:not([data-ok])').forEach(x=>x.classList.add('no'));}
+  };
+  box.append(check,msg);
+  box.lock=lock;
+  return box;
+}
+
+/* Khung truyện và câu hỏi bị che; bấm để mở lần lượt. */
+function reveal(page,k){
+  const figs=[...page.querySelectorAll('figure')],note=page.querySelector('.note');
+  const parts=[...figs,page.querySelector('.task')];
+  const n=solved[k]||PAGES[k].big?parts.length:opened[k]||(k?0:1); // big = Thử thách: không khóa; chỉ trang 1 hiện sẵn khung đầu
+  parts.forEach((f,i)=>{
+    f.querySelector('.open')?.remove();
+    f.classList.toggle('locked',i>=n);
+    if(i<n)return;
+    const b=el('button','open',i===n?'👆 Bấm để mở':'🔒 Chưa mở');
+    b.setAttribute('aria-label',(i<figs.length?'Mở khung truyện '+(i+1):'Mở câu hỏi')+(i>n?' (chưa mở được)':''));
+    if(i>n)b.classList.add('wait');
+    b.onclick=()=>{if(i>n){b.textContent='👆 Mở phần trước nhé!';return;}opened[k]=n+1;try{localStorage.setItem(KEY+'-open',JSON.stringify(opened));}catch(e){}reveal(page,k);page.querySelector('.open:not(.wait)')?.focus();};
+    f.append(b);
+  });
+  if(note)note.style.visibility=n<figs.length?'hidden':'';
+}
+
+const cleared=p=>!!solved[p];
+function nav(){
+  const last=cur===PAGES.length;
+  $('#num').textContent=last?'Hết truyện':`Trang ${cur+1} / ${PAGES.length}`+(cleared(cur)?'':' · Trả lời đúng để sang trang');
+  $('#prev').disabled=cur===0;
+  $('#next').disabled=last||!cleared(cur);
+}
+function render(){
+  try{localStorage.setItem(KEY+'-page',cur);}catch(e){}
+  const P=PAGES[cur],page=el('div',P?(P.wide?'page wide':P.big?'page big':'page'):'page end card');
+  $('#dots').innerHTML=PAGES.map((x,i)=>`<i class="${i<=cur?'on':''}"></i>`).join('');
+  if(!P){
+    page.innerHTML='<img src="img/cup.svg" alt="Cúp vàng"><h2>Em là Upstander!</h2><p><mark>Tôn trọng</mark> mọi người, <mark>giữ kín</mark> thông tin cá nhân và <mark>dám đứng lên</mark> giúp bạn nhé!</p>';
+    const again=el('button','go','↺ Đọc lại từ đầu');
+    again.onclick=restart;
+    page.append(again);
+  }else{
+    page.innerHTML=`<div class="card"><h2>${P.title}</h2><div class="figs">`+P.figs.map(([say,pics])=>'<figure><div class="pics">'+pics.map(([f,alt])=>`<img src="img/${f}" alt="${alt}">`).join('')+`</div><figcaption>${say}</figcaption></figure>`).join('')+'</div>'+(P.note?`<p class="note">${P.note}</p>`:'')+'</div>';
+    const k=cur,box=challenge(P.task,()=>{solved[k]=1;try{localStorage.setItem(KEY,JSON.stringify(solved));}catch(e){}nav();});
+    box.classList.add('card');if(solved[k])box.lock();if(!P.figs.length){page.classList.add('solo');page.replaceChildren();box.prepend(el('h2','',P.title));}
+    page.append(box);reveal(page,k);
+  }
+  $('#page').replaceChildren(page);
+  nav();
+}
+function restart(){solved={};opened={};try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-open');}catch(e){}cur=0;render();scrollTo(0,0);}
+$('#restart').onclick=()=>{if(confirm('Học lại từ đầu? Các câu đã làm sẽ bị xóa.'))restart();};
+const turn=d=>{cur+=d;render();scrollTo(0,0);};
+$('#prev').onclick=()=>turn(-1);
+$('#next').onclick=()=>turn(1);
+render();
+</script>
+</body>
+</html>

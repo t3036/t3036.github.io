@@ -1,0 +1,35 @@
+img/slide/: hình lấy từ slide K3_B28_CongDanSo.pptx.
+
+Ảnh public domain (CC0/PDM), tìm qua Openverse:
+ban-nho.jpg | Boy wearing backpack png illustration | CC0 | https://www.rawpixel.com/image/9069053/png-white-background-face
+nhom-ban.jpg | Kids png clipart illustration, transparent | CC0 | https://www.rawpixel.com/image/9005209/png-hand-people
+toa-nha.jpg | PNG Building front view illustration | CC0 | https://www.rawpixel.com/image/10774160/png-sky-cartoon
+ke-gian.jpg | Robber illustration | CC0 | https://www.rawpixel.com/image/10103980/image-person-cartoon-illustrations
+canh-sat.jpg | Policemen cartoon collage element vector | CC0 | https://www.rawpixel.com/image/11729169/vector-face-person-collage
+robot.jpg | Robot clipart illustration vector | CC0 | https://www.rawpixel.com/image/7715064/vector-people-cartoon-illustrations
+cup.jpg | 1st prize trophy clipart, illustration | CC0 | https://www.rawpixel.com/image/6283294/vector-sticker-public-domain-golden
+thanh-pho.jpg | City night illustration | CC0 | https://www.rawpixel.com/image/9069044/image-sky-cartoon-star
+
+Các file .svg dùng Microsoft Fluent Emoji (Flat) (https://github.com/microsoft/fluentui-emoji):
+
+    MIT License
+
+    Copyright (c) Microsoft Corporation.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE

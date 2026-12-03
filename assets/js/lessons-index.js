@@ -983,7 +983,7 @@ const LESSON_INDEX = {
                   "links":  [
                                 {
                                     "text":  "Bài học",
-                                    "href":  ""
+                                    "href":  "lessons/spark1/bai-28/index.html"
                                 },
                                 {
                                     "text":  "Ôn tập",
@@ -997,7 +997,7 @@ const LESSON_INDEX = {
                   "links":  [
                                 {
                                     "text":  "Bài học",
-                                    "href":  ""
+                                    "href":  "lessons/spark1/bai-29/index.html"
                                 },
                                 {
                                     "text":  "Ôn tập",

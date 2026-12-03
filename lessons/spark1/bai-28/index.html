@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 28 – Công dân số</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:400 17px/1.55 Lexend,sans-serif;background:linear-gradient(#17157a,#5a189a 50%,#ad1457);color:#fff;min-height:100vh}
+.wrap{max-width:1100px;margin:auto;padding:20px 2vw 60px}
+.skyline{height:clamp(110px,13vw,190px);background:url(img/thanh-pho.svg) repeat-x center/auto 100%;border-radius:20px;margin-top:16px}
+a.back{color:#ffe45c;text-decoration:none;font-weight:600}
+h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;text-align:center;margin-top:10px;color:#ffe45c}
+.sub{text-align:center;color:#fff}
+.pass{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.stamp{width:64px;height:64px;border-radius:50%;border:3px dashed #ffe45c;background:#fff center/contain no-repeat;filter:grayscale(1);opacity:.55}
+.stamp.on{border:4px solid #ff9f1c;filter:none;opacity:1;transform:rotate(-10deg)}
+.city{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:4px solid #ffe45c;outline-offset:2px}
+.house{border:6px solid var(--c);border-radius:20px;padding:0;overflow:hidden;color:#fff;font-weight:600;font-size:1.1rem;background:color-mix(in srgb,var(--c) 22%,#fff);position:relative}
+.house:not([disabled]):hover{filter:brightness(1.08)}
+.house img{display:block;width:100%;height:170px;object-fit:contain;padding:8px;mix-blend-mode:multiply}
+.house span{display:block;padding:10px 8px;background:var(--c)}
+.house.done::after{content:"✔";position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;background:#12a866;color:#fff;line-height:46px;font-size:1.5rem}
+.gate{grid-column:1/-1;--c:#e07b00}
+.gate img{height:130px;object-fit:contain}.gate:not([disabled]){background:#ffd23f}.gate:not([disabled]) img{mix-blend-mode:normal;padding:0}
+.house[disabled]{filter:grayscale(1) brightness(.8);cursor:not-allowed}
+dialog{width:94vw;max-width:1100px;max-height:96vh;font-size:1.15rem;border:6px solid var(--c,#e07b00);border-radius:24px;padding:18px 22px;color:#10143a;margin:auto}
+dialog::backdrop{background:#050824cc}
+dialog h2{font-size:2rem;margin-right:44px}
+.x{position:absolute;top:12px;right:12px;border:0;background:#eef0ff;border-radius:50%;width:40px;height:40px}
+#body.two{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+dialog:has(#body.two){max-width:1240px}
+#body.two:has(.row){grid-template-columns:4fr 6fr}
+.facts:has(>:nth-child(4)){grid-template-columns:1fr 1fr}
+.facts:has(>:nth-child(4)) li{display:flex;align-items:center;gap:8px;text-align:left}
+.facts:has(>:nth-child(4)) .e{font-size:1.6rem}
+.row select{flex:0 1 250px}
+@media(max-width:900px){#body.two,#body.two:has(.row){grid-template-columns:1fr}}
+#body.two h2,.lead{grid-column:1/-1}
+.lead{background:color-mix(in srgb,var(--c) 18%,#fff);border-left:10px solid var(--c);border-radius:14px;padding:10px 16px;font-size:1.15rem}
+#body.two .task{margin:0;height:100%;display:flex;flex-direction:column}
+#body.two .task .go{align-self:center}
+#body.two>div:last-child{display:flex;flex-direction:column;align-items:center}
+#body.two>div:last-child>.task{align-self:stretch;flex:1}
+.info{font-size:1.05rem}
+.facts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:10px}
+.facts li{background:color-mix(in srgb,var(--c) 14%,#fff);border:2px solid var(--c);border-radius:14px;padding:8px;text-align:center}
+.facts .e{display:block;font-size:2.4rem;margin:0}
+.tip{background:#fff2a8;border-radius:14px;padding:10px 14px;margin-top:10px}
+mark{background:#fff2a8;padding:0 4px;border-radius:4px}
+.pics{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pics img{flex:1 1 220px;min-width:0;max-width:640px;max-height:30vh;object-fit:contain;border-radius:12px}
+.task{background:#eef0ff;border-radius:16px;padding:16px;margin-top:14px}
+.task h3{font-size:1.3rem;margin-bottom:10px}
+.o{display:block;width:100%;text-align:left;border:2px solid #c3c8f5;background:#fff;color:#10143a;border-radius:12px;padding:10px 14px;margin-top:8px}
+.o.sel{border-color:#4b4ded;background:#dfe0ff}
+.o.ok{border-color:#12a866;background:#d5f8e7}
+.o.no{border-color:#e0435c;background:#ffe0e5}
+.row{background:#fff;border-radius:12px;padding:5px 10px;margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.row b{flex:1 1 220px;font-weight:400;line-height:1.35}
+.row .o{width:auto;margin:0;padding:6px 12px}
+.row select{font:inherit;padding:4px 8px;border-radius:10px;max-width:100%}
+.go{border:0;background:#4b4ded;color:#fff;font-weight:600;border-radius:999px;padding:8px 26px;margin-top:10px}
+.go[disabled]{opacity:.55}
+.task .go,#body>.go{display:block;margin-left:auto;margin-right:auto}
+.msg{margin-top:10px;font-weight:600;text-align:center;color:#b0102f}.msg:empty{margin:0}.task:has(.o.ok,.chip.ok) .msg{color:#0b6b43}
+.scene{text-align:center;background:linear-gradient(135deg,#ffe9a8,#ffd1ea,#cdeeff);border-radius:14px;padding:6px;margin-bottom:6px;font-weight:600}
+.scene i{display:block;font:normal 2.4rem/1.3 sans-serif}
+.e{font-style:normal;font-size:1.8rem;margin-right:8px;vertical-align:middle}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:10px}.tiles:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+#body.two .task>.tiles,#body.two .task>.row{flex:1 0 auto}
+#body.two .task>.go{margin-top:10px}
+.tiles .o{text-wrap:balance;margin:0;text-align:center;position:relative}
+.tiles .e{display:block;font-size:3.2rem;margin:0}
+#body.two:has(.board){grid-template-columns:1fr}
+#body.two:has(.board) .info{display:none}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.slot{background:#fff;border:3px dashed var(--c,#4b4ded);border-radius:16px;padding:8px;text-align:center;cursor:pointer;position:relative}
+.num{position:absolute;top:8px;left:8px;width:40px;height:40px;line-height:40px;border-radius:50%;background:var(--c,#4b4ded);color:#fff;font-size:1.3rem}
+.slot img{display:block;width:100%;height:auto;max-height:30vh;object-fit:contain}
+.zone,.slot .chip{width:100%;min-height:56px;margin-top:8px;text-align:center}
+.zone{border:2px dashed #9aa0d8;border-radius:12px;background:#f6f7ff;color:#444a80}
+.zone[hidden]{display:none}
+.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:62px;margin-top:12px}
+.chip{width:auto;margin:0;cursor:grab;font-weight:600}
+.chip.pick{border-color:#ff9f1c;background:#fff2d6}
+@media(max-width:600px){.board{grid-template-columns:1fr}}
+dialog h2.mid{text-align:center;margin:0 44px;color:#b0102f}
+.cheer{text-align:center;font-size:1.25rem;font-weight:600;margin:8px 0}
+.remind{background:#fff2a8;border:4px solid #e07b00;border-radius:20px;padding:12px 16px;text-align:center;font-size:1.35rem}
+.remind h3{color:#b0102f;font-size:1.8rem}
+.remind b{color:#b0102f;font-size:1.25em}
+.remind .when{font-weight:600;margin-top:6px}
+.remind ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:8px}
+.remind li{background:#fff;border:3px solid #e07b00;border-radius:16px;padding:8px;font-weight:800}
+.remind i{display:block;font:normal 2.4rem/1.3 sans-serif}
+.cap{font-size:1rem;line-height:1.35;margin-top:4px}
+@media(max-height:700px){.cap{font-size:.9rem;margin-top:2px}.remind{font-size:1.1rem;padding:8px 14px}.remind h3{font-size:1.4rem}.remind i{font-size:1.7rem}.cheer{font-size:1.05rem;margin:4px 0}.slot img{max-height:19vh}.facts:empty{display:none}.zone,.slot .chip{min-height:46px}.chip{padding:6px 14px}.chip .e{font-size:1.4rem}.pool{min-height:48px;margin-top:8px}dialog{font-size:1rem;padding:10px 18px}dialog h2{font-size:1.4rem}.lead{padding:6px 14px;font-size:1rem}.info{font-size:.95rem}.pics img{max-height:22vh}.facts{margin-top:6px}.facts li{padding:4px}.facts .e{font-size:1.7rem}.tip{padding:6px 12px;margin-top:6px}#body.two{gap:8px 18px}.task{padding:10px;margin-top:8px}.task h3{font-size:1.05rem;margin-bottom:6px}.scene i{font-size:1.7rem}.tiles .e{font-size:2.2rem}.tiles .o{padding:6px}.row{padding:3px 8px;margin-top:4px}.go{padding:6px 22px;margin-top:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../../spark-lv1.html">⬅ Danh sách bài học</a>
+  <h1>Thành phố Số</h1>
+  <p class="sub">Bài 28 · Công dân số. Ghé từng tòa nhà, vượt thử thách để đóng dấu vào hộ chiếu của em!</p>
+  <div class="pass" id="pass" aria-live="polite"></div>
+  <div class="city" id="city"></div>
+  <p class="sub" style="margin-top:20px"><button class="go" id="reset">↺ Chơi lại từ đầu</button></p>
+  <div class="skyline" aria-hidden="true"></div>
+</div>
+<dialog id="dlg"><button class="x" aria-label="Đóng">✕</button><div id="body"></div></dialog>
+
+<script>
+const pick=(q,o,a,why,more)=>({type:'pick',q,o,a:[].concat(a),why,...more});
+const face=s=>s.replace(/^(.+?)\|/,'<i class="e" aria-hidden="true">$1</i>');
+const img=(...n)=>'<div class="pics">'+n.map(([f,alt])=>`<img src="img/slide/${f}.jpg" alt="${alt}">`).join('')+'</div>';
+const STATIONS=[
+ {pic:'ban-nho',color:'#0086c3',name:'Công dân số',
+  lead:'<b>Công dân số (Digital Citizen)</b> là <mark>bất kì ai</mark> có sử dụng các công nghệ kĩ thuật số và Internet.',
+  facts:["🔎|Tìm tài liệu", "📧|Gửi email", "📞|Gọi video"],
+  tip:'Trẻ em cũng là công dân số.',pics:img(['cong-dan-so','Các bạn nhỏ dùng thiết bị kết nối Internet']),
+  task:pick('Ai đang thể hiện mình là công dân số?',['👵|Bà đọc tin tức trên máy tính bảng','🧓|Ông tưới cây ngoài vườn','👨‍🌾|Bác nông dân xem thời tiết trên mạng','👩‍🍳|Cô đầu bếp ghi món ăn vào sổ giấy'],[0,2],'Tuổi hay nghề nghiệp nào cũng được, miễn là có dùng công nghệ số và Internet.',{tiles:1})},
+ {pic:'nhom-ban',color:'#168a3a',name:'Cộng đồng số',
+  lead:'<b>Cộng đồng số (Digital Community)</b> là một <mark>nhóm công dân số</mark> có trao đổi thông tin với nhau.',
+  facts:["👨‍👩‍👧|Nhóm gia đình", "🏫|Lớp học online", "🌱|Hội yêu cây"],
+  tip:'Nhiều người + trao đổi thông tin.',pics:img(['cong-dong-so','Nhiều người chia sẻ nội dung trực tuyến']),
+  task:pick('Hình nào là một cộng đồng số?',['💬|Nhóm cờ vua nhắn tin chia sẻ nước đi','🎧|Một bạn nghe nhạc một mình, tắt mạng','🎨|Diễn đàn yêu vẽ góp ý tranh cho nhau','🍚|Cả nhà ăn cơm, không dùng thiết bị'],[0,2],'Có nhiều người cùng trao đổi qua công nghệ.',{tiles:1})},
+ {pic:'toa-nha',color:'#c2187f',name:'Quyền công dân số',
+  lead:'<b>Quyền công dân số (Digital Citizenship)</b> là <mark>quyền và trách nhiệm</mark> tuân thủ quy tắc ứng xử, pháp lí, đạo đức khi dùng công nghệ và Internet.',
+  facts:["🎁|<b>QUYỀN</b><br>Em <b>được</b> làm<br><small>Đọc sách, nghe nhạc</small>", "🛡️|<b>TRÁCH NHIỆM</b><br>Em <b>phải</b> giữ<br><small>Xin phép, tôn trọng</small>"],
+  tip:'Được hưởng quyền thì phải làm đúng.',pics:'',
+  task:{type:'sort',q:'Đây là QUYỀN hay TRÁCH NHIỆM?',labels:['🎁 Quyền','🛡️ Trách nhiệm'],why:'Được dùng Internet thì cũng phải dùng cho đúng.',items:[['🔎|Tra cứu thông tin cho bài học',0],['🙏|Bình luận lịch sự',1],['🖌️|Đăng tranh em tự vẽ',0],['🔐|Giữ kín thông tin của người khác',1]]}},
+ {pic:'ke-gian',color:'#d32f2f',name:'Vi phạm',
+  lead:'<b>Vi phạm quyền công dân số</b> là hành vi <mark>không tuân theo</mark> quy tắc ứng xử, pháp lí, đạo đức.',
+  facts:["💔|Nói lời tổn thương", "📇|Lộ thông tin riêng", "🎭|Giả mạo người khác", "📰|Lan truyền tin sai", "🎣|Lừa đảo, bắt nạt"],
+  tip:'Nghĩ kĩ trước khi đăng.',pics:img(['vi-pham','Màn hình với các cảnh báo']),
+  task:{type:'match',q:'Gọi tên hành vi trong mỗi tình huống.',why:'Em nhận diện rất giỏi!',pairs:[['🎭|Lấy ảnh bạn lập tài khoản mới','Giả mạo người khác'],['📢|Đăng tin bịa “mai được nghỉ”','Lan truyền thông tin sai'],['🏠|Tự ý gửi địa chỉ nhà bạn vào nhóm','Lộ thông tin cá nhân'],['😢|Liên tục nhắn tin chê bạn','Bắt nạt trên mạng']]}},
+ {pic:'canh-sat',color:'#e07b00',name:'Trạm cứu trợ',
+  lead:'Khi gặp hành vi không phù hợp, em làm theo <mark>3 bước</mark>.',
+  facts:[],
+  tip:'Không cho người lạ biết địa chỉ, ảnh, mật khẩu.',pics:'',
+  task:{type:'drag',caps:['Em không trả lời, không gửi ảnh','Em kể ngay cho mẹ','Mẹ giúp em chặn người lạ'],q:'Kéo mỗi bước vào hình tương ứng.',why:'Dừng lại, báo người lớn, nhận hỗ trợ.',items:['✋|Dừng lại','🗣️|Báo người lớn','🤝|Nhận hỗ trợ']}},
+ {pic:'robot',color:'#5130d0',name:'Phòng thí nghiệm AI',
+  lead:'AI hỗ trợ học tập, nhưng <mark>AI chỉ giúp em</mark>.',
+  facts:["💬|Gợi ý trả lời", "🎨|Tạo nội dung", "📘|Giải thích bài"],
+  tip:'Kiểm tra lại trước khi dùng, chia sẻ.',pics:img(['ai-tot','Bạn nhỏ học cùng AI'],['ai-xau','Những hành vi dùng AI chưa phù hợp']),
+  task:{type:'sort',scene:['🧒🤖','Em đang dùng AI để làm bài.'],q:'Việc nào phù hợp?',labels:['👍 Phù hợp','👎 Không'],why:'Dùng AI để học, không dùng để làm hại người khác.',items:[['💡|Nhờ AI giảng bài rồi tự làm',0],['🤡|Dùng AI chế ảnh trêu bạn',1],['📋|Chép câu trả lời rồi nộp luôn',1],['✏️|Xin AI gợi ý ý tưởng vẽ tranh',0]]}}
+];
+const FINAL=[
+ pick('Em nên làm gì trước khi rời máy?',['🚪|Đăng xuất tài khoản','🏃|Để nguyên rồi đi ngay','📝|Dán mật khẩu lên màn hình'],0,'Đăng xuất để người khác không dùng tài khoản của em.',{tiles:1,scene:['🖥️🔓','Em vừa dùng xong máy tính chung ở phòng Tin học.']}),
+ pick('Em xử lí thế nào?',['📋|Chép luôn vì AI luôn đúng','🔍|Tự tính lại, kiểm tra rồi sửa','📤|Gửi đáp án cho các bạn'],1,'AI có thể sai, em phải kiểm tra trước khi dùng.',{tiles:1,scene:['🤖❓','AI trả lời: 7 × 8 = 54']}),
+ pick('Em nên làm gì?',['🗑️|Xóa bình luận đó','😂|Viết thêm cho vui','💐|Xin lỗi bạn','🙈|Đổ lỗi cho người khác'],[0,2],'Biết sửa sai là công dân số có trách nhiệm.',{tiles:1,scene:['💬😢','Bạn Nam buồn vì bình luận của em.']}),
+ pick('Em muốn dùng bức tranh bạn Hà đăng trong nhóm cho bài thuyết trình.',['✂️|Cắt tên Hà rồi dùng','🙋|Xin phép Hà và ghi tên bạn ấy','🖼️|Nói đó là tranh em vẽ'],1,'Tôn trọng sản phẩm của người khác: xin phép và ghi nguồn.',{tiles:1,scene:['🎨🖼️','']})
+];
+
+const $=s=>document.querySelector(s);
+const el=(tag,cls,html)=>{const e=document.createElement(tag);e.className=cls;if(html!=null)e.innerHTML=html;if(tag==='button')e.type='button';return e;};
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const KEY='spark1-b28-stamps';
+let done=[];try{done=JSON.parse(localStorage.getItem(KEY))||[];}catch(e){}
+let step=0;try{step=Math.min(Math.max(parseInt(localStorage.getItem(KEY+'-quiz'))||0,0),FINAL.length);}catch(e){}
+const saveStep=n=>{step=n;try{localStorage.setItem(KEY+'-quiz',n);}catch(e){}};
+
+/* Vẽ một thử thách; đúng hết mới gọi onWin. data-ok đánh dấu đáp án đúng. */
+function challenge(t,onWin){
+  const box=el('div','task',`<h3>${t.q}${t.a&&t.a.length>1?' (Chọn '+t.a.length+')':''}</h3>`);
+  if(t.scene)box.insertAdjacentHTML('afterbegin',`<div class="scene"><i aria-hidden="true">${t.scene[0]}</i>${t.scene[1]}</div>`);
+  const msg=el('div','msg'),check=el('button','go','Kiểm tra');
+  msg.setAttribute('role','status');
+  const choose=(parent,b,multi)=>{if(!multi)parent.querySelectorAll('.o').forEach(x=>{x.classList.remove('sel','no');x.setAttribute('aria-pressed',false);});b.classList.remove('no');b.setAttribute('aria-pressed',b.classList.toggle('sel',!multi||!b.classList.contains('sel')));};
+  let grade;
+  if(t.type==='pick'){
+    const bs=mix(t.o.map((s,i)=>{const b=el('button','o',face(s));if(t.a.includes(i))b.dataset.ok=1;b.onclick=()=>choose(b.parentNode,b,t.a.length>1);return b;}));
+    const list=el('div',t.tiles?'tiles':'');list.append(...bs);box.append(list);
+    grade=()=>bs.every(b=>b.classList.contains('sel')===!!b.dataset.ok);
+  }else if(t.type==='sort'){
+    const rows=mix(t.items).map(([s,k])=>{const r=el('div','row',`<b>${face(s)}</b>`);t.labels.forEach((l,i)=>{const b=el('button','o',l);if(i===k)b.dataset.ok=1;b.onclick=()=>choose(r,b);r.append(b);});box.append(r);return r;});
+    grade=()=>rows.every(r=>r.querySelector('.sel[data-ok]'));
+  }else if(t.type==='drag'){
+    // kéo thả bằng chuột; chạm thẻ rồi chạm hình cho màn hình cảm ứng và bàn phím
+    const pool=el('div','pool'),board=el('div','board');let picked=null;
+    const place=(c,to)=>{if(!c||c.disabled)return;const old=to!==pool&&to.querySelector('.chip');if(old&&old!==c){old.classList.remove('sel','no');pool.append(old);}to.append(c);c.classList.toggle('sel',to!==pool);c.classList.remove('no','pick');c.setAttribute('aria-pressed',false);picked=null;slots.forEach(d=>d.zone.hidden=!!d.querySelector('.chip'));};
+    const target=d=>{d.ondragover=e=>e.preventDefault();d.ondrop=e=>{e.preventDefault();place(picked,d);};d.onclick=()=>place(picked,d);};
+    const slots=t.items.map((s,i)=>{const d=el('div','slot');d.pos=i;d.zone=el('button','zone','Thả vào đây');d.append(d.zone);target(d);return d;});
+    const chips=t.items.map((s,i)=>{const c=el('button','o chip',face(s));c.pos=i;c.draggable=true;
+      c.ondragstart=e=>{picked=c;e.dataTransfer.setData('text','');};
+      c.onclick=e=>{e.stopPropagation();if(picked&&picked!==c&&c.parentNode!==pool)return place(picked,c.parentNode);if(c.parentNode!==pool)return place(c,pool);picked=picked===c?null:c;chips.forEach(x=>{x.classList.toggle('pick',x===picked);x.setAttribute('aria-pressed',x===picked);});};
+      return c;});
+    slots.forEach((d,n)=>{d.insertAdjacentHTML('afterbegin',`<b class="num">${n+1}</b><img src="img/buoc-${n+1}.svg" alt="Hình ${n+1}" draggable="false"><p class="cap">${t.caps[n]}</p>`);d.zone.setAttribute('aria-label','Đặt vào hình '+(n+1));board.append(d);});
+    target(pool);pool.append(...mix(chips));box.append(board,pool);
+    grade=()=>slots.every(d=>{const c=d.querySelector('.chip');return c;})&&chips.map(c=>{const ok=c.parentNode.pos===c.pos;if(ok)c.dataset.ok=1;else delete c.dataset.ok;return ok;}).every(Boolean);
+  }else{
+    const sels=t.pairs.map(([left,right])=>{const r=el('div','row',`<b>${face(left)}</b>`),s=el('select','');s.setAttribute('aria-label',left.split('|').pop());s.add(new Option('— chọn —',''));mix(t.pairs).forEach(p=>s.add(new Option(p[1],p[1])));s.dataset.ans=right;r.append(s);box.append(r);return s;});
+    grade=()=>sels.every(s=>s.value===s.dataset.ans);
+  }
+  check.onclick=()=>{
+    if(grade()){msg.textContent='Chính xác! '+t.why;box.querySelectorAll('button,select').forEach(x=>x.disabled=true);box.querySelectorAll('.sel').forEach(x=>x.classList.add('ok'));check.remove();onWin();}
+    else{msg.textContent='Chưa đúng, em xem lại và thử tiếp nhé!';box.querySelectorAll('.sel:not([data-ok])').forEach(x=>x.classList.add('no'));}
+  };
+  box.append(msg,check);
+  return box;
+}
+
+function draw(){
+  $('#pass').innerHTML=STATIONS.map((s,i)=>`<div class="stamp${done[i]?' on':''}" role="img" aria-label="${s.name}${done[i]?': đã có dấu':''}" style="background-image:url(img/slide/${s.pic}.jpg)"></div>`).join('');
+  $('#city').innerHTML='';
+  STATIONS.forEach((s,i)=>{const b=el('button','house'+(done[i]?' done':''),`<img src="img/slide/${s.pic}.jpg" alt=""><span>${i+1}. ${s.name}</span>`);b.style.setProperty('--c',s.color);b.onclick=()=>open(i);if(i&&!done[i-1]&&!done[i]){b.disabled=true;b.firstChild.src='img/khoa.svg';b.firstChild.alt='Đang khóa';}$('#city').append(b);});
+  const ready=STATIONS.every((s,i)=>done[i]),g=el('button','house gate',`<img src="img/cup.svg" alt=""><span>Cổng thử thách cuối${ready?'':' (cần đủ '+STATIONS.length+' con dấu)'}</span>`);
+  g.disabled=!ready;if(!ready)g.firstChild.src='img/khoa.svg';g.onclick=()=>quiz(step);$('#city').append(g);
+}
+function show(html,two){$('#dlg').style.removeProperty('--c');$('#body').className=two?'two':'';$('#body').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();}
+function open(i){
+  const s=STATIONS[i];
+  show(`<h2>${s.name}</h2><p class="lead">${s.lead}</p><div class="info">${s.pics}<ul class="facts">${s.facts.map(f=>`<li>${face(f).replace(/<\/i>(.*)/,'</i><span>$1</span>')}</li>`).join('')}</ul><p class="tip">💡 <b>Ghi nhớ:</b> ${s.tip}</p></div>`,true);
+  $('#dlg').style.setProperty('--c',s.color);
+  const side=el('div','');$('#body').append(side);
+  side.append(challenge(s.task,()=>{
+    const pool=side.querySelector('.pool');if(pool)pool.replaceWith($('#body .tip'));
+    done[i]=true;try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}draw();
+    const b=el('button','go','Nhận con dấu ✔');b.onclick=()=>$('#dlg').close();side.append(b);
+  }));
+}
+function quiz(n){
+  if(n===FINAL.length){show('<h2 class="mid">Chúc mừng Công dân số!</h2><div class="pics"><img src="img/cup.svg" alt="Cúp vàng"></div><p class="cheer">Em đã vượt qua tất cả thử thách!</p><div class="remind"><h3>📌 NHỚ NHÉ!</h3><p>💛 Luôn <b>TÔN TRỌNG</b> người khác</p><p class="when">Thấy điều sai thì:</p><ol><li><i>✋</i>1. Dừng lại</li><li><i>🗣️</i>2. Báo người lớn</li><li><i>🤝</i>3. Nhận hỗ trợ</li></ol></div>');return;}
+  show(`<h2>Thử thách cuối · ${n+1}/${FINAL.length}</h2>`);
+  $('#body').append(challenge(FINAL[n],()=>{saveStep(n+1);const b=el('button','go','Tiếp ➜');b.onclick=()=>quiz(n+1);$('#body').append(b);}));
+}
+$('.x').onclick=()=>$('#dlg').close();
+$('#reset').onclick=()=>{if(confirm('Xóa hết con dấu và chơi lại?')){done=[];step=0;try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-quiz');}catch(e){}draw();}};
+draw();
+</script>
+</body>
+</html>
