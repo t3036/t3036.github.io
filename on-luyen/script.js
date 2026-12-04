@@ -1,4 +1,5 @@
 // minitests (tùy chọn): danh sách Minitest, hiện ở phần riêng bên dưới nếu có link.
+// thuchanh (tùy chọn): phần "Thực hành", cùng định dạng.
 // chude (tùy chọn): phần "Ôn theo chủ đề", cùng định dạng.
 // Mỗi bài: ['Tên bài', 'link', 'ghi chú bài học (tùy chọn, chỉ hiện nếu có)']. Tên '' thì hiện "Bài ôn N"; link '' = chưa có (7 bài).
 var ON_TAP = {
@@ -69,6 +70,8 @@ var ON_TAP = {
     ['', ''],
     ['', ''],
     ['', '']
+  ], thuchanh: [
+    ['Thực hành Word', 'https://snowt.tuyethn3136.workers.dev/products/msoffice/word/word-simulator']
   ] },
   gs63:   { ten: 'GS6 Level 3', tests: [
     ['', ''],
@@ -115,5 +118,6 @@ function vePhan(ds, tieuDe, icon, id, tenMacDinh, iconThe, lop) {
   document.getElementById('trang').append(h, luoi);
   veThe(luoi, ds, tenMacDinh, iconThe, lop);
 }
+vePhan(cf.thuchanh, 'Thực hành', '💻', 'luoi-thuc-hanh', 'Thực hành', '💻');
 vePhan(cf.chude, 'Ôn theo chủ đề', '📚', 'luoi-chu-de', 'Chủ đề');
 vePhan(cf.minitests, 'Minitest', '⏱️', 'luoi-minitest', 'Minitest', '⏱️', 'the-minitest');
