@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hộ Chiếu Công Dân Số – Ôn tập Chủ đề 4 Spark 2</title>
+  <meta name="description" content="Ôn tập Tin học Spark 2 – Chủ đề 4: Công dân số.">
+  <link rel="stylesheet" href="../on-tap-kit/style.css">
+</head>
+<body>
+  <noscript><p style="padding:24px">Trang ôn tập cần bật JavaScript để hoạt động.</p></noscript>
+
+  <!-- ===== Màn hình mở đầu ===== -->
+  <main id="start" class="start" aria-labelledby="start-title">
+    <section class="start-story">
+      <p class="eyebrow">Spark 2 · Ôn tập Chủ đề 4 · Công dân số</p>
+      <h1 id="start-title">Hộ Chiếu<br><span>Công Dân Số</span></h1>
+      <div class="start-chat">
+        <div class="avatar" aria-hidden="true">🤖</div>
+        <div class="bubble big">
+          <p>Chào em! Mình là <b>Bit</b>. Chào mừng em đến <b>Thành Phố Số</b> 🏙️, nơi em sẽ thi lấy Hộ Chiếu Công Dân Số!</p>
+          <p>Em hãy đi qua <b><span class="n-stages">5</span> trạm</b> và trả lời câu hỏi về công dân số. Khi đủ <b>900 điểm</b>, em sẽ được cấp hộ chiếu!</p>
+        </div>
+      </div>
+      <button id="btn-start" class="btn btn-big" type="button">Bắt đầu hành trình 🚀</button>
+      <p id="best" class="best" hidden></p>
+    </section>
+
+    <aside class="start-rules" aria-label="Luật chơi">
+      <h2>Luật chơi</h2>
+      <ul class="rule-grid">
+        <li><span class="rule-num">1000</span><span>Tổng điểm của cả hành trình</span></li>
+        <li><span class="rule-num ok">900</span><span>Điểm tối thiểu để nhận Hộ Chiếu Công Dân Số</span></li>
+        <li><span class="rule-num">💡 3</span><span>Lượt gợi ý dùng chung cho cả hành trình</span></li>
+        <li><span class="rule-num" id="n-questions">45</span><span>Câu hỏi: chọn đáp án, Đúng/Sai, Có/Không</span></li>
+      </ul>
+    </aside>
+  </main>
+
+  <!-- ===== Màn hình chơi: 3 cột trải rộng hai bên ===== -->
+  <div id="game" class="game" hidden>
+    <aside class="pane pane-story" aria-label="Cốt truyện">
+      <div class="place-card">
+        <div id="place-icon" class="place-icon" aria-hidden="true">🏰</div>
+        <div>
+          <div id="place-name" class="place-name"></div>
+        </div>
+      </div>
+      <div class="chat">
+        <div id="mascot" class="avatar" aria-hidden="true">🤖</div>
+        <div id="bubble" class="bubble" role="status" aria-live="polite"></div>
+      </div>
+      <header class="topbar" aria-label="Điểm số và gợi ý">
+        <div class="tb-score">
+          <div>
+            <div class="tb-label">Điểm</div>
+            <div class="score-line"><span id="score" class="score">0</span><span class="score-max">/ 1000</span></div>
+            <div class="meter" role="img" aria-label="Thanh tiến độ điểm, mốc đạt 900">
+              <div id="meter-fill" class="meter-fill"></div>
+              <div class="meter-pass"><span>900</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tb-box">
+          <div class="tb-label">Gợi ý</div>
+          <div id="bulbs" class="bulbs" aria-live="polite"></div>
+        </div>
+      </header>
+      <button id="btn-restart" class="btn btn-ghost" type="button">🔄 Chơi lại</button>
+    </aside>
+
+    <div class="pane pane-main">
+      <main id="main" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <script src="questions.js"></script>
+  <script src="../on-tap-kit/app.js"></script>
+</body>
+</html>

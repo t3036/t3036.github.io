@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 28-29: Cộng tác – Lớp 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* Bảng màu: chữ navy, viền xanh chàm, bóng xanh nhạt, nền trời nhạt */
+:root{--ink:#24325f;--line:#4c63b6;--sh:#bccbef;--paper:#f0f7ff;--coral:#ff7a6b;--teal:#13b5a6;--sun:#ffc83d;--grape:#8b6cf6;--sky:#2f8cff;--ok:#16a34a;--no:#e11d48}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:600 21px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--paper) radial-gradient(#d5e3f7 1.4px,transparent 1.5px) 0 0/26px 26px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:3px solid var(--line);border-radius:14px;background:#fff;padding:8px 16px;box-shadow:3px 3px 0 var(--sh);transition:transform .1s,box-shadow .1s}
+button:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--sh)}
+button:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+button:disabled{cursor:default}
+/* ---- bản đồ ---- */
+header{position:sticky;top:0;z-index:5;background:linear-gradient(100deg,#2f8cff,#13b5a6);color:#fff;padding:8px 14px 10px;box-shadow:0 4px 0 #0002}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:1200px;margin:auto}
+.top h1{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reset{white-space:nowrap}
+.top h1{margin:0;font-size:24px;font-weight:900;letter-spacing:.3px}
+.top h1 span{color:#fff3b0}
+.reset{font-size:16px;font-weight:900;padding:4px 14px;background:#fff;color:var(--ink);border:2px solid #fff;box-shadow:0 3px 0 #0002;border-radius:30px}
+.bag{font-size:19px;background:#ffffff33;border-radius:30px;padding:2px 14px;white-space:nowrap}
+.map{display:flex;gap:6px;overflow-x:auto;padding:10px 4px 4px;max-width:1200px;margin:auto;position:relative;justify-content:safe center}
+.map button{flex:none;width:58px;height:58px;border-radius:50%;padding:0;font-size:27px;position:relative;background:#fff;border-color:#fff;box-shadow:3px 3px 0 #0006}
+.map button+button{margin-left:16px}
+.map button+button::before{content:"";position:absolute;left:-25px;top:26px;width:18px;border-top:4px dotted #fff8}
+.map button.now{background:var(--sun);transform:scale(1.12)}
+.map button.done::after{content:"✔\FE0E";position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;font:900 13px/1 system-ui,sans-serif;display:grid;place-items:center;border:2px solid #fff;box-sizing:border-box}
+.map small{position:absolute;top:-6px;left:-4px;background:var(--coral);color:#fff;border-radius:10px;font-size:12px;line-height:18px;padding:0 6px;font-weight:900}
+/* ---- trạm ---- */
+main{max-width:1100px;margin:auto;padding:18px 14px 60px}
+.st{animation:pop .35s;scroll-margin-top:150px}
+.st+.st{margin-top:46px;padding-top:30px;border-top:5px dashed var(--sh)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) rotate(-.5deg)}}
+.st-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.st-head .em{font-size:58px;line-height:1;filter:drop-shadow(3px 3px 0 #0002)}
+.lesson{display:inline-block;background:var(--grape);color:#fff;border-radius:20px;padding:0 12px;font-size:16px;font-weight:900}
+h2{margin:2px 0;font-size:32px;font-weight:900;line-height:1.2}
+h3{margin:0 0 10px;font-size:25px;font-weight:900}
+.card{background:#fff;border:3px solid var(--line);border-radius:22px;padding:20px;margin:32px 0;box-shadow:6px 6px 0 var(--sh)}
+.card.tint{background:#fff9df}
+.card.note{padding:8px 16px;margin:14px 0 26px}
+.card.note p{margin:0;font-size:20px;font-weight:800}
+.card.mint{background:#e6faf5}
+.card.lav{background:#f1edff}
+.act{position:relative}
+.act::before{content:"🎯 Nhiệm vụ";position:absolute;top:-16px;left:18px;background:var(--coral);color:#fff;border:3px solid var(--line);border-radius:20px;padding:0 12px;font-size:16px;font-weight:900}
+.act.ok::after{content:"⭐ Hoàn thành!";position:absolute;top:-16px;right:18px;background:var(--sun);border:3px solid var(--line);border-radius:20px;padding:0 12px;font-size:16px;font-weight:900;animation:pop .4s}
+.big{font-size:25px;font-weight:800}
+.hl{background:linear-gradient(transparent 55%,#ffcf4a99 55%);padding:0 3px}
+figure{margin:0}
+/* hình: không viền (tranh đã có khung riêng); cao tối đa --h, rộng theo tỉ lệ --r */
+.pic{display:block;padding:0;border:0;border-radius:14px;overflow:hidden;background:none;box-shadow:none;width:calc(var(--h,190px) * var(--r));max-width:100%;margin:0 auto}
+.pic:hover:not(:disabled){transform:scale(1.03);box-shadow:none}
+
+figcaption{font-size:16px;text-align:center;margin-top:6px;opacity:.75}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.say{font-size:19px;opacity:.85;margin:0 0 10px}
+.ctx{display:block;font-weight:600;font-size:.88em;color:#46557f;margin-bottom:6px}
+.fb{min-height:32px;font-weight:900;margin-top:8px}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--no)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.nextbar{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.nextbar button{font-weight:900;font-size:22px;background:var(--sun)}
+dialog{border:4px solid var(--line);border-radius:20px;padding:8px;max-width:96vw;max-height:94vh;box-shadow:8px 8px 0 var(--sh)}
+dialog::backdrop{background:#24325fcc}
+dialog .crop{width:min(92vw,calc(82vh * var(--r)))}
+dialog p{margin:8px 4px 0;font-size:20px;font-weight:800;text-align:center;max-width:min(92vw,900px)}
+dialog button{display:block;margin:8px auto 0}
+/* cắt hình: khung tỉ lệ cố định, ảnh gốc dịch vào trong */
+.crop{display:block;position:relative;overflow:hidden;width:100%;border-radius:12px;background:#fff}
+.crop img{position:absolute;max-width:none;display:block}
+.pic{position:relative}
+.pic .crop{width:100%;border-radius:0}
+figure.cut figcaption{font-size:18px;opacity:1;text-align:center;margin-top:8px;font-weight:700}
+figure.cut figcaption b{display:block;font-size:20px;font-weight:900}
+/* lật thẻ: 2 mặt chồng trong 1 ô lưới => cao theo nội dung */
+.flip{perspective:900px;cursor:pointer;border-radius:18px}
+.flip:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+.flip .in{display:grid;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;border:3px solid var(--line);border-radius:18px;backface-visibility:hidden;box-shadow:4px 4px 0 var(--sh);font-weight:800;font-size:19px;text-align:center;min-height:200px}
+.flip .f{background:var(--c,#ffe3df)}
+.flip .f b{font-size:38px}
+.flip .b{background:#fff;transform:rotateY(180deg);font-size:18px}
+.flip .fi{position:relative;width:calc(var(--fh,130px) * var(--r));max-width:100%;border-radius:12px;overflow:hidden}
+.big-flips .flip .fi{width:100%} /* tranh mặt sau co theo cột, không tràn khung */
+.big-flips .flip .b{padding:6px}
+.big-flips .flip .f,.big-flips .flip .b{min-height:0}
+.big-flips .grid{max-width:780px;margin:0 auto} /* giới hạn bề rộng để thẻ vừa mắt */
+@media (min-width:800px){.big-flips .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* trạm 5: 3 thẻ hàng trên, 2 thẻ hàng dưới (lưới 6 cột) */
+@media (min-width:900px){.tools5 .grid{grid-template-columns:repeat(6,minmax(0,1fr))}.tools5 .flip{grid-column:span 2}.tools5 .flip:nth-child(n+4){grid-column:span 3}}
+.match{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);align-items:center}
+.mL,.mR{display:grid;gap:14px;position:relative;z-index:1} /* thẻ nằm trên đường nối */.mL{grid-column:1}.mR{grid-column:3}
+.mS{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mi{text-align:left;font-size:18px;min-height:62px;font-weight:800}
+.mi.on{background:#fff1bf;border-color:var(--sun);transform:translateY(-2px)}
+.mi.done,.mi.done:disabled{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 15%,#fff);box-shadow:3px 3px 0 var(--mc)}
+@media (max-width:700px){.match{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr)}.mi{font-size:15px;padding:6px 8px}}
+.flip .b b,.hl,.card p:not(.bubble) b,.ctx b{color:#c2410c} /* từ khóa khi đọc: chữ cam đậm */
+/* ô khái niệm: biểu tượng to, tên đậm, mô tả ngắn; chia đều theo hàng */
+.tiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px}
+@media (max-width:900px){.tiles{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#fff;border:3px solid var(--sh);border-radius:18px;padding:14px 12px}
+.tile .e{font-size:40px;line-height:1.1}.tile b{font-size:21px;color:#c2410c}.tile span:last-child{font-size:17px;color:#46557f}
+.flip .hint{font-size:14px;opacity:.6}
+.chips button.sel{background:var(--sky);border-color:#1c5fc4;color:#fff;transform:translateY(-2px)}
+.chips button.sel::before{content:"✔ ";font-weight:900}
+.chips button.pick,.chips button.pick:disabled{background:#d7f8e2;border-color:var(--ok);color:var(--ink);opacity:1;transform:none}
+.chips button.nope{background:#ffe1e6;border-color:var(--no);opacity:.6}
+.fbform .chips{margin-top:6px}
+/* truyện tranh: mọi tranh cùng cao 340px => khung giữ một chiều cao; cột tranh ôm sát tranh */
+.steps{min-height:390px;display:grid;align-items:center}
+.comic{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;animation:pop .35s;padding:0 12px}
+.comic .pic{--h:340px}
+.comic figcaption{display:none}
+.comic>div:last-child{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.comic>div:last-child .big{margin:0 0 12px}
+@media (max-width:800px){.comic{grid-template-columns:1fr;gap:16px}.comic .pic{--h:240px}.steps{min-height:0}}
+.dots{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:12px}
+.dots b{font-size:17px;margin-right:6px}
+.dots i{width:16px;height:16px;border-radius:50%;border:3px solid var(--line);background:#fff}
+.dots i.ok{background:var(--ok)}.dots i.now{background:var(--sun);transform:scale(1.3)}
+.comic .bubble{margin-top:14px;align-self:stretch}
+/* khóa trạm */
+.map button.lock{background:#ffffff8c;border-color:#ffffff8c;opacity:.8;box-shadow:none}
+.map button.lock::after{content:"🔒";position:absolute;right:-6px;top:-8px;font-size:18px}
+.map .nm{display:none}
+/* màn hình rộng: danh sách trạm thành cột dọc bên trái */
+@media (min-width:1000px){
+  .top{flex-wrap:nowrap}
+  .map{position:fixed;left:12px;top:70px;bottom:12px;width:250px;flex-direction:column;justify-content:flex-start;gap:16px;overflow-y:auto;margin:0;padding:16px 14px;background:#fff;border:3px solid #cfdcf7;border-radius:22px;box-shadow:0 6px 0 var(--sh)}
+  .map button{width:100%;height:auto;min-height:54px;border-radius:30px;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;text-align:left;font-size:24px;background:#f3f7ff;border-color:#cfdcf7;box-shadow:none;color:var(--ink)}
+  .map button.now{background:#fff1bf;border-color:var(--sun)}
+  .map button.lock{background:#eef0f5;border-color:#e0e4ee;color:#8a93ad}
+  .map button+button{margin-left:0}
+  .map button+button::before{left:30px;top:-19px;width:0;height:14px;border-top:0;border-left:4px dotted #a9bce6}
+  .map button.now{transform:scale(1.04)}
+  .map .nm{display:block;flex:1;min-width:0;font-size:17px;line-height:1.25;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:26px}
+  /* ✓ và 🔒 nằm trong nút, không bị cột cuộn cắt mất */
+  .map button.done::after,.map button.lock::after{right:10px;top:50%;transform:translateY(-50%)}
+  .map small{top:-8px;left:-2px}
+  main{max-width:1500px;margin:0 28px 0 290px} /* nội dung giãn sang phải, sát cột trạm bên trái */
+  .st{scroll-margin-top:90px}
+}
+.nextbar button:disabled{background:#ddd6e8;opacity:.8}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;border-radius:30px;padding:10px 22px;font-weight:900;animation:pop .3s}
+#star{cursor:default;user-select:none}
+/* phân loại / ghép */
+.sort-item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border:3px dashed var(--sh);border-radius:16px;margin:10px 0;background:#fff}
+.sort-item.right{border:3px solid var(--ok);background:#ecfdf3}
+.sort-item .bins{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.sort-item .bins button{font-size:17px;padding:6px 12px}
+.sort-item.right .bins button:not(.pick){opacity:.3}
+.sort-item .bins button.pick{background:var(--ok);color:#fff}
+@media (max-width:700px){.sort-item{grid-template-columns:1fr}.sort-item .bins{justify-content:flex-start}}
+/* trắc nghiệm */
+.q .stem{font-weight:900;font-size:23px;margin-bottom:10px}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+@media (min-width:1000px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}} /* 2 cột: 4 hay 6 đáp án đều chia đều */
+.opts button{text-align:left;display:flex;gap:10px;align-items:flex-start;font-size:19px}
+.opts button i{flex:none;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--sky);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px}
+.opts button.sel{background:var(--sky);border-color:#1c5fc4;color:#fff;transform:translateY(-2px)} /* đáp án đang chọn: nổi bật */
+.opts button.sel i{background:#fff;color:var(--sky)}
+.opts button.sel span::after{content:"  ✔";font-weight:900}
+.opts button.yes{background:#d7f8e2;border-color:var(--ok);color:var(--ink)}
+.opts button.yes i{background:var(--ok)}
+.opts button.nope{background:#ffe1e6;border-color:var(--no);color:var(--ink)}
+.opts button.nope i{background:var(--no);color:#fff}
+.multi-tag{display:inline-block;background:var(--teal);color:#fff;border-radius:12px;padding:0 10px;font-size:16px;margin-left:6px}
+/* điền chỗ trống */
+.sentence{font-size:24px;font-weight:800;line-height:2.1}
+.gap{display:inline-block;min-width:130px;border-bottom:4px solid var(--line);text-align:center;color:var(--grape);margin:0 4px}
+.gap.okk{color:var(--ok);border-color:var(--ok)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.chips button{border-radius:30px;background:#fff1c2}
+.chips button:disabled{opacity:.3}
+/* đám mây */
+.word{border:3px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;max-width:760px;margin:0 auto}
+/* cửa sổ Word mô phỏng */
+.w-title{display:flex;align-items:center;gap:10px;background:#185abd;color:#fff;padding:5px 10px;font-size:13px;white-space:nowrap;overflow:hidden}
+.w-logo{background:#fff;color:#185abd;font-weight:900;border-radius:3px;width:18px;height:18px;display:grid;place-items:center;font-size:12px;flex:none}
+.w-auto i{font-style:normal;border:1px solid #fff;border-radius:9px;padding:0 6px;margin-left:3px;font-size:11px}
+.w-win{margin-left:auto;letter-spacing:10px}
+.w-tabs{display:flex;align-items:center;gap:12px;background:#f3f3f3;padding:4px 10px;font-size:13px;white-space:nowrap}
+.w-tabs b{color:#185abd;border-bottom:3px solid #185abd;font-weight:700}
+.w-tl{flex:1;min-width:0;display:flex;gap:12px;overflow:hidden} /* thiếu chỗ thì che bớt thẻ, nút Share luôn hiện */
+.w-right{flex:none;margin-left:auto;display:flex;align-items:center;gap:6px}
+.word .shbtn{font-size:13px;font-weight:700;padding:3px 12px;min-height:0;border:0;border-radius:4px;background:#185abd;color:#fff;box-shadow:none}
+.w-ruler{height:14px;margin-top:0;border-top:1px solid #ddd;background:repeating-linear-gradient(90deg,#999 0 1px,transparent 1px 12px) center/100% 5px no-repeat,#f7f7f7}
+.shwrap{position:relative}
+.tap{position:absolute;top:100%;left:50%;margin-left:-12px;font-size:24px;z-index:2;pointer-events:none;animation:tap 1s ease-in-out infinite} /* bàn tay dưới nút Share, chỉ lên */
+@keyframes tap{50%{transform:translateY(8px)}}
+.shbtn:not(.pressed){animation:glow 1.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 5px #ffc83d}}
+.word .shbtn.pressed{background:#ffc83d;color:var(--ink)}
+.page{background:#e9e9e9;padding:16px;cursor:default}
+.paper{background:#fff;max-width:340px;margin:auto;padding:16px 18px;box-shadow:0 2px 6px #0002;display:grid;gap:9px;font-size:16px}
+.paper i{display:block;height:8px;border-radius:4px;background:#d9dee8}
+.wordhint{font-size:16px;text-align:center;margin:10px 0 0;color:#46557f}
+/* nhiệm vụ chia sẻ: cột trái là bước, cột phải là cửa sổ mô phỏng */
+.sim2{display:grid;grid-template-columns:minmax(320px,2fr) minmax(0,3fr);gap:24px;align-items:stretch}
+.sim2 .word{max-width:none;margin:0;display:flex;flex-direction:column} /* cửa sổ Word phủ kín cột, cao bằng cột bước */
+.sim2 .word{min-height:400px} /* cửa sổ Word và hộp thoại Share cùng một chiều cao */
+.sim2 .word .page,.sim2 .word .body{flex:1}
+.sim2 .page{display:flex;flex-direction:column;justify-content:center}
+.todo li span{min-width:0}
+@media (max-width:900px){.sim2{grid-template-columns:1fr}}
+.todo{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:st}
+.todo li{display:flex;gap:12px;align-items:center;padding:8px 14px;border:3px solid var(--sh);border-radius:14px;background:#fff;font-size:19px;counter-increment:st;transition:background .3s}
+.todo li::before{content:counter(st);flex:none;width:32px;height:32px;border-radius:50%;background:var(--line);color:#fff;display:grid;place-items:center;font-weight:900}
+.todo li.now{border-color:var(--sun);background:#fff8dc;font-weight:900;animation:nowglow 1.4s ease-in-out infinite}
+@keyframes nowglow{50%{box-shadow:0 0 0 5px #ffc83d66}}
+.todo li.now::before{background:var(--coral)}
+.todo li.ok{border-color:var(--ok);background:#ecfdf3;opacity:.85}
+.todo li.ok::before{content:"✔";background:var(--ok)}
+.mailtag{display:inline-block;white-space:nowrap;font-size:16px;margin-top:4px;background:#fff1c2;border:2px dashed var(--coral);border-radius:8px;padding:0 8px;font-weight:900;color:var(--ink);user-select:all}
+.panel-t{font-size:18px;color:#2b579a}
+/* bấm Share: cửa sổ Word biến mất, chỉ còn hộp thoại Share */
+.word .body{padding:18px;display:grid;gap:12px;align-content:start;animation:pop .25s}
+.word.sharing>:not(.body){display:none}
+.word label{font-size:16px;font-weight:900;display:grid;gap:4px}
+.word input,.word select,.word textarea{border:2px solid #8a83a0;border-radius:10px;padding:6px 10px;font-size:18px;width:100%}
+.coedit{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+.cloud{align-self:center;text-align:center;font-size:22px;color:var(--teal);font-weight:900;line-height:1.5}
+.doc-t{padding:6px 12px;font-weight:900;font-size:16px;border-bottom:1px dashed #ccd}
+.mirror:empty::before{content:"(Chưa có nội dung)";color:#999}
+.mirror.flash{animation:flash 1s}
+@keyframes flash{0%{background:#fff1bf}}
+.minh:disabled{opacity:.45}
+.minh:not(:disabled){background:var(--sun);font-weight:900;animation:glow 1.2s ease-in-out infinite}
+.learn{margin-top:16px;background:#e6faf5}
+@media (max-width:700px){.coedit{grid-template-columns:1fr}}
+.screen{border:3px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.screen .bar{padding:4px 12px;font-size:16px;font-weight:900;color:#fff}
+.screen textarea,.screen .mirror{display:block;width:100%;min-height:150px;border:0;padding:10px 12px;font-size:19px;resize:vertical;white-space:pre-wrap}
+.sync{font-size:16px;text-align:center;color:var(--teal);font-weight:900;min-height:24px}
+.story{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.story .bubble{flex:1}
+.story .who{font-size:46px;line-height:1}
+.story .bubble{margin:0;font-size:19px}
+.err.sent{background:#d7f8e2;border-color:var(--ok);color:var(--ok)}
+.err{transition:background .5s,border-color .5s,color .5s;display:block;margin:8px 0;padding:6px 12px;border-radius:10px;background:#ffe9ec;border:2px solid var(--no);color:var(--no);font-weight:900}
+.opts4{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.opt4{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:12px}
+.opt4 .e{font-size:34px;line-height:1.1}.opt4 b{font-size:18px}.opt4 small{font-size:15px;font-weight:600;color:#46557f}
+.opt4.wrong{background:#ffe9ec;border-color:var(--no);opacity:.6}
+.opt4.right{background:#d7f8e2;border-color:var(--ok)}
+/* thám tử chính tả */
+.essay{font-size:25px;line-height:2;background:#fffef6;border:3px solid var(--line);border-radius:16px;padding:12px 18px;background-image:repeating-linear-gradient(transparent 0 48px,#cfe3ff 48px 50px)}
+.essay button{border:0;box-shadow:none;background:none;padding:0 2px;border-radius:6px;font-weight:700}
+.essay button:hover:not(:disabled){transform:none;box-shadow:none;background:#fff1c2}
+.essay button.fixed{color:var(--ok);background:#d7f8e2;font-weight:900}
+.essay button.fixed s{color:var(--no);font-size:.75em;margin-right:4px}
+/* xưởng phản hồi */
+.fbform{display:grid;gap:10px}
+.fbform label{font-weight:900;display:grid;gap:4px}
+.fbform textarea,.fbform input,.fbform select{border:3px solid var(--line);border-radius:12px;padding:8px 12px;font-size:19px;width:100%}
+.bubble{background:#fff;border:3px solid var(--line);border-radius:22px 22px 22px 4px;padding:12px 16px;font-size:20px;box-shadow:4px 4px 0 var(--sh)}
+.roles4{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+/* kết */
+.score{font-size:60px;text-align:center;font-weight:900;margin:4px 0}
+.prog{height:16px;border:3px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-bottom:12px}
+.prog i{display:block;height:100%;background:var(--teal);transition:width .4s}
+.burst{position:fixed;pointer-events:none;font-size:34px;z-index:20;animation:burst 1.3s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>🏝️ Hành trình <span>Đội Nhóm Siêu Đẳng</span> · Bài 28–29</h1>
+    <div class="bag" aria-live="polite">Huy hiệu: <b id="badges">0</b>/10 · <span id="star">⭐</span> <b id="stars">0</b></div>
+    <button type="button" id="fs" class="reset">⛶ Toàn màn hình</button>
+    <button type="button" id="reset" class="reset">🔄 Học lại</button>
+  </div>
+  <nav class="map" id="map" aria-label="Các trạm của bài học"></nav>
+</header>
+<main id="app"></main>
+<dialog id="zoom"><div class="slot"></div><p></p><button type="button" onclick="this.closest('dialog').close()">Đóng ✖</button></dialog>
+
+<script>
+// ---------- Ngân hàng câu hỏi (từ slide Vận dụng). a = chỉ số đáp án đúng ----------
+const Q = {
+  congtac:{q:'Cộng tác là gì?',o:['Làm việc độc lập','Chia sẻ ý tưởng với người khác','Nhanh chóng làm xong bài tập được giao','Đạt được điểm số cao nhất'],a:[1]},
+  thichhop:{q:'Một ví dụ về việc sử dụng công nghệ kĩ thuật số một cách thích hợp trong trường học là gì?',o:['Quay video các bạn cùng lớp ăn trưa và đăng lên mạng','Bí mật ghi âm anh chị em để chia sẻ cho bạn bè','Hợp tác với các bạn cùng lớp trong một bài tập nhóm','Chơi game hầu hết thời gian trong ngày'],a:[2]},
+  binhduyet:{q:'Bình duyệt (Peer review) là gì?',o:['Kiểm tra công việc/sản phẩm mà một bạn học khác đã hoàn thành khi cộng tác chung','Đánh giá vai trò của bạn học trong nhóm ở mỗi giai đoạn','Cho điểm các bạn học khác vào cuối dự án','Đảm bảo mỗi người đều đảm nhận trách nhiệm như nhau'],a:[0]},
+  quytrinh:{q:'Học sinh viết bài luận rồi chia sẻ với nhau trên mạng để sửa và gửi bình luận.\nQuy trình này gọi là gì?',o:['Công dân kĩ thuật số','Giao tiếp tiêu cực','Bình duyệt (Peer Review)','Dữ liệu cá nhân'],a:[2]},
+  phanhoi:{q:'Phản hồi (Feedback) là gì?',o:['Cùng nhau làm bài tập theo nhóm','Cạnh tranh thành tích cao nhất','Đưa ra các đề xuất để cải thiện kết quả','Chia sẻ bớt khối lượng công việc'],a:[2]},
+  chiase:{q:'Việc em chia sẻ công việc với các bạn cùng lớp để nhận phản hồi được gọi là gì?',o:['Trách nhiệm (Responsibilities)','Đánh giá ngang hàng (Peer Review)','Xuất bản (Publishing)','Vai trò (Roles)'],a:[1]},
+  vidubd:{q:'Tùy chọn nào là ví dụ về việc bình duyệt (Peer Review)?',o:['Nhận phản hồi từ bạn học trước khi xuất bản bài luận','Nộp bài luận mà không hề sửa','Nhờ cha mẹ hoặc giáo viên cho lời khuyên','Đưa ra ý kiến về sản phẩm của từng người khác'],a:[0]},
+  chinhsua:{q:'Mục đích của việc chỉnh sửa là gì?',o:['Khắc phục lỗi và làm cho bài tập hoàn chỉnh hơn','Chia sẻ ý tưởng với người khác','Nhanh chóng làm xong bài tập được giao','Đạt được điểm số cao nhất'],a:[0]},
+  hai:{q:'Hai yếu tố để cộng tác thành công là gì?',o:['Điều chỉnh cấu trúc bài','Chỉnh sửa câu chữ','Lắng nghe','Giao tiếp rõ ràng'],a:[2,3]},
+  quantrong:{q:'Một yếu tố quan trọng của sự hợp tác thành công là gì?',o:['Phê bình ý tưởng của mọi người trước khi hiểu chúng','Thay đổi vai trò của mọi người mỗi khi gặp nhau','Chơi trò chơi trong giờ làm việc nhóm','Xác thực ý tưởng'],a:[3]},
+  quamang:{q:'Đâu là yếu tố cốt yếu để cộng tác thành công qua mạng?',o:['Mọi người có cùng quê và sống cùng khu vực','Mọi người đều làm việc độc lập và ngoài thực tế (Offline)','Mọi người đều đóng góp vai trò và trách nhiệm trong nhóm','Mọi người phải cùng tuổi và luôn đồng ý với nhau'],a:[2]},
+  ba:{q:'Đâu là 3 yếu tố cốt yếu để cộng tác thành công?',o:['Lắng nghe và tham gia đóng góp','Mọi người có chung niềm tin','Mục tiêu và kì vọng rõ ràng','Cả nhóm đã từng làm việc với nhau trước đây','Tập trung hoàn thành nhiệm vụ','Cả nhóm đều là bạn bè của nhau'],a:[0,2,4]},
+  khong:{q:'Yếu tố nào KHÔNG phải là yếu tố hợp tác thành công?',o:['Tiếp tục nhiệm vụ','Phê bình ý kiến của mọi người trước khi hiểu chúng','Giao tiếp rõ ràng','Đặt mục tiêu và kì vọng rõ ràng'],a:[1]},
+  loiich:{q:'Đâu là lợi ích của việc lưu trữ tập tin trên đám mây?',o:['Lưu trữ đám mây là dịch vụ miễn phí','Mọi người được chia sẻ tài liệu và đều xem được các thay đổi đã lưu','Tập tin có thể truy cập ở bất cứ nơi nào có Internet','Dữ liệu chỉ truy cập được qua kết nối có dây'],a:[1,2]},
+  quyen:{q:'Em làm một tập tin dự án với nhiều người.\nTính năng nào cho phép em chọn mức độ mỗi người được tương tác với tập tin?',o:['Quyền chia sẻ (Sharing Permissions)','Bảo vệ tài liệu (Protect Document)','Xuất tài liệu (Export)','Nhập tài liệu (Import)'],a:[0]},
+  thaido:{q:'Mỗi thành viên trong nhóm cần có thái độ nào?',o:['Tôn trọng ý kiến mọi thành viên','Chê bai ý kiến của bạn','Lắng nghe và phản hồi xây dựng','Để nhóm trưởng làm hết mọi việc','Không để một người làm tất cả','Chịu trách nhiệm với phần việc của mình'],a:[0,2,4,5]},
+  batdong:{q:'Bạn Lan không đồng ý với ý kiến của bạn Minh.\nLan nên làm gì?',o:['Nói ngay: “Ý cậu dở lắm!”','Lắng nghe hết ý của Minh, rồi góp ý nhẹ nhàng','Bỏ ra ngoài, không làm cùng nhóm nữa','Im lặng rồi tự làm theo ý mình'],a:[1]},
+  nen:{q:'Tập tin tài liệu của em quá lớn.\nCách nào giúp giảm kích thước tập tin?',o:['Lưu dưới dạng tài liệu hỗ trợ Macro','Ẩn tất cả các đánh dấu (Markup)','Hạn chế chỉnh sửa (Restrict Editing)','Nén ảnh (Compress the Pictures) trong tài liệu'],a:[3]},
+};
+
+// ---------- Trạng thái & tiện ích ----------
+const KEY='spark2-b28-29';
+const save=JSON.parse(localStorage.getItem(KEY)||'{}'); // {done:{id:true}, stars:n, best:n}
+save.done??={}; save.stars??=0; save.acts??={}; save.p??={}; // acts: nhiệm vụ đã xong, p: phần đã làm trong nhiệm vụ
+const persist=()=>localStorage.setItem(KEY,JSON.stringify(save));
+const $=(s,r=document)=>r.querySelector(s);
+const h=(html)=>{const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild};
+let ac;
+function beep(good){ // âm báo nhỏ bằng WebAudio, không cần file
+  try{ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+    const n=ac.currentTime;o.type=good?'triangle':'sawtooth';o.frequency.setValueAtTime(good?660:200,n);if(good)o.frequency.setValueAtTime(990,n+.09);
+    g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.3);o.start(n);o.stop(n+.3)}catch(e){}
+}
+function burst(el,emo='⭐'){
+  const r=el.getBoundingClientRect();
+  for(let i=0;i<10;i++){const s=h(`<span class="burst">${emo}</span>`);s.style.left=r.left+r.width/2+'px';s.style.top=r.top+r.height/2+'px';
+    s.style.setProperty('--x',(Math.random()*300-150)+'px');s.style.setProperty('--y',(Math.random()*-220-30)+'px');document.body.append(s);setTimeout(()=>s.remove(),1400)}
+}
+function star(n=1){save.stars+=n;persist();$('#stars').textContent=save.stars}
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+// Kích thước gốc (px) của từng hình, để cắt từng mảnh bằng CSS mà không cần tách file
+const DIM={'chinh-sua.png':[1526,1030],'vi-du-kts.jpg':[1448,597],'cong-cu-1.jpg':[1448,560],'cong-cu-2.jpg':[1448,531]};
+function crop(src,[x,y,w,ht]){const [W,H]=DIM[src]||[1448,1086];
+  return `<span class="crop" style="aspect-ratio:${w}/${ht};--r:${w/ht}"><img src="hinh/${src}" alt="" loading="lazy" style="width:${W/w*100}%;left:${-x/w*100}%;top:${-y/ht*100}%"></span>`}
+// lời dẫn nhiều dòng: các dòng trước là bối cảnh, dòng cuối là câu hỏi
+const lead=t=>{const l=t.split('\n');return l.slice(0,-1).map(x=>`<span class="ctx">${x}</span>`).join('')+l.at(-1)};
+const plain=s=>s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+// một mảnh hình có chú thích chữ (chữ đã đưa ra ngoài hình)
+function pic(src,box,cap){return `<figure class="cut"><button class="pic" type="button" style="--r:${box[2]/box[3]}" data-zoom aria-label="Phóng to hình: ${plain(cap)}">${crop(src,box)}</button><figcaption>${cap}</figcaption></figure>`}
+const pics=list=>h(`<div class="grid">${list.map(a=>pic(...a)).join('')}</div>`);
+
+// mỗi .act khi xong gọi finish(); khi mọi .act trong trạm xong -> nhận huy hiệu
+// ghi một phần đã làm (i) của nhiệm vụ để tải lại trang vẫn còn
+function mark(act,i){const l=save.p[act.dataset.act]??=[];l.includes(i)||(l.push(i),persist())}
+// gán mã cho từng nhiệm vụ theo thứ tự trong trạm, rồi khôi phục phần đã làm (không cộng sao lại)
+function restore(st){[...st.querySelectorAll('.act')].forEach((a,n)=>{a.dataset.act=st.dataset.id+'-'+n;
+  const all=!!save.acts[a.dataset.act],l=save.p[a.dataset.act]||[];
+  if(all)a.classList.add('ok');if(all||l.length)a.restore?.(l,all)})}
+function finish(act){
+  if(act.classList.contains('ok'))return;
+  act.classList.add('ok');save.acts[act.dataset.act]=true;persist();star();burst(act);
+  const st=act.closest('.st');
+  if([...st.querySelectorAll('.act')].every(a=>a.classList.contains('ok'))&&!save.done[st.dataset.id]){
+    save.done[st.dataset.id]=true;persist();drawMap();setTimeout(()=>burst($('#map .now'),'🏅'),300);
+  }
+}
+
+// ---------- Các "máy" hoạt động dùng lại ----------
+function mcq(key,act,oneShot){ // một câu trắc nghiệm; nhiều đáp án => nút Kiểm tra
+  const {q,o,a}=Q[key],multi=a.length>1;
+  const el=h(`<div class="q"><div class="stem">${lead(q)}${multi?`<span class="multi-tag">Chọn ${a.length}</span>`:''}</div><div class="opts"></div>${multi?'<button type="button" class="check" style="margin-top:10px;background:var(--teal);color:#fff">Kiểm tra ✔</button>':''}<div class="fb" aria-live="polite"></div></div>`);
+  const box=$('.opts',el),fb=$('.fb',el);let tries=0;
+  o.forEach((t,i)=>{const b=h(`<button type="button"><i>${'ABCDEF'[i]}</i><span>${t}</span></button>`);box.append(b);
+    b.onclick=()=>{ if(el.dataset.over)return;
+      if(multi){b.classList.toggle('sel');return}
+      grade([i]); }});
+  function grade(pick){
+    tries++;const right=pick.length===a.length&&pick.every(i=>a.includes(i));
+    [...box.children].forEach((b,i)=>{b.classList.remove('nope');if(pick.includes(i)&&!a.includes(i))b.classList.add('nope')});
+    if(right){el.dataset.over=1;[...box.children].forEach((b,i)=>{b.classList.toggle('yes',a.includes(i));b.classList.remove('sel')});
+      fb.className='fb good';fb.textContent=['🎉 Chính xác!','🌟 Giỏi quá!','👏 Đúng rồi!'][tries%3];beep(true);
+      el.dispatchEvent(new CustomEvent('done',{detail:{first:tries===1}}));act&&finish(act)}
+    else if(oneShot){el.reveal();fb.className='fb bad';fb.textContent='😮 Chưa đúng – đáp án đúng được tô xanh. Ghi nhớ nhé!';beep(false);el.dispatchEvent(new CustomEvent('done',{detail:{first:false}}))}
+    else{fb.className='fb bad';fb.textContent=multi?'🤔 Chưa đúng hết, em xem lại nhé!':'🤔 Chưa đúng, thử lại nào!';beep(false);shake(el)}
+  }
+  multi&&($('.check',el).onclick=()=>{if(el.dataset.over)return;grade([...box.children].flatMap((b,i)=>b.classList.contains('sel')?[i]:[]))});
+  el.reveal=()=>{el.dataset.over=1;[...box.children].forEach((b,i)=>b.classList.toggle('yes',a.includes(i)))};
+  return el;
+}
+function quizCard(keys,title='Thử tài nào!'){
+  const act=h(`<div class="card act lav"><h3>✏️ ${title}</h3></div>`);
+  let left=keys.length;
+  const ms=keys.map((k,i)=>{const m=mcq(k);if(i)m.style.marginTop='22px';m.addEventListener('done',()=>{mark(act,i);--left||finish(act)});act.append(m);return m});
+  act.restore=(l,all)=>ms.forEach((m,i)=>{if(all||l.includes(i)){m.reveal();$('.fb',m).className='fb good';$('.fb',m).textContent='✅ Em đã trả lời đúng câu này.';left--}});
+  return act;
+}
+function sorter(title,hint,bins,items){ // items: [text, chỉ số rổ đúng]
+  const act=h(`<div class="card act"><h3>${title}</h3><p class="say">${hint}</p></div>`);let left=items.length;
+  const rows=items.map(([t,k],j)=>{
+    const row=h(`<div class="sort-item"><span>${t}</span><div class="bins"></div></div>`);
+    row.solve=()=>{row.classList.add('right');$('.bins',row).children[k].classList.add('pick');left--};
+    bins.forEach((b,i)=>{const btn=h(`<button type="button">${b}</button>`);$('.bins',row).append(btn);
+      btn.onclick=()=>{if(row.classList.contains('right'))return;
+        if(i===k){row.solve();mark(act,j);beep(true);left||finish(act)}
+        else{beep(false);shake(row)}}});
+    act.append(row);return row});
+  act.restore=(l,all)=>rows.forEach((r,j)=>(all||l.includes(j))&&r.solve());
+  return act;
+}
+function matcher(title,hint,pairs){ // bài nối: pairs [trái, phải]; cột phải được xáo trộn, nối đúng thì vẽ đường
+  const act=h(`<div class="card act"><h3>${title}</h3><p class="say">${hint}</p><div class="match"><div class="mL"></div><svg class="mS" aria-hidden="true"></svg><div class="mR"></div></div><div class="fb" aria-live="polite"></div></div>`);
+  const L=$('.mL',act),R=$('.mR',act),svg=$('.mS',act),fb=$('.fb',act),done=[];let sel=null,left=pairs.length;
+  const cols=['#2f8cff','#13b5a6','#8b6cf6','#ff7a6b','#f59e0b','#16a34a'],col=i=>cols[i%cols.length];
+  const say=(t,good)=>{fb.className='fb '+(good?'good':'bad');fb.textContent=t};
+  const lb=pairs.map(([t],i)=>{const b=h(`<button type="button" class="mi">${t}</button>`);L.append(b);
+    b.onclick=()=>{if(b.disabled)return;lb.forEach(x=>x.classList.remove('on'));b.classList.add('on');sel=i};return b});
+  const rb=pairs.map(([,t],i)=>{const b=h(`<button type="button" class="mi">${t}</button>`);
+    b.onclick=()=>{if(b.disabled)return;
+      if(sel===null){say('👈 Em chọn một công cụ ở cột trái trước nhé!',false);shake(b);return}
+      if(sel===i){link(i);mark(act,i);beep(true);say(left?'✅ Nối đúng rồi!':'🎉 Em đã nối đúng tất cả!',true);left||finish(act)}
+      else{beep(false);shake(b);shake(lb[sel]);say('🤔 Chưa đúng, em thử công dụng khác nhé!',false)}};return b});
+  [...rb].sort(()=>Math.random()-.5).forEach(b=>R.append(b));
+  function link(i){[lb[i],rb[i]].forEach(b=>{b.disabled=true;b.classList.remove('on');b.classList.add('done');b.style.setProperty('--mc',col(i))});done.push(i);sel=null;left--;draw()}
+  function draw(){const o=svg.getBoundingClientRect();
+    svg.innerHTML=done.map(i=>{const a=lb[i].getBoundingClientRect(),b=rb[i].getBoundingClientRect();
+      return `<line x1="${a.right-o.left}" y1="${a.top+a.height/2-o.top}" x2="${b.left-o.left}" y2="${b.top+b.height/2-o.top}" stroke="${col(i)}" stroke-width="5" stroke-linecap="round"/>`}).join('')}
+  new ResizeObserver(draw).observe($('.match',act)); // vẽ lại đường khi khung đổi kích thước / vừa hiện ra
+  act.restore=(l,all)=>pairs.forEach((_,i)=>(all||l.includes(i))&&!done.includes(i)&&link(i));
+  return act;
+}
+function titled(t,el){const c=h(`<div class="card"><h3>${t}</h3></div>`);c.append(el);return c}
+function flips(cards,onFlip,picBack){ // [mặt trước, mặt sau, màu, [hình, khung cắt]?]; picBack: đặt hình ở mặt sau
+  const g=h('<div class="grid"></div>');
+  cards.forEach(([f,b,c,img],i)=>{
+    const fi=img?`<span class="fi" style="--r:${img[1][2]/img[1][3]}">${crop(...img)}</span>`:'';
+    const el=h(`<div class="flip" role="button" tabindex="0" aria-pressed="false" style="--c:${c}"><span class="in"><span class="f">${picBack?'':fi}${f}<span class="hint">👆 Bấm để lật</span></span><span class="b">${picBack?fi:''}${b?`<span>${b}</span>`:''}</span></span></div>`);
+    const flip=()=>{el.setAttribute('aria-pressed',el.classList.toggle('on'));onFlip?.(i)};
+    el.onclick=flip;
+    el.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target===el){e.preventDefault();flip()}};
+    g.append(el)});
+  return g;
+}
+function fill(title,parts,chips){ // parts: chuỗi và {a:'đáp án'}
+  const act=h(`<div class="card act tint"><h3>${title}</h3><p class="say">Bấm vào thẻ từ để điền vào chỗ trống theo thứ tự.</p><div class="sentence"></div><div class="chips"></div><div class="fb" aria-live="polite"></div></div>`);
+  const s=$('.sentence',act),gaps=[];
+  parts.forEach(p=>{if(typeof p==='string')s.append(p);else{const g=h('<span class="gap">?</span>');g.ans=p.a;gaps.push(g);s.append(g)}});
+  let n=0;const put=b=>{const g=gaps[n];g.textContent=g.ans;g.classList.add('okk');b.disabled=true;n++};
+  chips.sort(()=>Math.random()-.5).forEach(c=>{const b=h(`<button type="button">${c}</button>`);$('.chips',act).append(b);
+    b.onclick=()=>{const g=gaps[n];if(!g)return;
+      if(c===g.ans){put(b);mark(act,n-1);beep(true);if(n===gaps.length){$('.fb',act).className='fb good';$('.fb',act).textContent='🎉 Em đã hoàn thành định nghĩa!';finish(act)}}
+      else{beep(false);shake(b);$('.fb',act).className='fb bad';$('.fb',act).textContent='Chưa hợp, thử từ khác nhé!'}}});
+  act.restore=(l,all)=>{const cnt=all?gaps.length:l.length;while(n<cnt){const ans=gaps[n].ans;put([...$('.chips',act).children].find(b=>b.textContent===ans))}};
+  return act;
+}
+
+// ---------- Nội dung 10 trạm ----------
+const S=[
+{id:'kd',n:'Khởi động',em:'🚀',les:'Khởi động',t:'Cùng suy nghĩ nhé!',build(m){
+  m.append(h(`<div class="card tint note"><p>👀 Quan sát từng bức tranh, <span class="hl">suy nghĩ</span> rồi <span class="hl">chọn câu trả lời</span> của em nhé!</p></div>`));
+  // [hình, khung cắt, câu hỏi, lựa chọn [chữ, lời đáp, đúng?], số đáp án cần chọn, [lời khen, lời gợi ý] (khi chọn nhiều)]
+  const steps=[
+    ['khoi-dong-1.png',[22,392,452,400],'Em đã từng làm bài tập nhóm chưa?',[['🙋 Rồi, em làm rồi!','Tuyệt! Nhóm em đã phân công thế nào? Ví dụ: một bạn tìm tài liệu, một bạn viết nội dung, một bạn thiết kế, một bạn trình bày.',1],['🤔 Em chưa làm','Không sao! Bài học hôm nay sẽ giúp em biết cách làm việc nhóm thật giỏi.',1]]],
+    ['khoi-dong-1.png',[502,395,405,480],'Bạn Nam đang phân vân: làm một mình hay làm cùng nhóm?\nTheo em, làm việc nhóm cần chú ý những điều gì?',[['👂 Lắng nghe ý kiến của bạn','',1],['🙉 Ai thích làm gì thì làm','',0],['⚖️ Chia việc công bằng','',1],['🏃 Làm thật nhanh, không cần bàn bạc','',0]],2,
+      ['Đúng rồi! Làm việc nhóm cần lắng nghe nhau và chia việc công bằng – không để một bạn phải làm tất cả.','Chưa đúng rồi! Gợi ý: hãy chọn những việc giúp cả nhóm cùng làm tốt.']],
+    ['khoi-dong-1.png',[930,395,495,515],'Bạn An ở Hà Nội, bạn Minh ở Đà Nẵng.\nHai bạn có thể cùng chỉnh sửa một tài liệu trực tuyến cùng lúc không?',[['✅ Có thể','Đúng rồi! Nhờ Internet và đám mây ☁️, hai bạn ở xa vẫn cùng sửa được một tài liệu.',1],['❌ Không thể','Thật ra là được đấy! Nhờ Internet và đám mây, ở xa vẫn cùng làm được. Em chọn lại nhé!',0]]],
+    ['khoi-dong-2.png',[24,360,452,420],'Bạn đọc bài viết của em và góp ý.\nKhi đó, em cảm thấy thế nào?',[['😊 Vui, vì học hỏi được thêm','Tuyệt vời! Lời góp ý giúp bài viết của em tốt hơn.',1],['😟 Hơi buồn một chút','Cảm giác đó là bình thường. Hãy nhớ: bạn góp ý để giúp em tiến bộ, không phải để chê em.',1]]],
+    ['khoi-dong-2.png',[500,310,430,480],'Theo em, lời phản hồi nào hữu ích hơn?',[['💬 “Bài bạn dở lắm.”','Câu này làm bạn buồn mà không giúp bạn sửa được gì. Em chọn lại nhé!',0],['💬 “Bài bạn có thể thêm ví dụ để rõ hơn.”','Chính xác! Phản hồi cụ thể, góp ý xây dựng sẽ giúp bài viết tốt hơn.',1]]],
+    ['khoi-dong-2.png',[955,310,465,570],'Cộng tác thành công cần những yếu tố gì?',[['👂 Lắng nghe','',1],['🤝 Tôn trọng','',1],['📖 Chia sẻ','',1],['🙅 Làm một mình','',0],['💬 Góp ý tích cực','',1],['😠 Chê bai bạn','',0],['🙌 Cùng cố gắng','',1]],5,
+      ['Giỏi quá! Lắng nghe, tôn trọng, chia sẻ, góp ý tích cực và cùng cố gắng – đó là bí quyết của một nhóm giỏi!','Chưa đúng hết rồi! Gợi ý: có 5 yếu tố tốt, 2 điều không nên làm.']],
+  ];
+  const a=h(`<div class="card act"><h3>📖 Truyện tranh hỏi – đáp</h3><div class="steps"></div></div>`);
+  const box=$('.steps',a);let k=0;
+  function draw(){
+    const [src,bx,q,opts,need,msg]=steps[k];
+    const el=h(`<div class="comic"><div>${pic(src,bx,`<b>Tranh ${k+1}/${steps.length}</b>`)}<div class="dots"><b>Tranh ${k+1}/${steps.length}</b>${steps.map((_,i)=>`<i class="${i<k?'ok':i===k?'now':''}"></i>`).join('')}</div></div>
+      <div><p class="big">${lead(q)}${need?`<span class="multi-tag">Chọn ${need}</span>`:''}</p><div class="chips ans"></div>${need?'<button type="button" class="check" style="margin-top:12px;background:var(--teal);color:#fff">Kiểm tra ✔</button>':''}
+      <p class="bubble" hidden></p><button type="button" class="go" hidden style="margin-top:12px;background:var(--sun);font-weight:900"></button></div></div>`);
+    const bub=$('.bubble',el),go=$('.go',el),ans=$('.ans',el);
+    const say=(t,good)=>{bub.hidden=false;bub.textContent=t;bub.style.background=good?'#ecfdf3':'#ffe9ec';beep(good);if(!good)shake(bub)};
+    const ok=()=>{[...ans.children].forEach(b=>b.disabled=true);el.querySelector('.check')?.setAttribute('hidden','');go.hidden=false;
+      go.textContent=k<steps.length-1?'Tranh tiếp ➜':'🎉 Hoàn thành!';go.focus()};
+    opts.forEach(([t,reply,good])=>{const b=h(`<button type="button">${t}</button>`);ans.append(b);
+      b.onclick=()=>{if(need){b.classList.toggle('sel');count();return}
+        say(reply,!!good);good?(b.classList.add('pick'),ok()):b.disabled=true}});
+    // nút Kiểm tra cho biết đã chọn mấy ô
+    function count(){$('.check',el).textContent=`Kiểm tra ✔ (đã chọn ${ans.querySelectorAll('.sel').length}/${need})`}
+    if(need){count();$('.check',el).onclick=()=>{const pick=[...ans.children].map(b=>b.classList.contains('sel')),right=opts.every(([, ,g],i)=>!!g===pick[i]);
+      if(right){[...ans.children].forEach(b=>b.classList.toggle('pick',b.classList.contains('sel')));say(msg[0],true);ok()}
+      else say(msg[1],false)}}
+    go.onclick=()=>{mark(a,k);if(++k<steps.length)draw();else{end();finish(a)}};
+    box.replaceChildren(el);
+  }
+  const end=()=>box.replaceChildren(h('<p class="big" style="text-align:center">🌟 Em đã xem hết 6 bức tranh. Cùng lên đường nào!</p>'));
+  a.restore=(l,all)=>{k=all?steps.length:Math.min(l.length,steps.length);k<steps.length?draw():end()};
+  draw();m.append(a);
+}},
+{id:'ct',n:'Cộng tác',em:'🤝',les:'Bài 28',t:'Cộng tác là gì?',build(m){
+  m.append(h(`<div class="card mint"><p class="big"><b>Cộng tác (Collaboration)</b> là việc <span class="hl">nhiều người cùng làm việc với nhau</span> để <span class="hl">chia sẻ ý tưởng</span> và <span class="hl">hoàn thành một nhiệm vụ chung</span>.</p><p>💡 Ý tưởng ➜ 👫 Cùng nhau ➜ 🏆 Kết quả chung</p></div>`));
+  m.append(pics([['cong-tac.png',[30,492,428,560],'<b>🌈 Cùng vẽ tranh</b>Hai bạn cùng nhau vẽ một bức tranh.'],
+    ['cong-tac.png',[472,492,435,560],'<b>🏠 Cùng làm mô hình</b>Nhóm bạn cùng xây dựng mô hình ngôi nhà.'],
+    ['cong-tac.png',[918,492,500,560],'<b>➗ Cùng giải toán</b>Nhóm bạn cùng nhau giải quyết một bài toán.']]));
+  m.append(sorter('🧺 Đâu là cộng tác?','Với mỗi tình huống, chọn 🤝 nếu là cộng tác, 🙅 nếu không phải.',['🤝 Cộng tác','🙅 Không phải'],[
+    ['Hai bạn cùng nhau vẽ một bức tranh cầu vồng',0],['Một bạn làm hết bài nhóm, các bạn khác ngồi chơi',1],
+    ['Nhóm bạn cùng xây mô hình ngôi nhà bằng bìa',0],['Mỗi bạn tự làm một kiểu, không ai nói chuyện với ai',1],
+    ['Cả nhóm cùng bàn cách giải một bài toán khó',0],['Chép bài của bạn khác mà không hỏi',1]]));
+  m.append(quizCard(['congtac']));
+}},
+{id:'kts',n:'Cộng tác số',em:'💻',les:'Bài 28',t:'Cộng tác kĩ thuật số',build(m){
+  // đọc câu đầy đủ trước, bấm "đã đọc xong" thì câu được che lại và hiện nhiệm vụ điền từ
+  const rd=h(`<div class="card mint"><h3>📖 Đọc kĩ định nghĩa</h3>
+    <p class="big def">Cộng tác kĩ thuật số là dùng <span class="hl">công nghệ</span> và <span class="hl">Internet</span> để hai hoặc nhiều người cùng làm việc, <span class="hl">chia sẻ thông tin</span> và hoàn thành nhiệm vụ chung từ <span class="hl">xa</span>.</p>
+    <button type="button" class="read" style="background:var(--sun);font-weight:900">✅ Em đã đọc xong – Thử điền từ ➜</button></div>`);
+  const f=fill('🧩 Ghép định nghĩa',['Cộng tác kĩ thuật số là dùng ',{a:'công nghệ'},' và ',{a:'Internet'},' để hai hoặc nhiều người cùng làm việc, ',{a:'chia sẻ thông tin'},' và hoàn thành nhiệm vụ chung từ ',{a:'xa'},'.'],['công nghệ','Internet','chia sẻ thông tin','xa','giấy bút','giữ bí mật']);f.hidden=true;
+  const start=()=>{if(!f.hidden)return;f.hidden=false;$('.def',rd).replaceChildren('🙈 Câu định nghĩa đã được che lại. Em hãy nhớ và điền từ ở nhiệm vụ bên dưới nhé!');$('.read',rd).remove()};
+  $('.read',rd).onclick=()=>{start();f.scrollIntoView({behavior:'smooth',block:'center'})};
+  const r0=f.restore;f.restore=(l,all)=>{start();r0(l,all)}; // đã làm dở/xong thì bỏ qua bước đọc
+  m.append(rd,f);
+  m.append(titled('📱 Ví dụ về cộng tác kĩ thuật số – lật thẻ xem nhé',flips([
+    ['<b>📹</b>Họp nhóm','Họp nhóm bằng <b>cuộc gọi video</b> để ôn bài trước khi thi.','#dbe9ff',['vi-du-kts.jpg',[30,174,342,332]]],
+    ['<b>🖥️</b>Bài trình chiếu','Cả nhóm cùng <b>chỉnh sửa bài thuyết trình trực tuyến</b>.','#ffe3df',['vi-du-kts.jpg',[392,174,325,332]]],
+    ['<b>🎬</b>Video','Hai bạn cùng <b>tạo một video ngắn</b> và <b>chia sẻ</b> qua ứng dụng.','#d9f7e5',['vi-du-kts.jpg',[736,174,328,332]]],
+    ['<b>📄</b>Tài liệu chung','Nhóm học tập <b>cùng viết và chỉnh sửa</b> một <b>tài liệu dùng chung</b>.','#ece5ff',['vi-du-kts.jpg',[1083,174,334,332]]]],null,true)));
+  m.append(quizCard(['thichhop']));
+}},
+{id:'vt',n:'Vai trò',em:'👥',les:'Bài 28',t:'Vai trò trong nhóm',build(m){
+  m.append(h(`<div class="card tint"><p class="big">Một nhóm giỏi là nhóm mà <span class="hl">ai cũng có việc</span> và <span class="hl">chịu trách nhiệm</span> với phần việc của mình.</p></div>`));
+  // 4 thẻ lật xếp 2×2 như hình gốc; lật ra là nguyên ô vai trò của hình (không cắt nhỏ)
+  const roles=titled('👥 Bốn vai trò trong nhóm – lật thẻ xem nhiệm vụ',flips([
+    ['<b>⭐</b>Nhóm trưởng','','#d9f7e5',['vai-tro.png',[38,42,680,372]]],
+    ['<b>✏️</b>Thư ký','','#dbe9ff',['vai-tro.png',[732,42,680,372]]],
+    ['<b>⚙️</b>Người thực hiện','','#fff1c2',['vai-tro.png',[38,426,680,344]]],
+    ['<b>🔍</b>Người kiểm tra','','#ece5ff',['vai-tro.png',[732,426,680,344]]]],null,true));
+  roles.classList.add('big-flips');m.append(roles);
+  m.append(sorter('🎭 Việc này của ai?','Đọc từng việc và chọn đúng người phụ trách.',['⭐ Nhóm trưởng','✏️ Thư ký','⚙️ Thực hiện','🔍 Kiểm tra'],[
+    ['Điều phối công việc, phân chia nhiệm vụ cho các bạn',0],['Ghi lại ý kiến, quyết định và kế hoạch của nhóm',1],
+    ['Hoàn thành phần việc của mình đúng hạn',2],['Đọc lại, kiểm tra chất lượng sản phẩm',3],
+    ['Giải quyết khi nhóm gặp khó khăn hoặc bất đồng',0],['Lưu trữ tài liệu và kết quả của nhóm',1],
+    ['Đóng góp ý kiến và ý tưởng',2],['Góp ý để cải thiện sản phẩm trước khi nộp',3]]));
+  m.append(quizCard(['thaido','batdong'],'Thái độ cần có khi làm việc nhóm'));
+}},
+{id:'cc',n:'Công cụ',em:'🧰',les:'Bài 28',t:'Công cụ cộng tác kĩ thuật số',build(m){
+  m.append(Object.assign(titled('🧰 Làm quen với các công cụ – lật thẻ xem công dụng',flips([
+    ['<b>📄</b>Google Docs / Google Slides','Nhiều người <b>cùng chỉnh sửa</b> tài liệu hoặc slide <b>cùng lúc</b>.','#dbe9ff',['cong-cu-1.jpg',[25,28,450,365]]],
+    ['<b>🎥</b>Google Meet / Zoom','<b>Họp nhóm qua video</b> với nhiều người ở xa.','#d9f7e5',['cong-cu-1.jpg',[498,28,445,365]]],
+    ['<b>🎓</b>Google Classroom / Microsoft Teams','<b>Quản lí bài tập nhóm</b> và trao đổi.','#ece5ff',['cong-cu-1.jpg',[968,28,460,365]]],
+    ['<b>🗂️</b>Trello / Padlet','Sắp xếp và <b>theo dõi tiến độ</b> nhiệm vụ của nhóm:<br>Việc cần làm → Đang thực hiện → Hoàn thành.','#fff1c2',['cong-cu-2.jpg',[28,18,685,335]]],
+    ['<b>☁️</b>Google Drive / OneDrive','<b>Lưu trữ và chia sẻ file</b> chung cho cả nhóm.','#d7f5f2',['cong-cu-2.jpg',[738,18,690,335]]]],null,true)),{className:'card tools5'}));
+  m.append(matcher('🔗 Nối công cụ với công dụng','Bấm một công cụ ở cột trái, rồi bấm công dụng đúng của nó ở cột phải.',[
+    ['📄 Google Docs / Google Slides','✍️ Nhiều người cùng chỉnh sửa tài liệu, slide'],['🎥 Google Meet / Zoom','📹 Họp nhóm qua video'],
+    ['🎓 Google Classroom / Microsoft Teams','🏫 Quản lí bài tập nhóm và trao đổi'],['🗂️ Trello / Padlet','📌 Sắp xếp, theo dõi tiến độ nhiệm vụ'],
+    ['☁️ Google Drive / OneDrive / Dropbox','📁 Lưu trữ và chia sẻ file chung']]));
+}},
+{id:'dm',n:'Đám mây',em:'☁️',les:'Bài 28',t:'Cộng tác trên đám mây',build(m){
+  m.append(h(`<div class="card mint"><p class="big"><b>Cộng tác trên đám mây</b> là dùng công cụ và dịch vụ đám mây để <span class="hl">chia sẻ tài liệu</span>, <span class="hl">trao đổi ý kiến</span> và <span class="hl">theo dõi tiến độ</span> dự án.</p>
+  <p>✅ Truy cập tài liệu <b>ở bất cứ đâu</b> bằng thiết bị có kết nối Internet.<br>✅ Mọi người được chia sẻ tài liệu đều <b>xem được các thay đổi đã lưu</b>.</p></div>`));
+  // Mô phỏng chia sẻ
+  // đọc quyền chia sẻ trước khi làm mô phỏng
+  const pq=titled('🔐 Quyền chia sẻ là gì? – lật thẻ xem nhé',flips([
+    ['<b>👁️</b>Xem<br>(View)','Người nhận <b>chỉ đọc</b> tài liệu, không sửa được.','#dbe9ff'],
+    ['<b>💬</b>Bình luận<br>(Comment)','Người nhận <b>góp ý bên lề</b>, không sửa nội dung.','#fff1c2'],
+    ['<b>✏️</b>Chỉnh sửa<br>(Edit)','Người nhận <b>sửa trực tiếp</b> nội dung tài liệu.','#d9f7e5']]));
+  pq.insertBefore(h('<p class="say">Khi chia sẻ tài liệu, em chọn cho người nhận được làm gì với tài liệu.</p>'),pq.children[1]);
+  m.append(pq);
+  const sh=h(`<div class="card act"><h3>📤 Mô phỏng: Chia sẻ tài liệu cho Mai</h3>
+   <p class="say">Em hãy chia sẻ tệp <b>bai2-Word</b> cho bạn Mai. Làm lần lượt <b>từng bước</b> nhé:</p>
+   <div class="sim2"><ol class="todo"><li><span>Bấm nút <b>⇪ Share</b> ở góc trên bên phải cửa sổ Word</span></li><li><span>Nhập email của Mai:<br><code class="mailtag">nguyenngocmai@truonghoc.vn</code></span></li><li><span>Chọn quyền <b>✏️ Có thể chỉnh sửa</b></span></li><li><span>Bấm <b>Gửi 📨</b></span></li></ol>
+   <div class="word">
+     <div class="w-title"><span class="w-logo">W</span><span class="w-auto">AutoSave <i>Off</i></span><span class="w-name">bai2-Word - Word</span><span class="w-win">─ ☐ ✕</span></div>
+     <div class="w-tabs"><span class="w-tl"><span>File</span><b>Home</b><span>Insert</span><span>Design</span><span>Layout</span><span>Review</span></span>
+       <span class="w-right"><span class="shwrap"><button type="button" class="shbtn">⇪ Share</button><span class="tap" aria-hidden="true">👆</span></span></span></div>
+     <div class="w-ruler" aria-hidden="true"></div>
+     <div class="page"><div class="paper"><b>Bài 2: Bảo vệ môi trường 🌱</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div><p class="wordhint fb" aria-live="polite">👆 Nút <b>Share (Chia sẻ)</b> nằm ở góc trên bên phải cửa sổ Word.</p></div>
+     <div class="body" hidden><b class="panel-t">⇪ Share – Chia sẻ “bai2-Word”</b><label>2️⃣ Nhập email người nhận<input class="mail" autocomplete="off"></label>
+     <label>3️⃣ Chọn quyền chia sẻ<select class="perm-sel"><option value="">— chọn quyền —</option><option value="view">👁️ Chỉ xem</option><option value="comment">💬 Có thể bình luận</option><option value="edit">✏️ Có thể chỉnh sửa</option></select></label>
+     
+     <button type="button" class="send" style="background:#2b579a;color:#fff">4️⃣ Gửi 📨</button><div class="fb" aria-live="polite"></div></div></div></div></div>`);
+  const openShare=()=>{$('.word',sh).classList.add('sharing');$('.body',sh).hidden=false;$('.shbtn',sh).classList.add('pressed');$('.tap',sh).remove()};
+  $('.shbtn',sh).onclick=()=>{if(!$('.body',sh).hidden)return;openShare();beep(true);$('.mail',sh).focus()};
+  $('.page',sh).onclick=()=>{shake($('.shbtn',sh))};
+  // danh sách bước: bước đang làm sáng vàng, bước xong có dấu ✔
+  let sent=false;
+  const steps=()=>{const st=[!$('.body',sh).hidden,$('.mail',sh).value.trim().toLowerCase()==='nguyenngocmai@truonghoc.vn',$('.perm-sel',sh).value==='edit',sent];
+    const cur=st.indexOf(false);[...$('.todo',sh).children].forEach((li,i)=>{li.classList.toggle('ok',st[i]);li.classList.toggle('now',i===cur)})};
+  $('.mail',sh).addEventListener('input',steps);$('.perm-sel',sh).addEventListener('change',steps);$('.shbtn',sh).addEventListener('click',steps);
+  steps();
+  sh.restore=()=>{openShare();sent=true;steps()}; // đã hoàn thành thì mở sẵn bảng chia sẻ
+  $('.send',sh).onclick=()=>{
+    const mail=$('.mail',sh).value.trim().toLowerCase(),p=$('.perm-sel',sh).value,fb=$('.body .fb',sh); // .fb đầu tiên là dòng gợi ý trên trang Word
+    const err=mail!=='nguyenngocmai@truonghoc.vn'?'📧 Email chưa đúng – em xem lại email ở bước 2 nhé!':!p?'🔐 Em chưa chọn quyền chia sẻ.':p!=='edit'?'🔐 Mai cần được chỉnh sửa – em chọn lại quyền nhé!':'';
+    if(err){fb.className='fb bad';fb.textContent=err;beep(false);shake(sh);return}
+    fb.className='fb good';fb.textContent='✅ Đã gửi! Mai nhận được tệp và có thể cùng chỉnh sửa.';beep(true);
+    sent=true;steps();finish(sh)};
+  m.append(sh);
+  // Cùng soạn thảo: cột trái là bước, cột phải là 2 màn hình nối qua đám mây
+  const co=h(`<div class="card act"><h3>🌏 Thử cùng soạn thảo từ xa</h3>
+    <p class="say">Em là <b>An</b> ở Hà Nội. Bạn <b>Minh</b> ở Đà Nẵng. Hai bạn cùng soạn <b>một tài liệu</b> trên đám mây ☁️. Làm lần lượt <b>từng bước</b> nhé:</p>
+    <div class="sim2"><ol class="todo"><li><span>Bấm vào <b>màn hình của An</b> và gõ một ý tưởng bảo vệ môi trường.<br><i>Ví dụ: Nhặt rác ở sân trường.</i></span></li><li><span>Nhìn sang <b>màn hình của Minh</b>: chữ em gõ đã hiện ở đó!</span></li><li><span>Bấm nút <b>🧑 Minh viết tiếp</b> để xem Minh thêm ý tưởng.</span></li></ol>
+    <div><div class="coedit"><div class="screen"><div class="bar" style="background:var(--coral)">💻 An – Hà Nội (em)</div><div class="doc-t">📄 Dự án: Bảo vệ môi trường</div><textarea class="me" aria-label="Màn hình của An" placeholder="✍️ Gõ ý tưởng của em vào đây…"></textarea></div>
+      <div class="cloud" aria-hidden="true">⇄<br>☁️<br>⇄</div>
+      <div class="screen"><div class="bar" style="background:var(--sky)">💻 Minh – Đà Nẵng</div><div class="doc-t">📄 Dự án: Bảo vệ môi trường</div><div class="mirror" aria-live="polite"></div></div></div>
+      <div class="sync"></div><p style="text-align:center;margin:6px 0 0"><button type="button" class="minh" disabled>🧑 Minh viết tiếp</button></p></div></div>
+    <p class="bubble learn" hidden>☁️ <b>Em thấy không?</b> Nhờ đám mây, hai bạn ở hai nơi vẫn cùng viết <b>một tài liệu</b> và thấy ngay thay đổi của nhau.</p></div>`);
+  const me=$('.me',co),mi=$('.mirror',co),sy=$('.sync',co),mb=$('.minh',co);let tm,seen=false,minh=0;
+  const lines=['- Minh: Mỗi bạn mang 1 túi vải thay túi ni-lông.','- Minh: Nhóm mình trồng thêm cây xanh ở sân trường.','- Minh: Tắt điện khi ra khỏi lớp.'];
+  const coSteps=()=>{const typed=me.value.trim().length>=3,st=[typed,typed&&seen,minh>0],cur=st.indexOf(false);
+    [...$('.todo',co).children].forEach((li,i)=>{li.classList.toggle('ok',st[i]);li.classList.toggle('now',i===cur)});mb.disabled=!st[1]};
+  const show=()=>{mi.textContent=me.value.trim()?me.value:'';mi.classList.remove('flash');void mi.offsetWidth;mi.classList.add('flash');seen=me.value.trim().length>=3;coSteps()};
+  const sync=()=>{sy.textContent='☁️ Đang gửi lên đám mây...';seen=false;coSteps();clearTimeout(tm);
+    tm=setTimeout(()=>{show();sy.textContent=me.value.trim()?'✅ Màn hình của Minh đã cập nhật!':''},600)};
+  me.oninput=sync;coSteps();
+  mb.onclick=()=>{if(mb.disabled)return;me.value=me.value.replace(/\n*$/,'\n')+lines[minh++%lines.length]+'\n';show();sy.textContent='🧑 Minh vừa viết thêm – màn hình của em cũng hiện ngay!';
+    $('.learn',co).hidden=false;beep(true);finish(co)};
+  co.restore=()=>{me.value='Nhặt rác ở sân trường.\n'+lines[0]+'\n';minh=1;show();$('.learn',co).hidden=false};
+  m.append(co);
+  // Nén ảnh: tình huống + 4 lựa chọn ngắn gọn
+  const cp=h(`<div class="card act tint"><h3>🗜️ Tệp quá nặng, không gửi được!</h3>
+    <div class="story"><span class="who" aria-hidden="true">👦</span><p class="bubble">Nhóm An chèn <b>12 bức ảnh</b> vào bài <b>bai2-Word</b>. An gửi bài cho cô giáo qua email thì máy báo lỗi:<span class="err">⚠️ Không gửi được! Tệp lớn hơn 25 MB.</span>An cần giúp đỡ!</p></div>
+    <p class="say">👉 Chọn cách làm tệp <b>nhẹ hơn</b>:</p>
+    <div class="opts4"></div><div class="fb" aria-live="polite"></div></div>`);
+  const fixes=[['💾','Lưu kiểu Macro','Đổi kiểu lưu tệp'],['🙈','Ẩn đánh dấu','Giấu dấu sửa bài'],['🔒','Hạn chế chỉnh sửa','Khóa không cho sửa'],['🖼️','Nén ảnh','Làm ảnh nhẹ hơn',1]];
+  function shrink(){$('.opts4 button:last-child',cp).classList.add('right');const er=$('.err',cp);er.classList.add('sent');er.textContent='✅ Đã gửi! Tệp đã nhẹ hơn 25 MB.';
+    const fb=$('.fb',cp);fb.className='fb good';fb.textContent='✅ Đúng rồi! Ảnh là phần nặng nhất – nén ảnh làm tệp nhẹ hẳn.'}
+  fixes.forEach(([e,t,d,ok])=>{const b=h(`<button type="button" class="opt4"><span class="e">${e}</span><b>${t}</b><small>${d}</small></button>`);$('.opts4',cp).append(b);
+    b.onclick=()=>{const fb=$('.fb',cp);if(cp.classList.contains('ok'))return;
+      if(ok){shrink();beep(true);finish(cp)}
+      else{b.classList.add('wrong');fb.className='fb bad';fb.textContent='😕 Tệp vẫn quá nặng – cách này không làm ảnh nhẹ hơn.';beep(false);shake(b)}}});
+  cp.restore=shrink;
+  m.append(cp);
+  m.append(quizCard(['loiich','quyen']));
+}},
+{id:'ai',n:'AI hỗ trợ',em:'🤖',les:'Bài 28',t:'AI hỗ trợ cộng tác',build(m){
+  m.append(h(`<div class="card lav"><p class="big">AI là <span class="hl">công cụ hỗ trợ</span> cho nhóm – <b>không phải thành viên nhóm</b> và <b>không chịu trách nhiệm thay</b> cho nhóm.</p></div>`));
+  // 4 thẻ lật 2×2; lật ra là nguyên ô giai đoạn trong hình gốc
+  const st4=titled('🗓️ AI giúp ở từng giai đoạn – lật thẻ nhé',flips([
+    ['<b>📅</b>Lên kế hoạch','','#dbe9ff',['ai-giai-doan.png',[20,120,694,284]]],
+    ['<b>💡</b>Thực hiện','','#d9f7e5',['ai-giai-doan.png',[732,120,696,284]]],
+    ['<b>💬</b>Bình duyệt & phản hồi','','#ece5ff',['ai-giai-doan.png',[20,418,694,286]]],
+    ['<b>✏️</b>Chỉnh sửa & hoàn thiện','','#ffe3df',['ai-giai-doan.png',[732,418,696,286]]]],null,true));
+  st4.classList.add('big-flips');m.append(st4);
+  m.append(sorter('🚦 Nên hay không nên?','Bạn nhóm em dùng AI như thế này – đúng hay sai?',['✅ Nên','⛔ Không nên'],[
+    ['Nhờ AI gợi ý kế hoạch chia việc cho nhóm 4 bạn',0],['Dùng AI chấm điểm bạn theo cảm tính',1],
+    ['Nhờ AI tạo 5 câu hỏi thảo luận về rừng mưa nhiệt đới',0],['Nhờ AI viết lời phản hồi mỉa mai bạn',1],
+    ['Cả nhóm kiểm tra kết quả AI và thảo luận xem có phù hợp không',0],['Để AI đọc bài của bạn thay mình, mình không đọc',1],
+    ['Ghi rõ phần nào là ý tưởng của nhóm, phần nào AI hỗ trợ',0]]));
+  m.append(h(`<div class="card tint"><h3>💬 Ví dụ câu lệnh (prompt)</h3><p class="bubble">“Nhóm 4 người làm dự án về môi trường trong 1 tuần. Gợi ý kế hoạch chia việc.”</p><p class="bubble" style="margin-top:12px">“Tạo 5 câu hỏi thảo luận cho chủ đề bảo vệ rừng mưa nhiệt đới, lớp 4.”</p></div>`));
+  m.append(pics([['ai-nhom.png',[540,662,895,415],'<b>🤖 AI là công cụ hỗ trợ cho nhóm!</b>Cả nhóm cùng làm, AI chỉ giúp gợi ý.'],
+    ['ai-giai-doan.png',[460,725,472,322],'<b>👀 Cả nhóm cùng kiểm tra kết quả AI</b>Thảo luận xem gợi ý của AI có phù hợp không.']]));
+  m.append(h(`<div class="card" style="background:#fff0f0"><h3>⚠️ Lưu ý khi dùng AI trong cộng tác</h3>
+    <p>✔️ Phản hồi cuối cùng cần do con người đưa ra – dựa trên quan sát thật và sự tôn trọng bạn học.<br>✔️ Không dùng AI để chấm điểm bạn theo cảm tính.<br>✔️ Không dùng AI để viết phản hồi mỉa mai hoặc xúc phạm.<br>✔️ Không để AI thay mình đọc sản phẩm của bạn mà không tự đọc.</p></div>`));
+}},
+{id:'bd',n:'Bình duyệt',em:'🔍',les:'Bài 29',t:'Bình duyệt · Phản hồi · Chỉnh sửa',build(m){
+  m.append(titled('📚 Ba khái niệm quan trọng – lật thẻ để học',flips([
+    ['👀 Bình duyệt (Peer Review)','<b>Đọc, bình luận và đánh giá</b> <b>sản phẩm của người khác</b> trong nhóm sau khi hoàn thành. VD: chia sẻ bài luận để bạn đọc và bình luận.','#dbe9ff',['binh-duyet.png',[45,62,320,300]]],
+    ['💬 Phản hồi (Feedback)','Những <b>nhận xét, đề xuất</b> đưa ra khi bình duyệt, giúp <b>cải thiện sản phẩm</b>. VD: “Màu đẹp, có thể thêm hình ảnh vui nhộn.”','#d9f7e5',['phan-hoi.png',[595,48,372,355]]],
+    ['✏️ Chỉnh sửa (Editing)','<b>Khắc phục lỗi</b>, làm bài <b>hoàn chỉnh hơn</b>. VD: đọc lại bài văn, phát hiện và sửa lỗi chính tả.','#ffe3df',['chinh-sua.png',[20,30,750,990]]]])));
+  m.append(h(`<div class="card mint"><h3>🎯 Mục đích của bình duyệt</h3><div class="tiles"><div class="tile"><span class="e">🔍</span><b>Tìm lỗi</b><span>Phát hiện lỗi hoặc điểm cần cải thiện</span></div><div class="tile"><span class="e">👫</span><b>Học hỏi lẫn nhau</b><span>Cả nhóm cùng nâng cao chất lượng sản phẩm</span></div><div class="tile"><span class="e">🧠</span><b>Tư duy phản biện</b><span>Đọc kĩ, nhận xét có lí, không cảm tính</span></div></div></div>`));
+  // hình ngang để riêng 1 hàng; 2 ví dụ đặt cạnh nhau. Chữ đã có trong hình nên chú thích chỉ còn tiêu đề
+  const bdNet=pics([['binh-duyet.png',[30,655,1345,400],'<b>💻 Bình duyệt trên mạng</b>Bạn đọc bài và góp ý trước khi nộp.']]);bdNet.style.setProperty('--h','250px');m.append(bdNet);
+  const fb4=h(`<div class="card tint"><h3>⭐ 4 đặc điểm của phản hồi tốt</h3><div class="tiles"><div class="tile"><span class="e">🔍</span><b>Cụ thể</b><span>Chỉ rõ phần nào tốt, phần nào cần cải thiện</span></div><div class="tile"><span class="e">💗</span><b>Lịch sự</b><span>Lời lẽ tôn trọng, không xúc phạm</span></div><div class="tile"><span class="e">💡</span><b>Xây dựng</b><span>Đề xuất cách sửa, không chỉ chê</span></div><div class="tile"><span class="e">⚖️</span><b>Công bằng</b><span>Dựa trên nội dung thật, không theo cảm tính</span></div></div></div>`);
+  const bdEx=pics([['phan-hoi.png',[25,725,690,335],'<b>✅ Phản hồi tốt</b>Khen điểm hay, góp ý cách sửa'],
+    ['phan-hoi.png',[735,725,685,335],'<b>❌ Phản hồi chưa tốt</b>Chê bai, không giúp bạn sửa']]);bdEx.style.cssText='--h:230px;grid-template-columns:1fr 1fr;margin-top:20px';fb4.append(bdEx);m.append(fb4);
+  m.append(sorter('🎙️ Phản hồi nào tốt?','Đọc lời nhận xét về tờ báo tường của nhóm bạn.',['👍 Phản hồi tốt','👎 Chưa tốt'],[
+    ['“Màu sắc rất đẹp, nhưng có thể thêm vài hình ảnh vui nhộn cho sinh động hơn.”',0],['“Bài bạn xấu, không hiểu gì cả.”',1],
+    ['“Câu này dài quá, bạn có thể chia thành 2 câu.”',0],['“Dở lắm!”',1],
+    ['“Dẫn chứng tốt! Bạn có thể thêm ví dụ ở đoạn 2.”',0],['“Tớ không thích bạn nên bài này kém.”',1]]));
+  // Thám tử chính tả
+  const words='Con mèo nhà em có bộ lông màu vàng óng. Mỗi |sán|sáng| nó thích nằm phơi nắng trên |hiêng|hiên| nhà. Em |dất|rất| |iêu|yêu| chú mèo này. Nó là người bạn thân thiết của em.';
+  const es=h(`<div class="card act"><h3>🕵️ Thám tử chính tả – Chỉnh sửa (Editing)</h3><p class="say">Bài viết của bạn có <b>4 lỗi chính tả</b>. Bấm vào từ sai để sửa giúp bạn nhé!</p><p class="essay"></p><div class="fb" aria-live="polite">Đã sửa: 0/4</div></div>`);
+  const p=$('.essay',es),errs=[];let fixed=0;
+  es.restore=(l,all)=>errs.forEach((b,j)=>(all||l.includes(j))&&b.fix());
+  words.split(/(\|[^|]+\|[^|]+\|)/).forEach(seg=>{
+    if(seg.startsWith('|')){const [,bad,good]=seg.split('|');const b=h(`<button type="button">${bad}</button>`),j=errs.length;
+      b.fix=()=>{b.disabled=true;b.className='fixed';b.innerHTML=`<s>${bad}</s>${good}`;$('.fb',es).textContent=`Đã sửa: ${++fixed}/4`};
+      b.onclick=()=>{if(b.disabled)return;b.fix();mark(es,j);beep(true);fixed===4&&finish(es)};errs.push(b);p.append(b,' ')}
+    else seg.trim().split(/\s+/).filter(Boolean).forEach(w=>{const b=h(`<button type="button">${w}</button>`);b.onclick=()=>{beep(false);shake(b)};p.append(b,' ')})});
+  m.append(es);
+  m.append(quizCard(['binhduyet','phanhoi','chinhsua']));
+}},
+{id:'yt',n:'5 yếu tố',em:'⭐',les:'Bài 29',t:'5 yếu tố cộng tác thành công',build(m){
+  m.append(Object.assign(titled('🖐️ Năm ngón tay của một nhóm giỏi – lật thẻ nhé',flips([
+    ['🎯 Mục tiêu và kì vọng rõ ràng','Cả nhóm biết <b>cần làm gì, đến khi nào</b> và sản phẩm trông như thế nào.','#dbe9ff',['5-yeu-to.png',[28,372,265,200]]],
+    ['💬 Lắng nghe và giao tiếp rõ ràng','Chia sẻ ý kiến <b>thẳng thắn, lịch sự</b> và <b>lắng nghe người khác</b>.','#d9f7e5',['5-yeu-to.png',[310,358,258,214]]],
+    ['👥 Ai cũng có vai trò, trách nhiệm','Mọi người đều <b>đóng góp</b> – <b>không để một người làm tất cả</b>.','#fff1c2',['5-yeu-to.png',[585,365,262,207]]],
+    ['⏰ Tập trung hoàn thành nhiệm vụ','Giữ <b>đúng tiến độ</b>, không lan man.','#ece5ff',['5-yeu-to.png',[865,345,258,227]]],
+    ['👍 Bình duyệt và phản hồi','Tìm điểm mạnh, điểm yếu của ý tưởng để cả nhóm đồng thuận – gọi là <b>xác thực ý tưởng</b>.','#ffe3df',['5-yeu-to.png',[1140,340,286,232]]]])),{className:'card tools5'}));
+  m.append(sorter('🧪 Cần thiết hay không?','Yếu tố này có cần để nhóm cộng tác thành công không?',['✅ Cần thiết','❌ Không cần'],[
+    ['Lắng nghe và tham gia đóng góp',0],['Cả nhóm có cùng niềm tin hay sở thích',1],['Mục tiêu và kì vọng rõ ràng',0],
+    ['Tất cả đã từng làm việc với nhau trước đây',1],['Tập trung hoàn thành nhiệm vụ',0],['Cả nhóm đều là bạn bè thân thiết',1],
+    ['Phê bình ý kiến của bạn trước khi hiểu nó',1]]));
+  m.append(quizCard(['ba','quantrong','khong']));
+  m.append(pics([['5-yeu-to.png',[380,598,600,488],'<b>🤝 Cùng nhau – Tôn trọng – Trách nhiệm – Hiệu quả!</b>Kế hoạch của nhóm gồm: Mục tiêu · Nhiệm vụ · Thời gian · Sản phẩm.']]));
+  m.append(h(`<div class="grid"><div class="card mint" style="margin:0"><h3>⭐ Yếu tố CỐT YẾU nhất</h3>👂 Lắng nghe và tham gia đóng góp<br>🎯 Mục tiêu và kì vọng rõ ràng<br>⏰ Tập trung hoàn thành nhiệm vụ</div>
+    <div class="card" style="margin:0;background:#fff0f0"><h3>❌ Yếu tố KHÔNG cần thiết</h3>Cả nhóm có cùng niềm tin hay sở thích<br>Tất cả đã từng làm việc với nhau trước đây<br>Cả nhóm đều là bạn bè thân thiết</div></div>`));
+}},
+{id:'tt',n:'Thử thách',em:'🏆',les:'Tổng kết',t:'Thử thách cuối & Thực hành',build(m){
+  const keys=['congtac','thichhop','binhduyet','quytrinh','phanhoi','chiase','vidubd','chinhsua','hai','quantrong','quamang','ba','khong','loiich','quyen','nen'];
+  const box=h(`<div class="card act tint"><h3>🏁 Thử thách 16 câu</h3><p class="say">Trả lời đúng ngay lần đầu để được tính điểm.<br>Nếu sai, em xem đáp án đúng rồi đi tiếp.</p><div class="prog"><i style="width:0"></i></div><div class="slot"></div></div>`);
+  m.append(box);
+  function run(){
+    const order=[...keys].sort(()=>Math.random()-.5);let i=0,pts=0;
+    const next=()=>{const slot=$('.slot',box);$('.prog i',box).style.width=i/order.length*100+'%';
+      if(i===order.length){const s=pts>=14?'⭐⭐⭐':pts>=10?'⭐⭐':'⭐';save.best=Math.max(save.best||0,pts);persist();
+        slot.replaceChildren(h(`<div><div class="score">${pts}/16</div><p class="big" style="text-align:center">${s}<br>${pts>=14?'Xuất sắc! Em là chuyên gia cộng tác!':pts>=10?'Tốt lắm! Ôn thêm một chút nữa nhé!':'Cố lên! Em xem lại các trạm rồi thử lại nhé!'}</p><p style="text-align:center">Kỉ lục của em: <b>${save.best}/16</b></p><p style="text-align:center"><button type="button" class="again">🔁 Chơi lại</button></p></div>`));
+        $('.again',slot).onclick=run;pts>=10?finish(box):0;burst(slot,pts>=14?'🏆':'⭐');return}
+      const qEl=mcq(order[i],null,true);const head=h(`<p style="font-weight:900;margin:0 0 6px">Câu ${i+1}/${order.length} · Điểm: ${pts}</p>`);
+      const go=h('<button type="button" style="margin-top:10px;background:var(--sun)" hidden>Câu tiếp ➜</button>');
+      qEl.addEventListener('done',e=>{if(e.detail.first)pts++;go.hidden=false;go.focus()});
+      go.onclick=()=>{i++;next()};slot.replaceChildren(head,qEl,go)};
+    next();
+  }
+  run();
+  // Xưởng phản hồi: chọn 1 ý cho mỗi phần; ý sai có giải thích vì sao chưa tốt
+  const fw=h(`<div class="card act mint"><h3>💌 Xưởng phản hồi</h3><p class="say">Bạn em viết:</p><p class="bubble" style="margin:0 0 12px"><i>“Con vật em yêu thích là chú chó. Nó có bộ lông trắng. Nó rất khôn.”</i></p><p class="say">👉 Em hãy <b>chọn</b> ý phù hợp cho mỗi phần để tạo phản hồi tốt.</p>
+    <div class="fbform"><div><b>👍 Bài viết hay ở điểm...</b><div class="chips" data-k="g"></div></div>
+    <div><b>💡 Có thể cải thiện bằng cách...</b><div class="chips" data-k="i"></div></div>
+    <div class="fb" aria-live="polite"></div><div class="out"></div></div></div>`);
+  const fwOpts={g:[['câu văn ngắn gọn, dễ hiểu'],['tả được bộ lông trắng của chú chó'],['bài này xấu quá','💗 Lời này chưa lịch sự – phản hồi cần tôn trọng bạn.'],['nói chung là được','🔍 Lời này chưa cụ thể – hãy chỉ rõ điểm hay.']],
+    i:[['kể thêm chú chó làm gì khi em đi học về'],['nêu ví dụ cho thấy chú chó rất khôn'],['viết lại hết đi','💡 Lời này chưa mang tính xây dựng – hãy gợi ý cách sửa cụ thể.'],['không cần sửa gì cả','🔍 Bài nào cũng có thể hay hơn – hãy gợi ý một điều.']]};
+  const fwPick={};
+  const fwDone=()=>{$('.fb',fw).className='fb good';$('.fb',fw).textContent='🌟 Phản hồi cụ thể, lịch sự và mang tính xây dựng!';
+    $('.out',fw).replaceChildren(h('<p class="bubble"></p>'));$('.out .bubble',fw).textContent=`Bài viết của bạn hay ở điểm ${fwPick.g}. Bạn có thể cải thiện bằng cách ${fwPick.i}. Cố lên nhé! 😊`};
+  Object.entries(fwOpts).forEach(([k,list])=>list.forEach(([t,bad])=>{const b=h(`<button type="button"></button>`);b.textContent=t;$(`[data-k="${k}"]`,fw).append(b);
+    b.onclick=()=>{if(fw.classList.contains('ok'))return;const fb=$('.fb',fw);
+      if(bad){b.classList.add('nope');fb.className='fb bad';fb.textContent=bad;beep(false);shake(b);return}
+      [...b.parentNode.children].forEach(x=>x.classList.toggle('sel',x===b));fwPick[k]=t;beep(true);
+      if(fwPick.g&&fwPick.i){fwDone();finish(fw)}else{fb.className='fb';fb.textContent='👍 Tốt lắm! Chọn tiếp phần còn lại nhé.'}}}));
+  fw.restore=()=>{['g','i'].forEach(k=>{const b=$(`[data-k="${k}"] button`,fw);b.classList.add('sel');fwPick[k]=b.textContent});fwDone()};
+  m.append(fw);
+  // Kế hoạch nhóm
+  const pl=h(`<div class="card act"><h3>📋 Lập kế hoạch dự án nhóm</h3><p class="say">Chủ đề dự án: <b>Bảo vệ môi trường 🌱</b></p><p class="say">👉 Nhóm em có 4 bạn: <b>An, Bình, Chi, Dũng</b>. Em chọn bạn cho từng vai trò, rồi chọn công cụ cộng tác.</p>
+    <div class="fbform"><div class="roles4"><label>⭐ Nhóm trưởng<select><option value="">— chọn bạn —</option><option>👦 An</option><option>👧 Bình</option><option>👧 Chi</option><option>👦 Dũng</option></select></label><label>✏️ Thư ký<select><option value="">— chọn bạn —</option><option>👦 An</option><option>👧 Bình</option><option>👧 Chi</option><option>👦 Dũng</option></select></label><label>⚙️ Người thực hiện<select><option value="">— chọn bạn —</option><option>👦 An</option><option>👧 Bình</option><option>👧 Chi</option><option>👦 Dũng</option></select></label><label>🔍 Người kiểm tra<select><option value="">— chọn bạn —</option><option>👦 An</option><option>👧 Bình</option><option>👧 Chi</option><option>👦 Dũng</option></select></label></div>
+    <label>🧰 Công cụ cộng tác<select class="tool"><option value="">— chọn —</option><option>Google Docs</option><option>Google Slides</option><option>Padlet</option><option>Google Meet</option></select></label>
+    <button type="button" class="mk" style="background:var(--grape);color:#fff;justify-self:start">Lập kế hoạch 🗓️</button><div class="fb" aria-live="polite"></div><div class="out"></div></div>
+    <p class="say" style="margin-top:12px">🤖 Gợi ý: hỏi chatbot AI:<br><i>“Nhóm 4 bạn làm dự án về bảo vệ môi trường trong 1 tuần. Gợi ý kế hoạch chia việc.”</i><br>Sau đó cả nhóm cùng đọc lại xem có đồng ý không, có cần sửa gì không.</p></div>`);
+  $('.mk',pl).onclick=()=>{const names=[...pl.querySelectorAll('.roles4 select')].map(x=>x.value),tool=$('.tool',pl).value,fb=$('.fb',pl);
+    if(names.some(n=>!n)||!tool){fb.className='fb bad';fb.textContent='👥 Mỗi vai trò cần một bạn và nhóm cần chọn công cụ!';shake(pl);return}
+    if(new Set(names.map(n=>n.toLowerCase())).size<4){fb.className='fb bad';fb.textContent='🙅 Không để một người làm tất cả – mỗi vai trò một bạn khác nhau nhé!';shake(pl);return}
+    fb.className='fb good';fb.textContent='🎉 Kế hoạch đã sẵn sàng!';
+    const card=h('<div class="bubble"></div>');
+    [['⭐',`${names[0]} chia việc và nhắc tiến độ`],['✏️',`${names[1]} ghi lại ý kiến, lưu tài liệu`],['⚙️',`${names[2]} tìm thông tin, làm nội dung`],['🔍',`${names[3]} đọc lại và góp ý trước khi nộp`],['🧰',`Cả nhóm cùng làm trên ${tool}`]]
+      .forEach(([e,t])=>{const d=document.createElement('div');d.textContent=`${e} ${t}`;card.append(d)});
+    $('.out',pl).replaceChildren(card);beep(true);finish(pl)};
+  m.append(pl);
+}},
+];
+
+// ---------- Điều hướng & mở khóa ----------
+// Trạm i mở khi trạm trước đã có huy hiệu. Giáo viên: nhấp chuột phải 2 lần vào ⭐ để mở/khóa tất cả.
+const isOpen=i=>i===0||save.all||!!save.done[S[i-1].id];
+const cur=()=>{const i=+(location.hash.slice(2)||0);return i>=0&&i<S.length?i:0};
+function toast(t){const el=h(`<div class="toast" role="status">${t}</div>`);document.body.append(el);setTimeout(()=>el.remove(),2500)}
+function drawMap(){
+  const map=$('#map'),c=cur();
+  map.replaceChildren(...S.map((s,i)=>{const lock=!isOpen(i);
+    const b=h(`<button type="button" title="${i+1}. ${s.t}${lock?' (đang khóa)':''}" aria-label="Trạm ${i+1}: ${s.t}${lock?', đang khóa':''}">${s.em}<span class="nm">${s.n}</span><small>${i+1}</small></button>`);
+    b.classList.toggle('now',i===c);b.classList.toggle('done',!!save.done[s.id]);b.classList.toggle('lock',lock);
+    if(i===c)b.setAttribute('aria-current','step');
+    b.onclick=()=>lock?(toast('🔒 Hoàn thành trạm trước để mở trạm này nhé!'),shake(b)):location.hash='#s'+i;return b}));
+  $('#badges').textContent=S.filter(s=>save.done[s.id]).length;$('#stars').textContent=save.stars;
+  const nx=$('#app .nextbar button:last-child');
+  if(nx){const lock=!isOpen(c+1);nx.disabled=lock;nx.textContent=lock?'🔒 Hoàn thành nhiệm vụ để mở trạm tiếp':'Trạm tiếp ➜'}
+  map.querySelector('.now')?.scrollIntoView({inline:'center',block:'nearest'});
+}
+function head(s,i){return h(`<section class="st" id="s${i}" data-id="${s.id}"><div class="st-head"><span class="em" aria-hidden="true">${s.em}</span><div><span class="lesson">${s.les} · Trạm ${i+1}/${S.length}</span><h2>${s.t}</h2></div></div></section>`)}
+function show(){
+  const app=$('#app');let i=cur();
+  if(save.all){ // đã mở khóa: hiện tất cả các trạm trên một trang, bản đồ chỉ cuộn tới trạm
+    if(!app.dataset.all){app.dataset.all=1;app.replaceChildren(...S.map((s,k)=>{const st=head(s,k);s.build(st);restore(st);return st}))}
+    drawMap();i?$('#s'+i).scrollIntoView():scrollTo({top:0});return}
+  delete app.dataset.all;
+  if(!isOpen(i)){i=S.findLastIndex((_,k)=>isOpen(k));history.replaceState(null,'','#s'+i)} // link tới trạm khóa -> về trạm mở xa nhất
+  const s=S[i],st=head(s,i);
+  s.build(st);restore(st);
+  const nb=h(`<div class="nextbar"><button type="button" ${i?'':'hidden'}>⬅ Trạm trước</button><button type="button" ${i<S.length-1?'':'hidden'}>Trạm tiếp ➜</button></div>`);
+  nb.children[0].onclick=()=>location.hash='#s'+(i-1);nb.children[1].onclick=()=>location.hash='#s'+(i+1);
+  st.append(nb);app.replaceChildren(st);drawMap();scrollTo({top:0});
+}
+let rc=0;
+$('#star').addEventListener('contextmenu',e=>{e.preventDefault();
+  if(e.timeStamp-rc<500){rc=0;save.all=!save.all;persist();show();toast(save.all?'🔓 Đã mở tất cả các trạm':'🔒 Đã khóa lại theo tiến độ')}
+  else rc=e.timeStamp});
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(!z)return;
+  const d=$('#zoom'),box=z.closest('.pic,.fi'),cap=z.closest('figure,.flip')?.querySelector('figcaption,.f');
+  $('.slot',d).replaceChildren(box.querySelector('.crop').cloneNode(true));
+  $('p',d).textContent=cap?plain(cap.innerHTML).replace('👆 Bấm để lật',''):'';d.showModal()});
+// Xóa tiến độ (huy hiệu, sao, kỉ lục); giữ nguyên chế độ mở khóa của giáo viên
+$('#reset').onclick=()=>{if(!confirm('Học lại từ đầu? Huy hiệu và ngôi sao của em sẽ bị xóa.'))return;
+  save.done={};save.acts={};save.p={};save.stars=0;delete save.best;persist();delete $('#app').dataset.all;
+  location.hash==='#s0'?show():location.hash='#s0';toast('🚀 Bắt đầu lại hành trình nào!')};
+const fsOn=()=>document.documentElement.requestFullscreen?.().catch(()=>{});
+$('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():fsOn();
+document.addEventListener('fullscreenchange',()=>$('#fs').textContent=document.fullscreenElement?'✖ Thoát (Esc)':'⛶ Toàn màn hình');
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
