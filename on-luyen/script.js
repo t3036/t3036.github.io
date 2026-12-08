@@ -32,13 +32,14 @@ var ON_TAP = {
     ['Minitest 4', 'https://wit.id.vn/20262027/TiH/Spark2_Class4/BaiOnSo4/']
   ] },
   spark3: { ten: 'SPARK Level 3', tai: 'https://drive.google.com/drive/folders/1NwCZqbz4oUI6waxidgivKi-OFnaM2WPx?usp=drive_link', tests: [
-    ['', 'https://server3-ic3.netlify.app/bai-on-luyen-hoc-sinh-spark-lv3-can-ban-ve-cong-nghe-muajzpmcmpsb.html'],
-    ['', 'https://server3-ic3.netlify.app/bai-kiem-tra-hoc-sinh-spark-lv3-quan-ly-thong-tin-muqm0yl9m42x.html'],
-    ['', 'https://tinhoc247.github.io/ic3-spark-lv3/bai-kiem-tra-hoc-sinh-spark-lv3-cong-dan-so-mvacoju8i4pl.html'],
-    ['', 'https://tinhoc247.github.io/ic3-spark-lv3/bai-kiem-tra-hoc-sinh-spark-lv3-sang-tao-noi-dung-mvqsda7yzrdu.html'],
-    ['', 'https://tinhoc247.github.io/ic3-spark-lv3/bai-kiem-tra-hoc-sinh-spark-lv3-giao-tiep-ki-thuat-so-mvt0kmvvozfa.html'],
-    ['', 'https://tinhoc247.github.io/ic3-spark-lv3/bai-kiem-tra-hoc-sinh-spark-lv3-cong-tac-mw1rwcna0p55.html'],
-    ['', 'https://tinhoc247.github.io/ic3-spark-lv3/bai-kiem-tra-hoc-sinh-spark-lv3-an-toan-va-bao-mat-mwile8poyi1j.html']
+    // Tạm ẩn 7 bài ôn: bỏ dấu // để hiện lại.
+    // ['', 'https://server3-ic3.netlify.app/bai-on-luyen-hoc-sinh-spark-lv3-can-ban-ve-cong-nghe-muajzpmcmpsb.html'],
+    // ['', 'https://server3-ic3.netlify.app/bai-kiem-tra-hoc-sinh-spark-lv3-quan-ly-thong-tin-muqm0yl9m42x.html'],
+    // ['', 'https://tinhoc247.github.io/ic3-spark-lv3/bai-kiem-tra-hoc-sinh-spark-lv3-cong-dan-so-mvacoju8i4pl.html'],
+    // ['', 'https://tinhoc247.github.io/ic3-spark-lv3/bai-kiem-tra-hoc-sinh-spark-lv3-sang-tao-noi-dung-mvqsda7yzrdu.html'],
+    // ['', 'https://tinhoc247.github.io/ic3-spark-lv3/bai-kiem-tra-hoc-sinh-spark-lv3-giao-tiep-ki-thuat-so-mvt0kmvvozfa.html'],
+    // ['', 'https://tinhoc247.github.io/ic3-spark-lv3/bai-kiem-tra-hoc-sinh-spark-lv3-cong-tac-mw1rwcna0p55.html'],
+    // ['', 'https://tinhoc247.github.io/ic3-spark-lv3/bai-kiem-tra-hoc-sinh-spark-lv3-an-toan-va-bao-mat-mwile8poyi1j.html']
   ], chude: [
     ['Chủ đề 1', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_cd1', 'Cơ bản về công nghệ'],
     ['Chủ đề 2', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_cd2', 'Công dân số'],
@@ -47,6 +48,12 @@ var ON_TAP = {
     ['Chủ đề 5', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_cd5', 'Giao tiếp kỹ thuật số'],
     ['Chủ đề 6', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_cd6', 'Cộng tác'],
     ['Chủ đề 7', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_cd7', 'An toàn và bảo mật']
+  ], minitests1: [
+    ['Test 1', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_t1'],
+    ['Test 2', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_t2'],
+    ['Test 3', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_t3'],
+    ['Test 4', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_t4'],
+    ['Ngẫu nhiên', 'https://wit.id.vn/20262027/TiH/Spark3_Class5/BaiOnSo4/']
   ], minitests: [
     ['Minitest 1', 'https://wit.id.vn/20262027/TiH/Spark3_Class5/BaiOnSo1/'],
     ['Minitest 2', 'https://wit.id.vn/20262027/TiH/Spark3_Class5/BaiOnSo2/'],
@@ -120,4 +127,5 @@ function vePhan(ds, tieuDe, icon, id, tenMacDinh, iconThe, lop) {
 }
 vePhan(cf.thuchanh, 'Thực hành', '💻', 'luoi-thuc-hanh', 'Thực hành', '💻');
 vePhan(cf.chude, 'Ôn theo chủ đề', '📚', 'luoi-chu-de', 'Chủ đề');
-vePhan(cf.minitests, 'Minitest', '⏱️', 'luoi-minitest', 'Minitest', '⏱️', 'the-minitest');
+vePhan(cf.minitests1, 'Minitest 1', '🎯', 'luoi-minitest-1', 'Test', '🎯', 'the-de');
+vePhan(cf.minitests, cf.minitests1 ? 'Minitest 2' : 'Minitest','⏱️', 'luoi-minitest', 'Minitest', '⏱️', 'the-minitest');
