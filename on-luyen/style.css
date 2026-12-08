@@ -23,15 +23,23 @@
 .on-tap .the-cap-do.the-minitest-2{background:linear-gradient(135deg,#5AB8FF 0%,#2A6FDB 100%);box-shadow:0 8px 20px rgba(42,111,219,.3)}
 .on-tap .the-cap-do.the-minitest-3{background:linear-gradient(135deg,#4FD1B5 0%,#14967F 100%);box-shadow:0 8px 20px rgba(20,150,127,.3)}
 .on-tap .the-cap-do.the-minitest-4{background:linear-gradient(135deg,#FF8FC4 0%,#E0457F 100%);box-shadow:0 8px 20px rgba(224,69,127,.3)}
-/* Minitest 1: thẻ dạng phiếu bài, nằm ngang */
-.on-tap .the-cap-do.the-de{flex-direction:row;justify-content:center;gap:.8rem;text-align:left;padding:1.1rem;
-  background:#fff;border:2px solid var(--mau);border-left-width:10px;color:var(--mau)}
-.on-tap .the-de .the-icon{margin:0;font-size:2rem}
-.on-tap .the-de .the-ten{margin:0;white-space:nowrap}
-.on-tap .the-de-1{--mau:#6A3FE0}
-.on-tap .the-de-2{--mau:#2A6FDB}
-.on-tap .the-de-3{--mau:#0F7A67}
-.on-tap .the-de-4{--mau:#C2346A}
-/* 4 thẻ trên 1 hàng; màn hẹp vẫn tự xuống dòng */
-@media(min-width:900px){.on-tap #luoi-minitest-1{grid-template-columns:repeat(4,minmax(max-content,1fr))}
-  .on-tap .the-de .the-ten{font-size:1.2rem}}
+/* Minitest 1: thẻ đứng, nền màu không viền, icon ô vuông */
+.on-tap .the-cap-do.the-de{align-items:center;text-align:center;gap:.8rem;padding:1.4rem 1rem;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(255,255,255,0.22) 26px,transparent 27px),
+    radial-gradient(circle at 88% 8%,rgba(255,255,255,0.2) 58px,transparent 59px),
+    radial-gradient(circle at 72% 62%,rgba(255,255,255,0.3) 14px,transparent 15px),
+    radial-gradient(circle at 6% 82%,rgba(255,255,255,0.18) 44px,transparent 45px),
+    radial-gradient(circle at 94% 90%,rgba(255,255,255,0.24) 30px,transparent 31px),
+    radial-gradient(circle at 34% 94%,rgba(255,255,255,0.32) 9px,transparent 10px),
+    radial-gradient(circle at 66% 24%,rgba(255,255,255,0.32) 7px,transparent 8px),
+    var(--nen);border:none;color:var(--mau)}
+.on-tap .the-de .the-icon{margin:0;width:4.5rem;height:4.5rem;border-radius:1.2rem;background:rgba(255,255,255,.45);
+  display:flex;align-items:center;justify-content:center;font-size:2.3rem}
+.on-tap .the-de .the-ten{margin:0;font-size:1.3rem;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.on-tap .the-de-1{--mau:#fff;--nen:#F06595}
+.on-tap .the-de-2{--mau:#fff;--nen:#FF922B}
+.on-tap .the-de-3{--mau:#fff;--nen:#51CF66}
+.on-tap .the-de-4{--mau:#fff;--nen:#4DABF7}
+/* 3 thẻ trên 1 hàng; màn hẹp vẫn tự xuống dòng */
+@media(min-width:900px){.on-tap #luoi-minitest-1{grid-template-columns:repeat(3,1fr)}}

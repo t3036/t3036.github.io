@@ -51,8 +51,7 @@ var ON_TAP = {
   ], minitests1: [
     ['Test 1', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_t1'],
     ['Test 2', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_t2'],
-    ['Test 3', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_t3'],
-    ['Test 4', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_t4']
+    ['Test 3', 'https://nttv992.github.io/ic3/quiz.html?q=splv3_t3']
   ], minitests: [
     ['Test 1', 'https://wit.id.vn/20262027/TiH/Spark3_Class5/BaiOnSo1/'],
     ['Test 2', 'https://wit.id.vn/20262027/TiH/Spark3_Class5/BaiOnSo2/'],
@@ -126,5 +125,5 @@ function vePhan(ds, tieuDe, icon, id, tenMacDinh, iconThe, lop) {
 }
 vePhan(cf.thuchanh, 'Thực hành', '💻', 'luoi-thuc-hanh', 'Thực hành', '💻');
 vePhan(cf.chude, 'Ôn theo chủ đề', '📚', 'luoi-chu-de', 'Chủ đề');
-vePhan(cf.minitests1, 'Minitest 1', '🎯', 'luoi-minitest-1', 'Test', '🎯', 'the-de');
+vePhan(cf.minitests1, 'Minitest 1', '📋', 'luoi-minitest-1', 'Test', '📋', 'the-de');
 vePhan(cf.minitests, cf.minitests1 ? 'Minitest 2' : 'Minitest','⏱️', 'luoi-minitest', 'Minitest', '⏱️', 'the-minitest');
