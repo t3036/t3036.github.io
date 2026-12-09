@@ -71,8 +71,8 @@ var ON_TAP = {
     ['Ôn tập 1 - Test 1', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-can-ban-ve-cong-nghe-mw1i45b2axov-T1.html', 'Bài 01 đến 07'],
     ['Ôn tập 1 - Test 2', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-can-ban-ve-cong-nghe-mw1i45b2axov-T2.html', 'Bài 01 đến 07'],
     ['Ôn tập 2', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-giao-tiep-ki-thuat-so-mwyg02vf5gol.html', 'Bài 08 đến 09'],
-    ['', ''],
-    ['', ''],
+    ['Ôn tập 3 - Test 1', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-cong-dan-so-mxfi1eoylo6c-T1.html', 'Bài 10 đến 11'],
+    ['Ôn tập 3 - Test 2', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-cong-dan-so-mxfi1eoylo6c-T2.html', 'Bài 10 đến 11'],
     ['', ''],
     ['', '']
   ], thuchanh: [
