@@ -334,7 +334,7 @@ function burst(el,emo='⭐'){
 function star(n=1){save.stars+=n;persist();$('#stars').textContent=save.stars}
 function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
 // Kích thước gốc (px) của từng hình, để cắt từng mảnh bằng CSS mà không cần tách file
-const DIM={'chinh-sua.png':[1526,1030],'vi-du-kts.jpg':[1448,597],'cong-cu-1.jpg':[1448,560],'cong-cu-2.jpg':[1448,531]};
+const DIM={'chinh-sua.webp':[1526,1030],'vi-du-kts.jpg':[1448,597],'cong-cu-1.jpg':[1448,560],'cong-cu-2.jpg':[1448,531]};
 function crop(src,[x,y,w,ht]){const [W,H]=DIM[src]||[1448,1086];
   return `<span class="crop" style="aspect-ratio:${w}/${ht};--r:${w/ht}"><img src="hinh/${src}" alt="" loading="lazy" style="width:${W/w*100}%;left:${-x/w*100}%;top:${-y/ht*100}%"></span>`}
 // lời dẫn nhiều dòng: các dòng trước là bối cảnh, dòng cuối là câu hỏi
@@ -454,13 +454,13 @@ const S=[
   m.append(h(`<div class="card tint note"><p>👀 Quan sát từng bức tranh, <span class="hl">suy nghĩ</span> rồi <span class="hl">chọn câu trả lời</span> của em nhé!</p></div>`));
   // [hình, khung cắt, câu hỏi, lựa chọn [chữ, lời đáp, đúng?], số đáp án cần chọn, [lời khen, lời gợi ý] (khi chọn nhiều)]
   const steps=[
-    ['khoi-dong-1.png',[22,392,452,400],'Em đã từng làm bài tập nhóm chưa?',[['🙋 Rồi, em làm rồi!','Tuyệt! Nhóm em đã phân công thế nào? Ví dụ: một bạn tìm tài liệu, một bạn viết nội dung, một bạn thiết kế, một bạn trình bày.',1],['🤔 Em chưa làm','Không sao! Bài học hôm nay sẽ giúp em biết cách làm việc nhóm thật giỏi.',1]]],
-    ['khoi-dong-1.png',[502,395,405,480],'Bạn Nam đang phân vân: làm một mình hay làm cùng nhóm?\nTheo em, làm việc nhóm cần chú ý những điều gì?',[['👂 Lắng nghe ý kiến của bạn','',1],['🙉 Ai thích làm gì thì làm','',0],['⚖️ Chia việc công bằng','',1],['🏃 Làm thật nhanh, không cần bàn bạc','',0]],2,
+    ['khoi-dong-1.webp',[22,392,452,400],'Em đã từng làm bài tập nhóm chưa?',[['🙋 Rồi, em làm rồi!','Tuyệt! Nhóm em đã phân công thế nào? Ví dụ: một bạn tìm tài liệu, một bạn viết nội dung, một bạn thiết kế, một bạn trình bày.',1],['🤔 Em chưa làm','Không sao! Bài học hôm nay sẽ giúp em biết cách làm việc nhóm thật giỏi.',1]]],
+    ['khoi-dong-1.webp',[502,395,405,480],'Bạn Nam đang phân vân: làm một mình hay làm cùng nhóm?\nTheo em, làm việc nhóm cần chú ý những điều gì?',[['👂 Lắng nghe ý kiến của bạn','',1],['🙉 Ai thích làm gì thì làm','',0],['⚖️ Chia việc công bằng','',1],['🏃 Làm thật nhanh, không cần bàn bạc','',0]],2,
       ['Đúng rồi! Làm việc nhóm cần lắng nghe nhau và chia việc công bằng – không để một bạn phải làm tất cả.','Chưa đúng rồi! Gợi ý: hãy chọn những việc giúp cả nhóm cùng làm tốt.']],
-    ['khoi-dong-1.png',[930,395,495,515],'Bạn An ở Hà Nội, bạn Minh ở Đà Nẵng.\nHai bạn có thể cùng chỉnh sửa một tài liệu trực tuyến cùng lúc không?',[['✅ Có thể','Đúng rồi! Nhờ Internet và đám mây ☁️, hai bạn ở xa vẫn cùng sửa được một tài liệu.',1],['❌ Không thể','Thật ra là được đấy! Nhờ Internet và đám mây, ở xa vẫn cùng làm được. Em chọn lại nhé!',0]]],
-    ['khoi-dong-2.png',[24,360,452,420],'Bạn đọc bài viết của em và góp ý.\nKhi đó, em cảm thấy thế nào?',[['😊 Vui, vì học hỏi được thêm','Tuyệt vời! Lời góp ý giúp bài viết của em tốt hơn.',1],['😟 Hơi buồn một chút','Cảm giác đó là bình thường. Hãy nhớ: bạn góp ý để giúp em tiến bộ, không phải để chê em.',1]]],
-    ['khoi-dong-2.png',[500,310,430,480],'Theo em, lời phản hồi nào hữu ích hơn?',[['💬 “Bài bạn dở lắm.”','Câu này làm bạn buồn mà không giúp bạn sửa được gì. Em chọn lại nhé!',0],['💬 “Bài bạn có thể thêm ví dụ để rõ hơn.”','Chính xác! Phản hồi cụ thể, góp ý xây dựng sẽ giúp bài viết tốt hơn.',1]]],
-    ['khoi-dong-2.png',[955,310,465,570],'Cộng tác thành công cần những yếu tố gì?',[['👂 Lắng nghe','',1],['🤝 Tôn trọng','',1],['📖 Chia sẻ','',1],['🙅 Làm một mình','',0],['💬 Góp ý tích cực','',1],['😠 Chê bai bạn','',0],['🙌 Cùng cố gắng','',1]],5,
+    ['khoi-dong-1.webp',[930,395,495,515],'Bạn An ở Hà Nội, bạn Minh ở Đà Nẵng.\nHai bạn có thể cùng chỉnh sửa một tài liệu trực tuyến cùng lúc không?',[['✅ Có thể','Đúng rồi! Nhờ Internet và đám mây ☁️, hai bạn ở xa vẫn cùng sửa được một tài liệu.',1],['❌ Không thể','Thật ra là được đấy! Nhờ Internet và đám mây, ở xa vẫn cùng làm được. Em chọn lại nhé!',0]]],
+    ['khoi-dong-2.webp',[24,360,452,420],'Bạn đọc bài viết của em và góp ý.\nKhi đó, em cảm thấy thế nào?',[['😊 Vui, vì học hỏi được thêm','Tuyệt vời! Lời góp ý giúp bài viết của em tốt hơn.',1],['😟 Hơi buồn một chút','Cảm giác đó là bình thường. Hãy nhớ: bạn góp ý để giúp em tiến bộ, không phải để chê em.',1]]],
+    ['khoi-dong-2.webp',[500,310,430,480],'Theo em, lời phản hồi nào hữu ích hơn?',[['💬 “Bài bạn dở lắm.”','Câu này làm bạn buồn mà không giúp bạn sửa được gì. Em chọn lại nhé!',0],['💬 “Bài bạn có thể thêm ví dụ để rõ hơn.”','Chính xác! Phản hồi cụ thể, góp ý xây dựng sẽ giúp bài viết tốt hơn.',1]]],
+    ['khoi-dong-2.webp',[955,310,465,570],'Cộng tác thành công cần những yếu tố gì?',[['👂 Lắng nghe','',1],['🤝 Tôn trọng','',1],['📖 Chia sẻ','',1],['🙅 Làm một mình','',0],['💬 Góp ý tích cực','',1],['😠 Chê bai bạn','',0],['🙌 Cùng cố gắng','',1]],5,
       ['Giỏi quá! Lắng nghe, tôn trọng, chia sẻ, góp ý tích cực và cùng cố gắng – đó là bí quyết của một nhóm giỏi!','Chưa đúng hết rồi! Gợi ý: có 5 yếu tố tốt, 2 điều không nên làm.']],
   ];
   const a=h(`<div class="card act"><h3>📖 Truyện tranh hỏi – đáp</h3><div class="steps"></div></div>`);
@@ -491,9 +491,9 @@ const S=[
 }},
 {id:'ct',n:'Cộng tác',em:'🤝',les:'Bài 28',t:'Cộng tác là gì?',build(m){
   m.append(h(`<div class="card mint"><p class="big"><b>Cộng tác (Collaboration)</b> là việc <span class="hl">nhiều người cùng làm việc với nhau</span> để <span class="hl">chia sẻ ý tưởng</span> và <span class="hl">hoàn thành một nhiệm vụ chung</span>.</p><p>💡 Ý tưởng ➜ 👫 Cùng nhau ➜ 🏆 Kết quả chung</p></div>`));
-  m.append(pics([['cong-tac.png',[30,492,428,560],'<b>🌈 Cùng vẽ tranh</b>Hai bạn cùng nhau vẽ một bức tranh.'],
-    ['cong-tac.png',[472,492,435,560],'<b>🏠 Cùng làm mô hình</b>Nhóm bạn cùng xây dựng mô hình ngôi nhà.'],
-    ['cong-tac.png',[918,492,500,560],'<b>➗ Cùng giải toán</b>Nhóm bạn cùng nhau giải quyết một bài toán.']]));
+  m.append(pics([['cong-tac.webp',[30,492,428,560],'<b>🌈 Cùng vẽ tranh</b>Hai bạn cùng nhau vẽ một bức tranh.'],
+    ['cong-tac.webp',[472,492,435,560],'<b>🏠 Cùng làm mô hình</b>Nhóm bạn cùng xây dựng mô hình ngôi nhà.'],
+    ['cong-tac.webp',[918,492,500,560],'<b>➗ Cùng giải toán</b>Nhóm bạn cùng nhau giải quyết một bài toán.']]));
   m.append(sorter('🧺 Đâu là cộng tác?','Với mỗi tình huống, chọn 🤝 nếu là cộng tác, 🙅 nếu không phải.',['🤝 Cộng tác','🙅 Không phải'],[
     ['Hai bạn cùng nhau vẽ một bức tranh cầu vồng',0],['Một bạn làm hết bài nhóm, các bạn khác ngồi chơi',1],
     ['Nhóm bạn cùng xây mô hình ngôi nhà bằng bìa',0],['Mỗi bạn tự làm một kiểu, không ai nói chuyện với ai',1],
@@ -521,10 +521,10 @@ const S=[
   m.append(h(`<div class="card tint"><p class="big">Một nhóm giỏi là nhóm mà <span class="hl">ai cũng có việc</span> và <span class="hl">chịu trách nhiệm</span> với phần việc của mình.</p></div>`));
   // 4 thẻ lật xếp 2×2 như hình gốc; lật ra là nguyên ô vai trò của hình (không cắt nhỏ)
   const roles=titled('👥 Bốn vai trò trong nhóm – lật thẻ xem nhiệm vụ',flips([
-    ['<b>⭐</b>Nhóm trưởng','','#d9f7e5',['vai-tro.png',[38,42,680,372]]],
-    ['<b>✏️</b>Thư ký','','#dbe9ff',['vai-tro.png',[732,42,680,372]]],
-    ['<b>⚙️</b>Người thực hiện','','#fff1c2',['vai-tro.png',[38,426,680,344]]],
-    ['<b>🔍</b>Người kiểm tra','','#ece5ff',['vai-tro.png',[732,426,680,344]]]],null,true));
+    ['<b>⭐</b>Nhóm trưởng','','#d9f7e5',['vai-tro.webp',[38,42,680,372]]],
+    ['<b>✏️</b>Thư ký','','#dbe9ff',['vai-tro.webp',[732,42,680,372]]],
+    ['<b>⚙️</b>Người thực hiện','','#fff1c2',['vai-tro.webp',[38,426,680,344]]],
+    ['<b>🔍</b>Người kiểm tra','','#ece5ff',['vai-tro.webp',[732,426,680,344]]]],null,true));
   roles.classList.add('big-flips');m.append(roles);
   m.append(sorter('🎭 Việc này của ai?','Đọc từng việc và chọn đúng người phụ trách.',['⭐ Nhóm trưởng','✏️ Thư ký','⚙️ Thực hiện','🔍 Kiểm tra'],[
     ['Điều phối công việc, phân chia nhiệm vụ cho các bạn',0],['Ghi lại ý kiến, quyết định và kế hoạch của nhóm',1],
@@ -627,10 +627,10 @@ const S=[
   m.append(h(`<div class="card lav"><p class="big">AI là <span class="hl">công cụ hỗ trợ</span> cho nhóm – <b>không phải thành viên nhóm</b> và <b>không chịu trách nhiệm thay</b> cho nhóm.</p></div>`));
   // 4 thẻ lật 2×2; lật ra là nguyên ô giai đoạn trong hình gốc
   const st4=titled('🗓️ AI giúp ở từng giai đoạn – lật thẻ nhé',flips([
-    ['<b>📅</b>Lên kế hoạch','','#dbe9ff',['ai-giai-doan.png',[20,120,694,284]]],
-    ['<b>💡</b>Thực hiện','','#d9f7e5',['ai-giai-doan.png',[732,120,696,284]]],
-    ['<b>💬</b>Bình duyệt & phản hồi','','#ece5ff',['ai-giai-doan.png',[20,418,694,286]]],
-    ['<b>✏️</b>Chỉnh sửa & hoàn thiện','','#ffe3df',['ai-giai-doan.png',[732,418,696,286]]]],null,true));
+    ['<b>📅</b>Lên kế hoạch','','#dbe9ff',['ai-giai-doan.webp',[20,120,694,284]]],
+    ['<b>💡</b>Thực hiện','','#d9f7e5',['ai-giai-doan.webp',[732,120,696,284]]],
+    ['<b>💬</b>Bình duyệt & phản hồi','','#ece5ff',['ai-giai-doan.webp',[20,418,694,286]]],
+    ['<b>✏️</b>Chỉnh sửa & hoàn thiện','','#ffe3df',['ai-giai-doan.webp',[732,418,696,286]]]],null,true));
   st4.classList.add('big-flips');m.append(st4);
   m.append(sorter('🚦 Nên hay không nên?','Bạn nhóm em dùng AI như thế này – đúng hay sai?',['✅ Nên','⛔ Không nên'],[
     ['Nhờ AI gợi ý kế hoạch chia việc cho nhóm 4 bạn',0],['Dùng AI chấm điểm bạn theo cảm tính',1],
@@ -638,22 +638,22 @@ const S=[
     ['Cả nhóm kiểm tra kết quả AI và thảo luận xem có phù hợp không',0],['Để AI đọc bài của bạn thay mình, mình không đọc',1],
     ['Ghi rõ phần nào là ý tưởng của nhóm, phần nào AI hỗ trợ',0]]));
   m.append(h(`<div class="card tint"><h3>💬 Ví dụ câu lệnh (prompt)</h3><p class="bubble">“Nhóm 4 người làm dự án về môi trường trong 1 tuần. Gợi ý kế hoạch chia việc.”</p><p class="bubble" style="margin-top:12px">“Tạo 5 câu hỏi thảo luận cho chủ đề bảo vệ rừng mưa nhiệt đới, lớp 4.”</p></div>`));
-  m.append(pics([['ai-nhom.png',[540,662,895,415],'<b>🤖 AI là công cụ hỗ trợ cho nhóm!</b>Cả nhóm cùng làm, AI chỉ giúp gợi ý.'],
-    ['ai-giai-doan.png',[460,725,472,322],'<b>👀 Cả nhóm cùng kiểm tra kết quả AI</b>Thảo luận xem gợi ý của AI có phù hợp không.']]));
+  m.append(pics([['ai-nhom.webp',[540,662,895,415],'<b>🤖 AI là công cụ hỗ trợ cho nhóm!</b>Cả nhóm cùng làm, AI chỉ giúp gợi ý.'],
+    ['ai-giai-doan.webp',[460,725,472,322],'<b>👀 Cả nhóm cùng kiểm tra kết quả AI</b>Thảo luận xem gợi ý của AI có phù hợp không.']]));
   m.append(h(`<div class="card" style="background:#fff0f0"><h3>⚠️ Lưu ý khi dùng AI trong cộng tác</h3>
     <p>✔️ Phản hồi cuối cùng cần do con người đưa ra – dựa trên quan sát thật và sự tôn trọng bạn học.<br>✔️ Không dùng AI để chấm điểm bạn theo cảm tính.<br>✔️ Không dùng AI để viết phản hồi mỉa mai hoặc xúc phạm.<br>✔️ Không để AI thay mình đọc sản phẩm của bạn mà không tự đọc.</p></div>`));
 }},
 {id:'bd',n:'Bình duyệt',em:'🔍',les:'Bài 29',t:'Bình duyệt · Phản hồi · Chỉnh sửa',build(m){
   m.append(titled('📚 Ba khái niệm quan trọng – lật thẻ để học',flips([
-    ['👀 Bình duyệt (Peer Review)','<b>Đọc, bình luận và đánh giá</b> <b>sản phẩm của người khác</b> trong nhóm sau khi hoàn thành. VD: chia sẻ bài luận để bạn đọc và bình luận.','#dbe9ff',['binh-duyet.png',[45,62,320,300]]],
-    ['💬 Phản hồi (Feedback)','Những <b>nhận xét, đề xuất</b> đưa ra khi bình duyệt, giúp <b>cải thiện sản phẩm</b>. VD: “Màu đẹp, có thể thêm hình ảnh vui nhộn.”','#d9f7e5',['phan-hoi.png',[595,48,372,355]]],
-    ['✏️ Chỉnh sửa (Editing)','<b>Khắc phục lỗi</b>, làm bài <b>hoàn chỉnh hơn</b>. VD: đọc lại bài văn, phát hiện và sửa lỗi chính tả.','#ffe3df',['chinh-sua.png',[20,30,750,990]]]])));
+    ['👀 Bình duyệt (Peer Review)','<b>Đọc, bình luận và đánh giá</b> <b>sản phẩm của người khác</b> trong nhóm sau khi hoàn thành. VD: chia sẻ bài luận để bạn đọc và bình luận.','#dbe9ff',['binh-duyet.webp',[45,62,320,300]]],
+    ['💬 Phản hồi (Feedback)','Những <b>nhận xét, đề xuất</b> đưa ra khi bình duyệt, giúp <b>cải thiện sản phẩm</b>. VD: “Màu đẹp, có thể thêm hình ảnh vui nhộn.”','#d9f7e5',['phan-hoi.webp',[595,48,372,355]]],
+    ['✏️ Chỉnh sửa (Editing)','<b>Khắc phục lỗi</b>, làm bài <b>hoàn chỉnh hơn</b>. VD: đọc lại bài văn, phát hiện và sửa lỗi chính tả.','#ffe3df',['chinh-sua.webp',[20,30,750,990]]]])));
   m.append(h(`<div class="card mint"><h3>🎯 Mục đích của bình duyệt</h3><div class="tiles"><div class="tile"><span class="e">🔍</span><b>Tìm lỗi</b><span>Phát hiện lỗi hoặc điểm cần cải thiện</span></div><div class="tile"><span class="e">👫</span><b>Học hỏi lẫn nhau</b><span>Cả nhóm cùng nâng cao chất lượng sản phẩm</span></div><div class="tile"><span class="e">🧠</span><b>Tư duy phản biện</b><span>Đọc kĩ, nhận xét có lí, không cảm tính</span></div></div></div>`));
   // hình ngang để riêng 1 hàng; 2 ví dụ đặt cạnh nhau. Chữ đã có trong hình nên chú thích chỉ còn tiêu đề
-  const bdNet=pics([['binh-duyet.png',[30,655,1345,400],'<b>💻 Bình duyệt trên mạng</b>Bạn đọc bài và góp ý trước khi nộp.']]);bdNet.style.setProperty('--h','250px');m.append(bdNet);
+  const bdNet=pics([['binh-duyet.webp',[30,655,1345,400],'<b>💻 Bình duyệt trên mạng</b>Bạn đọc bài và góp ý trước khi nộp.']]);bdNet.style.setProperty('--h','250px');m.append(bdNet);
   const fb4=h(`<div class="card tint"><h3>⭐ 4 đặc điểm của phản hồi tốt</h3><div class="tiles"><div class="tile"><span class="e">🔍</span><b>Cụ thể</b><span>Chỉ rõ phần nào tốt, phần nào cần cải thiện</span></div><div class="tile"><span class="e">💗</span><b>Lịch sự</b><span>Lời lẽ tôn trọng, không xúc phạm</span></div><div class="tile"><span class="e">💡</span><b>Xây dựng</b><span>Đề xuất cách sửa, không chỉ chê</span></div><div class="tile"><span class="e">⚖️</span><b>Công bằng</b><span>Dựa trên nội dung thật, không theo cảm tính</span></div></div></div>`);
-  const bdEx=pics([['phan-hoi.png',[25,725,690,335],'<b>✅ Phản hồi tốt</b>Khen điểm hay, góp ý cách sửa'],
-    ['phan-hoi.png',[735,725,685,335],'<b>❌ Phản hồi chưa tốt</b>Chê bai, không giúp bạn sửa']]);bdEx.style.cssText='--h:230px;grid-template-columns:1fr 1fr;margin-top:20px';fb4.append(bdEx);m.append(fb4);
+  const bdEx=pics([['phan-hoi.webp',[25,725,690,335],'<b>✅ Phản hồi tốt</b>Khen điểm hay, góp ý cách sửa'],
+    ['phan-hoi.webp',[735,725,685,335],'<b>❌ Phản hồi chưa tốt</b>Chê bai, không giúp bạn sửa']]);bdEx.style.cssText='--h:230px;grid-template-columns:1fr 1fr;margin-top:20px';fb4.append(bdEx);m.append(fb4);
   m.append(sorter('🎙️ Phản hồi nào tốt?','Đọc lời nhận xét về tờ báo tường của nhóm bạn.',['👍 Phản hồi tốt','👎 Chưa tốt'],[
     ['“Màu sắc rất đẹp, nhưng có thể thêm vài hình ảnh vui nhộn cho sinh động hơn.”',0],['“Bài bạn xấu, không hiểu gì cả.”',1],
     ['“Câu này dài quá, bạn có thể chia thành 2 câu.”',0],['“Dở lắm!”',1],
@@ -673,17 +673,17 @@ const S=[
 }},
 {id:'yt',n:'5 yếu tố',em:'⭐',les:'Bài 29',t:'5 yếu tố cộng tác thành công',build(m){
   m.append(Object.assign(titled('🖐️ Năm ngón tay của một nhóm giỏi – lật thẻ nhé',flips([
-    ['🎯 Mục tiêu và kì vọng rõ ràng','Cả nhóm biết <b>cần làm gì, đến khi nào</b> và sản phẩm trông như thế nào.','#dbe9ff',['5-yeu-to.png',[28,372,265,200]]],
-    ['💬 Lắng nghe và giao tiếp rõ ràng','Chia sẻ ý kiến <b>thẳng thắn, lịch sự</b> và <b>lắng nghe người khác</b>.','#d9f7e5',['5-yeu-to.png',[310,358,258,214]]],
-    ['👥 Ai cũng có vai trò, trách nhiệm','Mọi người đều <b>đóng góp</b> – <b>không để một người làm tất cả</b>.','#fff1c2',['5-yeu-to.png',[585,365,262,207]]],
-    ['⏰ Tập trung hoàn thành nhiệm vụ','Giữ <b>đúng tiến độ</b>, không lan man.','#ece5ff',['5-yeu-to.png',[865,345,258,227]]],
-    ['👍 Bình duyệt và phản hồi','Tìm điểm mạnh, điểm yếu của ý tưởng để cả nhóm đồng thuận – gọi là <b>xác thực ý tưởng</b>.','#ffe3df',['5-yeu-to.png',[1140,340,286,232]]]])),{className:'card tools5'}));
+    ['🎯 Mục tiêu và kì vọng rõ ràng','Cả nhóm biết <b>cần làm gì, đến khi nào</b> và sản phẩm trông như thế nào.','#dbe9ff',['5-yeu-to.webp',[28,372,265,200]]],
+    ['💬 Lắng nghe và giao tiếp rõ ràng','Chia sẻ ý kiến <b>thẳng thắn, lịch sự</b> và <b>lắng nghe người khác</b>.','#d9f7e5',['5-yeu-to.webp',[310,358,258,214]]],
+    ['👥 Ai cũng có vai trò, trách nhiệm','Mọi người đều <b>đóng góp</b> – <b>không để một người làm tất cả</b>.','#fff1c2',['5-yeu-to.webp',[585,365,262,207]]],
+    ['⏰ Tập trung hoàn thành nhiệm vụ','Giữ <b>đúng tiến độ</b>, không lan man.','#ece5ff',['5-yeu-to.webp',[865,345,258,227]]],
+    ['👍 Bình duyệt và phản hồi','Tìm điểm mạnh, điểm yếu của ý tưởng để cả nhóm đồng thuận – gọi là <b>xác thực ý tưởng</b>.','#ffe3df',['5-yeu-to.webp',[1140,340,286,232]]]])),{className:'card tools5'}));
   m.append(sorter('🧪 Cần thiết hay không?','Yếu tố này có cần để nhóm cộng tác thành công không?',['✅ Cần thiết','❌ Không cần'],[
     ['Lắng nghe và tham gia đóng góp',0],['Cả nhóm có cùng niềm tin hay sở thích',1],['Mục tiêu và kì vọng rõ ràng',0],
     ['Tất cả đã từng làm việc với nhau trước đây',1],['Tập trung hoàn thành nhiệm vụ',0],['Cả nhóm đều là bạn bè thân thiết',1],
     ['Phê bình ý kiến của bạn trước khi hiểu nó',1]]));
   m.append(quizCard(['ba','quantrong','khong']));
-  m.append(pics([['5-yeu-to.png',[380,598,600,488],'<b>🤝 Cùng nhau – Tôn trọng – Trách nhiệm – Hiệu quả!</b>Kế hoạch của nhóm gồm: Mục tiêu · Nhiệm vụ · Thời gian · Sản phẩm.']]));
+  m.append(pics([['5-yeu-to.webp',[380,598,600,488],'<b>🤝 Cùng nhau – Tôn trọng – Trách nhiệm – Hiệu quả!</b>Kế hoạch của nhóm gồm: Mục tiêu · Nhiệm vụ · Thời gian · Sản phẩm.']]));
   m.append(h(`<div class="grid"><div class="card mint" style="margin:0"><h3>⭐ Yếu tố CỐT YẾU nhất</h3>👂 Lắng nghe và tham gia đóng góp<br>🎯 Mục tiêu và kì vọng rõ ràng<br>⏰ Tập trung hoàn thành nhiệm vụ</div>
     <div class="card" style="margin:0;background:#fff0f0"><h3>❌ Yếu tố KHÔNG cần thiết</h3>Cả nhóm có cùng niềm tin hay sở thích<br>Tất cả đã từng làm việc với nhau trước đây<br>Cả nhóm đều là bạn bè thân thiết</div></div>`));
 }},

@@ -172,7 +172,7 @@ const btn=(text,fn,cls='')=>el('button',{type:'button',textContent:text,onclick:
 const next=(text,fn)=>btn(text,fn,'big next');
 function flash(b){b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}
 function pic(name){
-  const img=()=>el('img',{src:`hinh/${name}.png`,alt:'Tranh minh họa'});
+  const img=()=>el('img',{src:`hinh/${name}.webp`,alt:'Tranh minh họa'});
   const b=btn('',()=>{zoom.replaceChildren(btn('✖️ Đóng',()=>zoom.close(),'big'),img());zoom.showModal()},'pic');
   b.setAttribute('aria-label','Phóng to tranh');b.append(img());return b;
 }
