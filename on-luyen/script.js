@@ -76,7 +76,8 @@ var ON_TAP = {
     ['', ''],
     ['', '']
   ], thuchanh: [
-    ['Thực hành Word', 'https://snowt.tuyethn3136.workers.dev/products/msoffice/word/word-simulator']
+    ['Thực hành Word', 'https://snowt.tuyethn3136.workers.dev/products/msoffice/word/word-simulator'],
+    ['Thực hành Excel', 'https://snowt.tuyethn3136.workers.dev/products/msoffice/excel/excel-macro']
   ] },
   gs63:   { ten: 'GS6 Level 3', tests: [
     ['', ''],
