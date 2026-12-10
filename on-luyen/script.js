@@ -1,6 +1,7 @@
 // minitests (tùy chọn): danh sách Minitest, hiện ở phần riêng bên dưới nếu có link.
 // thuchanh (tùy chọn): phần "Thực hành", cùng định dạng.
 // chude (tùy chọn): phần "Ôn theo chủ đề", cùng định dạng.
+// baihoc (tùy chọn): phần "Bài học" (tách riêng khỏi bài ôn luyện), cùng định dạng.
 // Mỗi bài: ['Tên bài', 'link', 'ghi chú bài học (tùy chọn, chỉ hiện nếu có)']. Tên '' thì hiện "Bài ôn N"; link '' = chưa có (7 bài).
 var ON_TAP = {
   spark1: { ten: 'SPARK Level 1', tai: 'https://drive.google.com/drive/folders/1u6SQvgswefPCEqlBE-VgtfwLnkDBbqf4?usp=drive_link', tests: [
@@ -64,8 +65,10 @@ var ON_TAP = {
     ['Ôn tập 2', 'https://server4-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv1-quan-ly-thong-tin-mwbvu7anuonc.html', 'Bài 12 đến 13'],
     ['Ôn tập 3 ', 'https://server4-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv1-cong-dan-so-mwls5azrj5s3.html', 'Bài 14 đến 15'],
     ['Ôn tập 4', 'https://server4-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv1-giao-tiep-ki-thuat-so-mx5u1akai4w0.html', 'Bài 16 đến 18'],
-    ['Bài 18', '../lessons/level1/bai-18/index.html', 'Tương tác trên môi trường kĩ thuật số'],
     ['', '']
+  ], baihoc: [
+    ['Bài 19', '../lessons/level1/bai-19/index.html', 'Sự cần thiết của bảo mật thông tin'],
+    ['Bài 20', '../lessons/level1/bai-20/index.html', 'Các mối nguy hiểm khi sử dụng công nghệ kĩ thuật số']
   ] },
   gs62:   { ten: 'GS6 Level 2', tests: [
     ['Ôn tập 1 - Test 1', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-can-ban-ve-cong-nghe-mw1i45b2axov-T1.html', 'Bài 01 đến 07'],
@@ -124,6 +127,13 @@ function vePhan(ds, tieuDe, icon, id, tenMacDinh, iconThe, lop) {
   document.getElementById('trang').append(h, luoi);
   veThe(luoi, ds, tenMacDinh, iconThe, lop);
 }
+if (cf.baihoc) {
+  var h0 = document.createElement('h2');
+  h0.className = 'tieu-de-phan';
+  h0.innerHTML = '<span aria-hidden="true">📝</span> Bài ôn luyện';
+  document.getElementById('luoi').before(h0);
+}
+vePhan(cf.baihoc, 'Bài học', '📖', 'luoi-bai-hoc', 'Bài', '📖');
 vePhan(cf.thuchanh, 'Thực hành', '💻', 'luoi-thuc-hanh', 'Thực hành', '💻');
 vePhan(cf.chude, 'Ôn theo chủ đề', '📚', 'luoi-chu-de', 'Chủ đề');
 vePhan(cf.minitests1, 'Minitest 1', '📋', 'luoi-minitest-1', 'Test', '📋', 'the-de');

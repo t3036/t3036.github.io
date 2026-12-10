@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 20: Các mối nguy hiểm khi dùng công nghệ số</title>
+<style>
+.emo{font-family:"Segoe UI Emoji"}
+:root{--ink:#1e1b4b;--mute:#5b5f8a;--ok:#16a34a;--bad:#e11d48;--acc:#6366f1}
+*{box-sizing:border-box}
+body{margin:0;font:21px/1.6 "Segoe UI","Segoe UI Emoji","Segoe UI Symbol",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{margin:0}
+.wrap{max-width:1500px;margin:auto;padding:0 clamp(16px,4vw,64px)}
+/* hero */
+header{position:relative;overflow:hidden;text-align:center;padding:18px 20px 20px;background:linear-gradient(135deg,#6366f1,#ec4899 55%,#f59e0b);color:#fff}
+header small{letter-spacing:.25em;font-weight:800;opacity:.9}
+header h1{font-size:clamp(26px,4vw,40px);margin:2px 0;text-shadow:0 4px 0 #0003}
+header p{margin:0;opacity:.95;font-size:19px}
+.shield{font-size:44px;vertical-align:middle;margin-right:10px;display:inline-block;animation:bob 2.2s ease-in-out infinite}
+.fl{position:absolute;font-size:38px;opacity:.55;animation:float 7s linear infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(6deg)}}
+@keyframes float{from{transform:translateY(120%) rotate(0)}to{transform:translateY(-700%) rotate(360deg)}}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px clamp(10px,3vw,40px);background:#fff;box-shadow:0 3px 14px #0002}
+nav a{white-space:nowrap;text-decoration:none;font-weight:700;font-size:17px;padding:8px 14px;border-radius:99px;color:#fff;transition:.15s}
+nav a:hover{transform:translateY(-3px) scale(1.05)}
+/* bands */
+.band{padding:56px 0;position:relative;scroll-margin-top:50px}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:radial-gradient(circle at 20px -6px,transparent 20px,#fff 21px) 0 0/40px 28px;opacity:.0}
+.c1{background:#fff7d1}.c2{background:#dbeafe}.c3{background:#fce7f3}.c4{background:#dcfce7}.c5{background:#ede9fe}.c6{background:#ffedd5}.c7{background:#cffafe}.c8{background:#fee2e2}
+.badge{display:inline-block;font-weight:800;font-size:17px;padding:4px 14px;border-radius:99px;color:#fff;background:var(--acc)}
+.band h2{font-size:clamp(30px,4vw,50px);margin:10px 0 6px}
+.lead{color:#8a8fb5;font-style:italic;font-weight:400;margin:0 0 22px;max-width:none}
+.box{background:#fff;border:4px solid var(--c,#6366f1);border-radius:24px;padding:22px;box-shadow:0 8px 0 var(--c,#6366f1)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.key{background:#fef08a;border-radius:18px;padding:14px 18px;margin-top:20px;font-weight:600}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:14px;padding:10px 18px;background:var(--c,#6366f1);color:#fff;box-shadow:0 4px 0 #0003;transition:.1s}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(3px);box-shadow:none}
+button:disabled{opacity:.4;cursor:default}
+.fb{min-height:26px;font-weight:700;margin-top:8px}
+.pop{animation:pop .35s}
+.fade{animation:fd .3s}@keyframes fd{from{opacity:0}to{opacity:1}}
+.intro{background:#fff;border-left:10px solid var(--c);border-radius:18px;padding:16px 22px;margin:0 0 22px;box-shadow:0 4px 0 #0002}
+.intro h3{font-size:22px;margin-bottom:6px}.intro ul{margin:6px 0 0;padding-left:26px}.intro li{margin:3px 0}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* vault */
+.vault{display:flex;align-items:center;justify-content:space-around;font-size:72px;margin:6px 0}
+.vault .v{transition:.3s}
+#pw{width:100%;font:700 28px monospace;padding:14px;border-radius:16px;border:4px solid #6366f1;outline:0}
+.hbar{height:22px;background:#e0e7ff;border-radius:99px;overflow:hidden;margin:8px 0}
+.hbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#f43f5e,#f43f5e 10px,#fb7185 10px,#fb7185 20px)}
+.rules{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.rules li{padding:8px 12px;border-radius:12px;background:#f1f5f9;font-weight:600;color:#94a3b8;transition:.2s}
+.rules li.on{background:#bbf7d0;color:#166534;transform:scale(1.04)}.rules li.on::before{content:"✔ "}
+.rules li.neg.on{background:#fecdd3;color:#9f1239}.rules li.neg.on::before{content:"✖ "}
+/* deck */
+.deck{text-align:center}
+.card{background:#fff;border:4px solid #1e1b4b22;border-radius:22px;padding:26px 18px;font-size:26px;font-weight:700;min-height:120px;display:flex;align-items:center;justify-content:center;margin:12px 0}
+.deck .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.deck .btns button{flex:1;font-size:23px;padding:14px}
+.stat{display:flex;justify-content:space-between;font-weight:800;color:var(--mute)}
+/* quiz */
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.qo{text-align:left;background:#fff;color:var(--ink);border:4px solid var(--oc);box-shadow:0 5px 0 var(--oc);font-weight:600}
+.qo.sel{background:var(--oc);color:#fff}
+.qo.right{background:#bbf7d0;border-color:#16a34a;box-shadow:0 5px 0 #16a34a}
+.qo.wrong{background:#fecdd3;border-color:#e11d48;box-shadow:0 5px 0 #e11d48;animation:sh .35s}
+.qo.miss{border-style:dashed;border-color:#16a34a}
+.qprog{height:10px;background:#0001;border-radius:99px;overflow:hidden}.qprog i{display:block;height:100%;background:var(--ok);transition:.3s}
+/* bins */
+.tray{display:flex;flex-wrap:wrap;gap:10px;min-height:60px;padding:12px;background:#fff;border-radius:18px;border:3px dashed #94a3b8;margin-bottom:16px}
+.chipd{font-size:19px;padding:10px 16px;border-radius:99px;background:#fde68a;font-weight:700;cursor:grab;user-select:none;box-shadow:0 3px 0 #0002}
+.chipd.cur{outline:4px solid #6366f1;transform:scale(1.08)}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bin{min-height:200px;border-radius:22px;padding:14px;border:4px dashed;font-weight:800;text-align:center;transition:.15s}
+.bin.y{background:#dcfce7;border-color:#16a34a;color:#166534}.bin.n{background:#ffe4e6;border-color:#e11d48;color:#9f1239}
+.bin.over{transform:scale(1.03);filter:brightness(.95)}
+.bin .chipd{margin:4px;display:inline-block;cursor:default}
+/* desktop */
+.desk{background:linear-gradient(160deg,#38bdf8,#818cf8);border-radius:18px;padding:16px;min-height:360px;position:relative}
+.win{background:#fff;border-radius:12px;margin-bottom:12px;overflow:hidden;box-shadow:0 5px 14px #0004;transition:.4s}
+.win .tb{background:#1e293b;color:#fff;padding:6px 12px;font-weight:700;font-size:17px;display:flex;justify-content:space-between}
+.win .bd{padding:10px 14px;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.win.out{opacity:.45;transform:scale(.97)}.win.out .bd{text-decoration:line-through}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tools button{font-size:17px}
+.next{display:none;margin-top:12px}
+.res{padding:10px 14px;border-radius:12px;margin:6px 0;font-weight:700}
+.res.g{background:#bbf7d0}.res.b{background:#fecdd3}
+/* lab */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:#fff;color:var(--ink);border:3px solid var(--c);box-shadow:0 4px 0 var(--c)}
+.tabs button.on{background:var(--c);color:#fff}
+.stage{position:relative;background:#f5f3ff;border:4px solid #c4b5fd;border-radius:22px;min-height:360px;padding:20px;color:#1e1b4b;overflow:hidden}
+.goal{font-size:21px;margin-bottom:8px}.stp{background:#fef08a;border-radius:14px;padding:10px 16px;font-size:22px;font-weight:600;margin:8px 0 12px}.rsl{margin-top:12px;font-size:21px;background:#dcfce7;border-radius:14px;padding:0}.rsl:not(:empty){padding:12px 16px}
+.lg{text-align:center;font-size:20px;margin-bottom:6px}.spy{display:flex;justify-content:space-around;align-items:center;font-size:64px;text-align:center}.spy small{display:block;font-size:16px;font-weight:700}
+.tabs button.ok::after{content:" ✔"}.okb{opacity:.55}.note{background:#fee2e2;border:3px solid #e11d48;border-radius:12px;padding:10px;margin:10px 0;font-weight:700}
+.pcs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:10px auto}
+.pc{font-size:52px;text-align:center;cursor:pointer;border-radius:14px;padding:4px;transition:.2s;position:relative}
+.pc.inf{background:#fecdd3;animation:pop .35s}.pc.inf::after{content:"🦠";position:absolute;font-size:20px;right:4px;top:2px}
+.say{text-align:center;font-weight:700;min-height:48px}
+.gift{font-size:110px;cursor:pointer;display:block;margin:10px auto;animation:bob 1.6s infinite}
+.pwin{position:absolute;background:#fff;color:#111;border:3px solid #f59e0b;border-radius:10px;padding:6px 10px;font-size:17px;font-weight:700;box-shadow:0 5px 12px #0008;animation:pop .3s;z-index:3}
+.pwin b{float:right;margin-left:12px;cursor:pointer;color:#e11d48}
+.bub{position:absolute;font-size:16px;background:#fde047;color:#111;padding:2px 10px;border-radius:99px;font-weight:700;animation:leak 3s linear forwards}
+@keyframes leak{from{left:15%;opacity:1}to{left:78%;opacity:.2}}
+.files{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;max-width:480px;margin:10px auto;font-size:38px;text-align:center}
+.tip{margin-top:12px;background:#fff;border-radius:16px;padding:12px 16px;font-weight:600}
+/* whack */
+.holes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:520px;margin:12px auto}
+.hole{height:104px;border-radius:50% 50% 18px 18px/60% 60% 18px 18px;background:#78350f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:38px;cursor:pointer;color:#fff;font-size:18px;font-weight:700;user-select:none;text-align:center;line-height:1.1}
+.hole span{font-size:40px}
+.hole.show{background:#fde68a;color:#111;animation:pop .2s}
+.hole.hit{background:#86efac}.hole.miss{background:#fca5a5}
+/* mail & phone */
+.mail{background:#fff;border:3px solid #cbd5e1;border-radius:16px;padding:16px;font-size:19px;color:#0f172a}
+.mail .hd{border-bottom:1px solid #cbd5e1;padding-bottom:8px;margin-bottom:10px}
+.hs{cursor:pointer;border-bottom:3px dashed #94a3b8;padding:0 2px;border-radius:4px;transition:.15s}
+.hs:hover{background:#fef08a}.hs.f{background:#fecdd3;border-color:#e11d48}.hs.l{background:#e2e8f0;border-color:#cbd5e1}
+.btnfake{display:inline-block;background:#2563eb;color:#fff;padding:8px 16px;border-radius:8px}
+#flagList div{padding:8px 12px;margin:6px 0;background:#fecdd3;border-radius:12px;font-weight:600;animation:pop .3s}
+.phone{width:min(100%,300px);margin:auto;background:#111827;border-radius:36px;padding:14px;box-shadow:0 10px 0 #0003}
+.phone .scr{background:#f1f5f9;border-radius:24px;padding:14px;min-height:340px;color:#111}
+.sms{background:#fff;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:17px;box-shadow:0 2px 6px #0002;margin-bottom:12px}
+.act{display:block;width:100%;margin:6px 0;text-align:left;font-size:17px}
+.tag3{display:flex;flex-wrap:wrap;gap:8px;font-weight:800}.tag3 span{background:#fff;padding:6px 14px;border-radius:99px;border:3px solid #6366f1}
+.ico{font-size:40px}
+.conf{position:fixed;top:-40px;font-size:28px;z-index:99;pointer-events:none;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+#score{position:fixed;right:14px;bottom:14px;z-index:30;background:#fff;border:4px solid #f59e0b;color:#b45309;font-weight:900;padding:8px 18px;border-radius:99px;box-shadow:0 5px 0 #f59e0b}
+#final{text-align:center;font-size:20px}#final .big{font-size:90px}
+.band.lock .wrap{max-height:240px;overflow:hidden;filter:blur(7px);pointer-events:none;user-select:none}
+.lk{display:none;position:absolute;inset:0;z-index:5;align-items:center;justify-content:center;flex-direction:column;text-align:center;font-weight:900;font-size:30px;color:#1e1b4b;background:#fff9;gap:6px}
+.band.lock .lk{display:flex}.lk span{font-size:80px}.lk small{font-size:20px;font-weight:700}
+nav a.lockd{opacity:.45;filter:grayscale(.6)}
+.done{background:#16a34a;color:#fff;font-size:15px;padding:3px 12px;border-radius:99px;margin-left:8px;font-weight:800}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:60;background:#1e1b4b;color:#fff;padding:12px 22px;border-radius:99px;font-weight:800;box-shadow:0 8px 20px #0006;display:none;animation:pop .35s;white-space:nowrap}
+#toast button{margin-left:12px;--c:#f59e0b;padding:6px 14px}
+.band.unread .wrap>:not(.badge):not(h2):not(.intro){display:none}
+.band.unread .wrap{max-height:none}
+.blank{display:inline-block;min-width:130px;border-bottom:4px dashed #6366f1;background:#eef2ff;border-radius:8px;text-align:center;font-weight:800;padding:0 8px;margin:0 4px;cursor:pointer;min-height:1.5em;vertical-align:bottom}
+.blank.ok{border-style:solid;border-color:#16a34a;background:#bbf7d0;color:#166534}.blank.over{background:#c7d2fe}
+.wf{font-size:22px;margin:12px 0;line-height:2}.wbank{display:flex;flex-wrap:wrap;gap:10px;padding:12px;border:3px dashed #94a3b8;border-radius:16px;margin-top:10px;background:#fff}
+.ins{color:#8a8fb5;font-style:italic;font-weight:400}
+.sub{position:relative}.sub>*{filter:blur(6px);pointer-events:none;user-select:none}
+.sub::after{content:attr(data-msg);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-weight:900;font-size:24px;background:#fff9;border-radius:20px;color:#1e1b4b}
+.fc{perspective:900px;height:200px;cursor:pointer}
+.fc>div{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}.fc.on>div{transform:rotateY(180deg)}
+.fc .ff,.fc .fk{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center;border:4px solid var(--b);background:var(--bg);font-size:21px}
+.fc .fk{transform:rotateY(180deg);background:#fff;color:#1e1b4b;font-weight:400;font-size:21px;line-height:1.55}
+.fc .hl{font-style:normal;font-weight:800;color:var(--b);background:var(--bg);padding:0 4px;border-radius:6px}
+.fc .fi{font-size:60px;line-height:1}.fc b{font-size:26px}
+.wcard{min-height:200px;display:flex;align-items:center;justify-content:center;background:#f1f5f9;border:4px solid #cbd5e1;border-radius:20px;margin:12px 0;padding:14px;font-size:22px}
+.wcard .bar{width:100%;background:#fff;border:3px solid #94a3b8;border-radius:99px;padding:10px 18px;font:700 26px monospace;color:#1e293b;text-align:center;word-break:break-all}
+.wcard .lbl{font-size:16px;font-weight:700;color:#64748b;text-align:center;margin-bottom:8px}
+.wcard .msg{background:#dbeafe;border-radius:18px 18px 18px 4px;padding:14px 18px;font-size:22px;font-weight:600;max-width:100%}
+.wcard .file{text-align:center;font-size:24px;font-weight:700}.wcard .file span{font-size:64px;display:block}
+.wtime{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden}.wtime i{display:block;height:100%;background:#f59e0b;width:100%}
+.wbtns{display:flex;gap:14px;margin-top:12px}.wbtns button{flex:1;font-size:21px;padding:14px}
+.wcard.good{border-color:#16a34a;background:#dcfce7}.wcard.bad{border-color:#e11d48;background:#ffe4e6}
+.ban{display:flex;gap:14px;align-items:center;color:#fff;border-radius:18px;padding:14px 18px;margin-bottom:14px;font-size:21px;line-height:1.4;box-shadow:0 5px 0 #0003}
+.ban .bn{flex:0 0 52px;height:52px;border-radius:50%;background:#fff;color:#0d9488;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.ban u{text-decoration:underline wavy #fde047;text-underline-offset:4px;font-weight:800}
+.mh{background:linear-gradient(90deg,#3b82f6,#8b5cf6);color:#fff;margin:-16px -16px 12px;padding:8px 16px;border-radius:12px 12px 0 0;font-weight:800}
+.mail .hs:not(.f):not(.l){background:#fef9c3;border-bottom-color:#f59e0b}
+#flagList div:nth-child(5n+1){background:#fecdd3}#flagList div:nth-child(5n+2){background:#fed7aa}#flagList div:nth-child(5n+3){background:#fef08a}#flagList div:nth-child(5n+4){background:#e9d5ff}#flagList div:nth-child(5n){background:#bae6fd}
+.phone .scr{background:linear-gradient(180deg,#e0e7ff,#fce7f3)}.sms{border-left:6px solid #e11d48}
+.act{background:var(--c);color:#fff}
+#m3 .row2{align-items:stretch}
+#m3 .row2>.box{display:flex;flex-direction:column}
+#smsbox .phone{margin:auto;width:min(100%,340px)}#smsbox .scr{min-height:420px}
+#mailbox .mail{flex:1}
+.deck .btns button:disabled{opacity:1;background:#e2e8f0;color:#64748b;box-shadow:none;cursor:default}
+.deck .btns button.pk-ok:disabled{background:#16a34a;color:#fff}.deck .btns button.pk-bad:disabled{background:#e11d48;color:#fff}
+.mail .btnfake.hs:not(.f):not(.l){background:#2563eb;color:#fff;border-bottom:3px dashed #fde047}.mail .btnfake.hs:not(.f):not(.l):hover{background:#1d4ed8}
+.mail .btnfake.f{color:#9f1239;background:#fecdd3}.mail .btnfake.l{color:#334155}
+#fcs{grid-template-columns:repeat(3,1fr)}@media(max-width:700px){#fcs{grid-template-columns:repeat(2,1fr)}}
+#scam{grid-template-columns:repeat(3,1fr)}@media(max-width:700px){#scam{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <span class="fl" style="left:8%">🔑</span><span class="fl" style="left:22%;animation-delay:2s">🦠</span><span class="fl" style="left:40%;animation-delay:4s">🔒</span>
+  <span class="fl" style="left:62%;animation-delay:1s">🎣</span><span class="fl" style="left:80%;animation-delay:3s">🕵️</span><span class="fl" style="left:92%;animation-delay:5s">📱</span>
+  <small>IC3 GS6 · LEVEL 1 · AN TOÀN BẢO MẬT</small>
+  <h1><span class="shield">👾</span>Săn Mã Độc &amp; Kẻ Lừa Đảo</h1>
+  <p>Bài 20: Các mối nguy hiểm khi dùng công nghệ số</p>
+</header>
+<nav>
+  <a style="background:#06b6d4" href="#intro">📖 Giới thiệu</a><a style="background:#7c3aed" href="#m1">1 · Quái vật mã độc</a><a style="background:#ea580c" href="#m2">2 · Đập mã độc</a><a style="background:#0891b2" href="#m3">3 · Thám tử</a><a style="background:#e11d48" href="#m4">4 · Mạng &amp; điện thoại</a><a style="background:#1e1b4b" href="#end">🏆 Huy hiệu</a><a style="background:#64748b" href="../bai-19/index.html">➜ Bài 19</a><a id="rst" href="#" style="background:#94a3b8">↺ Làm lại</a>
+</nav>
+
+<section class="band" id="intro" style="background:#fff"><div class="wrap">
+  <span class="badge">GIỚI THIỆU BÀI HỌC</span>
+  <h2>🌍 Bài 20: Các mối nguy hiểm khi dùng công nghệ số</h2>
+  <p class="lead">Kẻ xấu luôn tìm cách xâm nhập máy tính và lừa em tiết lộ thông tin. Bài này giúp em nhận ra các mối nguy hiểm và biết cách đối phó.</p>
+  <div class="grid"><div class="box" style="--c:#7c3aed"><span class="ico">👾</span> <b>Nhận biết Virus, Worm, Trojan, Spyware, Adware, Ransomware</b></div><div class="box" style="--c:#0891b2"><span class="ico">🎣</span> <b>Phát hiện lừa đảo Phishing, mạo danh nền tảng AI</b></div><div class="box" style="--c:#e11d48"><span class="ico">📱</span> <b>Hiểu rủi ro khi kết nối mạng và dùng smartphone</b></div></div>
+  <div class="box" style="margin-top:26px;--c:#06b6d4"><h3>🎮 Cách chơi</h3>
+    <div class="grid" style="margin-top:10px"><div>1️⃣ Đọc khung <b>“Trước khi chơi”</b> ở mỗi nhiệm vụ.</div><div>2️⃣ Làm các hoạt động tương tác để ghi điểm ⭐.</div><div>3️⃣ Hoàn thành nhiệm vụ để <b>mở khóa</b> nhiệm vụ tiếp theo.</div><div>4️⃣ Tiến độ tự động lưu, tải lại trang vẫn còn.</div></div>
+    <div style="text-align:center;margin-top:16px"><button id="start" style="font-size:22px;padding:14px 30px">▶ Bắt đầu nhiệm vụ 1</button></div></div>
+</div></section>
+
+<section class="band c5" id="m1"><div class="wrap" style="--c:#7c3aed">
+  <span class="badge" style="background:#7c3aed">BÀI 20 · NHIỆM VỤ 1</span>
+  <h2>👾 Sở thú quái vật mã độc</h2>
+  <div class="box" id="fcbox" style="margin-bottom:26px;--c:#7c3aed"><h3>🃏 Flashcard: 6 loại mã độc</h3><p class="ins" style="margin:4px 0 10px">Bấm vào từng thẻ để lật xem mã độc đó là gì. Xem hết 6 thẻ để mở hoạt động tiếp theo (bấm lần nữa để lật lại).</p><div class="grid" id="fcs"><div class="fc" style="--b:#dc2626;--bg:#fee2e2"><div><div class="ff"><span class="fi">🦠</span><b>Virus</b></div><div class="fk">Phần mềm độc hại xâm nhập máy, có thể <i class="hl">tự sao chép</i> và <i class="hl">lây sang máy khác</i>.</div></div></div><div class="fc" style="--b:#16a34a;--bg:#dcfce7"><div><div class="ff"><span class="fi">🐛</span><b>Worm</b></div><div class="fk">Tự sao chép và <i class="hl">tự lây lan qua mạng</i>, <i class="hl">không cần người dùng tương tác</i>.</div></div></div><div class="fc" style="--b:#92400e;--bg:#fef3c7"><div><div class="ff"><span class="fi">🐴</span><b>Trojan</b></div><div class="fk"><i class="hl">Ngụy trang</i> thành chương trình hữu ích hoặc tệp vô hại để được cài vào máy.</div></div></div><div class="fc" style="--b:#2563eb;--bg:#dbeafe"><div><div class="ff"><span class="fi">🕵️</span><b>Spyware</b></div><div class="fk">Tự cài đặt và <i class="hl">âm thầm theo dõi</i> thói quen dùng máy mà em không biết.</div></div></div><div class="fc" style="--b:#ea580c;--bg:#ffedd5"><div><div class="ff"><span class="fi">📢</span><b>Adware</b></div><div class="fk">Hiển thị <i class="hl">quảng cáo không mong muốn</i> trên máy tính.</div></div></div><div class="fc" style="--b:#7c3aed;--bg:#ede9fe"><div><div class="ff"><span class="fi">🔒</span><b>Ransomware</b></div><div class="fk"><i class="hl">Mã hóa tệp quan trọng</i> khiến em <i class="hl">không thể truy cập</i> được nữa.</div></div></div></div><div id="fcc" class="ins" style="margin-top:8px">Đã lật: 0/6</div></div>
+  <div class="box" id="wfbox" style="margin-bottom:26px"><h3>🧩 Ghép từ vào chỗ trống</h3><p class="ins" style="margin:4px 0 8px">Kéo (hoặc bấm từ rồi bấm vào chỗ trống) để hoàn thành:</p><div id="wfc"></div></div>
+  <p class="lead">Chọn từng quái vật và <b>tự tay</b> xem nó tấn công thế nào.</p>
+  <div id="labbox" style="position:relative"><p class="ins" style="margin:0 0 6px">Chọn từng quái vật, làm theo hướng dẫn 👉 trong khung để xem nó tấn công thế nào. Hoàn thành cả 6!</p><div id="labp" class="ins" style="font-weight:700;margin-bottom:8px"></div><div class="tabs" id="tabs"></div>
+  <div class="stage" id="stage"></div>
+  <div class="tip" id="mtip"></div></div>
+</div></section>
+
+<section class="band c6" id="m2"><div class="wrap" style="--c:#ea580c">
+  <span class="badge" style="background:#ea580c">BÀI 20 · NHIỆM VỤ 2</span>
+  <h2>🔨 Đập mã độc!</h2>
+  <div class="intro"><h3>📖 Trước khi chơi: Mã độc xâm nhập bằng cách nào?</h3><ul><li>Qua <b>tệp đính kèm email</b>, <b>trang web không an toàn</b> và <b>phần mềm lỗi thời</b>.</li><li>Cách phòng: cập nhật phần mềm, dùng phần mềm chống virus, không mở tệp hoặc link lạ.</li></ul></div>
+  <p class="lead">Nhận biết đường link, tin nhắn và tệp tải về nào là mã độc. Cần đúng ít nhất 7/10 tình huống.</p>
+  <div class="row2">
+    <div class="box" id="wbox"><div class="stat"><span>Tình huống <b id="wn">0</b>/10</span><span>🔨 Đập đúng: <b id="ws">0</b></span></div>
+      <div id="wcard" class="wcard"><div style="text-align:center"><div style="font-size:64px">🔨</div><p style="margin:6px 0">Mỗi lần sẽ hiện <b>một</b> đường link, tin nhắn hoặc tệp.<br>Nếu nguy hiểm thì <b>ĐẬP</b>, nếu an toàn thì bấm <b>AN TOÀN</b>. Em có 7 giây cho mỗi tình huống!</p></div></div>
+      <div class="wtime"><i id="wtime"></i></div>
+      <div class="wbtns"><button id="wbad" style="--c:#e11d48" disabled>🔨 ĐẬP! Nguy hiểm</button><button id="wok" style="--c:#16a34a" disabled>✅ An toàn</button></div>
+      <div class="fb" id="wfb" style="text-align:center"></div>
+      <div style="text-align:center"><button id="wgo">▶ Bắt đầu</button></div></div>
+    <div class="box" id="q20box" style="--c:#fb923c"><h3 style="margin-bottom:8px">📝 Vận dụng bài 20</h3><div id="quiz20"></div></div>
+  </div>
+</div></section>
+
+<section class="band c7" id="m3"><div class="wrap" style="--c:#0891b2">
+  <span class="badge" style="background:#0891b2">BÀI 20 · NHIỆM VỤ 3</span>
+  <h2>🕵️ Thám tử săn kẻ lừa đảo</h2>
+  <div class="intro"><h3>📖 Trước khi chơi: Lừa đảo công nghệ cao</h3><ul><li><b>Phishing</b>: kẻ tấn công giả mạo tổ chức uy tín để đánh cắp thông tin qua Email hoặc Website.</li><li><b>Social Engineering</b>: khai thác tâm lí con người (sợ hãi, tò mò, tham) để lừa tiết lộ thông tin.</li><li>Dấu hiệu: web/ứng dụng giả, link sai chính tả, đòi mật khẩu/OTP, ưu đãi “miễn phí”, giục làm gấp.</li></ul></div>
+    <div class="row2">
+    <div class="box" id="mailbox" style="--c:#0d9488">
+      <div class="ban" style="background:linear-gradient(135deg,#0d9488,#0891b2)"><span class="bn">1</span><div><b>HOẠT ĐỘNG 1: Săn dấu hiệu lừa đảo</b><br>👆 Bấm vào <u>5 chi tiết đáng ngờ</u> trong email giả bên dưới. Coi chừng chi tiết vô hại!</div></div>
+      <div class="mail">
+        <div class="mh">📧 Hộp thư đến</div>
+        <div class="hd"><b>Từ:</b> <span class="hs" data-f="Địa chỉ gửi lạ, giả danh nhà cung cấp">support@chatgpt-premium-free.xyz</span><br>
+        <b>Tiêu đề:</b> <span class="hs" data-f="Dấu hiệu khẩn cấp: ép hành động ngay">KHẨN CẤP: Tài khoản sẽ bị khóa sau 10 phút!</span></div>
+        <p><span class="hs l">Chào bạn, cảm ơn bạn đã sử dụng dịch vụ.</span> Bạn được chọn nhận <span class="hs" data-f="Khuyến mãi giả “Premium miễn phí” để dụ nhấp link">tài khoản AI Premium miễn phí</span>. Để xác minh, hãy gửi <span class="hs" data-f="Đòi mật khẩu/OTP: dịch vụ thật không bao giờ hỏi">mật khẩu và mã OTP</span> của bạn.</p>
+        <p><span class="btnfake hs" data-f="File/ứng dụng AI giả có thể chứa mã độc">⬇ Tải “AI-Activator.exe”</span><br><span class="hs" data-f="Link đăng nhập sai chính tả: chatqpt ≠ chatgpt">https://chatqpt-login.com/verify</span></p>
+        <p><span class="hs l">Trân trọng, Nhóm hỗ trợ.</span></p>
+      </div>
+      <div class="box" style="margin-top:16px;--c:#14b8a6"><div class="qprog"><i id="pbar" style="width:0;background:linear-gradient(90deg,#14b8a6,#0891b2)"></i></div><b id="pcount">0 / 5 dấu hiệu</b><div id="flagList"></div></div>
+    </div>
+    <div class="box" id="smsbox" style="--c:#7c3aed">
+      <div class="ban" style="background:linear-gradient(135deg,#7c3aed,#2563eb)"><span class="bn">2</span><div><b>HOẠT ĐỘNG 2: Xử lý tin nhắn</b><br>📱 Đọc tin nhắn trên điện thoại rồi <u>chọn cách xử lý an toàn nhất</u>.</div></div>
+      <div class="phone"><div class="scr">
+        <div style="font-weight:800;margin-bottom:8px">📱 Tin nhắn mới</div>
+        <div class="sms">“[Gemini-Plus] Em được tặng 1 năm AI Premium! Nhập mật khẩu + OTP tại <u>gemini-plus.vip</u> trong 5 phút, nếu không sẽ mất quyền lợi!”</div>
+        <div id="sc"><b>Em sẽ làm gì?</b>
+          <button class="act" data-a="0" style="--c:#e11d48">🔗 Bấm link và nhập thông tin</button>
+          <button class="act" data-a="1" style="--c:#f59e0b">📤 Chuyển cho bạn để cùng nhận quà</button>
+          <button class="act" data-a="2" style="--c:#16a34a">✋ Dừng lại, chụp màn hình, báo thầy cô/người lớn</button></div>
+        <div class="fb" id="scfb"></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="key" style="background:#a5f3fc">✅ Quy tắc nhớ: <b>Kiểm tra tên miền → Kiểm tra nguồn tải → Không đưa mật khẩu/OTP → Không nhấp link đáng ngờ</b></div>
+  <h3 style="margin:26px 0 4px;font-size:30px">🎣 Hình thức lừa đảo</h3><p class="ins" style="margin:0 0 10px">Bấm vào từng thẻ để lật xem mô tả (bấm lần nữa để lật lại). <b id="scc"></b></p>
+  <div class="grid" style="margin-top:0" id="scam"></div>
+</div></section>
+
+<section class="band c8" id="m4"><div class="wrap" style="--c:#e11d48">
+  <span class="badge" style="background:#e11d48">BÀI 20 · NHIỆM VỤ 4</span>
+  <h2>📡 Rủi ro khi kết nối mạng &amp; dùng smartphone</h2>
+  <div class="intro"><h3>📖 Trước khi chơi: Rủi ro khi kết nối mạng và dùng smartphone</h3><ul><li><b>Rủi ro mạng</b>: nguy cơ mất dữ liệu, lộ thông tin, gián đoạn hoạt động hoặc bị xâm phạm tài khoản.</li><li><b>Rủi ro smartphone</b>: mất dữ liệu, bị cài mã độc, lộ thông tin cá nhân, bị chiếm quyền truy cập.</li></ul></div>
+  <div class="row2">
+    <div class="box"><h3 style="margin-bottom:6px">Đúng hay Sai?</h3><div id="tf" class="deck"></div></div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="box" style="--c:#fb7185"><span class="ico">🌐</span> <b>Rủi ro mạng</b><br>Nguy cơ mất dữ liệu, lộ thông tin, gián đoạn hoạt động hoặc bị xâm phạm tài khoản khi dùng Internet.</div>
+      <div class="box" style="--c:#f97316"><span class="ico">📱</span> <b>Rủi ro smartphone</b><br>Mất dữ liệu, bị cài mã độc, lộ thông tin cá nhân, bị chiếm quyền truy cập.</div>
+      <div class="box" style="--c:#a855f7"><span class="ico">🎭</span> <b>Phishing &amp; Social Engineering</b><br>Giả mạo tổ chức uy tín hoặc đánh vào tâm lí (sợ hãi, tò mò, tham) để lừa em tự làm điều không an toàn.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="end" style="background:#1e1b4b;color:#fff"><div class="wrap">
+  <div id="final"><div class="big" id="fi">🎖️</div><h2 id="fr">Đặc nhiệm tập sự</h2><p id="fs"></p><button id="fb2" style="--c:#f59e0b">🏆 Nhận huy hiệu của em</button></div>
+<p style="margin-top:20px"><a href="../bai-19/index.html" style="color:#fde68a;font-weight:800">➜ Tiếp tục: Bài 19: Sự cần thiết của bảo mật thông tin</a></p></div></section>
+<div id="toast"></div>
+<div id="score">⭐ 0</div>
+
+<script>
+const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const rnd=a=>a[Math.floor(Math.random()*a.length)],sh=a=>[...a].sort(()=>Math.random()-.5);
+const KEY='b20-progress',NEED={1:['fc','wf','lab'],2:['whack','q20'],3:['mail','sms','scam'],4:['tf']};
+let S={k:[],p:0};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const stars=()=>Object.values(NEED).flat().filter(k=>S.k.includes(k)).length,TOT=Object.values(NEED).flat().length;let pts=stars();const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({k:S.k,p:pts}))}catch(e){}};
+const addPt=()=>{pts=stars();$('#score').textContent='⭐ '+pts+'/'+TOT;save()};
+const isDone=m=>NEED[m].every(k=>S.k.includes(k));
+const open=m=>m==1?S.k.length>0:isDone(m-1);
+function refresh(first){
+  for(let m=1;m<=5;m++){const b=m<5?$('#m'+m):$('#end'),a=document.querySelector(`nav a[href="#${b.id}"]`),was=b.classList.contains('lock'),ok=m<5?open(m):isDone(4);
+    if(!b.querySelector('.lk'))b.append(el('div','lk',m==1?`<span>🔒</span>Nhiệm vụ 1 chưa mở<small>Đọc phần giới thiệu và bấm “Bắt đầu nhiệm vụ 1” nhé!</small>`:`<span>🔒</span>Hoàn thành nhiệm vụ ${m-1} để mở khóa<small>Làm xong các hoạt động ở phía trên nhé!</small>`));
+    b.classList.toggle('lock',!ok);a&&a.classList.toggle('lockd',!ok);
+    if(m<5&&isDone(m)&&!b.querySelector('.done'))b.querySelector('.badge').append(el('span','done','✔ Hoàn thành'));
+    if(!first&&was&&ok){toast(m<5?`🔓 Đã mở khóa nhiệm vụ ${m}!`:'🏆 Đã mở khóa huy hiệu!',b.id);confetti(30)}}
+}
+const SUB=[["#wfbox", "fc", "Xem hết 6 flashcard để mở khóa hoạt động ghép từ"], ["#labbox", "wf", "Ghép đúng hết các từ ở hoạt động đầu để mở khóa"], ["#q20box", "whack", "Chơi hết một lượt Đập mã độc để mở khóa phần vận dụng"], ["#smsbox", "mail", "Tìm đủ 5 dấu hiệu trong email để mở khóa tin nhắn điện thoại"]];
+function subLock(first){SUB.forEach(([sel,key,msg])=>{const d=$(sel);if(!d)return;const on=!S.k.includes(key),was=d.classList.contains('sub');d.dataset.msg='🔒 '+msg;d.classList.toggle('sub',on);if(!first&&was&&!on)toast('🔓 Đã mở khóa hoạt động tiếp theo!',d.id)})}
+function toast(t,id){const x=$('#toast');x.innerHTML=t+`<button>Đi tới ➜</button>`;x.style.display='block';x.querySelector('button').onclick=()=>{x.style.display='none';const t=document.getElementById(id);t&&t.scrollIntoView({behavior:'smooth'})};clearTimeout(x._t);x._t=setTimeout(()=>x.style.display='none',7000)}
+const mark=k=>{if(S.k.includes(k))return;S.k.push(k);addPt();refresh();subLock()};
+function confetti(n=36){for(let i=0;i<n;i++){const c=el('div','conf',rnd(['🎉','⭐','🎊','✨','🏅']));c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()*.8+'s';document.body.append(c);setTimeout(()=>c.remove(),3500)}}
+const flash=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
+
+/* ---------- generic deck (đúng/sai nhanh) ---------- */
+function deck(box,items,yes,no,done){
+  let i=0,streak=0,ok=0;items=sh(items);
+  const render=()=>{
+    if(i>=items.length){box.innerHTML=`<div class="card" style="flex-direction:column">🎉 Xong! Đúng ${ok}/${items.length}</div>`;if(ok>=items.length-1)confetti(18);done&&done(ok);return}
+    const [t,a,e]=items[i];
+    box.innerHTML=`<div class="stat"><span>Thẻ ${i+1}/${items.length}</span><span>🔥 ${streak}</span></div><div class="card fade">${t}</div><div class="btns"></div><div class="fb"></div>`;
+    [[true,yes,'#16a34a'],[false,no,'#e11d48']].forEach(([v,l,c])=>{const b=el('button','',l);b.style.setProperty('--c',c);
+      b.onclick=()=>{const g=v===!!a;box.querySelectorAll('button').forEach(x=>x.disabled=true);
+        b.classList.add(g?'pk-ok':'pk-bad');if(g){ok++;streak++}else streak=0;
+        const f=box.querySelector('.fb');f.style.color=g?'#16a34a':'#e11d48';f.textContent=(g?'🎉 Chính xác! ':'❌ Chưa đúng. ')+(e||'');if(!g)flash(box.querySelector('.card'),'shake');
+        const n=el('button','','Tiếp ➜');box.querySelector('.btns').append(n);n.disabled=false;n.style.cssText='--c:#6366f1;flex:0 0 100%';n.onclick=()=>{i++;render()}};
+      box.querySelector('.btns').append(b)});
+  };render();
+}
+/* ---------- quiz stepper ---------- */
+function quiz(box,list,done){
+  let n=0,sc=0,ret=false;const cs=['#6366f1','#ec4899','#f59e0b','#16a34a','#06b6d4','#e11d48'];
+  const show=()=>{
+    if(n>=list.length){box.innerHTML=`<div style="text-align:center;font-size:20px;font-weight:800">🎯 Hoàn thành! Em đúng ngay lần đầu ${sc}/${list.length} câu.</div>`;if(sc>=list.length-1)confetti();done&&done();return}
+    delete box.dataset.lock;const it=list[n],pick=it.a.length,sel=new Set();
+    box.innerHTML=`<div class="qprog"><i style="width:${n/list.length*100}%"></i></div><h3 style="margin:12px 0 2px">Câu ${n+1}. ${it.q}</h3><small class="ins">${pick>1?'Chọn '+pick+' đáp án':'Chọn 1 đáp án'}</small><div class="qopts"></div><div class="fb"></div>`;
+    const bs=it.o.map((t,i)=>{const b=el('button','qo',`<b>${'ABCDEF'[i]}.</b> ${t}`);b.style.setProperty('--oc',cs[i%6]);
+      b.onclick=()=>{if(box.dataset.lock==n)return;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('sel');
+        if(sel.size===pick){box.dataset.lock=n;let ok=0;
+          bs.forEach((x,j)=>{x.classList.remove('sel');const a=it.a.includes(j);if(sel.has(j))x.classList.add(a?'right':'wrong');else if(a)x.classList.add('miss');if(sel.has(j)&&a)ok++});
+          const g=ok===pick;if(g&&!ret)sc++;if(!g)ret=true;
+          const f=box.querySelector('.fb');f.style.color=g?'#16a34a':'#b45309';f.innerHTML=(g?'🎉 Chính xác! ':'❌ Chưa đúng. Cần trả lời đúng mới sang câu tiếp. ')+(it.e||'')+'<br>';
+          const nx=el('button','',g?'Câu tiếp ➜':'🔁 Thử lại câu này');nx.style.marginTop='8px';nx.onclick=()=>{if(g){n++;ret=false}show()};f.append(nx)}};return b});
+    box.querySelector('.qopts').append(...bs)};show();
+}
+/* ---------- 5. Malware lab ---------- */
+const stage=$('#stage'),tip=$('#mtip'),fin=new Set(S.k.includes('lab')?['Virus','Worm','Trojan','Spyware','Adware','Ransomware']:[]),TE={};let timers=[];
+const clr=()=>{timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[]};
+const pcsHTML=()=>'<div class="pcs">'+Array.from({length:12},(_,i)=>`<div class="pc" data-i="${i}">💻</div>`).join('')+'</div>';
+const nb=i=>[i-1,i+1,i-4,i+4].filter(j=>j>=0&&j<12&&!(i%4==0&&j==i-1)&&!(i%4==3&&j==i+1));
+const ui=(goal,sim)=>{stage.innerHTML=`<div class="goal">🎯 <b>Mục tiêu:</b> ${goal}</div><div class="stp" id="stp"></div><div id="sim" style="position:relative">${sim}</div><div class="rsl" id="rsl"></div>`};
+const step=t=>{const x=$('#stp');x.innerHTML='👉 '+t;flash(x,'pop')};
+const labp=()=>{$('#labp').textContent='Đã hoàn thành: '+fin.size+'/6 quái vật'};
+const finish=(k,msg)=>{clr();$('#stp').innerHTML='🎉 <b>Hoàn thành!</b>';$('#rsl').innerHTML='✅ <b>Em vừa thấy:</b> '+msg;flash($('#rsl'),'pop');
+  if(!fin.has(k)){fin.add(k);TE[k].classList.add('ok');labp();if(fin.size==6){confetti();mark('lab')}}};
+const M={
+ 'Virus':['🦠','Là phần mềm độc hại có thể <b>tự sao chép</b> và <b>lây sang máy khác</b> (thường khi người dùng mở tệp).','Phòng tránh: không mở tệp đính kèm lạ, cập nhật phần mềm, dùng phần mềm chống virus.',()=>{
+   ui('Xem Virus lây từ máy này sang máy khác.','<div class="lg">💻 Máy bình thường &nbsp;&nbsp; 🦠 Máy bị nhiễm &nbsp;&nbsp; <b id="cnt">Bị nhiễm: 0/12</b></div>'+pcsHTML());
+   step('<b>Bước 1:</b> Bấm vào một máy 💻 để “mở tệp đính kèm lạ”.');const ps=[...stage.querySelectorAll('.pc')];
+   ps.forEach((p,i)=>p.onclick=()=>{if(!p.classList.contains('inf')){p.classList.add('inf')}else{const t=nb(i).filter(j=>!ps[j].classList.contains('inf'));if(t.length)ps[rnd(t)].classList.add('inf')}
+     const n=ps.filter(x=>x.classList.contains('inf')).length;$('#cnt').textContent=`Bị nhiễm: ${n}/12`;
+     if(n>=8)finish('Virus','Virus chỉ lây khi có người mở tệp. Em càng bấm, nó càng lan rộng. Đừng mở tệp lạ!');else if(n>=1)step('<b>Bước 2:</b> Bấm vào máy đang bị nhiễm 🦠 để nó gửi tệp độc sang máy bên cạnh. Làm cho đến khi có ít nhất 8 máy bị nhiễm.')})}],
+ 'Worm':['🐛','Là phần mềm độc hại <b>tự lây lan qua mạng</b> mà <b>không cần người dùng làm gì</b>.','Phòng tránh: cập nhật hệ điều hành, bật tường lửa, ngắt mạng khi nghi bị nhiễm.',()=>{
+   ui('Xem Worm tự lây lan qua mạng.','<div class="lg">💻 Máy bình thường &nbsp;&nbsp; 🦠 Máy bị nhiễm &nbsp;&nbsp; <b id="cnt">Bị nhiễm: 0/12</b></div><div style="text-align:center"><button id="go" style="--c:#16a34a">🐛 Thả sâu vào máy số 1</button></div>'+pcsHTML());
+   step('<b>Bước 1:</b> Bấm nút “Thả sâu” màu xanh.');const ps=[...stage.querySelectorAll('.pc')];
+   $('#go').onclick=e=>{e.target.disabled=true;ps[0].classList.add('inf');step('<b>Bước 2:</b> Chỉ cần quan sát! Em không bấm gì mà sâu vẫn tự lây sang các máy khác.');
+     timers.push(setInterval(()=>{const s=ps.map((p,i)=>p.classList.contains('inf')?i:-1).filter(i=>i>=0),t=[...new Set(s.flatMap(nb))].filter(j=>!ps[j].classList.contains('inf'));
+       if(t.length)ps[rnd(t)].classList.add('inf');$('#cnt').textContent=`Bị nhiễm: ${ps.filter(x=>x.classList.contains('inf')).length}/12`;
+       if(!t.length)finish('Worm','Worm tự lây lan qua mạng mà không cần ai bấm. Khác Virus ở chỗ không cần người mở tệp!')},450))}}],
+ 'Trojan':['🐴','Là phần mềm độc hại <b>ngụy trang</b> thành chương trình hữu ích hoặc tệp vô hại.','Phòng tránh: chỉ tải phần mềm từ nguồn chính thức, không cài “game crack”.',()=>{
+   ui('Xem bên trong một món “quà miễn phí” có gì.','<div style="text-align:center"><div style="font-weight:800;font-size:20px">🎁 “Game_Mien_Phi.exe” — Tặng em miễn phí!</div><span class="gift">🎁</span><div id="tl" style="font-weight:700;font-size:20px"></div></div>');
+   step('<b>Bước 1:</b> Bấm vào hộp quà 🎁 để mở thử.');
+   stage.querySelector('.gift').onclick=e=>{const g=e.target;if(g.dataset.o)return;g.dataset.o=1;g.textContent='🐴';g.style.animation='none';step('<b>Bước 2:</b> Xem “con ngựa gỗ” làm gì trong máy em…');
+     const Ls=['🗑️ Xóa các tập tin của em','📷 Bật Webcam để nhìn lén','🚪 Mở cửa cho kẻ xấu vào máy','🌐 Mở các trang web không mong muốn'];let k=0;
+     timers.push(setInterval(()=>{if(k<Ls.length)$('#tl').append(el('div','pop','⚠️ '+Ls[k++]));else finish('Trojan','Trojan trông như món quà vô hại, nhưng bên trong là mã độc. Hãy chỉ tải phần mềm từ nguồn chính thức!')},800))}}],
+ 'Spyware':['🕵️','Là phần mềm <b>âm thầm theo dõi</b> thói quen dùng máy mà em không hề biết.','Phòng tránh: chỉ cài ứng dụng đáng tin, kiểm tra quyền truy cập của ứng dụng.',()=>{
+   ui('Xem phần mềm gián điệp lén lấy gì từ em.','<div class="spy"><div>💻<small>Máy của em<br>(đã cài Spyware)</small></div><div style="font-size:30px">➜ ➜ ➜</div><div>🕵️<small>Kẻ gián điệp</small></div></div><div style="text-align:center;margin-top:10px"><button data-s="🔑 mật khẩu" style="--c:#2563eb">⌨️ Gõ mật khẩu</button> <button data-s="🌐 lịch sử web" style="--c:#2563eb">🌐 Duyệt web</button> <button data-s="💬 tin nhắn" style="--c:#2563eb">💬 Nhắn tin</button></div>');
+   step('<b>Bước 1:</b> Hãy dùng máy như bình thường: bấm lần lượt cả 3 nút bên dưới.');let used=new Set();
+   stage.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>{const bb=el('div','bub',b.dataset.s+' bị lộ!');bb.style.top=(10+Math.random()*60)+'px';$('#sim').append(bb);setTimeout(()=>bb.remove(),3000);used.add(b.dataset.s);b.classList.add('okb');
+     if(used.size==3){step('Mọi thứ em làm đều bị gửi cho kẻ gián điệp…');timers.push(setTimeout(()=>finish('Spyware','Spyware âm thầm ghi lại mật khẩu, lịch sử web, tin nhắn… mà em không hề biết. Em chẳng thấy gì bất thường!'),2000))}})}],
+ 'Adware':['📢','Là phần mềm <b>hiện quảng cáo không mong muốn</b> trên máy tính.','Phòng tránh: không bấm quảng cáo lạ, cài tiện ích chặn quảng cáo uy tín.',()=>{
+   ui('Xem Adware làm tràn quảng cáo và dọn chúng đi.','<div style="text-align:center"><button id="go" style="--c:#ea580c">🌐 Mở trang web lạ</button> <b id="cnt"></b></div><div id="pa" style="position:relative;height:260px"></div>');
+   step('<b>Bước 1:</b> Bấm “Mở trang web lạ”.');let n=0,op=0;
+   $('#go').onclick=e=>{e.target.disabled=true;step('<b>Bước 2:</b> Quảng cáo bật lên liên tục! Hãy bấm <b>✕</b> để đóng hết các cửa sổ.');
+     timers.push(setInterval(()=>{if(n>=8){clearInterval(timers[0]);return}n++;op++;const p=el('div','pwin',`<b>✕</b>${rnd(['🎉 Bạn trúng thưởng!','💊 Giảm giá 90%!','🔥 Tải ngay miễn phí!','📱 iPhone 0đ!'])}`);
+       p.style.left=Math.random()*60+'%';p.style.top=Math.random()*200+'px';p.querySelector('b').onclick=()=>{p.remove();op--;$('#cnt').textContent='Còn '+op+' cửa sổ';if(!op&&n>=8)finish('Adware','Adware làm máy tràn quảng cáo gây phiền và nguy hiểm. Đừng vào trang web lạ hay bấm quảng cáo!')};$('#pa').append(p);$('#cnt').textContent='Còn '+op+' cửa sổ'},500))}}],
+ 'Ransomware':['🔒','Là phần mềm độc hại <b>mã hóa tệp quan trọng</b>, khiến em không truy cập được rồi đòi tiền chuộc.','Phòng tránh: sao lưu dữ liệu thường xuyên, không mở tệp lạ, không trả tiền chuộc.',()=>{
+   ui('Xem Ransomware khóa tệp của em và chọn cách xử lý đúng.','<div style="text-align:center"><button id="go" style="--c:#dc2626">📎 Mở tệp lạ</button></div><div class="files">'+Array.from({length:12},()=>'<span>📄</span>').join('')+'</div><div id="rn" style="text-align:center"></div>');
+   step('<b>Bước 1:</b> Bấm “Mở tệp lạ” 📎.');const f=[...stage.querySelectorAll('.files span')];
+   $('#go').onclick=e=>{e.target.disabled=true;step('Các tệp 📄 đang bị mã hóa thành 🔒…');let k=0;timers.push(setInterval(()=>{if(k<f.length){f[k].textContent='🔒';f[k++].classList.add('pop')}else{clr();
+     step('<b>Bước 2:</b> Kẻ xấu đòi tiền chuộc để mở khóa. Em nên làm gì?');
+     $('#rn').innerHTML='<div class="note">💀 “Tất cả tệp đã bị khóa! Hãy chuyển tiền để lấy lại dữ liệu.”</div><button id="pay" style="--c:#e11d48">💸 Trả tiền chuộc</button> <button id="no" style="--c:#16a34a">🛡️ Không trả, báo người lớn &amp; dùng bản sao lưu</button><div id="rf" class="fb"></div>';
+     $('#pay').onclick=()=>{$('#rf').style.color='#e11d48';$('#rf').textContent='❌ Đừng trả! Kẻ xấu có thể vẫn không trả lại dữ liệu và còn đòi thêm.'};
+     $('#no').onclick=()=>finish('Ransomware','Ransomware khóa tệp để đòi tiền. Cách đúng: không trả tiền, báo người lớn và khôi phục từ bản sao lưu. Hãy sao lưu dữ liệu thường xuyên!')}},300))}}]
+};
+Object.keys(M).forEach((k,i)=>{const cs=['#dc2626','#16a34a','#92400e','#2563eb','#ea580c','#7c3aed'];const b=el('button','',M[k][0]+' '+k);b.style.setProperty('--c',cs[i]);TE[k]=b;if(fin.has(k))b.classList.add('ok');
+  b.onclick=()=>{clr();tabs.forEach(x=>x.classList.remove('on'));b.classList.add('on');tip.innerHTML=`<b>${M[k][0]} ${k}:</b> ${M[k][1]}<br>🛡️ ${M[k][2]}`;M[k][3]()};$('#tabs').append(b)});
+labp();
+const tabs=[...$('#tabs').children];tabs[0].click();
+
+/* ---------- 6. Whack ---------- */
+(function(){
+  const url=(t,x)=>`<div style="width:100%"><div class="lbl">🌐 Em thấy đường link này trên trình duyệt:</div><div class="bar">${t}</div></div>`;
+  const msg=(t)=>`<div class="msg"><div class="lbl" style="text-align:left">💬 Em nhận được tin nhắn:</div>${t}</div>`;
+  const file=(i,t,src)=>`<div class="file"><div class="lbl">⬇️ Em chuẩn bị tải về:</div><span>${i}</span>${t}<div class="lbl" style="margin-top:6px">Nguồn: ${src}</div></div>`;
+  const Q=[
+   [url('facbook.com'),1,'Sai chính tả: “facbook” ≠ “facebook”. Đây là trang giả mạo để lấy mật khẩu.'],
+   [url('poki.vn'),1,'Trang game chính thức là poki.com. Tên miền “.vn” này là giả mạo, có thể chứa quảng cáo độc hại.'],
+   [url('youtub3.com'),1,'Dùng số 3 thay chữ e để đánh lừa. Trang chính thức là youtube.com.'],
+   [url('zalo-premium-free.xyz'),1,'Tên miền lạ (.xyz) và hứa “Premium miễn phí” là dấu hiệu lừa đảo.'],
+   [url('gemini-plus.vip/login'),1,'Mạo danh công cụ AI nhưng tên miền lạ, đòi đăng nhập.'],
+   [msg('🎉 Bạn trúng 1000 Robux! Gửi mã OTP vừa nhận để nhận quà ngay!'),1,'Không bao giờ gửi mã OTP cho ai. Đây là lừa đảo.'],
+   [msg('⚠️ Tài khoản của em sẽ bị khóa sau 10 phút! Bấm link để xác minh ngay.'),1,'Dấu hiệu khẩn cấp để ép em bấm vào link giả mạo.'],
+   [file('📦','Roblox_Robux_Free.exe','trang web lạ'),1,'Tệp .exe “miễn phí” từ trang lạ thường chứa mã độc (Trojan).'],
+   [file('🎮','Game_Crack_Mien_Phi.apk','link do người lạ gửi'),1,'Game “crack” từ nguồn không chính thức thường chứa mã độc.'],
+   [url('facebook.com'),0,'Đây là tên miền chính thức của Facebook.'],
+   [url('youtube.com'),0,'Đây là tên miền chính thức của YouTube.'],
+   [url('poki.com'),0,'Đây là tên miền chính thức của trang game Poki.'],
+   [url('classroom.google.com'),0,'Tên miền chính thức của Google Classroom, dùng để học trực tuyến.'],
+   [file('📱','Ứng dụng Zalo','Google Play / App Store chính thức'),0,'Tải từ kho ứng dụng chính thức là an toàn.'],
+   [file('🔄','Bản cập nhật Windows','Cài đặt (Settings) trên máy'),0,'Cập nhật từ hệ thống chính thức giúp vá lỗ hổng bảo mật.']];
+  let list=[],n=0,sc=0,tm=null,lock=true;const card=$('#wcard'),bB=$('#wbad'),bO=$('#wok'),fb=$('#wfb');
+  const end=()=>{lock=true;bB.disabled=bO.disabled=true;$('#wtime').style.transition='none';const ok=sc>=7;
+    card.className='wcard';card.innerHTML=`<div style="text-align:center"><div style="font-size:64px">${ok?'🏆':'💪'}</div><b>Em nhận biết đúng ${sc}/10 tình huống.</b><br>${ok?'Đạt yêu cầu! Em đã sẵn sàng làm phần vận dụng.':'Cần đúng ít nhất 7/10. Thử lại nhé!'}</div>`;
+    fb.textContent='';$('#wgo').style.display='';$('#wgo').textContent=ok?'🔁 Chơi lại':'🔁 Thử lại';if(ok){confetti();mark('whack')}};
+  const answer=a=>{if(lock)return;lock=true;clearTimeout(tm);$('#wtime').style.transition='none';bB.disabled=bO.disabled=true;
+    const q=list[n-1],g=a===q[1];if(g)sc++;$('#ws').textContent=sc;
+    card.classList.add(q[1]?'bad':'good');fb.style.color=g?'#16a34a':'#e11d48';
+    fb.innerHTML=(a===null?'⏰ Hết giờ! ':g?'🎉 Chính xác! ':'❌ Chưa đúng. ')+(q[1]?'<b>Đây là mã độc/lừa đảo.</b> ':'<b>Đây là an toàn.</b> ')+q[2]+'<br>';
+    const nx=el('button','',n>=10?'Xem kết quả ➜':'Tình huống tiếp ➜');nx.style.marginTop='8px';nx.onclick=next;fb.append(nx)};
+  const next=()=>{if(n>=10)return end();const q=list[n++];$('#wn').textContent=n;card.className='wcard';card.innerHTML=q[0];fb.textContent='';lock=false;bB.disabled=bO.disabled=false;
+    const t=$('#wtime');t.style.transition='none';t.style.width='100%';void t.offsetWidth;t.style.transition='width 7s linear';t.style.width='0';tm=setTimeout(()=>answer(null),7000)};
+  bB.onclick=()=>answer(1);bO.onclick=()=>answer(0);
+  $('#wgo').onclick=e=>{list=sh(Q.filter(x=>x[1])).slice(0,5).concat(sh(Q.filter(x=>!x[1])).slice(0,5));list=sh(list);n=0;sc=0;$('#ws').textContent=0;e.target.style.display='none';next()};
+})();
+quiz($('#quiz20'),[
+ {q:'Virus máy tính là gì?',o:['Một chương trình có thể tự sao chép và lây lan sang các máy tính khác.','Chương trình vô hại bề ngoài nhưng cho phép truy cập trái phép.','Chương trình tự cài đặt và âm thầm theo dõi thói quen dùng máy.','Nội dung lừa đảo khiến bạn tiết lộ tài khoản, mật khẩu.'],a:[0],e:'B là Trojan, C là Spyware, D là Phishing.'},
+ {q:'Virus có thể vào máy tính bằng những phương thức nào?',o:['Tập tin đính kèm email.','Phần mềm an toàn.','Phần mềm chống Virus.','Phần mềm lỗi thời.','Các trang Web không an toàn.'],a:[0,3,4],e:'Nhớ cập nhật phần mềm và cảnh giác với tệp, web lạ.'},
+ {q:'Một khi mã độc được cài qua Trojan, nó có thể làm gì?',o:['Xóa các tập tin.','Bảo vệ máy khỏi các loại virus khác.','Xâm nhập vào máy tính khác.','Xem người dùng qua Webcam.','Mở các trang Web không mong muốn.'],a:[0,2,3],e:'Trojan mở “cửa sau” cho kẻ xấu.'},
+ {q:'Phần mềm gián điệp (Spyware) là gì?',o:['Chương trình tự cài đặt và âm thầm theo dõi thói quen dùng máy mà bạn không biết.','Chương trình vô hại bề ngoài nhưng cho truy cập trái phép.','Chương trình tự sao chép và lây sang máy khác.','Nội dung lừa đảo núp dưới vẻ hợp pháp.'],a:[0],e:'Spyware = theo dõi âm thầm.'},
+ {q:'Các bên thứ ba làm gì với thông tin lấy được qua phần mềm gián điệp?',o:['Làm đầy máy tính bằng quảng cáo bật lên.','Tải xuống miễn phí.','Thay đổi chức năng của máy tính.','Mở các trang Web không mong muốn.','Bảo vệ thông tin của người dùng.'],a:[0,2,3],e:'Không có chuyện “miễn phí” hay “bảo vệ” ở đây.'}],()=>mark('q20'));
+
+/* ---------- 7. Phishing ---------- */
+let found=0;const total=document.querySelectorAll('.hs[data-f]').length;
+document.querySelectorAll('.hs').forEach(h=>h.onclick=()=>{if(h.dataset.d)return;h.dataset.d=1;
+  if(h.dataset.f){h.classList.add('f');found++;addPt(5);$('#flagList').append(el('div','','🚩 <b>'+h.textContent.trim()+'</b><br>'+h.dataset.f));
+    $('#pbar').style.width=found/total*100+'%';$('#pcount').textContent=found+' / '+total+' dấu hiệu'+(found===total?' — Thám tử xuất sắc! 🎖️':'');if(found===total){confetti();mark('mail')}}
+  else{h.classList.add('l');flash(h,'shake');$('#flagList').append(el('div','','👌 Chi tiết này bình thường, đừng nghi ngờ nhầm!'))}});
+document.querySelectorAll('.act').forEach(b=>b.onclick=()=>{const a=+b.dataset.a,f=$('#scfb');
+  f.style.color=a==2?'#16a34a':'#e11d48';f.textContent=['❌ Nguy hiểm! Em vừa đưa mật khẩu và OTP cho kẻ gian.','❌ Đừng lan truyền: bạn của em cũng sẽ bị lừa!','🎉 Chuẩn! Dừng lại → chụp màn hình làm bằng chứng → báo người lớn đáng tin cậy.'][a];
+  if(a==2){addPt(10);confetti(20);mark('sms')}else flash(b,'shake')});
+$('#scam').append(...[['🌐','Website giả','Giao diện giống ChatGPT/Gemini/Copilot nhưng tên miền lạ','#0891b2'],['📲','Ứng dụng giả','Logo giống thật nhưng tải từ nguồn không tin cậy','#6366f1'],['✉️','Tin nhắn/email giả','Mạo danh nhà cung cấp, giáo viên, nhà trường','#ec4899'],['🎁','Khuyến mãi giả','“AI miễn phí”, “Premium miễn phí”','#f59e0b'],['🔗','Link đáng ngờ','Sai chính tả, tên miền gần giống','#16a34a'],['⏰','Dấu hiệu khẩn cấp','“Sẽ bị khóa”, “xác minh trong vài phút”','#e11d48']].map(([i,t,d,c])=>{const x=el('div','fc',`<div><div class="ff"><span class="fi">${i}</span><b>${t}</b></div><div class="fk">${d}</div></div>`);x.style.setProperty('--b',c);x.style.setProperty('--bg','color-mix(in srgb,'+c+' 14%,#fff)');return x}));
+(function(){const cs=[...document.querySelectorAll('#scam .fc')],upd=()=>{$('#scc').textContent='Đã xem: '+cs.filter(x=>x.dataset.s).length+'/6 thẻ'+(cs.every(x=>x.dataset.s)?' ✅':' — xem hết 6 thẻ để hoàn thành nhiệm vụ')};
+  cs.forEach(c=>{if(S.k.includes('scam'))c.dataset.s=1;c.onclick=()=>{c.classList.toggle('on');c.dataset.s=1;upd();if(cs.every(x=>x.dataset.s))mark('scam')}});upd()})();
+
+/* ---------- 8. T/F ---------- */
+deck($('#tf'),[['Kết nối mạng luôn an toàn tuyệt đối.',0,'Mọi kết nối mạng đều tiềm ẩn nguy cơ tấn công và mất an toàn dữ liệu.'],['Kết nối mạng có dây an toàn hơn mạng không dây.',1,'Sóng không dây dễ bị nghe lén hơn.'],['Điện thoại thông minh cũng có thể bị cài mã độc.',1,'Smartphone có thể bị mất dữ liệu, lộ thông tin, bị chiếm quyền.'],['Ai gọi điện xin mã OTP thì cứ đọc cho họ.',0,'Tuyệt đối không cung cấp OTP.']],'✅ ĐÚNG','❌ SAI',()=>mark('tf'));
+
+/* ---------- final ---------- */
+$('#fb2').onclick=()=>{const r=pts>=TOT?['👑','Siêu đặc nhiệm An toàn mạng']:pts>=Math.ceil(TOT*.7)?['🥇','Đặc nhiệm giỏi']:pts>=Math.ceil(TOT*.4)?['🥈','Đặc nhiệm tập sự']:['🥉','Tân binh — hãy quay lại làm thêm nhiệm vụ!'];
+  $('#fi').textContent=r[0];$('#fr').textContent=r[1];$('#fs').textContent='Em đạt '+pts+'/'+TOT+' ⭐ (mỗi hoạt động hoàn thành = 1 sao)';confetti(60)};
+function wordfill(box,sents){
+  const ans=[],bank=el('div','wbank'),pre=S.k.includes('wf');let cur=null,left=0;
+  sents.forEach(t=>{const p=el('p','wf');p.innerHTML=t.replace(/\{(.+?)\}/g,(m,w)=>{ans.push(w);return `<span class="blank" data-w="${w}"></span>`});box.append(p)});
+  const done=()=>{bank.innerHTML='<b style="color:#16a34a">🎉 Chính xác! Em đã ghép đúng hết.</b>';mark('wf')};
+  box.querySelectorAll('.blank').forEach(bl=>{left++;
+    const place=()=>{if(!cur||bl.classList.contains('ok'))return;
+      if(cur.textContent===bl.dataset.w){bl.textContent=cur.textContent;bl.classList.add('ok','pop');cur.remove();cur=null;addPt(3);if(!--left){confetti(18);done()}}
+      else{flash(bl,'shake');cur.classList.remove('cur');cur=null}};
+    bl.onclick=place;bl.ondragover=e=>{e.preventDefault();bl.classList.add('over')};bl.ondragleave=()=>bl.classList.remove('over');bl.ondrop=e=>{e.preventDefault();bl.classList.remove('over');place()};
+    if(pre){bl.textContent=bl.dataset.w;bl.classList.add('ok');left--}});
+  if(pre)done();else sh(ans).forEach(w=>{const c=el('div','chipd',w);c.draggable=true;c.ondragstart=()=>{cur=c};c.onclick=()=>{bank.querySelectorAll('.cur').forEach(x=>x.classList.remove('cur'));cur=c;c.classList.add('cur')};bank.append(c)});
+  box.append(bank)}
+wordfill($('#wfc'),["{Virus} tự sao chép và lây sang máy tính khác khi người dùng mở tệp.", "{Worm} tự lây lan qua mạng mà không cần người dùng tương tác.", "{Trojan} ngụy trang thành chương trình hữu ích hoặc tệp vô hại.", "{Spyware} âm thầm theo dõi thói quen dùng máy mà em không biết.", "{Adware} hiển thị quảng cáo không mong muốn trên máy tính.", "{Ransomware} mã hóa tệp quan trọng khiến em không thể truy cập."]);
+(function(){const cs=[...document.querySelectorAll('#fcs .fc')],pre=S.k.includes('fc'),upd=()=>{$('#fcc').textContent='Đã xem: '+cs.filter(x=>x.dataset.s).length+'/6'};
+  cs.forEach(c=>{if(pre)c.dataset.s=1;c.onclick=()=>{c.classList.toggle('on');c.dataset.s=1;upd();if(cs.every(x=>x.dataset.s))mark('fc')}});upd()})();
+$('#start').onclick=()=>{mark('start');setTimeout(()=>$('#m1').scrollIntoView({behavior:'smooth'}),50)};
+$('#rst').onclick=e=>{e.preventDefault();if(confirm('Xóa toàn bộ tiến độ và làm lại từ đầu?')){try{localStorage.removeItem(KEY)}catch(x){}location.reload()}};
+document.querySelectorAll('nav a.lockd, nav a').forEach(a=>a.addEventListener('click',e=>{if(a.classList.contains('lockd')){e.preventDefault();toast('🔒 Hãy hoàn thành nhiệm vụ trước đó để mở khóa','')}}));
+document.querySelectorAll('.band[id^="m"]').forEach(b=>{const k='r'+b.id,i=b.querySelector('.intro'),btn=el('button','','✅ Em đã đọc xong, bắt đầu chơi!');if(!i)return;
+  btn.style.cssText='margin-top:12px;--c:#16a34a;font-size:20px';i.append(btn);
+  const upd=()=>{const r=S.k.includes(k);b.classList.toggle('unread',!r);btn.style.display=r?'none':''};
+  btn.onclick=()=>{mark(k);upd();i.nextElementSibling.scrollIntoView({behavior:'smooth',block:'center'})};upd()});
+addPt();refresh(true);subLock(true);
+</script>
+</body>
+</html>

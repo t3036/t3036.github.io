@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 19: Sự cần thiết của bảo mật thông tin</title>
+<style>
+.emo{font-family:"Segoe UI Emoji"}
+:root{--ink:#1e1b4b;--mute:#5b5f8a;--ok:#16a34a;--bad:#e11d48;--acc:#6366f1}
+*{box-sizing:border-box}
+body{margin:0;font:21px/1.6 "Segoe UI","Segoe UI Emoji","Segoe UI Symbol",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{margin:0}
+.wrap{max-width:1500px;margin:auto;padding:0 clamp(16px,4vw,64px)}
+/* hero */
+header{position:relative;overflow:hidden;text-align:center;padding:18px 20px 20px;background:linear-gradient(135deg,#6366f1,#ec4899 55%,#f59e0b);color:#fff}
+header small{letter-spacing:.25em;font-weight:800;opacity:.9}
+header h1{font-size:clamp(26px,4vw,40px);margin:2px 0;text-shadow:0 4px 0 #0003}
+header p{margin:0;opacity:.95;font-size:19px}
+.shield{font-size:44px;vertical-align:middle;margin-right:10px;display:inline-block;animation:bob 2.2s ease-in-out infinite}
+.fl{position:absolute;font-size:38px;opacity:.55;animation:float 7s linear infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(6deg)}}
+@keyframes float{from{transform:translateY(120%) rotate(0)}to{transform:translateY(-700%) rotate(360deg)}}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px clamp(10px,3vw,40px);background:#fff;box-shadow:0 3px 14px #0002}
+nav a{white-space:nowrap;text-decoration:none;font-weight:700;font-size:17px;padding:8px 14px;border-radius:99px;color:#fff;transition:.15s}
+nav a:hover{transform:translateY(-3px) scale(1.05)}
+/* bands */
+.band{padding:56px 0;position:relative;scroll-margin-top:50px}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:radial-gradient(circle at 20px -6px,transparent 20px,#fff 21px) 0 0/40px 28px;opacity:.0}
+.c1{background:#fff7d1}.c2{background:#dbeafe}.c3{background:#fce7f3}.c4{background:#dcfce7}.c5{background:#ede9fe}.c6{background:#ffedd5}.c7{background:#cffafe}.c8{background:#fee2e2}
+.badge{display:inline-block;font-weight:800;font-size:17px;padding:4px 14px;border-radius:99px;color:#fff;background:var(--acc)}
+.band h2{font-size:clamp(30px,4vw,50px);margin:10px 0 6px}
+.lead{color:#8a8fb5;font-style:italic;font-weight:400;margin:0 0 22px;max-width:none}
+.box{background:#fff;border:4px solid var(--c,#6366f1);border-radius:24px;padding:22px;box-shadow:0 8px 0 var(--c,#6366f1)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.key{background:#fef08a;border-radius:18px;padding:14px 18px;margin-top:20px;font-weight:600}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:14px;padding:10px 18px;background:var(--c,#6366f1);color:#fff;box-shadow:0 4px 0 #0003;transition:.1s}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(3px);box-shadow:none}
+button:disabled{opacity:.4;cursor:default}
+.fb{min-height:26px;font-weight:700;margin-top:8px}
+.pop{animation:pop .35s}
+.fade{animation:fd .3s}@keyframes fd{from{opacity:0}to{opacity:1}}
+.intro{background:#fff;border-left:10px solid var(--c);border-radius:18px;padding:16px 22px;margin:0 0 22px;box-shadow:0 4px 0 #0002}
+.intro h3{font-size:22px;margin-bottom:6px}.intro ul{margin:6px 0 0;padding-left:26px}.intro li{margin:3px 0}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* vault */
+.vault{display:flex;align-items:center;justify-content:space-around;font-size:72px;margin:6px 0}
+.vault .v{transition:.3s}
+#pw{width:100%;font:700 28px monospace;padding:14px;border-radius:16px;border:4px solid #6366f1;outline:0}
+.hbar{height:22px;background:#e0e7ff;border-radius:99px;overflow:hidden;margin:8px 0}
+.hbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#f43f5e,#f43f5e 10px,#fb7185 10px,#fb7185 20px)}
+.rules{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.rules li{padding:8px 12px;border-radius:12px;background:#f1f5f9;font-weight:600;color:#94a3b8;transition:.2s}
+.rules li.on{background:#bbf7d0;color:#166534;transform:scale(1.04)}.rules li.on::before{content:"✔ "}
+.rules li.neg.on{background:#fecdd3;color:#9f1239}.rules li.neg.on::before{content:"✖ "}
+/* deck */
+.deck{text-align:center}
+.card{background:#fff;border:4px solid #1e1b4b22;border-radius:22px;padding:26px 18px;font-size:26px;font-weight:700;min-height:120px;display:flex;align-items:center;justify-content:center;margin:12px 0}
+.deck .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.deck .btns button{flex:1;font-size:23px;padding:14px}
+.stat{display:flex;justify-content:space-between;font-weight:800;color:var(--mute)}
+/* quiz */
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.qo{text-align:left;background:#fff;color:var(--ink);border:4px solid var(--oc);box-shadow:0 5px 0 var(--oc);font-weight:600}
+.qo.sel{background:var(--oc);color:#fff}
+.qo.right{background:#bbf7d0;border-color:#16a34a;box-shadow:0 5px 0 #16a34a}
+.qo.wrong{background:#fecdd3;border-color:#e11d48;box-shadow:0 5px 0 #e11d48;animation:sh .35s}
+.qo.miss{border-style:dashed;border-color:#16a34a}
+.qprog{height:10px;background:#0001;border-radius:99px;overflow:hidden}.qprog i{display:block;height:100%;background:var(--ok);transition:.3s}
+/* bins */
+.tray{display:flex;flex-wrap:wrap;gap:10px;min-height:60px;padding:12px;background:#fff;border-radius:18px;border:3px dashed #94a3b8;margin-bottom:16px}
+.chipd{font-size:19px;padding:10px 16px;border-radius:99px;background:#fde68a;font-weight:700;cursor:grab;user-select:none;box-shadow:0 3px 0 #0002}
+.chipd.cur{outline:4px solid #6366f1;transform:scale(1.08)}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bin{min-height:200px;border-radius:22px;padding:14px;border:4px dashed;font-weight:800;text-align:center;transition:.15s}
+.bin.y{background:#dcfce7;border-color:#16a34a;color:#166534}.bin.n{background:#ffe4e6;border-color:#e11d48;color:#9f1239}
+.bin.over{transform:scale(1.03);filter:brightness(.95)}
+.bin .chipd{margin:4px;display:inline-block;cursor:default}
+/* desktop */
+.desk{background:linear-gradient(160deg,#38bdf8,#818cf8);border-radius:18px;padding:16px;min-height:360px;position:relative}
+.win{background:#fff;border-radius:12px;margin-bottom:12px;overflow:hidden;box-shadow:0 5px 14px #0004;transition:.4s}
+.win .tb{background:#1e293b;color:#fff;padding:6px 12px;font-weight:700;font-size:17px;display:flex;justify-content:space-between}
+.win .bd{padding:10px 14px;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.win.out{opacity:.45;transform:scale(.97)}.win.out .bd{text-decoration:line-through}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tools button{font-size:17px}
+.next{display:none;margin-top:12px}
+.res{padding:10px 14px;border-radius:12px;margin:6px 0;font-weight:700}
+.res.g{background:#bbf7d0}.res.b{background:#fecdd3}
+/* lab */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:#fff;color:var(--ink);border:3px solid var(--c);box-shadow:0 4px 0 var(--c)}
+.tabs button.on{background:var(--c);color:#fff}
+.stage{position:relative;background:#0f172a;border-radius:22px;min-height:330px;padding:20px;color:#fff;overflow:hidden}
+.pcs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:10px auto}
+.pc{font-size:46px;text-align:center;cursor:pointer;border-radius:14px;padding:4px;transition:.2s;position:relative}
+.pc.inf{background:#7f1d1d;animation:pop .35s}.pc.inf::after{content:"🦠";position:absolute;font-size:20px;right:4px;top:2px}
+.say{text-align:center;font-weight:700;min-height:48px}
+.gift{font-size:110px;cursor:pointer;display:block;margin:10px auto;animation:bob 1.6s infinite}
+.pwin{position:absolute;background:#fff;color:#111;border:3px solid #f59e0b;border-radius:10px;padding:6px 10px;font-size:17px;font-weight:700;box-shadow:0 5px 12px #0008;animation:pop .3s;z-index:3}
+.pwin b{float:right;margin-left:12px;cursor:pointer;color:#e11d48}
+.bub{position:absolute;font-size:16px;background:#fde047;color:#111;padding:2px 10px;border-radius:99px;font-weight:700;animation:leak 3s linear forwards}
+@keyframes leak{from{left:15%;opacity:1}to{left:78%;opacity:.2}}
+.files{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;max-width:480px;margin:10px auto;font-size:38px;text-align:center}
+.tip{margin-top:12px;background:#fff;border-radius:16px;padding:12px 16px;font-weight:600}
+/* whack */
+.holes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:520px;margin:12px auto}
+.hole{height:104px;border-radius:50% 50% 18px 18px/60% 60% 18px 18px;background:#78350f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:38px;cursor:pointer;color:#fff;font-size:18px;font-weight:700;user-select:none;text-align:center;line-height:1.1}
+.hole span{font-size:40px}
+.hole.show{background:#fde68a;color:#111;animation:pop .2s}
+.hole.hit{background:#86efac}.hole.miss{background:#fca5a5}
+/* mail & phone */
+.mail{background:#fff;border:3px solid #cbd5e1;border-radius:16px;padding:16px;font-size:19px;color:#0f172a}
+.mail .hd{border-bottom:1px solid #cbd5e1;padding-bottom:8px;margin-bottom:10px}
+.hs{cursor:pointer;border-bottom:3px dashed #94a3b8;padding:0 2px;border-radius:4px;transition:.15s}
+.hs:hover{background:#fef08a}.hs.f{background:#fecdd3;border-color:#e11d48}.hs.l{background:#e2e8f0;border-color:#cbd5e1}
+.btnfake{display:inline-block;background:#2563eb;color:#fff;padding:8px 16px;border-radius:8px}
+#flagList div{padding:8px 12px;margin:6px 0;background:#fecdd3;border-radius:12px;font-weight:600;animation:pop .3s}
+.phone{width:min(100%,300px);margin:auto;background:#111827;border-radius:36px;padding:14px;box-shadow:0 10px 0 #0003}
+.phone .scr{background:#f1f5f9;border-radius:24px;padding:14px;min-height:340px;color:#111}
+.sms{background:#fff;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:17px;box-shadow:0 2px 6px #0002;margin-bottom:12px}
+.act{display:block;width:100%;margin:6px 0;text-align:left;font-size:17px}
+.tag3{display:flex;flex-wrap:wrap;gap:8px;font-weight:800}.tag3 span{background:#fff;padding:6px 14px;border-radius:99px;border:3px solid #6366f1}
+.ico{font-size:40px}
+.conf{position:fixed;top:-40px;font-size:28px;z-index:99;pointer-events:none;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+#score{position:fixed;right:14px;bottom:14px;z-index:30;background:#fff;border:4px solid #f59e0b;color:#b45309;font-weight:900;padding:8px 18px;border-radius:99px;box-shadow:0 5px 0 #f59e0b}
+#final{text-align:center;font-size:20px}#final .big{font-size:90px}
+.band.lock .wrap{max-height:240px;overflow:hidden;filter:blur(7px);pointer-events:none;user-select:none}
+.lk{display:none;position:absolute;inset:0;z-index:5;align-items:center;justify-content:center;flex-direction:column;text-align:center;font-weight:900;font-size:30px;color:#1e1b4b;background:#fff9;gap:6px}
+.band.lock .lk{display:flex}.lk span{font-size:80px}.lk small{font-size:20px;font-weight:700}
+nav a.lockd{opacity:.45;filter:grayscale(.6)}
+.done{background:#16a34a;color:#fff;font-size:15px;padding:3px 12px;border-radius:99px;margin-left:8px;font-weight:800}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:60;background:#1e1b4b;color:#fff;padding:12px 22px;border-radius:99px;font-weight:800;box-shadow:0 8px 20px #0006;display:none;animation:pop .35s;white-space:nowrap}
+#toast button{margin-left:12px;--c:#f59e0b;padding:6px 14px}
+.band.unread .wrap>:not(.badge):not(h2):not(.intro){display:none}
+.band.unread .wrap{max-height:none}
+.blank{display:inline-block;min-width:130px;border-bottom:4px dashed #6366f1;background:#eef2ff;border-radius:8px;text-align:center;font-weight:800;padding:0 8px;margin:0 4px;cursor:pointer;min-height:1.5em;vertical-align:bottom}
+.blank.ok{border-style:solid;border-color:#16a34a;background:#bbf7d0;color:#166534}.blank.over{background:#c7d2fe}
+.wf{font-size:22px;margin:12px 0;line-height:2}.wbank{display:flex;flex-wrap:wrap;gap:10px;padding:12px;border:3px dashed #94a3b8;border-radius:16px;margin-top:10px;background:#fff}
+.ins{color:#8a8fb5;font-style:italic;font-weight:400}
+.cap{font-size:17px;font-weight:800;color:#5b5f8a}
+.sub{position:relative}.sub>*{filter:blur(6px);pointer-events:none;user-select:none}
+.sub::after{content:attr(data-msg);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-weight:900;font-size:24px;background:#fff9;border-radius:20px;color:#1e1b4b}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}.grid3>div{background:#fff;border-radius:12px;padding:10px;text-align:center;font-size:19px}.grid3 div{line-height:1.4}
+.mfademo{display:block;width:100%;background:transparent;padding:10px 0}.mfademo .fb{flex:0 0 100%}.sw{font-weight:700;cursor:pointer}.sw input{width:22px;height:22px;vertical-align:middle}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}@media(max-width:700px){.cases{grid-template-columns:1fr}}
+.case{display:flex;flex-direction:column;border:4px solid var(--c);border-radius:18px;padding:16px 10px;width:100%;background:#fff;text-align:center}.case h4{margin:0 0 8px;font-size:21px;min-height:62px}.case h4 small{font-weight:600;color:#5b5f8a}
+.path{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:8px 0 12px;font-size:34px}.path i{font-style:normal;font-size:26px;color:#94a3b8}
+.st{min-height:140px;width:clamp(90px,9.5vw,130px);padding:6px;border-radius:14px;background:#f1f5f9;opacity:.25;transition:.4s;font-size:38px;line-height:1.1}.st small{display:block;font-size:14px;font-weight:700;color:#334155;margin-top:2px}
+.st.on{opacity:1;transform:scale(1.06);background:#e0e7ff}.st.bad.on{background:#fecdd3}.st.good.on{background:#bbf7d0}
+.fc{perspective:900px;height:190px;cursor:pointer;background:none!important;border:0!important;padding:0!important}
+.fc>div{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}.fc.on>div{transform:rotateY(180deg)}
+.fc .ff,.fc .fk{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;border:4px solid var(--b);background:var(--bg);font-size:21px}
+.fc .fk{transform:rotateY(180deg);background:var(--b);color:#fff;font-weight:800;font-size:23px}
+.fc .fi{font-size:56px;line-height:1}.fc b{font-size:24px}
+.f1{--b:#3b82f6;--bg:#dbeafe}.f2{--b:#16a34a;--bg:#dcfce7}.f3{--b:#f97316;--bg:#ffedd5}
+.deck .btns button:disabled{opacity:1;background:#e2e8f0;color:#64748b;box-shadow:none;cursor:default}
+.deck .btns button.pk-ok:disabled{background:#16a34a;color:#fff}.deck .btns button.pk-bad:disabled{background:#e11d48;color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <span class="fl" style="left:8%">🔑</span><span class="fl" style="left:22%;animation-delay:2s">🦠</span><span class="fl" style="left:40%;animation-delay:4s">🔒</span>
+  <span class="fl" style="left:62%;animation-delay:1s">🎣</span><span class="fl" style="left:80%;animation-delay:3s">🕵️</span><span class="fl" style="left:92%;animation-delay:5s">📱</span>
+  <small>IC3 GS6 · LEVEL 1 · AN TOÀN BẢO MẬT</small>
+  <h1><span class="shield">🔑</span>Đặc Nhiệm Bảo Mật</h1>
+  <p>Bài 19: Sự cần thiết của bảo mật thông tin</p>
+</header>
+<nav>
+  <a style="background:#06b6d4" href="#intro">📖 Giới thiệu</a><a style="background:#f59e0b" href="#m1">1 · Két sắt</a><a style="background:#3b82f6" href="#m2">2 · Thói quen</a><a style="background:#ec4899" href="#m3">3 · Dữ liệu &amp; AI</a><a style="background:#16a34a" href="#m4">4 · Máy công cộng</a><a style="background:#1e1b4b" href="#end">🏆 Huy hiệu</a><a style="background:#64748b" href="../bai-20/index.html">➜ Bài 20</a><a id="rst" href="#" style="background:#94a3b8">↺ Làm lại</a>
+</nav>
+
+<section class="band" id="intro" style="background:#fff"><div class="wrap">
+  <span class="badge">GIỚI THIỆU BÀI HỌC</span>
+  <h2>🌍 Bài 19: Sự cần thiết của bảo mật thông tin</h2>
+  <p class="lead">Mật khẩu, tài khoản và dữ liệu cá nhân là thứ quý giá. Bài này giúp em biết vì sao cần bảo mật và cách bảo vệ chúng — kể cả khi dùng AI hay máy tính công cộng.</p>
+  <div class="grid"><div class="box" style="--c:#f59e0b"><span class="ico">🔑</span> <b>Tạo và giữ mật khẩu an toàn</b></div><div class="box" style="--c:#ec4899"><span class="ico">🤖</span> <b>Biết dữ liệu nào không được đưa cho AI</b></div><div class="box" style="--c:#16a34a"><span class="ico">📚</span> <b>Bảo vệ tài khoản khi dùng máy tính công cộng</b></div></div>
+  <div class="box" style="margin-top:26px;--c:#06b6d4"><h3>🎮 Cách chơi</h3>
+    <div class="grid" style="margin-top:10px"><div>1️⃣ Đọc khung <b>“Trước khi chơi”</b> ở mỗi nhiệm vụ.</div><div>2️⃣ Làm các hoạt động tương tác để ghi điểm ⭐.</div><div>3️⃣ Hoàn thành nhiệm vụ để <b>mở khóa</b> nhiệm vụ tiếp theo.</div><div>4️⃣ Tiến độ tự động lưu, tải lại trang vẫn còn.</div></div>
+    <div style="text-align:center;margin-top:16px"><button id="start" style="font-size:22px;padding:14px 30px">▶ Bắt đầu nhiệm vụ 1</button></div></div>
+</div></section>
+
+<section class="band c1" id="m1"><div class="wrap" style="--c:#f59e0b">
+  <span class="badge" style="background:#f59e0b">BÀI 19 · NHIỆM VỤ 1</span>
+  <h2>🔐 Két sắt mật khẩu: Hacker có phá được không?</h2>
+  <div class="box" id="wfbox" style="margin-bottom:26px"><h3>🧩 Ghép từ vào chỗ trống</h3><p class="ins" style="margin:4px 0 8px">Kéo (hoặc bấm từ rồi bấm vào chỗ trống) để hoàn thành:</p><div id="wfc"></div></div>
+  <p class="lead">Gõ thử một mật khẩu (đừng dùng mật khẩu thật!) rồi xem tên hacker 😈 phá két nhanh hay chậm. Thử: <b>nguyen2010</b> rồi <b>Tr@ngSao-Bien_Xanh!7</b></p>
+  <div class="row2">
+    <div class="box" id="vaultbox" style="position:relative">
+      <p style="margin:0 0 6px"><b>🔐 Két sắt</b> tượng trưng cho <b>tài khoản và dữ liệu của em</b>, còn <b>mật khẩu</b> chính là chìa khóa. <b>😈 Hacker</b> sẽ thử đoán mật khẩu để mở két — mật khẩu càng mạnh thì két càng khó bị phá.</p>
+      <div class="vault"><div style="text-align:center"><span class="v" id="hk">😈</span><div class="cap">Hacker</div></div><div style="font-size:48px">➜</div><div style="text-align:center"><span class="v" id="vt">🔐</span><div class="cap">Két sắt = tài khoản của em</div></div></div>
+      <div class="hbar"><i id="hbar"></i></div>
+      <div id="hmsg" class="fb">Hãy nhập mật khẩu để hacker bắt đầu…</div>
+      <input id="pw" placeholder="Nhập mật khẩu thử…" autocomplete="off" spellcheck="false">
+      <ul class="rules" id="rules"></ul>
+    </div>
+    <div>
+      <div class="box" id="docbox" style="--c:#fb923c;margin-bottom:26px;position:relative">
+        <h3>👩‍⚕️ Bác sĩ mật khẩu</h3><p class="ins" style="margin:4px 0">Mật khẩu này MẠNH hay YẾU? (Đúng ít nhất 4/6 thẻ để hoàn thành)</p><div id="doc" class="deck"></div>
+      </div>
+      <div class="key">📏 Tối thiểu 8 kí tự (16 là an toàn nhất) · Ưu tiên cụm mật khẩu dài · Trộn chữ hoa, thường, số, kí hiệu.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band c2" id="m2"><div class="wrap" style="--c:#3b82f6">
+  <span class="badge" style="background:#3b82f6">BÀI 19 · NHIỆM VỤ 2</span>
+  <h2>⚡ Thử thách nhanh: Thói quen mật khẩu</h2>
+  <p class="lead">Hoàn thành lần lượt 4 hoạt động bên dưới (thử thách thói quen cần đúng ít nhất 6/8 thẻ): thử thách thói quen → tìm hiểu MFA → tình huống đổi mật khẩu → vận dụng.</p>
+  <div class="row2">
+    <div class="box"><h3>💡 Thói quen giữ mật khẩu an toàn</h3><p class="ins" style="margin:4px 0 8px">Chọn 👍 NÊN hoặc 👎 KHÔNG NÊN cho từng thẻ:</p><div id="habit" class="deck"></div>
+      <div class="tag3" style="margin-top:14px"><span>🧠 Khó đoán</span><span>🔑 Mỗi tài khoản 1 mật khẩu</span><span>📱 Xác thực đa yếu tố</span><span>🔄 Đổi mỗi 3–6 tháng</span></div></div>
+    
+  </div>
+  <div style="margin-top:26px">
+    <div class="box" id="mfabox" style="--c:#8b5cf6;position:relative"><h3>🔎 Tìm hiểu: Xác thực đa yếu tố (MFA) là gì?</h3>
+    <p>Là khi đăng nhập, em phải chứng minh “đúng là em” bằng <b>từ 2 loại bằng chứng khác nhau</b>, không chỉ mỗi mật khẩu:</p>
+    <p class="ins" style="margin:4px 0">👉 Bấm vào từng thẻ để lật xem ví dụ:</p>
+    <div class="grid3" id="fcs">
+      <div class="fc f1"><div><div class="ff"><span class="fi">🧠</span><b>Cái em BIẾT</b></div><div class="fk">Mật khẩu, mã PIN, câu trả lời bí mật</div></div></div>
+      <div class="fc f2"><div><div class="ff"><span class="fi">📱</span><b>Cái em CÓ</b></div><div class="fk">Điện thoại nhận mã OTP, thẻ ngân hàng</div></div></div>
+      <div class="fc f3"><div><div class="ff"><span class="fi">👆</span><b>Chính BẢN THÂN em</b></div><div class="fk">Vân tay, khuôn mặt, giọng nói</div></div></div>
+    </div>
+    <div id="mfarest" style="display:none">
+    <p>🚪 Giống như cửa nhà có <b>2 ổ khóa</b>: kẻ trộm đoán được 1 chìa vẫn chưa vào được. Hay rút tiền ATM cần <b>thẻ + mã PIN</b>. Vì vậy dù kẻ gian biết mật khẩu, tài khoản vẫn được bảo vệ!</p>
+    <div class="mfademo">
+      <p style="margin:0 0 8px">😈 Kẻ gian đã <b>đánh cắp được mật khẩu</b> của em. Bấm “Cho kẻ gian thử” ở <b>cả hai trường hợp</b> để so sánh:</p>
+      <div class="cases">
+        <div class="case" style="--c:#e11d48"><h4>A. Chỉ có mật khẩu<br><small>(1 lớp bảo vệ)</small></h4>
+          <div class="path" id="pathA"><div class="st">😈<small>Kẻ gian</small></div><i>➜</i><div class="st">🔑<small>Nhập mật khẩu đúng</small></div><i>➜</i><div class="st">➡️<small>Hệ thống KHÔNG hỏi thêm gì</small></div><i>➜</i><div class="st bad">🔓<small>VÀO ĐƯỢC tài khoản!</small></div></div>
+          <button data-c="A" style="align-self:center">▶ Cho kẻ gian thử</button></div>
+        <div class="case" style="--c:#16a34a"><h4>B. Mật khẩu + MFA<br><small>(2 lớp bảo vệ)</small></h4>
+          <div class="path" id="pathB"><div class="st">😈<small>Kẻ gian</small></div><i>➜</i><div class="st">🔑<small>Nhập mật khẩu đúng</small></div><i>➜</i><div class="st">📲<small>Mã OTP gửi về điện thoại của em</small></div><i>➜</i><div class="st good">🚫<small>Kẻ gian không có điện thoại → BỊ CHẶN!</small></div></div>
+          <button data-c="B" style="align-self:center">▶ Cho kẻ gian thử</button></div>
+      </div>
+      <div id="mfaTry" class="ins" style="margin-top:8px">☐ Đã thử trường hợp A &nbsp; ☐ Đã thử trường hợp B</div></div>
+    <div class="key" style="background:#fee2e2;border:4px solid #e11d48;color:#9f1239;font-size:22px;text-align:center">⚠️ <b>LƯU Ý QUAN TRỌNG:</b> mã OTP chỉ dùng cho riêng em. <u>Tuyệt đối không</u> đọc hoặc gửi mã OTP cho bất kỳ ai!</div>
+    </div></div>
+  </div>
+  <div style="margin-top:26px">
+    <div class="box" id="whenbox" style="--c:#60a5fa"><h3>🧩 Khi nào nên đổi mật khẩu?</h3><p class="ins" style="margin:4px 0 10px">Bấm vào từng tình huống:</p><div class="grid" id="when"></div></div>
+  </div>
+  <div class="box" id="q19box" style="margin-top:26px;--c:#2563eb"><h3 style="margin-bottom:8px">📝 Vận dụng</h3><div id="quiz19"></div></div>
+</div></section>
+
+<section class="band c3" id="m3"><div class="wrap" style="--c:#ec4899">
+  <span class="badge" style="background:#ec4899">BÀI 19 · NHIỆM VỤ 3</span>
+  <h2>🤖 Chuyện gì xảy ra với dữ liệu em gõ vào AI?</h2>
+  <div class="intro"><h3>📖 Trước khi chơi: Hỏi AI cũng cần cẩn thận</h3><ul><li>Dữ liệu em nhập vào AI có thể được gửi đến hệ thống xử lý và <b>lưu lại</b> theo chính sách của dịch vụ.</li><li><b>Tuyệt đối không nhập</b>: mật khẩu, mã OTP, số điện thoại, địa chỉ nhà, thông tin tài khoản và dữ liệu nhạy cảm.</li></ul></div>
+  <div class="box" style="margin-bottom:24px;text-align:center;font-size:20px;font-weight:700">
+    ⌨️ Em nhập <span style="font-size:30px">➜</span> ☁️ Máy chủ AI xử lý <span style="font-size:30px">➜</span> 💾 Có thể được lưu lại theo chính sách dịch vụ
+  </div>
+  <p class="lead">🖱️ Kéo thả (hoặc bấm vào thẻ rồi bấm vào ô) để phân loại thông tin.</p>
+  <div class="tray" id="tray"></div>
+  <div class="bins"><div class="bin y" data-ok="1">✅ CÓ THỂ hỏi AI<div id="by"></div></div><div class="bin n" data-ok="0">🚫 TUYỆT ĐỐI KHÔNG nhập<div id="bn"></div></div></div>
+  <div class="fb" id="dfb"></div>
+  <div class="key">💡 Không đưa thông tin bí mật, cá nhân hay nhạy cảm vào AI nếu không thật sự cần. Luôn kiểm tra chính sách bảo mật của dịch vụ.</div>
+</div></section>
+
+<section class="band c4" id="m4"><div class="wrap" style="--c:#16a34a">
+  <span class="badge" style="background:#16a34a">BÀI 19 · NHIỆM VỤ 4</span>
+  <h2>📚 Máy tính thư viện: dọn dấu vết trước khi rời đi</h2>
+  <div class="intro"><h3>📖 Trước khi chơi: Dùng máy tính công cộng (trường, thư viện, quán net)</h3><ul><li>Không lưu thông tin đăng nhập · <b>Đăng xuất</b> ngay sau khi dùng · Tránh lưu dữ liệu lên ổ cứng.</li><li>Xóa <b>cookie, bộ nhớ đệm (cache)</b> và lịch sử duyệt web · Chú ý người xung quanh.</li><li>Nếu bỏ quên, người sau có thể xem lịch sử hội thoại, mở tệp em đã tải lên và biết thông tin riêng tư.</li></ul></div>
+  <p class="lead">Em vừa xem Email, ngân hàng và chat AI. Hãy dọn dẹp rồi bấm <b>“Người tiếp theo ngồi vào”</b> để xem họ thấy gì!</p>
+  <div class="row2">
+    <div class="box">
+      <div class="desk" id="desk"></div>
+      <div class="tools">
+        <button id="tCookie">🍪 Xóa cookie &amp; cache</button><button id="tHist">🕘 Xóa lịch sử duyệt</button>
+        <button id="tNext" style="--c:#dc2626">👤 Người tiếp theo ngồi vào</button>
+      </div>
+    </div>
+    <div>
+      <div class="box" id="pcOut" style="--c:#22c55e"><h3>👀 Người sau nhìn thấy…</h3><div id="pcRes" style="margin-top:10px;color:var(--mute)">Bấm nút “Người tiếp theo ngồi vào” khi em đã sẵn sàng.</div></div>
+      <div class="key" style="background:#bbf7d0">🏅 3 nguyên tắc vàng: <b>Đăng xuất – Không lưu mật khẩu – Không chia sẻ tài khoản</b></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="end" style="background:#1e1b4b;color:#fff"><div class="wrap">
+  <div id="final"><div class="big" id="fi">🎖️</div><h2 id="fr">Đặc nhiệm tập sự</h2><p id="fs"></p><button id="fb2" style="--c:#f59e0b">🏆 Nhận huy hiệu của em</button></div>
+<p style="margin-top:20px"><a href="../bai-20/index.html" style="color:#fde68a;font-weight:800">➜ Tiếp tục: Bài 20: Các mối nguy hiểm khi dùng công nghệ số</a></p></div></section>
+<div id="toast"></div>
+<div id="score">⭐ 0</div>
+
+<script>
+const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const rnd=a=>a[Math.floor(Math.random()*a.length)],sh=a=>[...a].sort(()=>Math.random()-.5);
+const KEY='b19-progress',NEED={1:['wf','doc','vault'],2:['habit','mfa','when','q19'],3:['dnd'],4:['pc']};
+let S={k:[],p:0};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const stars=()=>Object.values(NEED).flat().filter(k=>S.k.includes(k)).length,TOT=Object.values(NEED).flat().length;let pts=stars();const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({k:S.k,p:pts}))}catch(e){}};
+const addPt=()=>{pts=stars();$('#score').textContent='⭐ '+pts+'/'+TOT;save()};
+const isDone=m=>NEED[m].every(k=>S.k.includes(k));
+const open=m=>m==1?S.k.length>0:isDone(m-1);
+function refresh(first){
+  for(let m=1;m<=5;m++){const b=m<5?$('#m'+m):$('#end'),a=document.querySelector(`nav a[href="#${b.id}"]`),was=b.classList.contains('lock'),ok=m<5?open(m):isDone(4);
+    if(!b.querySelector('.lk'))b.append(el('div','lk',m==1?`<span>🔒</span>Nhiệm vụ 1 chưa mở<small>Đọc phần giới thiệu và bấm “Bắt đầu nhiệm vụ 1” nhé!</small>`:`<span>🔒</span>Hoàn thành nhiệm vụ ${m-1} để mở khóa<small>Làm xong các hoạt động ở phía trên nhé!</small>`));
+    b.classList.toggle('lock',!ok);a&&a.classList.toggle('lockd',!ok);
+    if(m<5&&isDone(m)&&!b.querySelector('.done'))b.querySelector('.badge').append(el('span','done','✔ Hoàn thành'));
+    if(!first&&was&&ok){toast(m<5?`🔓 Đã mở khóa nhiệm vụ ${m}!`:'🏆 Đã mở khóa huy hiệu!',b.id);confetti(30)}}
+}
+const SUB=[["#vaultbox", "wf", "Ghép đúng hết các từ ở hoạt động đầu để mở khóa"], ["#docbox", "vault", "Tạo mật khẩu làm sáng đủ 5 dấu ✔ ở két sắt để mở khóa"], ["#mfabox", "habit", "Đúng ít nhất 6/8 thẻ ở thử thách thói quen để mở khóa hoạt động tìm hiểu"], ["#whenbox", "mfa", "Thử MFA ở cả hai trường hợp (tắt và bật) để mở khóa hoạt động này"], ["#q19box", "when", "Mở hết 3 thẻ “Khi nào nên đổi mật khẩu” để mở khóa phần vận dụng"]];
+function subLock(first){SUB.forEach(([sel,key,msg])=>{const d=$(sel);if(!d)return;const on=!S.k.includes(key),was=d.classList.contains('sub');d.dataset.msg='🔒 '+msg;d.classList.toggle('sub',on);if(!first&&was&&!on)toast('🔓 Đã mở khóa hoạt động tiếp theo!',d.id)})}
+function toast(t,id){const x=$('#toast');x.innerHTML=t+`<button>Đi tới ➜</button>`;x.style.display='block';x.querySelector('button').onclick=()=>{x.style.display='none';const t=document.getElementById(id);t&&t.scrollIntoView({behavior:'smooth'})};clearTimeout(x._t);x._t=setTimeout(()=>x.style.display='none',7000)}
+const mark=k=>{if(S.k.includes(k))return;S.k.push(k);addPt();refresh();subLock()};
+function confetti(n=36){for(let i=0;i<n;i++){const c=el('div','conf',rnd(['🎉','⭐','🎊','✨','🏅']));c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()*.8+'s';document.body.append(c);setTimeout(()=>c.remove(),3500)}}
+const flash=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
+
+/* ---------- generic deck (đúng/sai nhanh) ---------- */
+function deck(box,items,yes,no,done){
+  let i=0,streak=0,ok=0;items=sh(items);
+  const render=()=>{
+    if(i>=items.length){box.innerHTML=`<div class="card" style="flex-direction:column">🎉 Xong! Đúng ${ok}/${items.length}</div>`;if(ok>=items.length-1)confetti(18);done&&done(ok);return}
+    const [t,a,e]=items[i];
+    box.innerHTML=`<div class="stat"><span>Thẻ ${i+1}/${items.length}</span><span>🔥 ${streak}</span></div><div class="card fade">${t}</div><div class="btns"></div><div class="fb"></div>`;
+    [[true,yes,'#16a34a'],[false,no,'#e11d48']].forEach(([v,l,c])=>{const b=el('button','',l);b.style.setProperty('--c',c);
+      b.onclick=()=>{const g=v===!!a;box.querySelectorAll('button').forEach(x=>x.disabled=true);
+        b.classList.add(g?'pk-ok':'pk-bad');if(g){ok++;streak++}else streak=0;
+        const f=box.querySelector('.fb');f.style.color=g?'#16a34a':'#e11d48';f.textContent=(g?'🎉 Chính xác! ':'❌ Chưa đúng. ')+(e||'');if(!g)flash(box.querySelector('.card'),'shake');
+        const n=el('button','','Tiếp ➜');box.querySelector('.btns').append(n);n.disabled=false;n.style.cssText='--c:#6366f1;flex:0 0 100%';n.onclick=()=>{i++;render()}};
+      box.querySelector('.btns').append(b)});
+  };render();
+}
+/* ---------- quiz stepper ---------- */
+function quiz(box,list,done){
+  let n=0,sc=0,ret=false;const cs=['#6366f1','#ec4899','#f59e0b','#16a34a','#06b6d4','#e11d48'];
+  const show=()=>{
+    if(n>=list.length){box.innerHTML=`<div style="text-align:center;font-size:20px;font-weight:800">🎯 Hoàn thành! Em đúng ngay lần đầu ${sc}/${list.length} câu.</div>`;if(sc>=list.length-1)confetti();done&&done();return}
+    delete box.dataset.lock;const it=list[n],pick=it.a.length,sel=new Set();
+    box.innerHTML=`<div class="qprog"><i style="width:${n/list.length*100}%"></i></div><h3 style="margin:12px 0 2px">Câu ${n+1}. ${it.q}</h3><small class="ins">${pick>1?'Chọn '+pick+' đáp án':'Chọn 1 đáp án'}</small><div class="qopts"></div><div class="fb"></div>`;
+    const bs=it.o.map((t,i)=>{const b=el('button','qo',`<b>${'ABCDEF'[i]}.</b> ${t}`);b.style.setProperty('--oc',cs[i%6]);
+      b.onclick=()=>{if(box.dataset.lock==n)return;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('sel');
+        if(sel.size===pick){box.dataset.lock=n;let ok=0;
+          bs.forEach((x,j)=>{x.classList.remove('sel');const a=it.a.includes(j);if(sel.has(j))x.classList.add(a?'right':'wrong');else if(a)x.classList.add('miss');if(sel.has(j)&&a)ok++});
+          const g=ok===pick;if(g&&!ret)sc++;if(!g)ret=true;
+          const f=box.querySelector('.fb');f.style.color=g?'#16a34a':'#b45309';f.innerHTML=(g?'🎉 Chính xác! ':'❌ Chưa đúng. Cần trả lời đúng mới sang câu tiếp. ')+(it.e||'')+'<br>';
+          const nx=el('button','',g?'Câu tiếp ➜':'🔁 Thử lại câu này');nx.style.marginTop='8px';nx.onclick=()=>{if(g){n++;ret=false}show()};f.append(nx)}};return b});
+    box.querySelector('.qopts').append(...bs)};show();
+}
+/* ---------- 1. Vault ---------- */
+const personal=/(nguyen|tran|pham|hoang|tuan|minh|mickey|1234|password|matkhau|20[01]\d|19\d\d)/i;
+const checks=[['≥ 8 kí tự',p=>p.length>=8],['≥ 16 kí tự (tốt nhất)',p=>p.length>=16],['Chữ hoa + chữ thường',p=>/[a-z]/.test(p)&&/[A-Z]/.test(p)],['Có chữ số',p=>/\d/.test(p)],['Có kí hiệu !@#',p=>/[^A-Za-z0-9]/.test(p)],['Chứa tên/ngày sinh dễ đoán',p=>personal.test(p),1]];
+$('#rules').innerHTML=checks.map(c=>`<li class="${c[2]?'neg':''}">${c[0]}</li>`).join('');
+let hT;
+$('#pw').oninput=e=>{
+  const p=e.target.value;const r=checks.map(c=>!!(p&&c[1](p)));if(r.slice(0,5).every(Boolean))mark('vault');
+  [...$('#rules').children].forEach((li,i)=>li.classList.toggle('on',r[i]));
+  clearTimeout(hT);const bar=$('#hbar'),vt=$('#vt'),hk=$('#hk'),m=$('#hmsg');
+  bar.style.transition='none';bar.style.width='0';vt.textContent='🔐';hk.textContent='😈';
+  if(!p){m.textContent='Hãy nhập mật khẩu để hacker bắt đầu…';return}
+  const pool=/[a-z]/.test(p)*26+/[A-Z]/.test(p)*26+/\d/.test(p)*10+/[^A-Za-z0-9]/.test(p)*32;
+  let sec=Math.pow(pool,p.length)/2e10;if(r[5])sec=Math.min(sec,5);
+  void bar.offsetWidth;
+  if(sec<10){m.textContent='😈 Hacker đang dò…';bar.style.transition='width 1.3s linear';bar.style.width='100%';
+    hT=setTimeout(()=>{vt.textContent='🔓';hk.textContent='🤑';m.innerHTML='<span style="color:#e11d48">💥 Két bị phá trong ~'+(sec<1?'chưa tới 1':Math.ceil(sec))+' giây! Mật khẩu YẾU.</span>'},1300)}
+  else{m.textContent='😈 Hacker đang dò…';bar.style.transition='width 2.5s ease-out';bar.style.width='6%';
+    hT=setTimeout(()=>{hk.textContent='😵';m.innerHTML='<span style="color:#16a34a">🛡️ Hacker bỏ cuộc! Cần '+(sec<3.15e7?'~'+Math.ceil(sec/86400)+' ngày':'hàng chục năm trở lên')+' để phá. Mật khẩu MẠNH.</span>';addPt(2)},2500)}
+};
+
+const startDoc=()=>deck($('#doc'),[['<code>123456</code>',0,'Quá ngắn và phổ biến.'],['<code>Tr@ngSao-Bien_Xanh!7</code>',1,'Dài, trộn đủ loại kí tự.'],['<code>nguyenvana2010</code>',0,'Chứa tên và năm sinh.'],['<code>Kh0ng-Ai!Doan#Duoc_2</code>',1,'Dài, khó đoán.'],['<code>matkhau</code>',0,'Từ quá dễ đoán.'],['<code>Ca-Heo_Boi@Giua9Troi</code>',1,'Cụm mật khẩu dài.']],'💪 MẠNH','🥀 YẾU',ok=>{const bx=$('#doc');if(ok>=4)bx.append(el('div','fb','✅ Đạt yêu cầu (từ 4/6 trở lên)!')),mark('doc');
+  else{const f=el('div','fb','Cần đúng ít nhất 4/6 thẻ để mở khóa. Thử lại nhé!'),r=el('button','','🔁 Làm lại');r.style.marginTop='8px';r.onclick=startDoc;f.append(el('br'),r);bx.append(f)}});
+startDoc();
+const startHabit=()=>deck($('#habit'),[['Dùng chung 1 mật khẩu cho mọi tài khoản',0,'Lộ một nơi là mất tất cả.'],['Bật xác thực đa yếu tố nếu có',1,'Thêm một lớp bảo vệ.'],['Đặt mật khẩu bằng tên thú cưng',0,'Thông tin cá nhân dễ bị đoán.'],['Dùng cụm mật khẩu dài hệ thống cho phép',1,'Càng dài càng an toàn.'],['Ghi mật khẩu vào sổ mang theo bên mình',0,'Mất sổ là mất mật khẩu.'],['Đổi mật khẩu khi có cảnh báo người lạ xâm nhập',1,'Đổi ngay!'],['Đổi mật khẩu mỗi 3–6 tháng',1,'Thời gian khuyến nghị.'],['Dùng ngày sinh làm mật khẩu cho dễ nhớ',0,'Ai cũng có thể đoán ra.']],'👍 NÊN','👎 KHÔNG NÊN',ok=>{const bx=$('#habit');if(ok>=6){bx.append(el('div','fb','✅ Đạt yêu cầu (từ 6/8 trở lên)!'));mark('habit')}
+  else{const f=el('div','fb',`Em đúng ${ok}/8. Cần đúng ít nhất 6/8 thẻ để mở khóa hoạt động tiếp theo. Thử lại nhé!`),b=el('button','','🔁 Làm lại');b.style.marginTop='8px';b.onclick=startHabit;f.append(el('br'),b);bx.append(f)}});
+startHabit();
+let wn=0;
+$('#when').append(...[['⏰','Lâu chưa đổi','Đổi mỗi 3–6 tháng'],['🦠','Máy bị nhiễm mã độc','Mật khẩu có thể đã bị ghi lại'],['🚨','Cảnh báo người lạ xâm nhập','Đổi ngay lập tức']].map(([i,t,d])=>{
+  const c=el('div','card',`<div><span style="font-size:42px">${i}</span><br>${t}</div>`);c.style.cursor='pointer';c.onclick=()=>{if(c.dataset.d)return;c.dataset.d=1;c.innerHTML=`<div>💡 ${d}</div>`;c.classList.add('pop');addPt(1);if(++wn==3)mark('when')};return c}));
+
+quiz($('#quiz19'),[
+ {q:'Bạn cần tạo một mật khẩu mạnh. Đâu là ba nguyên tắc cần tuân thủ?',o:['Sử dụng tám kí tự trở lên.','Bao gồm họ hoặc tên của bạn.','Bao gồm thông tin cá nhân như tên người thân, vật nuôi.','Bao gồm các số dễ nhớ như ngày sinh, số điện thoại.','Bao gồm chữ viết hoa và chữ viết thường.','Bao gồm chữ cái, chữ số và kí hiệu.'],a:[0,4,5],e:'Dài, nhiều loại kí tự và không chứa thông tin cá nhân.'},
+ {q:'Bạn cần đảm bảo an toàn cho mật khẩu. Đâu là ba nguyên tắc cần tuân thủ?',o:['Sử dụng xác thực đa yếu tố, nếu có.','Dùng mật khẩu dựa trên thông tin riêng tư cá nhân.','Dùng từ có trong từ điển của một ngôn ngữ khác.','Dùng mật khẩu phức tạp và ghi vào sổ luôn mang theo.','Dùng mật khẩu dài nhất hoặc cụm mật khẩu hệ thống cho phép.','Dùng mật khẩu khác nhau cho mỗi tài khoản.'],a:[0,4,5],e:'Từ điển và sổ ghi mật khẩu đều dễ bị đoán hoặc đánh cắp.'},
+ {q:'Ở thư viện, bạn vừa xem Email và ngân hàng. Hai việc nào nên làm trước khi rời máy?',o:['Xóa bộ đệm ẩn và Cookie của trình duyệt.','Đăng xuất khỏi Email và các trang Web ngân hàng.','Xóa lịch sử trình duyệt.','Đóng tất cả cửa sổ trình duyệt đang mở.'],a:[0,1],e:'Đăng xuất và xóa cookie/cache là hai việc cần thiết.'}],()=>mark('q19'));
+
+/* ---------- 3. Drag & drop ---------- */
+(function(){
+  const items=[['Mật khẩu',0],['“Giải thích quang hợp là gì?”',1],['Mã OTP vừa nhận',0],['Địa chỉ nhà em',0],['Nhờ gợi ý dàn ý bài văn',1],['Số tài khoản ngân hàng',0],['Số điện thoại',0],['“Tóm tắt giúp em bài Lịch sử 6”',1]];
+  let cur=null,left=items.length;const tray=$('#tray');
+  const place=bin=>{if(!cur)return;const ok=+bin.dataset.ok===cur._ok,f=$('#dfb');
+    if(ok){bin.querySelector('div').append(cur);cur.draggable=false;cur.classList.remove('cur');cur.classList.add('pop');addPt(5);f.style.color='#16a34a';f.textContent='🎉 Đúng rồi!';cur=null;if(!--left){confetti(24);f.textContent='🏆 Hoàn thành! Thông tin nhạy cảm không bao giờ đưa cho AI.';mark('dnd')}}
+    else{f.style.color='#e11d48';f.textContent='❌ Chưa đúng, thử ô còn lại nhé!';flash(cur,'shake')}};
+  sh(items).forEach(([t,k])=>{const c=el('div','chipd',t);c._ok=k;c.draggable=true;
+    c.ondragstart=()=>{cur=c};c.onclick=()=>{tray.querySelectorAll('.cur').forEach(x=>x.classList.remove('cur'));cur=c;c.classList.add('cur')};tray.append(c)});
+  document.querySelectorAll('.bin').forEach(b=>{b.ondragover=e=>{e.preventDefault();b.classList.add('over')};b.ondragleave=()=>b.classList.remove('over');b.ondrop=e=>{e.preventDefault();b.classList.remove('over');place(b)};b.onclick=()=>place(b)});
+})();
+
+/* ---------- 4. Desktop ---------- */
+(function(){
+  const W=[['email','📧 Email','Hộp thư của em'],['bank','🏦 Ngân hàng','Số dư tài khoản'],['ai','🤖 Chat AI','Lịch sử hội thoại & tệp đã tải lên']];
+  const st={};let cookie=false,hist=false;const desk=$('#desk');
+  W.forEach(([k,t,d])=>{st[k]={in:true,rem:true};const w=el('div','win',`<div class="tb"><span>${t}</span><span>● đang đăng nhập</span></div><div class="bd"><span>${d}</span><span><label><input type="checkbox" checked> Ghi nhớ mật khẩu</label> <button style="--c:#dc2626;font-size:16px;padding:5px 10px">Đăng xuất</button></span></div>`);
+    const [cb,btn]=[w.querySelector('input'),w.querySelector('button')];
+    cb.onchange=()=>st[k].rem=cb.checked;
+    btn.onclick=()=>{st[k].in=false;w.classList.add('out');w.querySelector('.tb span:last-child').textContent='đã đăng xuất';btn.disabled=true;addPt(3)};desk.append(w)});
+  $('#tCookie').onclick=e=>{cookie=true;e.target.disabled=true;e.target.textContent='✔ Đã xóa cookie & cache';addPt(3)};
+  $('#tHist').onclick=e=>{hist=true;e.target.disabled=true;e.target.textContent='✔ Đã xóa lịch sử';addPt(3)};
+  $('#tNext').onclick=()=>{const r=$('#pcRes');r.innerHTML='';let bad=0;
+    W.forEach(([k,t])=>{const s=st[k];
+      if(s.in){bad++;r.append(el('div','res b',`😈 ${t}: vẫn đăng nhập — người lạ dùng ngay!`))}
+      else if(s.rem&&!cookie){bad++;r.append(el('div','res b',`😈 ${t}: trình duyệt còn nhớ mật khẩu — người sau đăng nhập được!`))}
+      else r.append(el('div','res g',`😌 ${t}: an toàn`))});
+    r.append(el('div','res '+(hist?'g':'b'),hist?'😌 Lịch sử duyệt web: đã sạch':'👀 Lịch sử duyệt web: người sau xem được em đã vào trang nào'));
+    if(!bad&&hist){confetti();addPt(15);mark('pc')}else flash($('#pcOut'),'shake')};
+})();
+
+/* ---------- final ---------- */
+$('#fb2').onclick=()=>{const r=pts>=TOT?['👑','Siêu đặc nhiệm An toàn mạng']:pts>=Math.ceil(TOT*.7)?['🥇','Đặc nhiệm giỏi']:pts>=Math.ceil(TOT*.4)?['🥈','Đặc nhiệm tập sự']:['🥉','Tân binh — hãy quay lại làm thêm nhiệm vụ!'];
+  $('#fi').textContent=r[0];$('#fr').textContent=r[1];$('#fs').textContent='Em đạt '+pts+'/'+TOT+' ⭐ (mỗi hoạt động hoàn thành = 1 sao)';confetti(60)};
+function wordfill(box,sents){
+  const ans=[],bank=el('div','wbank'),pre=S.k.includes('wf');let cur=null,left=0;
+  sents.forEach(t=>{const p=el('p','wf');p.innerHTML=t.replace(/\{(.+?)\}/g,(m,w)=>{ans.push(w);return `<span class="blank" data-w="${w}"></span>`});box.append(p)});
+  const done=()=>{bank.innerHTML='<b style="color:#16a34a">🎉 Chính xác! Em đã ghép đúng hết.</b>';mark('wf')};
+  box.querySelectorAll('.blank').forEach(bl=>{left++;
+    const place=()=>{if(!cur||bl.classList.contains('ok'))return;
+      if(cur.textContent===bl.dataset.w){bl.textContent=cur.textContent;bl.classList.add('ok','pop');cur.remove();cur=null;addPt(3);if(!--left){confetti(18);done()}}
+      else{flash(bl,'shake');cur.classList.remove('cur');cur=null}};
+    bl.onclick=place;bl.ondragover=e=>{e.preventDefault();bl.classList.add('over')};bl.ondragleave=()=>bl.classList.remove('over');bl.ondrop=e=>{e.preventDefault();bl.classList.remove('over');place()};
+    if(pre){bl.textContent=bl.dataset.w;bl.classList.add('ok');left--}});
+  if(pre)done();else sh(ans).forEach(w=>{const c=el('div','chipd',w);c.draggable=true;c.ondragstart=()=>{cur=c};c.onclick=()=>{bank.querySelectorAll('.cur').forEach(x=>x.classList.remove('cur'));cur=c;c.classList.add('cur')};bank.append(c)});
+  box.append(bank)}
+wordfill($('#wfc'),["Bảo mật giúp bảo vệ thiết bị, {tài khoản} và dữ liệu cá nhân khỏi truy cập {trái phép}.", "Mật khẩu an toàn có tối thiểu {8} kí tự; {16} kí tự là an toàn nhất.", "Nên dùng {cụm mật khẩu} dài nhất mà hệ thống cho phép.", "Mật khẩu mạnh trộn {số}, chữ cái, {kí hiệu}, chữ {hoa} và chữ thường."]);
+$('#start').onclick=()=>{mark('start');setTimeout(()=>$('#m1').scrollIntoView({behavior:'smooth'}),50)};
+(function(){const r=$('#mfarest'),cs=[...document.querySelectorAll('#fcs .fc')];const show=()=>{r.style.display='block'};
+  if(S.k.includes('mfaflip'))show();
+  cs.forEach(c=>c.onclick=()=>{c.classList.toggle('on');c.dataset.s=1;if(cs.every(x=>x.dataset.s)&&!S.k.includes('mfaflip')){show();addPt(3);mark('mfaflip');r.scrollIntoView({behavior:'smooth',block:'nearest'})}})})();
+const mt=new Set();
+document.querySelectorAll('.case button').forEach(b=>b.onclick=()=>{const c=b.dataset.c,p=$('#path'+c);b.disabled=true;p.querySelectorAll('.st').forEach(x=>x.classList.remove('on'));
+  [...p.querySelectorAll('.st')].forEach((x,i)=>setTimeout(()=>{x.classList.add('on');if(i==p.querySelectorAll('.st').length-1){b.disabled=false;b.textContent='🔁 Xem lại'}},i*700));
+  mt.add(c);$('#mfaTry').innerHTML=(mt.has('A')?'✅':'☐')+' Đã thử trường hợp A &nbsp; '+(mt.has('B')?'✅':'☐')+' Đã thử trường hợp B';
+  if(mt.size==2&&!S.k.includes('mfa')){addPt(5);setTimeout(()=>mark('mfa'),2800)}});
+$('#rst').onclick=e=>{e.preventDefault();if(confirm('Xóa toàn bộ tiến độ và làm lại từ đầu?')){try{localStorage.removeItem(KEY)}catch(x){}location.reload()}};
+document.querySelectorAll('nav a.lockd, nav a').forEach(a=>a.addEventListener('click',e=>{if(a.classList.contains('lockd')){e.preventDefault();toast('🔒 Hãy hoàn thành nhiệm vụ trước đó để mở khóa','')}}));
+document.querySelectorAll('.band[id^="m"]').forEach(b=>{const k='r'+b.id,i=b.querySelector('.intro'),btn=el('button','','✅ Em đã đọc xong, bắt đầu chơi!');if(!i)return;
+  btn.style.cssText='margin-top:12px;--c:#16a34a;font-size:20px';i.append(btn);
+  const upd=()=>{const r=S.k.includes(k);b.classList.toggle('unread',!r);btn.style.display=r?'none':''};
+  btn.onclick=()=>{mark(k);upd();i.nextElementSibling.scrollIntoView({behavior:'smooth',block:'center'})};upd()});
+addPt();refresh(true);subLock(true);
+</script>
+</body>
+</html>
