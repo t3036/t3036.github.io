@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 31 – Danh tính kĩ thuật số</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@800&family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chat/chat.css">
+</head>
+<body>
+<noscript>Em hãy bật JavaScript để học bài này nhé.</noscript>
+<script src="../chat/chat.js"></script>
+<script>
+const NO=[['ho-ten','Họ tên đầy đủ'],['dia-chi','Địa chỉ nhà'],['gia-dinh','Thông tin gia đình'],['truong-lop','Tên lớp, trường'],['mat-khau','Mật khẩu'],['anh-rieng','Ảnh riêng tư'],['anh-ban','Ảnh bạn bè khi chưa được phép']];
+chatLesson({key:'spark1-b31-chat',title:'Bài 31 · Danh tính kĩ thuật số',
+end:'<h3>🏆 Em đã học xong Bài 31!</h3><p>Hãy để lại <mark>những dấu chân thật đẹp</mark> trên Internet nhé! 👣</p>',
+convs:[
+{icon:'🌍',name:'Internet là nơi công cộng',steps:[
+  'Chào em! Mình là <b>Bông</b> 🐥. Hôm nay mình cùng học <mark>Bài 31: Danh tính kĩ thuật số</mark> nhé!',
+  {me:'Chào Bông! Bắt đầu thôi 👋'},
+  {img:'internet.webp',alt:'Bàn tay cầm điện thoại kết nối Internet',say:'<b>Internet</b> là mạng toàn cầu, <mark>bất kì ai cũng có thể truy cập</mark>.'},
+  {box:'<p>⚠️ Vì vậy, em phải <mark>chọn lọc thông tin</mark> phù hợp, tích cực và hữu ích khi tham gia Internet.</p>',cls:'memo'},
+  {pick:'Ai có thể truy cập Internet?',o:['Bất kì ai trên thế giới','Chỉ bạn bè của em','Chỉ thầy cô của em'],a:0,why:'Internet là nơi công cộng, rất nhiều người có thể thấy những gì em đăng.'},
+  {pick:'Bạn Lan muốn đăng ảnh cả nhà kèm địa chỉ nhà lên mạng. Em khuyên Lan thế nào?',o:['Không nên đăng địa chỉ nhà, vì ai cũng có thể nhìn thấy','Cứ đăng, chỉ bạn bè của Lan mới xem được','Cứ đăng, đăng xong xóa đi là được'],a:0,why:'Internet là nơi công cộng, em chỉ đăng những thông tin phù hợp và an toàn.'}
+]},
+{icon:'👣',name:'Dấu chân kĩ thuật số',steps:[
+  'Khi đi trên cát, em để lại dấu chân. Trên Internet cũng vậy đó! 👣',
+  {img:'dau-chan.webp',alt:'Dấu chân kết từ biểu tượng các ứng dụng',say:'Khi vào Internet, em để lại thông tin về bản thân, đặc điểm, tính cách… Đó là <mark>dấu chân kĩ thuật số</mark>.'},
+  {tap:'Bấm để xem những dấu chân em để lại:',items:[['📷 Ảnh em đăng','👣 Một dấu chân!'],['👍 Lượt thích của em','👣 Thêm một dấu chân!'],['💬 Bình luận của em','👣 Lại thêm một dấu chân nữa!']],why:'Mỗi việc em làm trên mạng đều để lại dấu chân.'},
+  {box:'<p>Hãy <mark>suy nghĩ cẩn thận</mark> trước khi đăng bài viết, hình ảnh hay bình luận bất cứ điều gì trên mạng nhé!</p>',cls:'memo'},
+  {pick:'Đâu là một phần dấu chân kĩ thuật số (Digital Footprint) của em?',o:['Nhận xét của em về bài đăng của bạn trên mạng xã hội','Ảnh em đã đăng lên mạng xã hội','Email em đã gửi','Họ và tên của em'],a:[0,1,2],why:'Những gì em đăng, gửi, bình luận trên mạng đều là dấu chân kĩ thuật số. Còn họ tên chỉ thành dấu chân khi em đăng nó lên mạng.'}
+]},
+{icon:'🆔',name:'Danh tính kĩ thuật số',steps:[
+  {img:'danh-tinh.webp',alt:'Người và các biểu tượng vân tay, mật khẩu, thẻ tên',say:'<b class="term">🆔 Danh tính kĩ thuật số</b>Gồm <mark>tất cả dữ liệu về em</mark> có trên mạng.'},
+  {tap:'Danh tính kĩ thuật số của em có những gì?',items:[['👤 Tên người dùng','Tên em dùng trên mạng, ví dụ <b>be_mai_2017</b>.'],['🔑 Mật khẩu','Chìa khóa bảo vệ tài khoản của em.'],['🔍 Hoạt động tìm kiếm','Những điều em đã tìm trên mạng.']]},
+  {me:'Dấu chân và danh tính khác nhau thế nào hả Bông?'},
+  {box:'<p>👣 <b>Dấu chân</b> là <mark>từng việc</mark> em làm trên mạng: một bức ảnh, một lượt thích, một bình luận…</p><p>🆔 <b>Danh tính</b> là <mark>cả bức tranh về em</mark> trên mạng, ghép từ tất cả dấu chân và thông tin của em.</p>'},
+  {pick:'Nhiều dấu chân kĩ thuật số ghép lại tạo thành gì?',o:['Danh tính kĩ thuật số của em','Một mật khẩu mới','Một trang web mới'],a:0,why:'Mỗi dấu chân góp một phần vào danh tính kĩ thuật số của em.'},
+  {box:'<p>Em hãy luôn <mark>lịch sự, tôn trọng</mark> người khác, đăng thông tin hữu ích, <mark>cẩn trọng</mark> với lượt thích và bình luận, tránh các hoạt động tiêu cực.</p>',cls:'memo'},
+  {rows:'Việc nào giúp em có danh tính kĩ thuật số tốt đẹp?',labels:['👍 Nên','👎 Không nên'],items:[['Bình luận lịch sự với bạn',0],['Đăng thông tin hữu ích',0],['Thả tim cho bài chê bai bạn',1],['Viết lời trêu chọc người khác',1]],why:'Danh tính kĩ thuật số của em sẽ thật đẹp!'}
+]},
+{icon:'♾️',name:'Trực tuyến là mãi mãi',steps:[
+  {img:'mai-mai.webp',alt:'Mọi người vừa đi vừa xem điện thoại',say:'Những gì em đưa lên mạng có thể <mark>tồn tại mãi mãi</mark>. Em <mark>không thể xóa hết</mark> chúng khỏi Internet.'},
+  {me:'Ơ, sao lại không xóa được hả Bông?'},
+  'Vì người khác có thể đã <b>sao chép</b>, <b>chụp màn hình</b> hoặc <b>chia sẻ</b> chúng rồi 📸',
+  {box:'<p>Hãy cẩn thận, dành thời gian chọn <mark>những điều tốt đẹp</mark> để đưa lên mạng. Điều đó cho thấy em là người <mark>có trách nhiệm</mark>.</p>',cls:'memo'},
+  {rows:'Câu nào đúng, câu nào sai?',labels:['Đúng','Sai'],items:[['Trực tuyến là mãi mãi',0],['Em có thể xóa vĩnh viễn tin nhắn độc hại hoặc bài đăng khỏi Internet',1],['Không nên đăng địa chỉ và số điện thoại lên mạng',0],['Em nên nhắn mật khẩu cho bạn cùng lớp giữ hộ, phòng khi em quên',1]],why:'Chính xác!'},
+  {rows:'Về việc đăng thông tin trên Internet, câu nào đúng, câu nào sai?',labels:['Đúng','Sai'],items:[['Chỉ người theo dõi em mới nhìn thấy nội dung em đăng',1],['Xóa ảnh hoặc video khỏi mạng xã hội là xóa vĩnh viễn',1],['Những gì em đăng có thể ảnh hưởng đến suy nghĩ của mọi người về em',0]],why:'Em hiểu bài rồi!'},
+  {pick:'Em thấy những bình luận ác ý trong nhóm trò chuyện trực tuyến. Là công dân số tốt, em cần nhớ điều gì?',o:['Những bình luận này sẽ ở trên mạng mãi mãi','Chỉ nên đăng bình luận ác ý trong cuộc trò chuyện riêng','Bình luận ác ý vẫn ổn nếu xóa đi sau khi cả nhóm đọc','Có thể đăng bình luận ác ý nếu người khác không nhìn thấy'],a:0,why:'Đã đăng lên mạng thì có thể ở đó mãi mãi.'},
+  {pick:'Em tìm tên mình trên mạng và thấy những ảnh em đã xóa từ trước. Điều này có nghĩa là gì?',o:['Thông tin trên mạng có thể bị người khác sao chép hoặc chia sẻ','Công cụ tìm kiếm chưa cập nhật','Em cần tải lại trang kết quả','Chủ trang web chưa xóa xong ảnh'],a:0,why:'Đó là lí do “trực tuyến là mãi mãi”.'}
+]},
+{icon:'🤖',name:'Dấu chân khi dùng AI',steps:[
+  {img:'ai-hoc.webp',alt:'Hai bạn nhỏ hỏi bài rô-bốt AI',say:'Khi em nhập <mark>câu hỏi, hình ảnh hoặc tệp</mark> vào công cụ AI, thông tin đó cũng có thể trở thành <b>dấu chân kĩ thuật số</b> của em.'},
+  'Ví dụ, em nhờ AI giúp viết bài về chủ đề <b>“Bảo vệ cây xanh”</b> 🌳',
+  {box:'<div class="good"><h3>✅ Có thể nhập vào AI</h3><ul><li>Câu hỏi bài học chung</li><li>Dàn ý bài viết không chứa thông tin riêng tư</li></ul></div>'},
+  {me:'Còn những gì không nên nhập?'},
+  {box:'<div class="bad"><h3>🚫 Không nên nhập vào AI</h3><div class="icons">'+NO.map(([f,t])=>`<div><img src="img/cam-${f}.webp" alt="">${t}</div>`).join('')+'</div></div>'},
+  {rows:'Nội dung nào được nhập vào AI, nội dung nào không?',labels:['✅ Được','🚫 Không nên'],items:[['Câu hỏi: “Vì sao cần bảo vệ cây xanh?”',0],['Họ tên đầy đủ của em',1],['Dàn ý bài viết “Bảo vệ cây xanh”',0],['Mật khẩu của em',1],['Ảnh của bạn khi chưa được bạn cho phép',1],['Địa chỉ nhà em',1]],why:'Em đã biết giữ an toàn khi dùng AI!'},
+  'Trước khi nhập thông tin vào AI, em hãy tự hỏi <b>4 câu</b> này:',
+  {tap:'Bấm từng câu để xem nên làm gì:',items:[['🔒 Nội dung này có riêng tư không?','Nếu <b>có</b> → không nhập.'],['🙈 Có làm lộ thông tin của em hoặc người khác không?','Nếu <b>có</b> → không nhập.'],['💔 Có làm ai bị ảnh hưởng không?','Nếu <b>có</b> → không nhập.'],['🙋 Em có cần hỏi thầy cô hoặc người lớn không?','Nếu <b>chưa chắc</b> → hãy hỏi trước nhé!']]}
+]},
+{icon:'🎯',name:'Vận dụng',score:true,steps:[
+  'Em học xong cả bài rồi! Giờ mình cùng làm <b>5 câu vận dụng</b> để ôn lại nhé! 💪',
+  {pick:'Câu 1. Em thấy những bình luận ác ý trong nhóm trò chuyện trực tuyến. Là công dân số tốt, em cần nhớ điều gì?',o:['Những bình luận này sẽ ở trên mạng mãi mãi','Chỉ nên đăng bình luận ác ý trong cuộc trò chuyện riêng','Bình luận ác ý vẫn ổn nếu xóa đi sau khi cả nhóm đọc','Có thể đăng bình luận ác ý nếu người khác không nhìn thấy'],a:0,why:'Đã đăng lên mạng thì có thể ở đó mãi mãi.'},
+  {rows:'Câu 2. Về việc đăng thông tin trên Internet, câu nào đúng, câu nào sai?',labels:['Đúng','Sai'],items:[['Chỉ người theo dõi em mới nhìn thấy nội dung em đăng',1],['Xóa ảnh hoặc video khỏi mạng xã hội là xóa vĩnh viễn',1],['Những gì em đăng có thể ảnh hưởng đến suy nghĩ của mọi người về em',0]],why:'Em hiểu bài rồi!'},
+  {pick:'Câu 3. Em tìm tên mình trên mạng và thấy những ảnh em đã xóa từ trước. Điều này có nghĩa là gì?',o:['Thông tin trên mạng có thể bị người khác sao chép hoặc chia sẻ','Công cụ tìm kiếm chưa cập nhật','Em cần tải lại trang kết quả','Chủ trang web chưa xóa xong ảnh'],a:0,why:'Đó là lí do “trực tuyến là mãi mãi”.'},
+  {pick:'Câu 4. Đâu là một phần dấu chân kĩ thuật số (Digital Footprint) của em?',o:['Nhận xét của em về bài đăng của bạn trên mạng xã hội','Ảnh em đã đăng lên mạng xã hội','Email em đã gửi','Họ và tên của em'],a:[0,1,2],why:'Những gì em đăng, gửi, bình luận trên mạng đều là dấu chân kĩ thuật số. Còn họ tên chỉ thành dấu chân khi em đăng nó lên mạng.'},
+  {rows:'Câu 5. Câu nào đúng, câu nào sai?',labels:['Đúng','Sai'],items:[['Trực tuyến là mãi mãi',0],['Em có thể xóa vĩnh viễn tin nhắn độc hại hoặc bài đăng khỏi Internet',1],['Không nên đăng địa chỉ và số điện thoại lên mạng',0],['Em nên nhắn mật khẩu cho bạn cùng lớp giữ hộ, phòng khi em quên',1]],why:'Chính xác!'}
+]}
+]});
+</script>
+</body>
+</html>
