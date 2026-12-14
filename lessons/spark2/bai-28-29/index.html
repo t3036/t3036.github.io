@@ -52,6 +52,16 @@ h3{margin:0 0 10px;font-size:25px;font-weight:900}
 .card.mint{background:#e6faf5}
 .card.lav{background:#f1edff}
 .act{position:relative}
+.act.ok .read{display:none}
+.q[data-over] .check{display:none!important} /* chấm xong thì ẩn nút Kiểm tra */
+.tu-khoa .slot .check,.tu-khoa .slot>button:not([hidden]){display:block;margin-left:auto;margin-right:auto} /* Thử thách: nút ở giữa */
+.opts button.nope:disabled,.chips button.nope:disabled{text-decoration:line-through 3px;opacity:.55} /* chọn sai ở câu nhiều đáp án: gạch bỏ */
+/* mỗi lần một câu: ẩn câu đã qua và các câu sau câu đang làm; mở lại bài đã xong (.xem) thì hiện đủ để ôn */
+.st:not(.free) .act:not(.xem) .mot.xong,.st:not(.free) .act:not(.xem) .mot:not(.xong)~.mot{display:none}
+/* còn thẻ chưa lật thì chưa hiện nút "đã đọc và hiểu" */
+.st:not(.free) .card:has(.flip:not(.da-lat))+.act.doc .read{display:none}
+.st:not(.free) .card:has(.flip:not(.da-lat))+.act.doc:not(.ok)::after{content:"👆 Lật hết các thẻ để đi tiếp"!important}
+.act.doc{text-align:center;margin:24px 0}.act.doc::before{display:none}.act.doc.ok{visibility:hidden;height:0;margin:0;overflow:hidden}
 .act::before{content:"🎯 Nhiệm vụ";position:absolute;top:-16px;left:18px;background:var(--coral);color:#fff;border:3px solid var(--line);border-radius:20px;padding:0 12px;font-size:16px;font-weight:900}
 .act.ok::after{content:"⭐ Hoàn thành!";position:absolute;top:-16px;right:18px;background:var(--sun);border:3px solid var(--line);border-radius:20px;padding:0 12px;font-size:16px;font-weight:900;animation:pop .4s}
 .big{font-size:25px;font-weight:800}
@@ -96,6 +106,11 @@ figure.cut figcaption b{display:block;font-size:20px;font-weight:900}
 .big-flips .flip .fi{width:100%} /* tranh mặt sau co theo cột, không tràn khung */
 .big-flips .flip .b{padding:6px}
 .big-flips .flip .f,.big-flips .flip .b{min-height:0}
+/* làm theo trình tự: nhiệm vụ chưa xong thì ẩn hết phần phía sau (trừ .tu-khoa: tự khóa riêng) */
+.st:not(.free)>.act:not(.ok):not(.tu-khoa)~:not(.nextbar){display:none}
+.st:not(.free)>.act:not(.ok):not(.tu-khoa):not(:last-child):not(:has(+.nextbar))::after{content:"🔒 Làm xong phần này để mở phần tiếp theo";display:block;margin-top:14px;text-align:center;font-weight:900;font-size:18px;color:#c2410c}
+.big-flips .flip .f{font-size:32px}.big-flips .flip .f b{font-size:56px}.big-flips .flip .hint{font-size:18px} /* mặt trước: chữ to */
+.big-flips.ai4 .grid{max-width:1100px}.ai4 .flip .b{padding:0;overflow:hidden;border:0;box-shadow:none} /* trạm 7: thẻ rộng, hình vừa khít */
 .big-flips .grid{max-width:780px;margin:0 auto} /* giới hạn bề rộng để thẻ vừa mắt */
 @media (min-width:800px){.big-flips .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 /* trạm 5: 3 thẻ hàng trên, 2 thẻ hàng dưới (lưới 6 cột) */
@@ -320,6 +335,7 @@ const save=JSON.parse(localStorage.getItem(KEY)||'{}'); // {done:{id:true}, star
 save.done??={}; save.stars??=0; save.acts??={}; save.p??={}; // acts: nhiệm vụ đã xong, p: phần đã làm trong nhiệm vụ
 const persist=()=>localStorage.setItem(KEY,JSON.stringify(save));
 const $=(s,r=document)=>r.querySelector(s);
+const tron=a=>[...a].sort(()=>Math.random()-.5); // xáo trộn để không đoán theo vị trí
 const h=(html)=>{const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild};
 let ac;
 function beep(good){ // âm báo nhỏ bằng WebAudio, không cần file
@@ -349,7 +365,7 @@ const pics=list=>h(`<div class="grid">${list.map(a=>pic(...a)).join('')}</div>`)
 // ghi một phần đã làm (i) của nhiệm vụ để tải lại trang vẫn còn
 function mark(act,i){const l=save.p[act.dataset.act]??=[];l.includes(i)||(l.push(i),persist())}
 // gán mã cho từng nhiệm vụ theo thứ tự trong trạm, rồi khôi phục phần đã làm (không cộng sao lại)
-function restore(st){[...st.querySelectorAll('.act')].forEach((a,n)=>{a.dataset.act=st.dataset.id+'-'+n;
+function restore(st){let n=0,d=0;[...st.querySelectorAll('.act')].forEach(a=>{a.dataset.act=st.dataset.id+(a.classList.contains('doc')?'-doc'+d++:'-'+n++);
   const all=!!save.acts[a.dataset.act],l=save.p[a.dataset.act]||[];
   if(all)a.classList.add('ok');if(all||l.length)a.restore?.(l,all)})}
 function finish(act){
@@ -362,45 +378,54 @@ function finish(act){
 }
 
 // ---------- Các "máy" hoạt động dùng lại ----------
+// bước "đã đọc": đặt sau phần đọc, bấm rồi mới hiện phần sau
+function daDoc(){const d=h('<div class="act doc"><button type="button" class="read" style="background:var(--sun);font-weight:900;font-size:24px">✅ Em đã đọc và hiểu</button></div>');
+  $('button',d).onclick=()=>{beep(true);finish(d)};return d}
+// em tự bấm mới sang câu tiếp, không tự nhảy
+function cauTiep(item){const b=h('<button type="button" style="margin:12px auto 0;display:block;grid-column:1/-1;justify-self:center;background:var(--sun);font-weight:900">Câu tiếp ➜</button>');
+  b.onclick=()=>{item.classList.add('xong');b.remove()};item.append(b)}
 function mcq(key,act,oneShot){ // một câu trắc nghiệm; nhiều đáp án => nút Kiểm tra
-  const {q,o,a}=Q[key],multi=a.length>1;
-  const el=h(`<div class="q"><div class="stem">${lead(q)}${multi?`<span class="multi-tag">Chọn ${a.length}</span>`:''}</div><div class="opts"></div>${multi?'<button type="button" class="check" style="margin-top:10px;background:var(--teal);color:#fff">Kiểm tra ✔</button>':''}<div class="fb" aria-live="polite"></div></div>`);
+  const {q}=Q[key],ix=tron(Q[key].o.keys()),o=ix.map(i=>Q[key].o[i]),a=ix.flatMap((i,j)=>Q[key].a.includes(i)?[j]:[]),multi=a.length>1;
+  const el=h(`<div class="q"><div class="stem">${lead(q)}${multi?`<span class="multi-tag">Chọn ${a.length}</span>`:''}</div><div class="opts"></div><button type="button" class="check" style="margin-top:28px;background:var(--teal);color:#fff">Kiểm tra ✔</button><div class="fb" aria-live="polite"></div></div>`);
   const box=$('.opts',el),fb=$('.fb',el);let tries=0;
   o.forEach((t,i)=>{const b=h(`<button type="button"><i>${'ABCDEF'[i]}</i><span>${t}</span></button>`);box.append(b);
     b.onclick=()=>{ if(el.dataset.over)return;
-      if(multi){b.classList.toggle('sel');return}
-      grade([i]); }});
+      if(multi)b.classList.toggle('sel');else[...box.children].forEach(x=>x.classList.toggle('sel',x===b)); }});
   function grade(pick){
     tries++;const right=pick.length===a.length&&pick.every(i=>a.includes(i));
-    [...box.children].forEach((b,i)=>{b.classList.remove('nope');if(pick.includes(i)&&!a.includes(i))b.classList.add('nope')});
+    [...box.children].forEach((b,i)=>{b.disabled||b.classList.remove('nope');if(pick.includes(i)&&!a.includes(i))b.classList.add('nope')});
+    if(!right)[...box.children].forEach((b,i)=>{if(pick.includes(i)&&!a.includes(i)){b.classList.remove('sel');b.disabled=true}});
     if(right){el.dataset.over=1;[...box.children].forEach((b,i)=>{b.classList.toggle('yes',a.includes(i));b.classList.remove('sel')});
       fb.className='fb good';fb.textContent=['🎉 Chính xác!','🌟 Giỏi quá!','👏 Đúng rồi!'][tries%3];beep(true);
       el.dispatchEvent(new CustomEvent('done',{detail:{first:tries===1}}));act&&finish(act)}
     else if(oneShot){el.reveal();fb.className='fb bad';fb.textContent='😮 Chưa đúng – đáp án đúng được tô xanh. Ghi nhớ nhé!';beep(false);el.dispatchEvent(new CustomEvent('done',{detail:{first:false}}))}
-    else{fb.className='fb bad';fb.textContent=multi?'🤔 Chưa đúng hết, em xem lại nhé!':'🤔 Chưa đúng, thử lại nào!';beep(false);shake(el)}
+    else{fb.className='fb bad';fb.textContent=multi?'🤔 Đáp án sai đã được gạch bỏ, em chọn thêm cho đủ nhé!':'🤔 Chưa đúng, thử lại nào!';beep(false);shake(el)}
   }
-  multi&&($('.check',el).onclick=()=>{if(el.dataset.over)return;grade([...box.children].flatMap((b,i)=>b.classList.contains('sel')?[i]:[]))});
+  ($('.check',el).onclick=()=>{if(el.dataset.over)return;const pick=[...box.children].flatMap((b,i)=>b.classList.contains('sel')?[i]:[]);
+    if(pick.length!==a.length){fb.className='fb bad';fb.textContent=multi?`👉 Em chọn đúng ${a.length} ô rồi bấm Kiểm tra nhé! (đang chọn ${pick.length})`:'👉 Em chọn một đáp án rồi bấm Kiểm tra nhé!';shake(el);return} // chưa chọn đủ thì không chấm
+    grade(pick)});
   el.reveal=()=>{el.dataset.over=1;[...box.children].forEach((b,i)=>b.classList.toggle('yes',a.includes(i)))};
   return el;
 }
 function quizCard(keys,title='Thử tài nào!'){
   const act=h(`<div class="card act lav"><h3>✏️ ${title}</h3></div>`);
   let left=keys.length;
-  const ms=keys.map((k,i)=>{const m=mcq(k);if(i)m.style.marginTop='22px';m.addEventListener('done',()=>{mark(act,i);--left||finish(act)});act.append(m);return m});
-  act.restore=(l,all)=>ms.forEach((m,i)=>{if(all||l.includes(i)){m.reveal();$('.fb',m).className='fb good';$('.fb',m).textContent='✅ Em đã trả lời đúng câu này.';left--}});
+  const ms=keys.map((k,i)=>{const m=mcq(k);m.classList.add('mot');if(i)m.style.marginTop='22px';m.addEventListener('done',()=>{mark(act,i);--left?cauTiep(m):finish(act)});act.append(m);return m});
+  act.restore=(l,all)=>(all&&act.classList.add('xem'),ms.forEach((m,i)=>{if(all||l.includes(i)){m.classList.add('xong');m.reveal();$('.fb',m).className='fb good';$('.fb',m).textContent='✅ Em đã trả lời đúng câu này.';left--}}));
   return act;
 }
 function sorter(title,hint,bins,items){ // items: [text, chỉ số rổ đúng]
   const act=h(`<div class="card act"><h3>${title}</h3><p class="say">${hint}</p></div>`);let left=items.length;
   const rows=items.map(([t,k],j)=>{
-    const row=h(`<div class="sort-item"><span>${t}</span><div class="bins"></div></div>`);
+    const row=h(`<div class="sort-item mot"><span>${t}</span><div class="bins"></div></div>`);
     row.solve=()=>{row.classList.add('right');$('.bins',row).children[k].classList.add('pick');left--};
     bins.forEach((b,i)=>{const btn=h(`<button type="button">${b}</button>`);$('.bins',row).append(btn);
       btn.onclick=()=>{if(row.classList.contains('right'))return;
-        if(i===k){row.solve();mark(act,j);beep(true);left||finish(act)}
+        if(i===k){row.solve();mark(act,j);beep(true);left?cauTiep(row):finish(act)}
         else{beep(false);shake(row)}}});
-    act.append(row);return row});
-  act.restore=(l,all)=>rows.forEach((r,j)=>(all||l.includes(j))&&r.solve());
+    return row});
+  tron(rows).forEach(r=>act.append(r));
+  act.restore=(l,all)=>(all&&act.classList.add('xem'),rows.forEach((r,j)=>(all||l.includes(j))&&(r.classList.add('xong'),r.solve())));
   return act;
 }
 function matcher(title,hint,pairs){ // bài nối: pairs [trái, phải]; cột phải được xáo trộn, nối đúng thì vẽ đường
@@ -430,7 +455,7 @@ function flips(cards,onFlip,picBack){ // [mặt trước, mặt sau, màu, [hìn
   cards.forEach(([f,b,c,img],i)=>{
     const fi=img?`<span class="fi" style="--r:${img[1][2]/img[1][3]}">${crop(...img)}</span>`:'';
     const el=h(`<div class="flip" role="button" tabindex="0" aria-pressed="false" style="--c:${c}"><span class="in"><span class="f">${picBack?'':fi}${f}<span class="hint">👆 Bấm để lật</span></span><span class="b">${picBack?fi:''}${b?`<span>${b}</span>`:''}</span></span></div>`);
-    const flip=()=>{el.setAttribute('aria-pressed',el.classList.toggle('on'));onFlip?.(i)};
+    const flip=()=>{el.classList.add('da-lat');el.setAttribute('aria-pressed',el.classList.toggle('on'));onFlip?.(i)};
     el.onclick=flip;
     el.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target===el){e.preventDefault();flip()}};
     g.append(el)});
@@ -467,34 +492,42 @@ const S=[
   const a=h(`<div class="card act"><h3>📖 Truyện tranh hỏi – đáp</h3><div class="steps"></div></div>`);
   const box=$('.steps',a);let k=0;
   function draw(){
-    const [src,bx,q,opts,need,msg]=steps[k];
+    const [src,bx,q,ds,need,msg]=steps[k],opts=tron(ds);
     const el=h(`<div class="comic"><div>${pic(src,bx,`<b>Tranh ${k+1}/${steps.length}</b>`)}<div class="dots"><b>Tranh ${k+1}/${steps.length}</b>${steps.map((_,i)=>`<i class="${i<k?'ok':i===k?'now':''}"></i>`).join('')}</div></div>
-      <div><p class="big">${lead(q)}${need?`<span class="multi-tag">Chọn ${need}</span>`:''}</p><div class="chips ans"></div>${need?'<button type="button" class="check" style="margin-top:12px;background:var(--teal);color:#fff">Kiểm tra ✔</button>':''}
+      <div><p class="big">${lead(q)}${need?`<span class="multi-tag">Chọn ${need}</span>`:''}</p><div class="chips ans"></div><button type="button" class="check" style="margin-top:28px;background:var(--teal);color:#fff">Kiểm tra ✔</button>
       <p class="bubble" hidden></p><button type="button" class="go" hidden style="margin-top:12px;background:var(--sun);font-weight:900"></button></div></div>`);
     const bub=$('.bubble',el),go=$('.go',el),ans=$('.ans',el);
     const say=(t,good)=>{bub.hidden=false;bub.textContent=t;bub.style.background=good?'#ecfdf3':'#ffe9ec';beep(good);if(!good)shake(bub)};
     const ok=()=>{[...ans.children].forEach(b=>b.disabled=true);el.querySelector('.check')?.setAttribute('hidden','');go.hidden=false;
       go.textContent=k<steps.length-1?'Tranh tiếp ➜':'🎉 Hoàn thành!';go.focus()};
-    opts.forEach(([t,reply,good])=>{const b=h(`<button type="button">${t}</button>`);ans.append(b);
+    opts.forEach(([t])=>{const b=h(`<button type="button">${t}</button>`);ans.append(b);
       b.onclick=()=>{if(need){b.classList.toggle('sel');count();return}
-        say(reply,!!good);good?(b.classList.add('pick'),ok()):b.disabled=true}});
-    // nút Kiểm tra cho biết đã chọn mấy ô
+        [...ans.children].forEach(x=>x.classList.toggle('sel',x===b))}});
+    // nút Kiểm tra: câu chọn nhiều cho biết đã chọn mấy ô
     function count(){$('.check',el).textContent=`Kiểm tra ✔ (đã chọn ${ans.querySelectorAll('.sel').length}/${need})`}
-    if(need){count();$('.check',el).onclick=()=>{const pick=[...ans.children].map(b=>b.classList.contains('sel')),right=opts.every(([, ,g],i)=>!!g===pick[i]);
-      if(right){[...ans.children].forEach(b=>b.classList.toggle('pick',b.classList.contains('sel')));say(msg[0],true);ok()}
-      else say(msg[1],false)}}
+    need&&count();
+    $('.check',el).onclick=()=>{const bs=[...ans.children],pick=bs.map(b=>b.classList.contains('sel'));
+      if(!need&&!pick.includes(true)){say('👉 Em chọn một đáp án rồi bấm Kiểm tra nhé!',false);return}
+      const right=need?opts.every(([, ,g],i)=>!!g===pick[i]):!!opts[pick.indexOf(true)][2];
+      const reply=need?msg[right?0:1]:opts[pick.indexOf(true)][1];
+      if(right){bs.forEach(b=>b.classList.toggle('pick',b.classList.contains('sel')));say(reply,true);ok();return}
+      bs.forEach((b,i)=>{if(pick[i]&&!opts[i][2]){b.classList.remove('sel');b.classList.add('nope');b.disabled=true}});
+      need&&count();say(need?reply+' Đáp án sai đã được gạch bỏ.':reply,false)};
     go.onclick=()=>{mark(a,k);if(++k<steps.length)draw();else{end();finish(a)}};
     box.replaceChildren(el);
   }
-  const end=()=>box.replaceChildren(h('<p class="big" style="text-align:center">🌟 Em đã xem hết 6 bức tranh. Cùng lên đường nào!</p>'));
+  const end=()=>{const e=h('<div style="text-align:center"><p class="big">🌟 Em đã xem hết 6 bức tranh. Cùng lên đường nào!</p><button type="button" style="background:var(--sun);font-weight:900;font-size:26px;padding:14px 34px">Trạm tiếp ➜</button></div>');
+    $('button',e).onclick=()=>location.hash='#s1';box.replaceChildren(e)};
   a.restore=(l,all)=>{k=all?steps.length:Math.min(l.length,steps.length);k<steps.length?draw():end()};
   draw();m.append(a);
 }},
 {id:'ct',n:'Cộng tác',em:'🤝',les:'Bài 28',t:'Cộng tác là gì?',build(m){
-  m.append(h(`<div class="card mint"><p class="big"><b>Cộng tác (Collaboration)</b> là việc <span class="hl">nhiều người cùng làm việc với nhau</span> để <span class="hl">chia sẻ ý tưởng</span> và <span class="hl">hoàn thành một nhiệm vụ chung</span>.</p><p>💡 Ý tưởng ➜ 👫 Cùng nhau ➜ 🏆 Kết quả chung</p></div>`));
-  m.append(pics([['cong-tac.webp',[30,492,428,560],'<b>🌈 Cùng vẽ tranh</b>Hai bạn cùng nhau vẽ một bức tranh.'],
+  const doc=h(`<div class="card act mint"><p class="big"><b>Cộng tác (Collaboration)</b> là việc <span class="hl">nhiều người cùng làm việc với nhau</span> để <span class="hl">chia sẻ ý tưởng</span> và <span class="hl">hoàn thành một nhiệm vụ chung</span>.</p><p>💡 Ý tưởng ➜ 👫 Cùng nhau ➜ 🏆 Kết quả chung</p></div>`);
+  doc.append(pics([['cong-tac.webp',[30,492,428,560],'<b>🌈 Cùng vẽ tranh</b>Hai bạn cùng nhau vẽ một bức tranh.'],
     ['cong-tac.webp',[472,492,435,560],'<b>🏠 Cùng làm mô hình</b>Nhóm bạn cùng xây dựng mô hình ngôi nhà.'],
     ['cong-tac.webp',[918,492,500,560],'<b>➗ Cùng giải toán</b>Nhóm bạn cùng nhau giải quyết một bài toán.']]));
+  const hieu=h('<p style="text-align:center;margin:20px 0 0"><button type="button" class="read" style="background:var(--sun);font-weight:900;font-size:24px">✅ Em đã đọc và hiểu</button></p>');
+  $('button',hieu).onclick=()=>{beep(true);finish(doc)};doc.append(hieu);m.append(doc);
   m.append(sorter('🧺 Đâu là cộng tác?','Với mỗi tình huống, chọn 🤝 nếu là cộng tác, 🙅 nếu không phải.',['🤝 Cộng tác','🙅 Không phải'],[
     ['Hai bạn cùng nhau vẽ một bức tranh cầu vồng',0],['Một bạn làm hết bài nhóm, các bạn khác ngồi chơi',1],
     ['Nhóm bạn cùng xây mô hình ngôi nhà bằng bìa',0],['Mỗi bạn tự làm một kiểu, không ai nói chuyện với ai',1],
@@ -511,15 +544,17 @@ const S=[
   $('.read',rd).onclick=()=>{start();f.scrollIntoView({behavior:'smooth',block:'center'})};
   const r0=f.restore;f.restore=(l,all)=>{start();r0(l,all)}; // đã làm dở/xong thì bỏ qua bước đọc
   m.append(rd,f);
-  m.append(titled('📱 Ví dụ về cộng tác kĩ thuật số – lật thẻ xem nhé',flips([
+  const vd=titled('📱 Ví dụ về cộng tác kĩ thuật số – lật thẻ xem nhé',flips([
     ['<b>📹</b>Họp nhóm','Họp nhóm bằng <b>cuộc gọi video</b> để ôn bài trước khi thi.','#dbe9ff',['vi-du-kts.jpg',[30,174,342,332]]],
     ['<b>🖥️</b>Bài trình chiếu','Cả nhóm cùng <b>chỉnh sửa bài thuyết trình trực tuyến</b>.','#ffe3df',['vi-du-kts.jpg',[392,174,325,332]]],
     ['<b>🎬</b>Video','Hai bạn cùng <b>tạo một video ngắn</b> và <b>chia sẻ</b> qua ứng dụng.','#d9f7e5',['vi-du-kts.jpg',[736,174,328,332]]],
-    ['<b>📄</b>Tài liệu chung','Nhóm học tập <b>cùng viết và chỉnh sửa</b> một <b>tài liệu dùng chung</b>.','#ece5ff',['vi-du-kts.jpg',[1083,174,334,332]]]],null,true)));
+    ['<b>📄</b>Tài liệu chung','Nhóm học tập <b>cùng viết và chỉnh sửa</b> một <b>tài liệu dùng chung</b>.','#ece5ff',['vi-du-kts.jpg',[1083,174,334,332]]]],null,true));
+  m.append(vd,daDoc());
   m.append(quizCard(['thichhop']));
 }},
 {id:'vt',n:'Vai trò',em:'👥',les:'Bài 28',t:'Vai trò trong nhóm',build(m){
   m.append(h(`<div class="card tint"><p class="big">Một nhóm giỏi là nhóm mà <span class="hl">ai cũng có việc</span> và <span class="hl">chịu trách nhiệm</span> với phần việc của mình.</p></div>`));
+  m.append(daDoc());
   // 4 thẻ lật xếp 2×2 như hình gốc; lật ra là nguyên ô vai trò của hình (không cắt nhỏ)
   const roles=titled('👥 Bốn vai trò trong nhóm – lật thẻ xem nhiệm vụ',flips([
     ['<b>⭐</b>Nhóm trưởng','','#d9f7e5',['vai-tro.webp',[38,42,680,372]]],
@@ -527,6 +562,7 @@ const S=[
     ['<b>⚙️</b>Người thực hiện','','#fff1c2',['vai-tro.webp',[38,426,680,344]]],
     ['<b>🔍</b>Người kiểm tra','','#ece5ff',['vai-tro.webp',[732,426,680,344]]]],null,true));
   roles.classList.add('big-flips');m.append(roles);
+  m.append(daDoc());
   m.append(sorter('🎭 Việc này của ai?','Đọc từng việc và chọn đúng người phụ trách.',['⭐ Nhóm trưởng','✏️ Thư ký','⚙️ Thực hiện','🔍 Kiểm tra'],[
     ['Điều phối công việc, phân chia nhiệm vụ cho các bạn',0],['Ghi lại ý kiến, quyết định và kế hoạch của nhóm',1],
     ['Hoàn thành phần việc của mình đúng hạn',2],['Đọc lại, kiểm tra chất lượng sản phẩm',3],
@@ -541,6 +577,7 @@ const S=[
     ['<b>🎓</b>Google Classroom / Microsoft Teams','<b>Quản lí bài tập nhóm</b> và trao đổi.','#ece5ff',['cong-cu-1.jpg',[968,28,460,365]]],
     ['<b>🗂️</b>Trello / Padlet','Sắp xếp và <b>theo dõi tiến độ</b> nhiệm vụ của nhóm:<br>Việc cần làm → Đang thực hiện → Hoàn thành.','#fff1c2',['cong-cu-2.jpg',[28,18,685,335]]],
     ['<b>☁️</b>Google Drive / OneDrive','<b>Lưu trữ và chia sẻ file</b> chung cho cả nhóm.','#d7f5f2',['cong-cu-2.jpg',[738,18,690,335]]]],null,true)),{className:'card tools5'}));
+  m.append(daDoc());
   m.append(matcher('🔗 Nối công cụ với công dụng','Bấm một công cụ ở cột trái, rồi bấm công dụng đúng của nó ở cột phải.',[
     ['📄 Google Docs / Google Slides','✍️ Nhiều người cùng chỉnh sửa tài liệu, slide'],['🎥 Google Meet / Zoom','📹 Họp nhóm qua video'],
     ['🎓 Google Classroom / Microsoft Teams','🏫 Quản lí bài tập nhóm và trao đổi'],['🗂️ Trello / Padlet','📌 Sắp xếp, theo dõi tiến độ nhiệm vụ'],
@@ -549,6 +586,7 @@ const S=[
 {id:'dm',n:'Đám mây',em:'☁️',les:'Bài 28',t:'Cộng tác trên đám mây',build(m){
   m.append(h(`<div class="card mint"><p class="big"><b>Cộng tác trên đám mây</b> là dùng công cụ và dịch vụ đám mây để <span class="hl">chia sẻ tài liệu</span>, <span class="hl">trao đổi ý kiến</span> và <span class="hl">theo dõi tiến độ</span> dự án.</p>
   <p>✅ Truy cập tài liệu <b>ở bất cứ đâu</b> bằng thiết bị có kết nối Internet.<br>✅ Mọi người được chia sẻ tài liệu đều <b>xem được các thay đổi đã lưu</b>.</p></div>`));
+  m.append(daDoc());
   // Mô phỏng chia sẻ
   // đọc quyền chia sẻ trước khi làm mô phỏng
   const pq=titled('🔐 Quyền chia sẻ là gì? – lật thẻ xem nhé',flips([
@@ -556,17 +594,17 @@ const S=[
     ['<b>💬</b>Bình luận<br>(Comment)','Người nhận <b>góp ý bên lề</b>, không sửa nội dung.','#fff1c2'],
     ['<b>✏️</b>Chỉnh sửa<br>(Edit)','Người nhận <b>sửa trực tiếp</b> nội dung tài liệu.','#d9f7e5']]));
   pq.insertBefore(h('<p class="say">Khi chia sẻ tài liệu, em chọn cho người nhận được làm gì với tài liệu.</p>'),pq.children[1]);
-  m.append(pq);
+  m.append(pq,daDoc());
   const sh=h(`<div class="card act"><h3>📤 Mô phỏng: Chia sẻ tài liệu cho Mai</h3>
    <p class="say">Em hãy chia sẻ tệp <b>bai2-Word</b> cho bạn Mai. Làm lần lượt <b>từng bước</b> nhé:</p>
-   <div class="sim2"><ol class="todo"><li><span>Bấm nút <b>⇪ Share</b> ở góc trên bên phải cửa sổ Word</span></li><li><span>Nhập email của Mai:<br><code class="mailtag">nguyenngocmai@truonghoc.vn</code></span></li><li><span>Chọn quyền <b>✏️ Có thể chỉnh sửa</b></span></li><li><span>Bấm <b>Gửi 📨</b></span></li></ol>
+   <div class="sim2"><ol class="todo"><li><span>Bấm nút <b>⇪ Share</b> ở góc trên bên phải cửa sổ Word</span></li><li><span>Nhập email của Mai:<br><code class="mailtag">mai@truonghoc.vn</code></span></li><li><span>Chọn quyền <b>✏️ Có thể chỉnh sửa</b></span></li><li><span>Bấm <b>Gửi 📨</b></span></li></ol>
    <div class="word">
      <div class="w-title"><span class="w-logo">W</span><span class="w-auto">AutoSave <i>Off</i></span><span class="w-name">bai2-Word - Word</span><span class="w-win">─ ☐ ✕</span></div>
      <div class="w-tabs"><span class="w-tl"><span>File</span><b>Home</b><span>Insert</span><span>Design</span><span>Layout</span><span>Review</span></span>
        <span class="w-right"><span class="shwrap"><button type="button" class="shbtn">⇪ Share</button><span class="tap" aria-hidden="true">👆</span></span></span></div>
      <div class="w-ruler" aria-hidden="true"></div>
      <div class="page"><div class="paper"><b>Bài 2: Bảo vệ môi trường 🌱</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div><p class="wordhint fb" aria-live="polite">👆 Nút <b>Share (Chia sẻ)</b> nằm ở góc trên bên phải cửa sổ Word.</p></div>
-     <div class="body" hidden><b class="panel-t">⇪ Share – Chia sẻ “bai2-Word”</b><label>2️⃣ Nhập email người nhận<input class="mail" autocomplete="off"></label>
+     <div class="body" hidden><b class="panel-t">⇪ Share – Chia sẻ “bai2-Word”</b><label>2️⃣ Nhập email người nhận<input class="mail" autocomplete="off" list="goiy-mail"><datalist id="goiy-mail"><option value="mai@truonghoc.vn">Bạn Mai</option></datalist></label>
      <label>3️⃣ Chọn quyền chia sẻ<select class="perm-sel"><option value="">— chọn quyền —</option><option value="view">👁️ Chỉ xem</option><option value="comment">💬 Có thể bình luận</option><option value="edit">✏️ Có thể chỉnh sửa</option></select></label>
      
      <button type="button" class="send" style="background:#2b579a;color:#fff">4️⃣ Gửi 📨</button><div class="fb" aria-live="polite"></div></div></div></div></div>`);
@@ -575,14 +613,14 @@ const S=[
   $('.page',sh).onclick=()=>{shake($('.shbtn',sh))};
   // danh sách bước: bước đang làm sáng vàng, bước xong có dấu ✔
   let sent=false;
-  const steps=()=>{const st=[!$('.body',sh).hidden,$('.mail',sh).value.trim().toLowerCase()==='nguyenngocmai@truonghoc.vn',$('.perm-sel',sh).value==='edit',sent];
+  const steps=()=>{const st=[!$('.body',sh).hidden,$('.mail',sh).value.trim().toLowerCase()==='mai@truonghoc.vn',$('.perm-sel',sh).value==='edit',sent];
     const cur=st.indexOf(false);[...$('.todo',sh).children].forEach((li,i)=>{li.classList.toggle('ok',st[i]);li.classList.toggle('now',i===cur)})};
   $('.mail',sh).addEventListener('input',steps);$('.perm-sel',sh).addEventListener('change',steps);$('.shbtn',sh).addEventListener('click',steps);
   steps();
   sh.restore=()=>{openShare();sent=true;steps()}; // đã hoàn thành thì mở sẵn bảng chia sẻ
   $('.send',sh).onclick=()=>{
     const mail=$('.mail',sh).value.trim().toLowerCase(),p=$('.perm-sel',sh).value,fb=$('.body .fb',sh); // .fb đầu tiên là dòng gợi ý trên trang Word
-    const err=mail!=='nguyenngocmai@truonghoc.vn'?'📧 Email chưa đúng – em xem lại email ở bước 2 nhé!':!p?'🔐 Em chưa chọn quyền chia sẻ.':p!=='edit'?'🔐 Mai cần được chỉnh sửa – em chọn lại quyền nhé!':'';
+    const err=mail!=='mai@truonghoc.vn'?'📧 Email chưa đúng – em xem lại email ở bước 2 nhé!':!p?'🔐 Em chưa chọn quyền chia sẻ.':p!=='edit'?'🔐 Mai cần được chỉnh sửa – em chọn lại quyền nhé!':'';
     if(err){fb.className='fb bad';fb.textContent=err;beep(false);shake(sh);return}
     fb.className='fb good';fb.textContent='✅ Đã gửi! Mai nhận được tệp và có thể cùng chỉnh sửa.';beep(true);
     sent=true;steps();finish(sh)};
@@ -614,9 +652,9 @@ const S=[
     <p class="say">👉 Chọn cách làm tệp <b>nhẹ hơn</b>:</p>
     <div class="opts4"></div><div class="fb" aria-live="polite"></div></div>`);
   const fixes=[['💾','Lưu kiểu Macro','Đổi kiểu lưu tệp'],['🙈','Ẩn đánh dấu','Giấu dấu sửa bài'],['🔒','Hạn chế chỉnh sửa','Khóa không cho sửa'],['🖼️','Nén ảnh','Làm ảnh nhẹ hơn',1]];
-  function shrink(){$('.opts4 button:last-child',cp).classList.add('right');const er=$('.err',cp);er.classList.add('sent');er.textContent='✅ Đã gửi! Tệp đã nhẹ hơn 25 MB.';
+  function shrink(){$('.opts4 [data-good]',cp).classList.add('right');const er=$('.err',cp);er.classList.add('sent');er.textContent='✅ Đã gửi! Tệp đã nhẹ hơn 25 MB.';
     const fb=$('.fb',cp);fb.className='fb good';fb.textContent='✅ Đúng rồi! Ảnh là phần nặng nhất – nén ảnh làm tệp nhẹ hẳn.'}
-  fixes.forEach(([e,t,d,ok])=>{const b=h(`<button type="button" class="opt4"><span class="e">${e}</span><b>${t}</b><small>${d}</small></button>`);$('.opts4',cp).append(b);
+  tron(fixes).forEach(([e,t,d,ok])=>{const b=h(`<button type="button" class="opt4"><span class="e">${e}</span><b>${t}</b><small>${d}</small></button>`);ok&&(b.dataset.good=1);$('.opts4',cp).append(b);
     b.onclick=()=>{const fb=$('.fb',cp);if(cp.classList.contains('ok'))return;
       if(ok){shrink();beep(true);finish(cp)}
       else{b.classList.add('wrong');fb.className='fb bad';fb.textContent='😕 Tệp vẫn quá nặng – cách này không làm ảnh nhẹ hơn.';beep(false);shake(b)}}});
@@ -626,35 +664,44 @@ const S=[
 }},
 {id:'ai',n:'AI hỗ trợ',em:'🤖',les:'Bài 28',t:'AI hỗ trợ cộng tác',build(m){
   m.append(h(`<div class="card lav"><p class="big">AI là <span class="hl">công cụ hỗ trợ</span> cho nhóm – <b>không phải thành viên nhóm</b> và <b>không chịu trách nhiệm thay</b> cho nhóm.</p></div>`));
+  m.append(daDoc());
   // 4 thẻ lật 2×2; lật ra là nguyên ô giai đoạn trong hình gốc
   const st4=titled('🗓️ AI giúp ở từng giai đoạn – lật thẻ nhé',flips([
-    ['<b>📅</b>Lên kế hoạch','','#dbe9ff',['ai-giai-doan.webp',[20,120,694,284]]],
+    ['<b>📅</b>Lên kế hoạch','','#dbe9ff',['ai-giai-doan.webp',[20,123,694,281]]],
     ['<b>💡</b>Thực hiện','','#d9f7e5',['ai-giai-doan.webp',[732,120,696,284]]],
     ['<b>💬</b>Bình duyệt & phản hồi','','#ece5ff',['ai-giai-doan.webp',[20,418,694,286]]],
     ['<b>✏️</b>Chỉnh sửa & hoàn thiện','','#ffe3df',['ai-giai-doan.webp',[732,418,696,286]]]],null,true));
-  st4.classList.add('big-flips');m.append(st4);
+  st4.classList.add('big-flips','ai4');m.append(st4,daDoc());
+  const vp=h(`<div class="card tint"><h3>💬 Ví dụ câu lệnh (prompt)</h3><p class="bubble">“Nhóm 4 người làm dự án về môi trường trong 1 tuần. Gợi ý kế hoạch chia việc.”</p><p class="bubble" style="margin-top:12px">“Tạo 5 câu hỏi thảo luận cho chủ đề bảo vệ rừng mưa nhiệt đới, lớp 4.”</p></div>`);
+  vp.append(pics([['ai-nhom.webp',[540,662,895,415],'<b>🤖 AI là công cụ hỗ trợ cho nhóm!</b>Cả nhóm cùng làm, AI chỉ giúp gợi ý.'],
+    ['ai-giai-doan.webp',[460,725,472,322],'<b>👀 Cả nhóm cùng kiểm tra kết quả AI</b>Thảo luận xem gợi ý của AI có phù hợp không.']]));
+  m.append(vp);
+  m.append(daDoc());
+  m.append(h(`<div class="card" style="background:#fff0f0"><h3>⚠️ Lưu ý khi dùng AI trong cộng tác</h3>
+    <p>✔️ Phản hồi cuối cùng cần do con người đưa ra – dựa trên quan sát thật và sự tôn trọng bạn học.<br>✔️ Không dùng AI để chấm điểm bạn theo cảm tính.<br>✔️ Không dùng AI để viết phản hồi mỉa mai hoặc xúc phạm.<br>✔️ Không để AI thay mình đọc sản phẩm của bạn mà không tự đọc.</p></div>`));
+  m.append(daDoc());
   m.append(sorter('🚦 Nên hay không nên?','Bạn nhóm em dùng AI như thế này – đúng hay sai?',['✅ Nên','⛔ Không nên'],[
     ['Nhờ AI gợi ý kế hoạch chia việc cho nhóm 4 bạn',0],['Dùng AI chấm điểm bạn theo cảm tính',1],
     ['Nhờ AI tạo 5 câu hỏi thảo luận về rừng mưa nhiệt đới',0],['Nhờ AI viết lời phản hồi mỉa mai bạn',1],
     ['Cả nhóm kiểm tra kết quả AI và thảo luận xem có phù hợp không',0],['Để AI đọc bài của bạn thay mình, mình không đọc',1],
     ['Ghi rõ phần nào là ý tưởng của nhóm, phần nào AI hỗ trợ',0]]));
-  m.append(h(`<div class="card tint"><h3>💬 Ví dụ câu lệnh (prompt)</h3><p class="bubble">“Nhóm 4 người làm dự án về môi trường trong 1 tuần. Gợi ý kế hoạch chia việc.”</p><p class="bubble" style="margin-top:12px">“Tạo 5 câu hỏi thảo luận cho chủ đề bảo vệ rừng mưa nhiệt đới, lớp 4.”</p></div>`));
-  m.append(pics([['ai-nhom.webp',[540,662,895,415],'<b>🤖 AI là công cụ hỗ trợ cho nhóm!</b>Cả nhóm cùng làm, AI chỉ giúp gợi ý.'],
-    ['ai-giai-doan.webp',[460,725,472,322],'<b>👀 Cả nhóm cùng kiểm tra kết quả AI</b>Thảo luận xem gợi ý của AI có phù hợp không.']]));
-  m.append(h(`<div class="card" style="background:#fff0f0"><h3>⚠️ Lưu ý khi dùng AI trong cộng tác</h3>
-    <p>✔️ Phản hồi cuối cùng cần do con người đưa ra – dựa trên quan sát thật và sự tôn trọng bạn học.<br>✔️ Không dùng AI để chấm điểm bạn theo cảm tính.<br>✔️ Không dùng AI để viết phản hồi mỉa mai hoặc xúc phạm.<br>✔️ Không để AI thay mình đọc sản phẩm của bạn mà không tự đọc.</p></div>`));
 }},
 {id:'bd',n:'Bình duyệt',em:'🔍',les:'Bài 29',t:'Bình duyệt · Phản hồi · Chỉnh sửa',build(m){
+  m.append(h(`<div class="card tint note"><p>📝 <span class="hl">Bình duyệt</span> còn gọi là <span class="hl">Đánh giá ngang hàng</span> (Peer Review).<br>“Ngang hàng” là những người cùng vai với em, như bạn cùng lớp. Các bạn đọc bài của nhau và góp ý để bài tốt hơn.</p></div>`));
+  m.append(daDoc());
   m.append(titled('📚 Ba khái niệm quan trọng – lật thẻ để học',flips([
     ['👀 Bình duyệt (Peer Review)','<b>Đọc, bình luận và đánh giá</b> <b>sản phẩm của người khác</b> trong nhóm sau khi hoàn thành. VD: chia sẻ bài luận để bạn đọc và bình luận.','#dbe9ff',['binh-duyet.webp',[45,62,320,300]]],
     ['💬 Phản hồi (Feedback)','Những <b>nhận xét, đề xuất</b> đưa ra khi bình duyệt, giúp <b>cải thiện sản phẩm</b>. VD: “Màu đẹp, có thể thêm hình ảnh vui nhộn.”','#d9f7e5',['phan-hoi.webp',[595,48,372,355]]],
     ['✏️ Chỉnh sửa (Editing)','<b>Khắc phục lỗi</b>, làm bài <b>hoàn chỉnh hơn</b>. VD: đọc lại bài văn, phát hiện và sửa lỗi chính tả.','#ffe3df',['chinh-sua.webp',[20,30,750,990]]]])));
-  m.append(h(`<div class="card mint"><h3>🎯 Mục đích của bình duyệt</h3><div class="tiles"><div class="tile"><span class="e">🔍</span><b>Tìm lỗi</b><span>Phát hiện lỗi hoặc điểm cần cải thiện</span></div><div class="tile"><span class="e">👫</span><b>Học hỏi lẫn nhau</b><span>Cả nhóm cùng nâng cao chất lượng sản phẩm</span></div><div class="tile"><span class="e">🧠</span><b>Tư duy phản biện</b><span>Đọc kĩ, nhận xét có lí, không cảm tính</span></div></div></div>`));
+  m.append(daDoc());
+  const md=h(`<div class="card mint"><h3>🎯 Mục đích của bình duyệt</h3><div class="tiles"><div class="tile"><span class="e">🔍</span><b>Tìm lỗi</b><span>Phát hiện lỗi hoặc điểm cần cải thiện</span></div><div class="tile"><span class="e">👫</span><b>Học hỏi lẫn nhau</b><span>Cả nhóm cùng nâng cao chất lượng sản phẩm</span></div><div class="tile"><span class="e">🧠</span><b>Tư duy phản biện</b><span>Đọc kĩ, nhận xét có lí, không cảm tính</span></div></div></div>`);
   // hình ngang để riêng 1 hàng; 2 ví dụ đặt cạnh nhau. Chữ đã có trong hình nên chú thích chỉ còn tiêu đề
-  const bdNet=pics([['binh-duyet.webp',[30,655,1345,400],'<b>💻 Bình duyệt trên mạng</b>Bạn đọc bài và góp ý trước khi nộp.']]);bdNet.style.setProperty('--h','250px');m.append(bdNet);
+  const bdNet=pics([['binh-duyet.webp',[30,655,1345,400],'<b>💻 Bình duyệt trên mạng</b>Bạn đọc bài và góp ý trước khi nộp.']]);bdNet.style.setProperty('--h','250px');bdNet.style.marginTop='32px';md.append(bdNet);m.append(md);
+  m.append(daDoc());
   const fb4=h(`<div class="card tint"><h3>⭐ 4 đặc điểm của phản hồi tốt</h3><div class="tiles"><div class="tile"><span class="e">🔍</span><b>Cụ thể</b><span>Chỉ rõ phần nào tốt, phần nào cần cải thiện</span></div><div class="tile"><span class="e">💗</span><b>Lịch sự</b><span>Lời lẽ tôn trọng, không xúc phạm</span></div><div class="tile"><span class="e">💡</span><b>Xây dựng</b><span>Đề xuất cách sửa, không chỉ chê</span></div><div class="tile"><span class="e">⚖️</span><b>Công bằng</b><span>Dựa trên nội dung thật, không theo cảm tính</span></div></div></div>`);
   const bdEx=pics([['phan-hoi.webp',[25,725,690,335],'<b>✅ Phản hồi tốt</b>Khen điểm hay, góp ý cách sửa'],
     ['phan-hoi.webp',[735,725,685,335],'<b>❌ Phản hồi chưa tốt</b>Chê bai, không giúp bạn sửa']]);bdEx.style.cssText='--h:230px;grid-template-columns:1fr 1fr;margin-top:20px';fb4.append(bdEx);m.append(fb4);
+  m.append(daDoc());
   m.append(sorter('🎙️ Phản hồi nào tốt?','Đọc lời nhận xét về tờ báo tường của nhóm bạn.',['👍 Phản hồi tốt','👎 Chưa tốt'],[
     ['“Màu sắc rất đẹp, nhưng có thể thêm vài hình ảnh vui nhộn cho sinh động hơn.”',0],['“Bài bạn xấu, không hiểu gì cả.”',1],
     ['“Câu này dài quá, bạn có thể chia thành 2 câu.”',0],['“Dở lắm!”',1],
@@ -679,32 +726,35 @@ const S=[
     ['👥 Ai cũng có vai trò, trách nhiệm','Mọi người đều <b>đóng góp</b> – <b>không để một người làm tất cả</b>.','#fff1c2',['5-yeu-to.webp',[585,365,262,207]]],
     ['⏰ Tập trung hoàn thành nhiệm vụ','Giữ <b>đúng tiến độ</b>, không lan man.','#ece5ff',['5-yeu-to.webp',[865,345,258,227]]],
     ['👍 Bình duyệt và phản hồi','Tìm điểm mạnh, điểm yếu của ý tưởng để cả nhóm đồng thuận – gọi là <b>xác thực ý tưởng</b>.','#ffe3df',['5-yeu-to.webp',[1140,340,286,232]]]])),{className:'card tools5'}));
+  m.append(daDoc());
   m.append(sorter('🧪 Cần thiết hay không?','Yếu tố này có cần để nhóm cộng tác thành công không?',['✅ Cần thiết','❌ Không cần'],[
     ['Lắng nghe và tham gia đóng góp',0],['Cả nhóm có cùng niềm tin hay sở thích',1],['Mục tiêu và kì vọng rõ ràng',0],
     ['Tất cả đã từng làm việc với nhau trước đây',1],['Tập trung hoàn thành nhiệm vụ',0],['Cả nhóm đều là bạn bè thân thiết',1],
     ['Phê bình ý kiến của bạn trước khi hiểu nó',1]]));
   m.append(quizCard(['ba','quantrong','khong']));
-  m.append(pics([['5-yeu-to.webp',[380,598,600,488],'<b>🤝 Cùng nhau – Tôn trọng – Trách nhiệm – Hiệu quả!</b>Kế hoạch của nhóm gồm: Mục tiêu · Nhiệm vụ · Thời gian · Sản phẩm.']]));
-  m.append(h(`<div class="grid"><div class="card mint" style="margin:0"><h3>⭐ Yếu tố CỐT YẾU nhất</h3>👂 Lắng nghe và tham gia đóng góp<br>🎯 Mục tiêu và kì vọng rõ ràng<br>⏰ Tập trung hoàn thành nhiệm vụ</div>
-    <div class="card" style="margin:0;background:#fff0f0"><h3>❌ Yếu tố KHÔNG cần thiết</h3>Cả nhóm có cùng niềm tin hay sở thích<br>Tất cả đã từng làm việc với nhau trước đây<br>Cả nhóm đều là bạn bè thân thiết</div></div>`));
+  const yt=pics([['5-yeu-to.webp',[432,598,510,488],'<b>🤝 Cùng nhau – Tôn trọng – Trách nhiệm – Hiệu quả!</b>Kế hoạch của nhóm gồm: Mục tiêu · Nhiệm vụ · Thời gian · Sản phẩm.']]);
+  const hai=h(`<div class="grid"><div class="card mint" style="margin:0"><h3>⭐ Yếu tố CỐT YẾU nhất</h3>👂 Lắng nghe và tham gia đóng góp<br>🎯 Mục tiêu và kì vọng rõ ràng<br>⏰ Tập trung hoàn thành nhiệm vụ</div>
+    <div class="card" style="margin:0;background:#fff0f0"><h3>❌ Yếu tố KHÔNG cần thiết</h3>Cả nhóm có cùng niềm tin hay sở thích<br>Tất cả đã từng làm việc với nhau trước đây<br>Cả nhóm đều là bạn bè thân thiết</div></div>`);
+  const the=h('<div class="card tint"></div>');yt.style.setProperty('--h','320px');hai.style.marginTop='32px';the.append(yt,hai);m.append(the); // hình và 2 ô yếu tố chung một thẻ
 }},
 {id:'tt',n:'Thử thách',em:'🏆',les:'Tổng kết',t:'Thử thách cuối & Thực hành',build(m){
   const keys=['congtac','thichhop','binhduyet','quytrinh','phanhoi','chiase','vidubd','chinhsua','hai','quantrong','quamang','ba','khong','loiich','quyen','nen'];
-  const box=h(`<div class="card act tint"><h3>🏁 Thử thách 16 câu</h3><p class="say">Trả lời đúng ngay lần đầu để được tính điểm.<br>Nếu sai, em xem đáp án đúng rồi đi tiếp.</p><div class="prog"><i style="width:0"></i></div><div class="slot"></div></div>`);
+  const box=h(`<div class="card act tint tu-khoa"><h3>🏁 Thử thách 16 câu</h3><p class="say">Trả lời đúng ngay lần đầu để được tính điểm.<br>Nếu sai, em xem đáp án đúng rồi đi tiếp.</p><div class="prog"><i style="width:0"></i></div><div class="slot"></div></div>`);
   m.append(box);
-  function run(){
-    const order=[...keys].sort(()=>Math.random()-.5);let i=0,pts=0;
+  function run(cu){ // cu: bài đang làm dở hoặc đã xong, để tải lại trang / đổi trạm không mất
+    let {order,i,pts}=cu||{order:[...keys].sort(()=>Math.random()-.5),i:0,pts:0};
+    const luu=n=>{save.quiz={order,i:n,pts};persist()};luu(i);
     const next=()=>{const slot=$('.slot',box);$('.prog i',box).style.width=i/order.length*100+'%';
       if(i===order.length){const s=pts>=14?'⭐⭐⭐':pts>=10?'⭐⭐':'⭐';save.best=Math.max(save.best||0,pts);persist();
-        slot.replaceChildren(h(`<div><div class="score">${pts}/16</div><p class="big" style="text-align:center">${s}<br>${pts>=14?'Xuất sắc! Em là chuyên gia cộng tác!':pts>=10?'Tốt lắm! Ôn thêm một chút nữa nhé!':'Cố lên! Em xem lại các trạm rồi thử lại nhé!'}</p><p style="text-align:center">Kỉ lục của em: <b>${save.best}/16</b></p><p style="text-align:center"><button type="button" class="again">🔁 Làm lại các câu hỏi</button></p></div>`));
-        $('.again',slot).onclick=run;const khung=guiSao($('.big',slot),'spark2-b28-29','Bài 28–29: Cộng tác (Collaboration)',s.length,mo);const lai=$('.again',slot).parentNode;lai.style.cssText='width:100%;text-align:center;margin:0';khung.append(lai); /* chưa muốn gửi thì làm lại */ pts>=10?finish(box):0;burst(slot,pts>=14?'🏆':'⭐');return}
+        slot.replaceChildren(h(`<div><div class="score">${pts}/16</div><p class="big" style="text-align:center">${s}<br>${pts>=14?'Xuất sắc! Em là chuyên gia cộng tác!':pts>=10?'Tốt lắm! Ôn thêm một chút nữa nhé!':'Cố lên! Em xem lại các trạm rồi thử lại nhé!'}</p>${pts<10?'<p class="big" style="text-align:center">🏅 Đúng từ 10 câu mới nhận được huy hiệu trạm này. Em làm lại nhé!</p>':''}<p style="text-align:center">Kỉ lục của em: <b>${save.best}/16</b></p><p style="text-align:center"><button type="button" class="again">🔁 Làm lại các câu hỏi</button></p></div>`));
+        $('.again',slot).onclick=()=>run();const khung=guiSao($('.big',slot),'spark2-b28-29','Bài 28–29: Cộng tác (Collaboration)',s.length,mo,{dung:pts,tong:order.length});const lai=$('.again',slot).parentNode;lai.style.cssText='width:100%;text-align:center;margin:0';khung.append(lai); /* chưa muốn gửi thì làm lại */ queueMicrotask(()=>{pts>=10&&finish(box);burst(slot,pts>=14?'🏆':'⭐')});return} // đợi trạm dựng xong
       const qEl=mcq(order[i],null,true);const head=h(`<p style="font-weight:900;margin:0 0 6px">Câu ${i+1}/${order.length} · Điểm: ${pts}</p>`);
       const go=h('<button type="button" style="margin-top:10px;background:var(--sun)" hidden>Câu tiếp ➜</button>');
-      qEl.addEventListener('done',e=>{if(e.detail.first)pts++;go.hidden=false;go.focus()});
+      qEl.addEventListener('done',e=>{if(e.detail.first)pts++;luu(i+1);go.hidden=false;go.focus()});
       go.onclick=()=>{i++;next()};slot.replaceChildren(head,qEl,go)};
     next();
   }
-  run();
+  run(save.quiz);
   // Xưởng phản hồi: chọn 1 ý cho mỗi phần; ý sai có giải thích vì sao chưa tốt
   const fw=h(`<div class="card act mint"><h3>💌 Xưởng phản hồi</h3><p class="say">Bạn em viết:</p><p class="bubble" style="margin:0 0 12px"><i>“Con vật em yêu thích là chú chó. Nó có bộ lông trắng. Nó rất khôn.”</i></p><p class="say">👉 Em hãy <b>chọn</b> ý phù hợp cho mỗi phần để tạo phản hồi tốt.</p>
     <div class="fbform"><div><b>👍 Bài viết hay ở điểm...</b><div class="chips" data-k="g"></div></div>
@@ -715,12 +765,12 @@ const S=[
   const fwPick={};
   const fwDone=()=>{$('.fb',fw).className='fb good';$('.fb',fw).textContent='🌟 Phản hồi cụ thể, lịch sự và mang tính xây dựng!';
     $('.out',fw).replaceChildren(h('<p class="bubble"></p>'));$('.out .bubble',fw).textContent=`Bài viết của bạn hay ở điểm ${fwPick.g}. Bạn có thể cải thiện bằng cách ${fwPick.i}. Cố lên nhé! 😊`};
-  Object.entries(fwOpts).forEach(([k,list])=>list.forEach(([t,bad])=>{const b=h(`<button type="button"></button>`);b.textContent=t;$(`[data-k="${k}"]`,fw).append(b);
+  Object.entries(fwOpts).forEach(([k,list])=>tron(list).forEach(([t,bad])=>{const b=h(`<button type="button"></button>`);b.textContent=t;bad||(b.dataset.good=1);$(`[data-k="${k}"]`,fw).append(b);
     b.onclick=()=>{if(fw.classList.contains('ok'))return;const fb=$('.fb',fw);
       if(bad){b.classList.add('nope');fb.className='fb bad';fb.textContent=bad;beep(false);shake(b);return}
       [...b.parentNode.children].forEach(x=>x.classList.toggle('sel',x===b));fwPick[k]=t;beep(true);
       if(fwPick.g&&fwPick.i){fwDone();finish(fw)}else{fb.className='fb';fb.textContent='👍 Tốt lắm! Chọn tiếp phần còn lại nhé.'}}}));
-  fw.restore=()=>{['g','i'].forEach(k=>{const b=$(`[data-k="${k}"] button`,fw);b.classList.add('sel');fwPick[k]=b.textContent});fwDone()};
+  fw.restore=()=>{['g','i'].forEach(k=>{const b=$(`[data-k="${k}"] [data-good]`,fw);b.classList.add('sel');fwPick[k]=b.textContent});fwDone()};
   m.append(fw);
   // Kế hoạch nhóm
   const pl=h(`<div class="card act"><h3>📋 Lập kế hoạch dự án nhóm</h3><p class="say">Chủ đề dự án: <b>Bảo vệ môi trường 🌱</b></p><p class="say">👉 Nhóm em có 4 bạn: <b>An, Bình, Chi, Dũng</b>. Em chọn bạn cho từng vai trò, rồi chọn công cụ cộng tác.</p>
@@ -762,7 +812,7 @@ function drawMap(){
   if(nx){const lock=!isOpen(c+1);nx.disabled=lock;nx.textContent=lock?'🔒 Hoàn thành nhiệm vụ để mở trạm tiếp':'Trạm tiếp ➜'}
   map.querySelector('.now')?.scrollIntoView({inline:'center',block:'nearest'});
 }
-function head(s,i){return h(`<section class="st" id="s${i}" data-id="${s.id}"><div class="st-head"><span class="em" aria-hidden="true">${s.em}</span><div><span class="lesson">${s.les} · Trạm ${i+1}/${S.length}</span><h2>${s.t}</h2></div></div></section>`)}
+function head(s,i){return h(`<section class="st${save.all?' free':''}" id="s${i}" data-id="${s.id}"><div class="st-head"><span class="em" aria-hidden="true">${s.em}</span><div><span class="lesson">${s.les} · Trạm ${i+1}/${S.length}</span><h2>${s.t}</h2></div></div></section>`)}
 function show(){
   const app=$('#app');let i=cur();
   if(save.all){ // đã mở khóa: hiện tất cả các trạm trên một trang, bản đồ chỉ cuộn tới trạm
@@ -772,7 +822,7 @@ function show(){
   if(!isOpen(i)){i=S.findLastIndex((_,k)=>isOpen(k));history.replaceState(null,'','#s'+i)} // link tới trạm khóa -> về trạm mở xa nhất
   const s=S[i],st=head(s,i);
   s.build(st);restore(st);
-  const nb=h(`<div class="nextbar"><button type="button" ${i?'':'hidden'}>⬅ Trạm trước</button><button type="button" ${i<S.length-1?'':'hidden'}>Trạm tiếp ➜</button></div>`);
+  const nb=h(`<div class="nextbar"><button type="button" ${i?'':'hidden'}>⬅ Trạm trước</button><button type="button" ${i&&i<S.length-1?'':'hidden'}>Trạm tiếp ➜</button></div>`);
   nb.children[0].onclick=()=>location.hash='#s'+(i-1);nb.children[1].onclick=()=>location.hash='#s'+(i+1);
   st.append(nb);app.replaceChildren(st);drawMap();scrollTo({top:0});
 }
@@ -786,7 +836,7 @@ document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if
   $('p',d).textContent=cap?plain(cap.innerHTML).replace('👆 Bấm để lật',''):'';d.showModal()});
 // Xóa tiến độ (huy hiệu, sao, kỉ lục); giữ nguyên chế độ mở khóa của giáo viên
 $('#reset').onclick=()=>{if(!confirm('Học lại từ đầu? Huy hiệu và ngôi sao của em sẽ bị xóa.'))return;
-  save.done={};save.acts={};save.p={};save.stars=0;delete save.best;delete save.sent;persist();delete $('#app').dataset.all;
+  save.done={};save.acts={};save.p={};save.stars=0;delete save.best;delete save.sent;delete save.quiz;persist();delete $('#app').dataset.all;
   location.hash==='#s0'?show():location.hash='#s0';toast('🚀 Bắt đầu lại hành trình nào!')};
 const fsOn=()=>document.documentElement.requestFullscreen?.().catch(()=>{});
 $('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():fsOn();

@@ -345,8 +345,9 @@ const personal=/(nguyen|tran|pham|hoang|tuan|minh|mickey|1234|password|matkhau|2
 const checks=[['≥ 8 kí tự',p=>p.length>=8],['≥ 16 kí tự (tốt nhất)',p=>p.length>=16],['Chữ hoa + chữ thường',p=>/[a-z]/.test(p)&&/[A-Z]/.test(p)],['Có chữ số',p=>/\d/.test(p)],['Có kí hiệu !@#',p=>/[^A-Za-z0-9]/.test(p)],['Chứa tên/ngày sinh dễ đoán',p=>personal.test(p),1]];
 $('#rules').innerHTML=checks.map(c=>`<li class="${c[2]?'neg':''}">${c[0]}</li>`).join('');
 let hT;
+const dur=s=>s<1?'chưa tới 1 giây':s<60?'~'+Math.ceil(s)+' giây':s<3600?'~'+Math.ceil(s/60)+' phút':s<86400?'~'+Math.ceil(s/3600)+' giờ':s<3.15e7?'~'+Math.ceil(s/86400)+' ngày':s<3.15e9?'~'+Math.ceil(s/3.15e7)+' năm':'hàng trăm năm trở lên';
 $('#pw').oninput=e=>{
-  const p=e.target.value;const r=checks.map(c=>!!(p&&c[1](p)));if(r.slice(0,5).every(Boolean))mark('vault');
+  const p=e.target.value;const r=checks.map(c=>!!(p&&c[1](p))),full=r.slice(0,5).every(Boolean)&&!r[5];if(full)mark('vault');
   [...$('#rules').children].forEach((li,i)=>li.classList.toggle('on',r[i]));
   clearTimeout(hT);const bar=$('#hbar'),vt=$('#vt'),hk=$('#hk'),m=$('#hmsg');
   bar.style.transition='none';bar.style.width='0';vt.textContent='🔐';hk.textContent='😈';
@@ -354,10 +355,10 @@ $('#pw').oninput=e=>{
   const pool=/[a-z]/.test(p)*26+/[A-Z]/.test(p)*26+/\d/.test(p)*10+/[^A-Za-z0-9]/.test(p)*32;
   let sec=Math.pow(pool,p.length)/2e10;if(r[5])sec=Math.min(sec,5);
   void bar.offsetWidth;
-  if(sec<10){m.textContent='😈 Hacker đang dò…';bar.style.transition='width 1.3s linear';bar.style.width='100%';
-    hT=setTimeout(()=>{vt.textContent='🔓';hk.textContent='🤑';m.innerHTML='<span style="color:#e11d48">💥 Két bị phá trong ~'+(sec<1?'chưa tới 1':Math.ceil(sec))+' giây! Mật khẩu YẾU.</span>'},1300)}
+  if(sec<3.15e7){m.textContent='😈 Hacker đang dò…';bar.style.transition='width 1.3s linear';bar.style.width='100%'; // under a year = weak, so abcdefgh (~10 s) is not praised
+    hT=setTimeout(()=>{vt.textContent='🔓';hk.textContent='🤑';m.innerHTML='<span style="color:#e11d48">💥 Két bị phá trong '+dur(sec)+'! Mật khẩu YẾU.</span>'},1300)}
   else{m.textContent='😈 Hacker đang dò…';bar.style.transition='width 2.5s ease-out';bar.style.width='6%';
-    hT=setTimeout(()=>{hk.textContent='😵';m.innerHTML='<span style="color:#16a34a">🛡️ Hacker bỏ cuộc! Cần '+(sec<3.15e7?'~'+Math.ceil(sec/86400)+' ngày':'hàng chục năm trở lên')+' để phá. Mật khẩu MẠNH.</span>';addPt(2)},2500)}
+    hT=setTimeout(()=>{hk.textContent='😵';m.innerHTML='<span style="color:#16a34a">🛡️ Hacker bỏ cuộc! Cần '+dur(sec)+' để phá. Mật khẩu MẠNH.</span><br>'+(full?'⭐ Đủ 5 tiêu chí: hoàn thành nhiệm vụ!':'Muốn nhận ⭐: bật xanh đủ 5 ô bên trái.');addPt(2)},2500)}
 };
 
 const startDoc=()=>deck($('#doc'),[['<code>123456</code>',0,'Quá ngắn và phổ biến.'],['<code>Tr@ngSao-Bien_Xanh!7</code>',1,'Dài, trộn đủ loại kí tự.'],['<code>nguyenvana2010</code>',0,'Chứa tên và năm sinh.'],['<code>Kh0ng-Ai!Doan#Duoc_2</code>',1,'Dài, khó đoán.'],['<code>matkhau</code>',0,'Từ quá dễ đoán.'],['<code>Ca-Heo_Boi@Giua9Troi</code>',1,'Cụm mật khẩu dài.']],'💪 MẠNH','🥀 YẾU',ok=>{const bx=$('#doc');if(ok>=4)bx.append(el('div','fb','✅ Đạt yêu cầu (từ 4/6 trở lên)!')),mark('doc');
@@ -368,19 +369,19 @@ const startHabit=()=>deck($('#habit'),[['Dùng chung 1 mật khẩu cho mọi t�
 startHabit();
 let wn=0;
 $('#when').append(...[['⏰','Lâu chưa đổi','Đổi mỗi 3–6 tháng'],['🦠','Máy bị nhiễm mã độc','Mật khẩu có thể đã bị ghi lại'],['🚨','Cảnh báo người lạ xâm nhập','Đổi ngay lập tức']].map(([i,t,d])=>{
-  const c=el('div','card',`<div><span style="font-size:42px">${i}</span><br>${t}</div>`);c.style.cursor='pointer';c.onclick=()=>{if(c.dataset.d)return;c.dataset.d=1;c.innerHTML=`<div>💡 ${d}</div>`;c.classList.add('pop');addPt(1);if(++wn==3)mark('when')};return c}));
+  const c=el('div','card',`<div><span style="font-size:42px">${i}</span><br>${t}</div>`);c.style.cursor='pointer';c.onclick=()=>{if(c.dataset.d)return;c.dataset.d=1;c.insertAdjacentHTML('beforeend',`<b style="color:#15803d;margin-top:8px">💡 ${d}</b>`);c.classList.add('pop');addPt(1);if(++wn==3)mark('when')};return c}));
 
 quiz($('#quiz19'),[
  {q:'Bạn cần tạo một mật khẩu mạnh. Đâu là ba nguyên tắc cần tuân thủ?',o:['Sử dụng tám kí tự trở lên.','Bao gồm họ hoặc tên của bạn.','Bao gồm thông tin cá nhân như tên người thân, vật nuôi.','Bao gồm các số dễ nhớ như ngày sinh, số điện thoại.','Bao gồm chữ viết hoa và chữ viết thường.','Bao gồm chữ cái, chữ số và kí hiệu.'],a:[0,4,5],e:'Dài, nhiều loại kí tự và không chứa thông tin cá nhân.'},
  {q:'Bạn cần đảm bảo an toàn cho mật khẩu. Đâu là ba nguyên tắc cần tuân thủ?',o:['Sử dụng xác thực đa yếu tố, nếu có.','Dùng mật khẩu dựa trên thông tin riêng tư cá nhân.','Dùng từ có trong từ điển của một ngôn ngữ khác.','Dùng mật khẩu phức tạp và ghi vào sổ luôn mang theo.','Dùng mật khẩu dài nhất hoặc cụm mật khẩu hệ thống cho phép.','Dùng mật khẩu khác nhau cho mỗi tài khoản.'],a:[0,4,5],e:'Từ điển và sổ ghi mật khẩu đều dễ bị đoán hoặc đánh cắp.'},
- {q:'Ở thư viện, bạn vừa xem Email và ngân hàng. Hai việc nào nên làm trước khi rời máy?',o:['Xóa bộ đệm ẩn và Cookie của trình duyệt.','Đăng xuất khỏi Email và các trang Web ngân hàng.','Xóa lịch sử trình duyệt.','Đóng tất cả cửa sổ trình duyệt đang mở.'],a:[0,1],e:'Đăng xuất và xóa cookie/cache là hai việc cần thiết.'}],()=>mark('q19'));
+ {q:'Ở thư viện, bạn vừa xem Email và ngân hàng. Ba việc nào nên làm trước khi rời máy?',o:['Xóa bộ đệm ẩn và Cookie của trình duyệt.','Đăng xuất khỏi Email và các trang Web ngân hàng.','Xóa lịch sử trình duyệt.','Đóng tất cả cửa sổ trình duyệt đang mở.'],a:[0,1,2],e:'Đăng xuất, xóa cookie/cache và xóa lịch sử đều cần làm. Chỉ đóng cửa sổ là chưa đủ.'}],()=>mark('q19'));
 
 /* ---------- 3. Drag & drop ---------- */
 (function(){
   const items=[['Mật khẩu',0],['“Giải thích quang hợp là gì?”',1],['Mã OTP vừa nhận',0],['Địa chỉ nhà em',0],['Nhờ gợi ý dàn ý bài văn',1],['Số tài khoản ngân hàng',0],['Số điện thoại',0],['“Tóm tắt giúp em bài Lịch sử 6”',1]];
   let cur=null,left=items.length;const tray=$('#tray');
   const place=bin=>{if(!cur)return;const ok=+bin.dataset.ok===cur._ok,f=$('#dfb');
-    if(ok){bin.querySelector('div').append(cur);cur.draggable=false;cur.classList.remove('cur');cur.classList.add('pop');addPt(5);f.style.color='#16a34a';f.textContent='🎉 Đúng rồi!';cur=null;if(!--left){confetti(24);f.textContent='🏆 Hoàn thành! Thông tin nhạy cảm không bao giờ đưa cho AI.';mark('dnd')}}
+    if(ok){bin.querySelector('div').append(cur);cur.draggable=false;cur.onclick=null;cur.classList.remove('cur');cur.classList.add('pop');addPt(5);f.style.color='#16a34a';f.textContent='🎉 Đúng rồi!';cur=null;if(!--left){confetti(24);f.textContent='🏆 Hoàn thành! Thông tin nhạy cảm không bao giờ đưa cho AI.';mark('dnd')}}
     else{f.style.color='#e11d48';f.textContent='❌ Chưa đúng, thử ô còn lại nhé!';flash(cur,'shake')}};
   sh(items).forEach(([t,k])=>{const c=el('div','chipd',t);c._ok=k;c.draggable=true;
     c.ondragstart=()=>{cur=c};c.onclick=()=>{tray.querySelectorAll('.cur').forEach(x=>x.classList.remove('cur'));cur=c;c.classList.add('cur')};tray.append(c)});
@@ -411,17 +412,20 @@ $('#fb2').onclick=()=>{const r=pts>=TOT?['👑','Siêu đặc nhiệm An toàn m
   $('#fi').textContent=r[0];$('#fr').textContent=r[1];$('#fs').textContent='Em đạt '+pts+'/'+TOT+' ⭐ (mỗi hoạt động hoàn thành = 1 sao)';confetti(60)};
 function wordfill(box,sents){
   const ans=[],bank=el('div','wbank'),pre=S.k.includes('wf');let cur=null,left=0;
-  sents.forEach(t=>{const p=el('p','wf');p.innerHTML=t.replace(/\{(.+?)\}/g,(m,w)=>{ans.push(w);return `<span class="blank" data-w="${w}"></span>`});box.append(p)});
+  // {*word}: blanks in one sentence whose words may swap places (số / kí hiệu)
+  sents.forEach(t=>{const p=el('p','wf');p.innerHTML=t.replace(/\{(\*?)(.+?)\}/g,(m,g,w)=>{ans.push(w);return `<span class="blank" data-w="${w}"${g?' data-g':''}></span>`});box.append(p)});
   const done=()=>{bank.innerHTML='<b style="color:#16a34a">🎉 Chính xác! Em đã ghép đúng hết.</b>';mark('wf')};
   box.querySelectorAll('.blank').forEach(bl=>{left++;
     const place=()=>{if(!cur||bl.classList.contains('ok'))return;
+      const o=bl.dataset.g!=null&&[...bl.parentNode.querySelectorAll('.blank[data-g]:not(.ok)')].find(x=>x!=bl&&x.dataset.w===cur.textContent);
+      if(o){o.dataset.w=bl.dataset.w;bl.dataset.w=cur.textContent}
       if(cur.textContent===bl.dataset.w){bl.textContent=cur.textContent;bl.classList.add('ok','pop');cur.remove();cur=null;addPt(3);if(!--left){confetti(18);done()}}
       else{flash(bl,'shake');cur.classList.remove('cur');cur=null}};
     bl.onclick=place;bl.ondragover=e=>{e.preventDefault();bl.classList.add('over')};bl.ondragleave=()=>bl.classList.remove('over');bl.ondrop=e=>{e.preventDefault();bl.classList.remove('over');place()};
     if(pre){bl.textContent=bl.dataset.w;bl.classList.add('ok');left--}});
   if(pre)done();else sh(ans).forEach(w=>{const c=el('div','chipd',w);c.draggable=true;c.ondragstart=()=>{cur=c};c.onclick=()=>{bank.querySelectorAll('.cur').forEach(x=>x.classList.remove('cur'));cur=c;c.classList.add('cur')};bank.append(c)});
   box.append(bank)}
-wordfill($('#wfc'),["Bảo mật giúp bảo vệ thiết bị, {tài khoản} và dữ liệu cá nhân khỏi truy cập {trái phép}.", "Mật khẩu an toàn có tối thiểu {8} kí tự; {16} kí tự là an toàn nhất.", "Nên dùng {cụm mật khẩu} dài nhất mà hệ thống cho phép.", "Mật khẩu mạnh trộn {số}, chữ cái, {kí hiệu}, chữ {hoa} và chữ thường."]);
+wordfill($('#wfc'),["Bảo mật giúp bảo vệ thiết bị, {tài khoản} và dữ liệu cá nhân khỏi truy cập {trái phép}.", "Mật khẩu an toàn có tối thiểu {8} kí tự; {16} kí tự là an toàn nhất.", "Nên dùng {cụm mật khẩu} dài nhất mà hệ thống cho phép.", "Mật khẩu mạnh trộn {*số}, chữ cái, {*kí hiệu}, chữ {hoa} và chữ thường."]);
 $('#start').onclick=()=>{mark('start');setTimeout(()=>$('#m1').scrollIntoView({behavior:'smooth'}),50)};
 (function(){const r=$('#mfarest'),cs=[...document.querySelectorAll('#fcs .fc')];const show=()=>{r.style.display='block'};
   if(S.k.includes('mfaflip'))show();

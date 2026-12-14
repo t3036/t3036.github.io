@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 19: Áp dụng Style trong Microsoft Word</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../word.css">
+<style>
+/* bìa: trang giấy có nhãn Style */
+.art{flex:none;width:600px;height:740px;background:#fff;border:3px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -30px #17224099;padding:60px 50px;display:flex;flex-direction:column;gap:24px;transform:rotate(2deg)}
+.art p{display:flex;align-items:center;gap:18px}
+.art em{flex:none;width:140px;font:700 22px/1 "Be Vietnam Pro",sans-serif;font-style:normal;color:var(--acc);text-align:right}
+.art span{display:block;border-radius:6px;background:#CDD4E1;height:16px}
+.art .t span{height:46px;background:var(--ink)}.art .h1 span{height:30px;background:#2F5496}.art .h2 span{height:24px;background:#5B7FC4}
+/* khởi động */
+.race{background:var(--card);border-radius:28px;padding:26px 32px;gap:18px;border:3px solid var(--line)}
+.rtool{display:flex;gap:14px;align-items:center;font-size:34px;font-weight:700;color:var(--acc)}
+.race+.race .rtool{color:var(--acc3)}
+.rtool span{margin-right:auto}
+.rtool button{color:var(--ink);border:3px solid var(--ink);background:#fff;border-radius:14px;padding:4px 22px;font-size:30px;font-weight:700;box-shadow:0 4px 0 var(--ink)}
+.rtool button:active{transform:translateY(3px);box-shadow:none}
+.rdoc{font:30px/1.3 Calibri,Carlito,sans-serif;display:flex;flex-direction:column;gap:4px;flex:1}
+.rdoc .h{padding:2px 12px;border-radius:6px;cursor:pointer;transition:font-size .2s,color .2s}
+.rdoc .h.sel{background:#C7D8F5}
+.rdoc .h.big{font-size:42px}.rdoc .h.b{font-weight:700}.rdoc .h.blue{color:#2F5496}
+.rdoc i{display:block;height:14px;border-radius:7px;background:#E3E7EE;margin:4px 12px 12px;width:75%}
+.rc{font-size:36px;font-weight:700}.rc b{font-size:60px;color:var(--acc)}
+.race.fin .rc::after{content:"  ✓ Xong!";color:var(--ok)}
+/* Style là gì */
+.eq{display:flex;align-items:center;gap:30px;flex:1}
+.part{flex:1;background:#fff;border:3px solid var(--c,var(--acc));box-shadow:0 18px 30px -22px var(--c,var(--acc));color:var(--c);border-radius:30px;padding:40px 34px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;min-height:480px;justify-content:center}
+.part .ico{font:700 120px/1 "Times New Roman",serif;color:var(--c)}
+.part p{font-size:34px;color:var(--mute)}
+.op{font:800 110px/1 "Baloo 2",sans-serif;color:var(--acc)}
+.part.name{background:var(--acc);color:#fff}
+.part.name h3{color:#fff}
+.part.name .tag{background:#fff;color:#2F5496;font:52px/1.2 "Calibri Light",Calibri,sans-serif;padding:14px 30px;border-radius:14px}
+/* tự tạo Style */
+.ctl{width:860px;flex:none;background:#fff;border:3px solid var(--line);border-radius:28px;padding:26px 34px;gap:14px}
+.ctl h3{font-size:38px}
+.seg{display:flex;gap:12px;align-items:center}
+.seg>span{width:140px;font-size:28px;color:var(--mute);font-weight:600}
+.seg button{border:3px solid var(--line);background:#fff;border-radius:14px;padding:2px 20px;font-size:30px;font-weight:600;min-width:76px;height:62px}
+.seg button.on{border-color:var(--acc);background:var(--acc2)}
+.seg .sw,.seg .sw.on{width:66px;min-width:0;background:var(--sw)}
+.seg .sw.on{outline:4px solid var(--ink);outline-offset:3px}
+.prev{background:#fff;border-radius:28px;padding:30px;height:250px;display:flex;flex-direction:column;justify-content:center;border:4px dashed var(--line)}
+.prev p{color:#222;padding:10px 18px;font:36px/1.25 Calibri,Carlito,sans-serif;border-radius:8px;transition:all .2s}
+.save{display:flex;gap:16px}
+.save input{flex:1;border:3px solid var(--line);border-radius:16px;padding:6px 20px;font-size:36px;min-width:0}
+.lib{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:30px;font-weight:600;color:var(--mute)}
+.lib span{background:#fff;border:2px solid #C3CDDD;border-radius:10px;padding:6px 16px;color:#222;font:30px/1.2 Calibri,Carlito,sans-serif}
+/* các bước */
+.st .ico{font-size:90px}
+.st .k{align-self:flex-start;font-size:36px}
+.selx{background:#C7D8F5;font:34px Calibri,Carlito,sans-serif;padding:2px 8px;align-self:flex-start}
+.mt{align-self:flex-start;border:3px solid var(--word);background:#DDE6F7;border-radius:10px;padding:10px 22px;font:32px Calibri,Carlito,sans-serif;color:#2F5496}
+.mm{align-self:flex-start;border:2px solid #C3CDDD;border-radius:12px;padding:6px;font-size:28px;background:#fff;box-shadow:0 10px 20px -10px #0005}
+.mm div{padding:4px 16px;border-radius:8px;color:#8A93A8}.mm .on{background:#DDE6F7;color:var(--ink);font-weight:700}
+/* hộp thoại Modify Style */
+.fmt{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fmt>span{width:120px;color:#6B7590;font-size:24px;font-weight:600}
+.fmt button{border:2px solid #C3CDDD;background:#fff;border-radius:8px;min-width:58px;height:52px;font-size:26px;padding:0 14px}
+.fmt button.on{border-color:var(--word);background:#DDE6F7}
+.fmt .sw,.fmt .sw.on{width:52px;min-width:0;background:var(--sw)}
+.fmt .sw.on{outline:4px solid var(--ink);outline-offset:2px}
+.dlg .pv{border:2px solid #E3E7EE;border-radius:8px;padding:16px 22px;height:100px;display:flex;flex-direction:column;justify-content:center}
+.dlg .pv p{margin:0;cursor:default}.dlg .pv p::before{display:none}
+.dlg input[readonly]{border:2px solid #E3E7EE;border-radius:8px;padding:2px 12px;font-size:26px;background:#F3F4F7;width:300px}
+.flash{animation:flash 1s}
+@keyframes flash{0%,40%{background:var(--hl)}}
+</style>
+</head>
+<body data-label="Bài 19">
+<div id="stage">
+
+<section class="slide cover" data-id="cover">
+  <div class="grow">
+    <div class="num">19</div>
+    <h1>Áp dụng Style trong Microsoft Word</h1>
+    <ol class="toc"><li><b>01</b>Style là gì?</li><li><b>02</b>Áp dụng Style</li><li><b>03</b>Chỉnh sửa Style</li></ol>
+  </div>
+  <div class="art" aria-hidden="true">
+    <p class="t"><em>Title</em><span style="width:85%"></span></p>
+    <p class="h1"><em>Heading 1</em><span style="width:60%"></span></p>
+    <p><em>Normal</em><span style="width:100%"></span></p>
+    <p><em></em><span style="width:90%"></span></p>
+    <p class="h2"><em>Heading 2</em><span style="width:50%"></span></p>
+    <p><em>Normal</em><span style="width:100%"></span></p>
+    <p><em></em><span style="width:70%"></span></p>
+    <p class="h1"><em>Heading 1</em><span style="width:55%"></span></p>
+    <p><em>Normal</em><span style="width:95%"></span></p>
+    <p><em></em><span style="width:80%"></span></p>
+  </div>
+</section>
+
+<section class="slide" data-id="race">
+  <div class="hd"><h2>Ai nhanh hơn?</h2><small>Khởi động</small></div>
+  <p class="lead">Làm 4 tiêu đề thành: <mark>chữ to, đậm, màu xanh</mark></p>
+  <div class="row">
+    <div class="race col grow">
+      <div class="rtool"><span>Cách 1: Tự làm</span><button data-f="big">Cỡ to</button><button data-f="b"><b>B</b> Đậm</button><button data-f="blue">Màu xanh</button></div>
+      <div class="rdoc"><p class="h">Gian hàng ẩm thực</p><i></i><p class="h">Trò chơi dân gian</p><i></i><p class="h">Tiết mục văn nghệ</p><i></i><p class="h">Phân công dọn dẹp</p><i></i></div>
+      <div class="rc">Số lần nhấp: <b>0</b></div>
+    </div>
+    <div class="race col grow">
+      <div class="rtool"><span>Cách 2: Dùng Style</span><button data-f="h1">Heading 1</button></div>
+      <div class="rdoc"><p class="h">Gian hàng ẩm thực</p><i></i><p class="h">Trò chơi dân gian</p><i></i><p class="h">Tiết mục văn nghệ</p><i></i><p class="h">Phân công dọn dẹp</p><i></i></div>
+      <div class="rc">Số lần nhấp: <b>0</b></div>
+    </div>
+  </div>
+  <p class="say"></p>
+</section>
+
+<section class="slide" data-id="what">
+  <div class="hd"><span class="no">01</span><h2>Style là gì?</h2></div>
+  <div class="eq">
+    <div class="part"><div class="ico">Aa</div><h3>Định dạng kí tự</h3><p>phông, cỡ, màu, đậm…</p></div>
+    <span class="op">+</span>
+    <div class="part"><div class="ico">¶</div><h3>Định dạng đoạn văn</h3><p>căn lề, giãn dòng…</p></div>
+    <span class="op">=</span>
+    <div class="part name"><div class="tag">Heading 1</div><h3>Lưu dưới một tên duy nhất</h3></div>
+  </div>
+  <p class="lead">👕 Giống đồng phục: chọn một lần, cả lớp giống nhau.</p>
+</section>
+
+<section class="slide" data-id="build">
+  <div class="hd"><span class="no">01</span><h2>Tự tạo một Style</h2></div>
+  <div class="row">
+    <div class="ctl col">
+      <h3>Aa Kí tự</h3>
+      <div class="seg" data-p="fontFamily"><span>Phông</span><button class="on" data-v="Calibri,Carlito,sans-serif">Calibri</button><button data-v="Arial,sans-serif">Arial</button><button data-v="'Times New Roman',serif">Times</button><button data-v="'Comic Sans MS',cursive">Comic</button></div>
+      <div class="seg" data-p="fontSize"><span>Cỡ</span><button class="on" data-v="36px">36</button><button data-v="48px">48</button><button data-v="62px">62</button></div>
+      <div class="seg" data-p="color"><span>Màu</span><button class="sw on" data-v="#222" style="--sw:#222" aria-label="Đen"></button><button class="sw" data-v="#2F5496" style="--sw:#2F5496" aria-label="Xanh dương"></button><button class="sw" data-v="#2B8A3E" style="--sw:#2B8A3E" aria-label="Xanh lá"></button><button class="sw" data-v="#C92A2A" style="--sw:#C92A2A" aria-label="Đỏ"></button><button class="sw" data-v="#E8590C" style="--sw:#E8590C" aria-label="Cam"></button></div>
+      <div class="seg tog"><span>Kiểu</span><button data-p="fontWeight" data-v="700"><b>B</b></button><button data-p="fontStyle" data-v="italic"><i>I</i></button><button data-p="textDecoration" data-v="underline"><u>U</u></button></div>
+      <h3>¶ Đoạn văn</h3>
+      <div class="seg" data-p="textAlign"><span>Căn lề</span><button class="on" data-v="left">Trái</button><button data-v="center">Giữa</button><button data-v="right">Phải</button></div>
+      <div class="seg" data-p="background"><span>Tô nền</span><button class="on" data-v="transparent">Không</button><button data-v="#FFF3BF">Vàng</button><button data-v="#D0EBFF">Xanh</button></div>
+    </div>
+    <div class="col grow">
+      <div class="prev"><p>Chuyến đi Văn Miếu</p></div>
+      <div class="save"><input placeholder="Đặt tên cho Style…" maxlength="16" aria-label="Tên Style"><button class="btn">Lưu Style</button></div>
+      <p class="say"></p>
+      <div class="lib">Thư viện:<span>Normal</span><span>Title</span><span>Heading 1</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="sort">
+  <div class="hd"><span class="no">01</span><h2>Kí tự hay đoạn văn?</h2><small>Bấm thẻ, rồi bấm ô</small></div>
+  <div class="sort col grow">
+    <div class="pool">
+      <button class="chip" data-bin="kt">Cỡ chữ</button><button class="chip" data-bin="kt">Màu chữ</button><button class="chip" data-bin="kt">In đậm</button><button class="chip" data-bin="kt">Phông chữ</button>
+      <button class="chip" data-bin="dv">Căn giữa</button><button class="chip" data-bin="dv">Giãn dòng</button><button class="chip" data-bin="dv">Thụt đầu dòng</button><button class="chip" data-bin="dv">Khoảng cách giữa 2 đoạn</button>
+    </div>
+    <div class="bins">
+      <div class="bin" data-bin="kt"><h3>Aa Định dạng kí tự</h3></div>
+      <div class="bin" data-bin="dv"><h3>¶ Định dạng đoạn văn</h3></div>
+    </div>
+    <p class="say"></p>
+  </div>
+</section>
+
+<section class="slide" data-id="why">
+  <div class="hd"><span class="no">01</span><h2>Vì sao dùng Style?</h2></div>
+  <div class="tiles grow">
+    <div class="tile"><div class="ico">🎯</div>Đồng đều<p>Các tiêu đề cùng cấp trông giống hệt nhau.</p></div>
+    <div class="tile"><div class="ico">⚡</div>Nhanh<p>Một cú nhấp thay cho nhiều lệnh.</p></div>
+    <div class="tile"><div class="ico">📑</div>Mục lục tự động<p>Word dựa vào Heading để lập mục lục.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-id="q1">
+  <div class="hd"><span class="no">01</span><h2>Câu hỏi 1</h2><small>Chọn 2 đáp án</small></div>
+  <div class="quiz col grow" data-ans="0,2">
+    <p class="qq">Lớp em làm kỉ yếu 30 trang, mỗi phần có một tiêu đề. Vì sao nên dùng Style cho các tiêu đề?</p>
+    <div class="opts">
+      <button class="opt">Các tiêu đề cùng cấp trông giống nhau</button>
+      <button class="opt">Ảnh trong tài liệu tự đẹp hơn</button>
+      <button class="opt">Word tạo được mục lục tự động</button>
+      <button class="opt">Tài liệu tự có mật khẩu</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="howto">
+  <div class="hd"><span class="no">02</span><h2>Áp dụng Style</h2></div>
+  <div class="steps grow">
+    <div class="st"><span class="selx">Góc học tập</span>Chọn văn bản</div>
+    <div class="st"><span class="k">Home</span>Chọn thẻ Home</div>
+    <div class="st"><span class="k">Styles ▾</span>Mở thư viện Styles</div>
+    <div class="st"><span class="mt">Heading 1</span>Bấm chọn Style</div>
+  </div>
+</section>
+
+<section class="slide" data-id="apply">
+  <div class="hd"><span class="no">02</span><h2>Thực hành: Báo tường 7A</h2></div>
+  <div class="row">
+    <div class="word">
+      <div class="w-tabs"><button data-tab="File">File</button><button data-tab="Home">Home</button><button data-tab="Insert" class="on">Insert</button><button data-tab="Layout">Layout</button><button data-tab="References">References</button><span class="fn">BaoTuong-7A.docx</span></div>
+      <div class="w-rib">
+        <div class="pane" data-pane="Home">
+          <div class="grp"><div><button class="rb sm">B</button><button class="rb sm"><i>I</i></button><button class="rb sm"><u>U</u></button><button class="rb sm">A</button></div><b>Font</b></div>
+          <div class="grp"><div class="gal">
+            <button class="sty" data-v="Normal"><span>AaBbCc</span>Normal</button>
+            <button class="sty" data-v="Title"><span>AaBb</span>Title</button>
+            <button class="sty" data-v="Heading 1"><span>AaBbC</span>Heading 1</button>
+            <button class="sty" data-v="Heading 2"><span>AaBbC</span>Heading 2</button>
+            <button class="sty" data-v="Subtitle"><span>AaBbC</span>Subtitle</button>
+            <button class="more" data-menu aria-label="Mở rộng thư viện Styles">▾</button>
+          </div><b>Styles</b></div>
+        </div>
+      </div>
+      <div class="w-doc"><div class="page">
+        <p class="pp" data-s="Normal" data-want="Title">Báo tường lớp 7A</p>
+        <p class="pp" data-s="Normal" data-want="Heading 1">Góc học tập</p>
+        <p class="pp" data-s="Normal" data-want="Heading 2">Mẹo nhớ từ mới</p>
+        <p class="pp bars" data-s="Normal"><i style="width:88%"></i></p>
+        <p class="pp" data-s="Normal" data-want="Heading 1">Góc vui</p>
+        <p class="pp" data-s="Normal" data-want="Heading 2">Câu đố tuần này</p>
+        <p class="pp bars" data-s="Normal"><i style="width:62%"></i></p>
+        <p class="pp" data-s="Normal" data-want="Quote">“Học, học nữa, học mãi.”</p>
+      </div></div>
+    </div>
+    <div class="task">
+      <h3>Nhiệm vụ</h3>
+      <ol>
+        <li data-k="home">Mở thẻ <b>Home</b></li>
+        <li data-k="Title">Dòng đầu: <b>Title</b></li>
+        <li data-k="Heading 1">Hai dòng “Góc…”: <b>Heading 1</b></li>
+        <li data-k="Heading 2">Hai tiêu đề nhỏ: <b>Heading 2</b></li>
+        <li data-k="Quote">Câu nói hay: <b>Quote</b> (bấm ▾)</li>
+      </ol>
+      <p class="say"></p>
+      <p class="win">Hoàn thành! 🎉</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="modhow">
+  <div class="hd"><span class="no">03</span><h2>Chỉnh sửa Style</h2></div>
+  <div class="steps grow">
+    <div class="st"><span class="mt">Heading 1</span>Nhấp <b>chuột phải</b> vào Style</div>
+    <div class="st"><div class="mm"><div>Update…</div><div class="on">Modify…</div><div>Rename…</div></div>Chọn <b>Modify…</b></div>
+    <div class="st"><div class="ico">🎨</div>Đổi định dạng trong hộp thoại, bấm <b>OK</b></div>
+  </div>
+  <p class="lead">Sửa Style một lần: <mark>mọi đoạn dùng Style đó đổi theo</mark>.</p>
+</section>
+
+<section class="slide" data-id="modify">
+  <div class="hd"><span class="no">03</span><h2>Thực hành: Sửa một lần, đổi cả bài</h2></div>
+  <div class="row">
+    <div class="word">
+      <div class="w-tabs"><button data-tab="File">File</button><button data-tab="Home" class="on">Home</button><button data-tab="Insert">Insert</button><button data-tab="Layout">Layout</button><span class="fn">SoTay-TrongCay.docx</span></div>
+      <div class="w-rib">
+        <div class="pane" data-pane="Home">
+          <div class="grp"><div><button class="rb sm">B</button><button class="rb sm"><i>I</i></button><button class="rb sm"><u>U</u></button></div><b>Font</b></div>
+          <div class="grp"><div class="gal">
+            <button class="sty" data-v="Normal"><span>AaBbCc</span>Normal</button>
+            <button class="sty" data-v="Title"><span>AaBb</span>Title</button>
+            <button class="sty" data-v="Heading 1"><span>AaBbC</span>Heading 1</button>
+            <button class="sty" data-v="Heading 2"><span>AaBbC</span>Heading 2</button>
+          </div><b>Styles</b></div>
+        </div>
+      </div>
+      <div class="w-doc"><div class="page">
+        <p class="pp" data-s="Heading 1">Tưới nước</p>
+        <p class="pp bars" data-s="Normal"><i style="width:80%"></i></p>
+        <p class="pp" data-s="Heading 1">Ánh sáng</p>
+        <p class="pp bars" data-s="Normal"><i style="width:58%"></i></p>
+        <p class="pp" data-s="Heading 1">Bón phân</p>
+        <p class="pp bars" data-s="Normal"><i style="width:66%"></i></p>
+        <p class="pp" data-s="Heading 1">Bắt sâu</p>
+      </div></div>
+      <div class="dlg" hidden><div>
+        <header>Modify Style</header>
+        <section>
+          <div class="fmt"><span>Name:</span><input value="Heading 1" readonly aria-label="Tên Style"></div>
+          <div class="fmt"><span>Font:</span>
+            <select data-p="--h1f" aria-label="Phông chữ"><option value='"Calibri Light",Calibri,Carlito,sans-serif'>Calibri Light</option><option value="Arial,sans-serif">Arial</option><option value="'Times New Roman',serif">Times New Roman</option></select>
+            <select data-p="--h1s" aria-label="Cỡ chữ"><option value="35px">14</option><option value="40px" selected>16</option><option value="45px">18</option><option value="50px">20</option></select>
+            <button data-p="--h1w" data-v="700"><b>B</b></button><button data-p="--h1i" data-v="italic"><i>I</i></button><button data-p="--h1u" data-v="underline"><u>U</u></button>
+          </div>
+          <div class="fmt" data-g="--h1c"><span>Màu:</span>
+            <button class="sw on" data-v="#2F5496" style="--sw:#2F5496" aria-label="Xanh dương"></button><button class="sw" data-v="#2B8A3E" style="--sw:#2B8A3E" aria-label="Xanh lá"></button><button class="sw" data-v="#C92A2A" style="--sw:#C92A2A" aria-label="Đỏ"></button><button class="sw" data-v="#E8590C" style="--sw:#E8590C" aria-label="Cam"></button><button class="sw" data-v="#7048E8" style="--sw:#7048E8" aria-label="Tím"></button><button class="sw" data-v="#222" style="--sw:#222" aria-label="Đen"></button>
+          </div>
+          <div class="fmt" data-g="--h1a"><span>Căn lề:</span><button class="on" data-v="left">Trái</button><button data-v="center">Giữa</button><button data-v="right">Phải</button></div>
+          <div class="pv"><p class="pp" data-s="Heading 1">Tưới nước</p></div>
+        </section>
+        <footer><button class="pri" data-ok>OK</button><button data-cancel>Cancel</button></footer>
+      </div></div>
+    </div>
+    <div class="task">
+      <h3>Nhiệm vụ</h3>
+      <ol>
+        <li data-k="open">Chuột phải <b>Heading 1</b>, chọn <b>Modify…</b></li>
+        <li data-k="color">Đổi màu <b>xanh lá</b></li>
+        <li data-k="align"><b>Căn giữa</b></li>
+        <li data-k="ok">Bấm <b>OK</b>, xem cả 4 tiêu đề</li>
+      </ol>
+      <p class="say"></p>
+      <p class="win">Một lần sửa, 4 tiêu đề đổi theo! 🎉</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="q2">
+  <div class="hd"><span class="no">03</span><h2>Câu hỏi 2</h2></div>
+  <div class="quiz col grow" data-ans="1">
+    <p class="qq">Em muốn đổi màu <u>tất cả</u> tiêu đề Heading 2 trong bài cùng một lúc. Em làm thế nào?</p>
+    <div class="opts">
+      <button class="opt">Bôi đen từng tiêu đề rồi đổi màu</button>
+      <button class="opt">Chuột phải Heading 2, chọn Modify…</button>
+      <button class="opt">Xóa hết tiêu đề rồi gõ lại</button>
+      <button class="opt">Chọn thẻ Insert, chọn Header</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="end">
+  <div class="hd"><h2>Ghi nhớ</h2></div>
+  <div class="tiles grow">
+    <div class="tile"><div class="ico">🏷️</div>Style<p>Định dạng kí tự + đoạn văn, lưu dưới một tên.</p></div>
+    <div class="tile"><div class="ico">👆</div>Áp dụng<p>Chọn chữ › <b>Home</b> › <b>Styles</b> › chọn Style.</p></div>
+    <div class="tile"><div class="ico">✏️</div>Chỉnh sửa<p>Chuột phải Style › <b>Modify…</b></p></div>
+  </div>
+  <button class="btn again" data-restart>⏮&#xFE0E; Học lại từ đầu</button>
+</section>
+
+</div>
+<script src="../word.js"></script>
+<script>
+/* Khởi động: so số lần nhấp giữa tự định dạng và dùng Style */
+W.sim('race', function (sl) {
+  var counts = [];
+  W.$$(sl, '.race').forEach(function (r, ri) {
+    var n = 0, sel = null, out = r.querySelector('.rc b'), hs = W.$$(r, '.h');
+    counts[ri] = null;
+    function tick() { out.textContent = ++n; }
+    hs.forEach(function (h) {
+      h.onclick = function () { tick(); hs.forEach(function (x) { x.classList.remove('sel'); }); sel = h; h.classList.add('sel'); };
+    });
+    W.$$(r, '.rtool button').forEach(function (b) {
+      b.onclick = function () {
+        if (r.classList.contains('fin')) return;
+        tick();
+        if (!sel) { W.no(); return W.say(sl, 'Bấm vào một tiêu đề trước!', 'bad'); }
+        (b.dataset.f === 'h1' ? ['big', 'b', 'blue'] : [b.dataset.f]).forEach(function (c) { sel.classList.add(c); });
+        if (hs.every(function (h) { return h.classList.contains('big') && h.classList.contains('b') && h.classList.contains('blue'); })) {
+          r.classList.add('fin'); W.ok(); counts[ri] = n;
+          hs.forEach(function (x) { x.classList.remove('sel'); });
+          if (counts[0] && counts[1]) W.say(sl, 'Dùng Style bớt được ' + (counts[0] - counts[1]) + ' lần nhấp!', 'ok');
+        }
+      };
+    });
+  });
+});
+
+/* Tự tạo Style: ghép định dạng kí tự + đoạn văn rồi lưu với tên riêng */
+W.sim('build', function (sl) {
+  var p = sl.querySelector('.prev p'), input = sl.querySelector('.save input'), lib = sl.querySelector('.lib');
+  W.$$(sl, '.seg').forEach(function (g) {
+    W.$$(g, 'button').forEach(function (b) {
+      b.onclick = function () {
+        if (g.classList.contains('tog')) { b.classList.toggle('on'); p.style[b.dataset.p] = b.classList.contains('on') ? b.dataset.v : ''; return; }
+        W.$$(g, 'button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        p.style[g.dataset.p] = b.dataset.v;
+      };
+    });
+  });
+  sl.querySelector('.save .btn').onclick = function () {
+    var name = input.value.trim();
+    if (!name) { W.no(); return W.say(sl, 'Hãy đặt tên cho Style!', 'bad'); }
+    var taken = W.$$(lib, 'span').some(function (s) { return s.textContent.toLowerCase() === name.toLowerCase(); });
+    if (taken) { W.no(); W.shake(input); return W.say(sl, '“' + name + '” đã có. Mỗi Style một tên riêng!', 'bad'); }
+    var t = document.createElement('span');
+    t.textContent = name; t.style.cssText = p.style.cssText; t.style.fontSize = '30px'; t.style.textAlign = '';
+    lib.appendChild(t); W.pop(t); W.ok(); input.value = '';
+    W.say(sl, 'Đã lưu! Cả gói định dạng nằm trong tên “' + name + '”.', 'ok');
+  };
+  input.onkeydown = function (e) { if (e.key === 'Enter') sl.querySelector('.save .btn').click(); };
+});
+
+/* Áp dụng Style: chọn đoạn → Home → Styles */
+W.sim('apply', function (sl) {
+  var w = sl.querySelector('.word'), ps = W.$$(sl, '.pp'), sel = null;
+  var more = '<div class="gal"><button class="sty" data-v="Heading 3"><span>AaBbC</span>Heading 3</button><button class="sty" data-v="Quote"><span>AaBbC</span>Quote</button><button class="sty" data-v="No Spacing"><span>AaBbCc</span>No Spacing</button></div>';
+  function mark() { W.$$(w, '.sty').forEach(function (t) { t.classList.toggle('on', !!sel && t.dataset.v === sel.dataset.s); }); }
+  ps.forEach(function (p) {
+    p.onclick = function () { ps.forEach(function (x) { x.classList.remove('sel'); }); sel = p; p.classList.add('sel'); mark(); };
+  });
+  w.addEventListener('tab', function (e) { if (e.detail === 'Home') W.done(sl, 'home'); });
+  w.addEventListener('click', function (e) {
+    var t = e.target.closest('.sty');
+    if (e.target.closest('.more')) return W.menu(e.target.closest('.more'), more);
+    if (!t) return;
+    W.closeMenus();
+    if (!sel) { W.no(); return W.say(sl, 'Bấm chọn một dòng chữ trước!', 'bad'); }
+    sel.dataset.s = t.dataset.v; W.pop(sel); mark();
+    ['Title', 'Heading 1', 'Heading 2', 'Quote'].forEach(function (k) {
+      if (ps.every(function (p) { return p.dataset.want !== k || p.dataset.s === k; })) W.done(sl, k);
+    });
+    W.say(sl, sel.dataset.want === t.dataset.v ? 'Đúng rồi!' : 'Đã đổi sang ' + t.dataset.v + '. Xem lại nhiệm vụ nhé.', sel.dataset.want === t.dataset.v ? 'ok' : '');
+  });
+});
+
+/* Chỉnh sửa Style: chuột phải Heading 1 → Modify… → OK, mọi Heading 1 đổi theo */
+W.sim('modify', function (sl) {
+  var w = sl.querySelector('.word'), page = sl.querySelector('.page'), dlg = sl.querySelector('.dlg'), pv = dlg.querySelector('.pv');
+  var draft = {};
+  function setv(k, v) { draft[k] = v; pv.style.setProperty(k, v); }
+  w.addEventListener('click', function (e) {
+    if (e.target.closest('.sty')) W.say(sl, 'Nhấp chuột phải vào Heading 1 nhé!', 'bad');
+  });
+  w.addEventListener('contextmenu', function (e) {
+    var t = e.target.closest('.sty');
+    if (!t) return;
+    e.preventDefault();
+    if (t.dataset.v !== 'Heading 1') return W.say(sl, 'Các tiêu đề đang dùng Heading 1 cơ!', 'bad');
+    var m = W.menu(t, '<button data-a="x">Update Heading 1 to Match Selection</button><button data-a="mod">✎ Modify…</button><hr><button data-a="x">Rename…</button><button data-a="x">Remove from Style Gallery</button>', e);
+    m.onclick = function (ev) {
+      var a = ev.target.closest('button');
+      if (!a) return;
+      W.closeMenus();
+      if (a.dataset.a !== 'mod') return W.say(sl, 'Chọn Modify… để sửa Style', 'bad');
+      dlg.hidden = false; W.done(sl, 'open'); W.say(sl, '');
+    };
+  });
+  W.$$(dlg, 'select').forEach(function (s) { s.onchange = function () { setv(s.dataset.p, s.value); }; });
+  W.$$(dlg, 'button[data-p]').forEach(function (b) {
+    b.onclick = function () { b.classList.toggle('on'); setv(b.dataset.p, b.classList.contains('on') ? b.dataset.v : ''); };
+  });
+  W.$$(dlg, '.fmt[data-g] button').forEach(function (b) {
+    b.onclick = function () {
+      W.$$(b.parentNode, 'button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      setv(b.parentNode.dataset.g, b.dataset.v);
+    };
+  });
+  dlg.querySelector('[data-cancel]').onclick = function () { dlg.hidden = true; };
+  dlg.querySelector('[data-ok]').onclick = function () {
+    dlg.hidden = true;
+    Object.keys(draft).forEach(function (k) { if (draft[k]) page.style.setProperty(k, draft[k]); else page.style.removeProperty(k); });
+    W.$$(page, '[data-s="Heading 1"]').forEach(function (h) { h.classList.remove('flash'); void h.offsetWidth; h.classList.add('flash'); });
+    if (page.style.getPropertyValue('--h1c') === '#2B8A3E') W.done(sl, 'color');
+    if (page.style.getPropertyValue('--h1a') === 'center') W.done(sl, 'align');
+    W.done(sl, 'ok');
+  };
+});
+</script>
+</body>
+</html>

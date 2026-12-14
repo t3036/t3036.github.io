@@ -1,9 +1,9 @@
 /* Gửi số sao phần cuối bài học về trang tra cứu. Dùng chung cho mọi bài:
      <script src="../../gui-sao.js"></script>
-     guiSao(phanTu, 'spark2-b28-29', 'Bài 28–29: Cộng tác (Collaboration)', soSao);   // ô gửi hiện ngay sau phanTu
+     guiSao(phanTu, 'spark2-b28-29', 'Bài 28–29: Cộng tác (Collaboration)', soSao, moNhiemVu, { dung: 14, tong: 16 });   // ô gửi hiện ngay sau phanTu; 2 tham số cuối không bắt buộc
    Bài mới: thêm 1 dòng vào lessons/bai-hoc.json (cùng mã bài, khối, tên, link) để trang tra cứu hiện "Chưa học".
    Em phải tự bấm Gửi (không tự gửi), tránh máy dùng chung gửi nhầm cho bạn trước. */
-function guiSao(sau, bai, ten, sao, daGui) {   // daGui(): gọi khi gửi xong hoặc chọn học tự do, vd. để mở nhiệm vụ sau
+function guiSao(sau, bai, ten, sao, daGui, cau) {   // daGui(): gọi khi gửi xong hoặc chọn học tự do, vd. để mở nhiệm vụ sau
   const f = document.createElement('form');
   // nổi bật: nền vàng, viền cam dày, nút cam lớn
   f.style.cssText = 'display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:16px auto;padding:20px;max-width:640px;background:#fff3c4;border:5px solid #f57c00;border-radius:20px;box-shadow:0 8px 0 #f57c00';
@@ -31,7 +31,7 @@ function guiSao(sau, bai, ten, sao, daGui) {   // daGui(): gọi khi gửi xong 
       // text/plain: yêu cầu "đơn giản", máy chủ không cần xử lý preflight
       const r = await fetch('https://snowt.tuyethn3136.workers.dev/api/bai-hoc/sao', {
         method: 'POST', headers: { 'content-type': 'text/plain' },
-        body: JSON.stringify({ username: o.value.trim(), bai, ten, sao }),
+        body: JSON.stringify({ username: o.value.trim(), bai, ten, sao, ...cau }),
       });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.name) throw new Error(d.error || 'Chưa gửi được, em thử lại nhé!');

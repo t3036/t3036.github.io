@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 20: Một số thành phần cơ bản trong tài liệu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../word.css">
+<style>
+/* bìa */
+.art{flex:none;width:600px;height:760px;background:#fff;border:3px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -30px #17224099;display:flex;flex-direction:column;transform:rotate(2deg);overflow:hidden}
+.art .ah,.art .af{height:96px;background:var(--acc);display:flex;align-items:center;gap:18px;padding:0 44px}
+.art .ah b{width:46px;height:46px;border-radius:50%;background:var(--acc3)}
+.art .ah span{height:20px;width:55%;border-radius:6px;background:#ffffffb0}
+.art .af{justify-content:flex-end;font:800 40px "Baloo 2",sans-serif;color:#fff}
+.art .ab{flex:1;padding:40px 44px;display:flex;flex-direction:column;gap:22px}
+.art .ab p{display:flex;gap:10px;align-items:flex-end;font:600 26px/1 "Be Vietnam Pro",sans-serif;color:var(--ink)}
+.art .ab p i{flex:1;border-bottom:4px dotted #AEB8CB;margin-bottom:6px}
+.art .ab p.s{padding-left:40px;color:var(--mute);font-weight:500}
+/* trang giấy dùng chung trong bài */
+.pgs{display:flex;gap:30px;flex:1;min-height:0}
+.pg{flex:1;min-width:0;background:#fff;border:2px solid var(--line);border-radius:10px;box-shadow:0 8px 24px -12px #1722404d;display:flex;flex-direction:column;font:28px/1.3 Calibri,Carlito,sans-serif;color:#222;position:relative}
+.pg .hz,.pg .fz{height:86px;flex:none;padding:0 26px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:background .25s;position:relative}
+.pg .bz{flex:1;padding:12px 26px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.pg h4{margin:0;font:34px/1.2 "Calibri Light",Calibri,Carlito,sans-serif;color:#2F5496}
+.pg i{display:block;height:12px;border-radius:6px;background:#E3E7EE;flex:none}
+.pg .pic{font-size:70px;line-height:1;margin-top:auto;align-self:center}
+.hunt .hz,.hunt .fz,.hunt .bz{cursor:pointer}
+.hunt .lit{background:var(--acc2)}
+.found{display:flex;gap:24px;min-height:76px}
+.found span{background:var(--acc);color:#fff;border-radius:999px;padding:6px 32px;font-weight:700;white-space:nowrap;align-self:flex-start}
+/* sơ đồ header/footer */
+.dia{flex:none;width:620px;background:#fff;border:3px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 40px -24px #17224080;display:flex;flex-direction:column;font:30px Calibri,Carlito,sans-serif}
+.dia .hz,.dia .fz{height:120px;background:var(--acc2);display:flex;align-items:center;padding:0 34px;justify-content:space-between;color:#222}
+.dia .hz{border-bottom:4px dashed #6B7590}.dia .fz{border-top:4px dashed #6B7590}
+.dia .bz{flex:1;padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.dia .bz i{display:block;height:16px;border-radius:8px;background:#E3E7EE}
+.lbl{display:flex;flex-direction:column;justify-content:space-between;padding:30px 0}
+.lbl h3{font-size:60px;color:var(--acc)}
+.lbl p{font-size:40px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:16px}
+.chips span{background:#fff;color:var(--c);border:3px solid var(--c);border-radius:999px;padding:6px 26px;font-size:36px;font-weight:600}
+/* mô phỏng header/footer */
+.w-doc .pgs{gap:22px;height:100%}
+.w-doc .pg{font-size:26px;box-shadow:0 3px 10px #0002;border-radius:2px}
+.w-doc .pg .hz,.w-doc .pg .fz{height:72px;padding:0 20px}
+.w-doc .pg .bz{padding:8px 20px;gap:10px}
+.editing .pg .bz{padding-top:36px}
+.w-doc .pg h4{font-size:27px}
+.w-doc .pg .pic{font-size:52px}
+.pg input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:#222;padding:4px 6px;border-radius:4px}
+.pg input:disabled{color:#222;-webkit-text-fill-color:#222;opacity:1}
+.pg input:not(:only-child){font-size:22px}
+.editing .pg .bz{opacity:.4}
+.editing .pg .hz{border-bottom:3px dashed #6B7590}
+.editing .pg .fz{border-top:3px dashed #6B7590}
+.editing .pg input{outline:2px dashed #A9BCE3}
+.editing .pg:first-child .hz::after,.editing .pg:first-child .fz::after{content:"Header";position:absolute;left:0;bottom:-28px;font:600 17px/1 "Segoe UI",sans-serif;background:var(--acc2);color:var(--acc);padding:4px 10px;border:2px solid #6B7590;border-left:0}
+.editing .pg:first-child .fz::after{content:"Footer";bottom:auto;top:-28px}
+.close-hf i{color:#E03131}
+/* các bước có hình giao diện Word thu nhỏ; .hit = chỗ cần bấm */
+.hfs .st{font-size:36px;padding:30px 24px 34px}
+.ui{height:190px;flex:none;background:#fff;border:2px solid var(--line);border-radius:16px;display:grid;place-items:center;padding:12px;color:#222;font:400 21px/1.2 "Segoe UI",sans-serif}
+.hit{box-shadow:0 0 0 5px var(--hl)}
+.mtabs{display:flex;gap:2px;background:var(--word);padding:8px 8px 0;border-radius:8px}
+.mtabs span{color:#fff;padding:6px 10px 8px}
+.mtabs .hit{background:#F3F6FA;color:var(--word);font-weight:600}
+.ui .grp{border:0}.ui .grp>div{gap:14px}
+.ui .rb{min-width:0;padding:4px 8px;white-space:nowrap}
+.mm{border:2px solid #C3CDDD;border-radius:12px;padding:6px;background:#fff;box-shadow:0 10px 20px -10px #0005}
+.mm div{padding:6px 12px;border-radius:8px;white-space:nowrap}
+.mm .cap{font-size:16px;color:#6B7590;font-weight:700}
+.mm .hit{background:#D5E3F7;font-weight:600}
+.mpg{justify-self:stretch;align-self:stretch;background:#fff;box-shadow:0 3px 10px #0002;display:flex;flex-direction:column;gap:10px;position:relative}
+.mpg .mh{height:54px;flex:none;border-bottom:3px dashed #6B7590;display:flex;align-items:center;padding:0 12px;font:26px Calibri,Carlito,sans-serif;margin-bottom:22px}
+.mpg .mh::after{content:"";width:3px;height:28px;background:#222;margin-left:2px;animation:blink 1s steps(1) infinite}
+.mpg small{position:absolute;left:0;top:55px;font:600 14px/1 "Segoe UI",sans-serif;background:var(--acc2);color:var(--acc);padding:3px 8px;border:2px solid #6B7590;border-left:0}
+.mpg i{display:block;height:10px;margin:0 12px;border-radius:5px;background:#E3E7EE}
+@keyframes blink{50%{opacity:0}}
+/* vị trí số trang */
+.poss{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;flex:1;align-items:center}
+.pos{background:#fff;border:3px solid var(--c,var(--acc));box-shadow:0 18px 30px -22px var(--c,var(--acc));border-radius:24px;padding:34px 24px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.pos b{font-size:36px;color:var(--c)}.pos>span{font-size:32px;color:var(--mute)}
+.pair{display:flex;gap:16px;margin-bottom:8px}
+.pair .np{flex:0 0 150px;padding:46px 18px;gap:10px;min-height:0}
+.pair .np i{flex:none}
+.kieu{display:flex;align-items:center;gap:40px;font-size:28px;color:var(--mute)}
+.kieu>b{font-size:36px;color:var(--acc)}
+.kieu>span{display:flex;align-items:center;gap:16px}
+.kieu>span b{color:var(--acc)}
+.ft{flex:none;width:180px;height:56px;background:#fff;box-shadow:0 3px 10px #0002;border-top:3px dashed #AEB8CB;position:relative}
+.ft .num{top:9px}
+/* mô phỏng số trang */
+.np{flex:0 1 250px;aspect-ratio:.72;min-width:0;background:#fff;box-shadow:0 3px 10px #0002;position:relative;padding:44px 26px;display:flex;flex-direction:column;gap:12px;animation:pop .35s}
+.np i{display:block;height:12px;border-radius:6px;background:#E3E7EE}
+.np i:nth-child(3n){width:70%}
+.np .num,.ft .num{position:absolute;font:700 28px/1 Calibri,Carlito,sans-serif;color:#2F5496;background:#EEF3FC;border-radius:6px;padding:4px 10px}
+.num.top{top:8px}.num.bottom{bottom:8px}.num.left{left:16px}.num.center{left:50%;transform:translateX(-50%)}.num.right{right:16px}
+.num.margin{right:-4px;top:45%;left:auto;transform:none}
+.num.cur{position:static;align-self:flex-start}
+.w-doc .pgs.nums{align-items:flex-start;justify-content:center;gap:24px;padding-top:6px}
+/* mục lục */
+.tocbox{flex:none;width:900px;background:#fff;border:3px solid var(--line);border-radius:24px;padding:40px 50px;display:flex;flex-direction:column;gap:6px;font:36px/1.4 Calibri,Carlito,sans-serif}
+.tocbox h3{font:44px "Calibri Light",Calibri,sans-serif;color:#2F5496;margin-bottom:10px}
+.te{display:flex;align-items:flex-end;gap:10px;cursor:pointer;border-radius:8px;padding:2px 10px}
+.te:hover{background:#EEF3FC}
+.te i{flex:1;border-bottom:4px dotted #AEB8CB;margin-bottom:12px}
+.te.l2{padding-left:60px;font-size:32px;color:#444}
+.thumbs{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.th{background:#fff;border:2px solid var(--line);border-radius:10px;padding:20px 24px;font:26px/1.3 Calibri,Carlito,sans-serif;display:flex;flex-direction:column;gap:8px;position:relative;transition:box-shadow .2s}
+.th small{position:absolute;right:14px;bottom:10px;color:#8A93A8;font-weight:700}
+.th b{color:#2F5496;font-weight:400;font-size:30px}.th em{color:#2F5496;font-style:normal;padding-left:20px}
+.th i{display:block;height:10px;border-radius:5px;background:#E3E7EE}
+.th.go{box-shadow:0 0 0 8px var(--hl)}
+/* Heading → mục lục */
+.map{display:grid;grid-template-columns:1fr 120px 1fr;gap:20px;align-items:center;flex:1}
+.map .col{background:#fff;border:3px solid var(--acc);box-shadow:0 18px 30px -22px var(--c,var(--acc));border-radius:24px;padding:30px 36px;gap:14px}
+.mrow{display:flex;align-items:center;gap:18px;font:34px/1.3 Calibri,Carlito,sans-serif}
+.mrow small{flex:none;width:150px;font:600 22px "Be Vietnam Pro",sans-serif;color:#fff;background:var(--acc);border-radius:8px;padding:4px 10px;text-align:center}
+.mrow.h2{padding-left:30px}.mrow.h2 small{background:#2F5496}
+.mrow.n{color:#9AA3B5}.mrow.n small{background:#CDD4E1;color:#5B6684}
+.map .arr{font:800 110px/1 "Baloo 2",sans-serif;color:var(--acc);text-align:center}
+/* mô phỏng mục lục */
+.tocsim{display:flex;gap:22px;height:100%}
+.tp{flex:none;width:470px;background:#fff;box-shadow:0 3px 10px #0002;padding:56px 26px 22px;font:24px/1.4 Calibri,Carlito,sans-serif;position:relative}
+.tp>small,.dp>small{position:absolute;right:10px;top:6px;color:#8A93A8;font:700 17px "Segoe UI",sans-serif}
+.tp .ph{color:#8A93A8;font-size:24px;border:2px dashed #C3CDDD;border-radius:8px;padding:20px;text-align:center}
+.tp h5{margin:0 0 8px;font:30px "Calibri Light",Calibri,sans-serif;color:#2F5496}
+.tp .te{cursor:default;padding:0 4px;font-size:24px}.tp .te.l2{padding-left:30px;font-size:22px}.tp .te i{margin-bottom:7px;border-bottom-width:3px}
+.tp .upd{position:absolute;top:-2px;left:0;transform:translateY(-100%);border:2px solid #A9BCE3;border-bottom:0;background:#EEF3FC;border-radius:8px 8px 0 0;font-size:18px;padding:2px 12px}
+.tp.old .tocw{outline:3px solid var(--bad);outline-offset:6px}
+.tocw{position:relative}
+.docp{flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+.dp{background:#fff;box-shadow:0 3px 10px #0002;padding:10px 90px 10px 150px;position:relative;font:24px/1.3 Calibri,Carlito,sans-serif}
+.dp .pp{margin:0 0 4px}
+.dp .pp[data-s="Heading 1"]{font-size:29px;margin-top:2px}
+.dp .pp[data-s="Heading 2"]{font-size:26px;margin-top:0}
+.dp .pp::before{font-size:16px;width:120px}
+.dp.new{animation:pop .4s}
+.dlg label{display:flex;gap:14px;align-items:center}
+.dlg input[type=radio]{width:26px;height:26px}
+</style>
+</head>
+<body class="b20" data-label="Bài 20">
+<div id="stage">
+
+<section class="slide cover" data-id="cover">
+  <div class="grow">
+    <div class="num">20</div>
+    <h1>Một số thành phần cơ bản trong tài liệu</h1>
+    <ol class="toc"><li><b>01</b>Đầu trang và chân trang</li><li><b>02</b>Đánh số trang</li><li><b>03</b>Bảng mục lục</li></ol>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="ah"><b></b><span></span></div>
+    <div class="ab">
+      <p>Làm quen với robot<i></i>1</p><p class="s">Các bộ phận<i></i>2</p><p class="s">An toàn<i></i>2</p>
+      <p>Lập trình đầu tiên<i></i>3</p><p class="s">Chạy thẳng<i></i>3</p><p>Thi đấu<i></i>4</p>
+    </div>
+    <div class="af">1</div>
+  </div>
+</section>
+
+<section class="slide" data-id="hunt">
+  <div class="hd"><h2>Thông tin nào lặp lại ở mọi trang?</h2><small>Bấm vào vùng lặp lại</small></div>
+  <div class="pgs hunt">
+    <div class="pg"><div class="hz" data-z="h">🤖 CLB Robot <span>THCS Hoa Sen</span></div><div class="bz" data-z="b"><h4>Làm quen với robot</h4><p>Robot có thân, động cơ, cảm biến và bộ điều khiển. Mỗi bộ phận có một nhiệm vụ riêng.</p><div class="pic">🦾</div></div><div class="fz" data-z="f"><span>Nhóm 7A2</span><span>Trang 1</span></div></div>
+    <div class="pg"><div class="hz" data-z="h">🤖 CLB Robot <span>THCS Hoa Sen</span></div><div class="bz" data-z="b"><h4>Lập trình đầu tiên</h4><p>Em kéo thả các khối lệnh để điều khiển robot. Bài đầu tiên: cho robot chạy thẳng rồi dừng lại.</p><div class="pic">💻</div></div><div class="fz" data-z="f"><span>Nhóm 7A2</span><span>Trang 2</span></div></div>
+    <div class="pg"><div class="hz" data-z="h">🤖 CLB Robot <span>THCS Hoa Sen</span></div><div class="bz" data-z="b"><h4>Thi đấu cuối năm</h4><p>Các nhóm mang robot đi thi. Robot nào về đích nhanh và đúng đường nhất sẽ thắng.</p><div class="pic">🏆</div></div><div class="fz" data-z="f"><span>Nhóm 7A2</span><span>Trang 3</span></div></div>
+  </div>
+  <div class="found"><span data-f="h" hidden>⬆ Đầu trang: Header</span><span data-f="f" hidden>⬇ Chân trang: Footer</span><p class="say"></p></div>
+</section>
+
+<section class="slide" data-id="hfwhat">
+  <div class="hd"><span class="no">01</span><h2>Đầu trang và chân trang</h2></div>
+  <div class="row">
+    <div class="dia" aria-hidden="true">
+      <div class="hz"><span>🤖 CLB Robot</span><span>Năm học 2026</span></div>
+      <div class="bz"><i></i><i></i><i style="width:70%"></i><i></i><i style="width:85%"></i><i></i><i style="width:60%"></i></div>
+      <div class="fz"><span>Nhóm 7A2</span><span>Trang 1</span></div>
+    </div>
+    <div class="lbl grow">
+      <div><h3>Header</h3><p>Hiện ở đầu mọi trang</p></div>
+      <div class="col"><p class="mute" style="font-size:36px">Thường có:</p>
+        <div class="chips"><span>📄 Tên tài liệu</span><span>🔢 Số trang</span><span>✍️ Tác giả</span><span>🖼️ Logo, hình ảnh</span></div>
+        <p class="mute" style="font-size:32px">Nét đứt: ranh giới khi đang sửa.</p>
+      </div>
+      <div><h3>Footer</h3><p>Hiện ở chân mọi trang</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="hfhow">
+  <div class="hd"><span class="no">01</span><h2>Chèn đầu trang, chân trang</h2></div>
+  <div class="steps grow hfs">
+    <div class="st"><div class="ui" aria-hidden="true"><div class="mtabs"><span>File</span><span>Home</span><span class="hit">Insert</span></div></div><p>Chọn thẻ <b>Insert</b></p></div>
+    <div class="st"><div class="ui" aria-hidden="true"><div class="grp"><div><span class="rb on hit"><i>⬒</i>Header ▾</span><span class="rb on hit"><i>⬓</i>Footer ▾</span></div><b>Header &amp; Footer</b></div></div><p>Bấm <b>Header</b> hoặc <b>Footer</b></p></div>
+    <div class="st"><div class="ui" aria-hidden="true"><div class="mm"><div class="cap">Built-in</div><div class="hit">▭ Blank</div><div>▭▭▭ Three Columns</div></div></div><p>Chọn kiểu <b>Blank</b></p></div>
+    <div class="st"><div class="ui" aria-hidden="true"><div class="mpg"><div class="mh">CLB Robot</div><small>Header</small><i></i><i></i><i style="width:60%"></i></div></div><p>Gõ nội dung vào vùng nét đứt</p></div>
+    <div class="st"><div class="ui" aria-hidden="true"><span class="rb on hit close-hf"><i>✖</i>Close Header<br>and Footer</span></div><p>Bấm <b>Close</b> để quay lại bài</p></div>
+  </div>
+</section>
+
+<section class="slide" data-id="hf">
+  <div class="hd"><span class="no">01</span><h2>Thực hành: Cẩm nang CLB Robot</h2></div>
+  <div class="row">
+    <div class="word hf">
+      <div class="w-tabs"><button data-tab="File">File</button><button data-tab="Home" class="on">Home</button><button data-tab="Insert">Insert</button><button data-tab="Layout">Layout</button><button data-tab="HF" class="ctx" hidden>Header &amp; Footer</button><span class="fn">CamNang-Robot.docx</span></div>
+      <div class="w-rib">
+        <div class="pane" data-pane="Insert">
+          <div class="grp"><div><button class="rb"><i>📄</i>Blank Page</button></div><b>Pages</b></div>
+          <div class="grp"><div><button class="rb"><i>▦</i>Table</button></div><b>Tables</b></div>
+          <div class="grp"><div><button class="rb"><i>🖼️</i>Pictures</button></div><b>Illustrations</b></div>
+          <div class="grp"><div><button class="rb" data-menu data-m="h"><i>⬒</i>Header ▾</button><button class="rb" data-menu data-m="f"><i>⬓</i>Footer ▾</button><button class="rb"><i>#</i>Page Number ▾</button></div><b>Header &amp; Footer</b></div>
+        </div>
+        <div class="pane ctx" data-pane="HF">
+          <div class="grp"><div><button class="rb" data-menu data-m="h"><i>⬒</i>Header ▾</button><button class="rb" data-menu data-m="f"><i>⬓</i>Footer ▾</button></div><b>Header &amp; Footer</b></div>
+          <div class="grp"><div><button class="rb close-hf"><i>✖</i>Close Header<br>and Footer</button></div><b>Close</b></div>
+        </div>
+      </div>
+      <div class="w-doc"><div class="pgs">
+        <div class="pg"><div class="hz"></div><div class="bz"><h4>Làm quen với robot</h4><i></i><i></i><i style="width:70%"></i><div class="pic">🦾</div></div><div class="fz"></div></div>
+        <div class="pg"><div class="hz"></div><div class="bz"><h4>Lập trình đầu tiên</h4><i></i><i style="width:80%"></i><i></i><div class="pic">💻</div></div><div class="fz"></div></div>
+      </div></div>
+    </div>
+    <div class="task">
+      <h3>Nhiệm vụ</h3>
+      <ol>
+        <li data-k="hdr"><b>Insert</b> › <b>Header</b> › chọn kiểu</li>
+        <li data-k="htxt">Gõ tên CLB vào đầu trang (VD: CLB Robot)</li>
+        <li data-k="ftr"><b>Insert</b> › <b>Footer</b> › chọn kiểu</li>
+        <li data-k="ftxt">Gõ tên nhóm vào chân trang (VD: Nhóm 7A2)</li>
+        <li data-k="close">Bấm <b>Close Header and Footer</b></li>
+      </ol>
+      <p class="say"></p>
+      <p class="win">Gõ một lần, hiện ở mọi trang! 🎉</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="q1">
+  <div class="hd"><span class="no">01</span><h2>Câu hỏi 1</h2></div>
+  <div class="quiz col grow" data-ans="1">
+    <p class="qq">Em muốn tên trường hiện ở đầu <u>mọi trang</u> của bài báo cáo. Em dùng lệnh nào?</p>
+    <div class="opts">
+      <button class="opt">Footer</button>
+      <button class="opt">Header</button>
+      <button class="opt">Table of Contents</button>
+      <button class="opt">Page Margins</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="pnhow">
+  <div class="hd"><span class="no">02</span><h2>Đánh số trang</h2></div>
+  <div class="path"><span class="k">Insert</span><i>›</i><span class="k">Page Number</span><i>›</i><span class="k">① Chọn vị trí</span><i>›</i><span class="k">② Chọn kiểu</span></div>
+  <div class="poss">
+    <div class="pos"><div class="pair" aria-hidden="true"><div class="np"><i></i><i></i><i></i><i></i><i></i><span class="num top center">1</span></div><div class="np"><i></i><i></i><i></i><i></i><i></i><span class="num top center">2</span></div></div><b>Top of Page</b><span>Đầu trang</span></div>
+    <div class="pos"><div class="pair" aria-hidden="true"><div class="np"><i></i><i></i><i></i><i></i><i></i><span class="num bottom center">1</span></div><div class="np"><i></i><i></i><i></i><i></i><i></i><span class="num bottom center">2</span></div></div><b>Bottom of Page</b><span>Cuối trang</span></div>
+    <div class="pos"><div class="pair" aria-hidden="true"><div class="np"><i></i><i></i><i></i><i></i><i></i><span class="num margin">1</span></div><div class="np"><i></i><i></i><i></i><i></i><i></i><span class="num margin">2</span></div></div><b>Page Margins</b><span>Lề trang</span></div>
+    <div class="pos"><div class="pair" aria-hidden="true"><div class="np"><i></i><i></i><span class="num cur">1</span><i></i><i></i></div><div class="np"><i></i><i></i><i></i><i></i><i></i></div></div><b>Current Position</b><span>Chỉ ở chỗ đang gõ</span></div>
+  </div>
+  <div class="kieu"><b>② Kiểu:</b>
+    <span><i class="ft" aria-hidden="true"><span class="num left">1</span></i><span><b>Plain Number 1</b><br>số bên trái</span></span>
+    <span><i class="ft" aria-hidden="true"><span class="num center">1</span></i><span><b>Plain Number 2</b><br>số ở giữa</span></span>
+    <span><i class="ft" aria-hidden="true"><span class="num right">1</span></i><span><b>Plain Number 3</b><br>số bên phải</span></span>
+  </div>
+</section>
+
+<section class="slide" data-id="pnum">
+  <div class="hd"><span class="no">02</span><h2>Thực hành: Số trang tự nhảy</h2></div>
+  <div class="row">
+    <div class="word">
+      <div class="w-tabs"><button data-tab="File">File</button><button data-tab="Home" class="on">Home</button><button data-tab="Insert">Insert</button><button data-tab="Layout">Layout</button><span class="fn">CamNang-Robot.docx</span></div>
+      <div class="w-rib">
+        <div class="pane" data-pane="Insert">
+          <div class="grp"><div><button class="rb addp"><i>📄</i>Blank Page</button></div><b>Pages</b></div>
+          <div class="grp"><div><button class="rb"><i>▦</i>Table</button></div><b>Tables</b></div>
+          <div class="grp"><div><button class="rb"><i>⬒</i>Header ▾</button><button class="rb"><i>⬓</i>Footer ▾</button><button class="rb" data-menu data-m="pn"><i>#</i>Page Number ▾</button></div><b>Header &amp; Footer</b></div>
+        </div>
+      </div>
+      <div class="w-doc"><div class="pgs nums">
+        <div class="np"><i></i><i></i><i></i><i></i><i></i><i></i><span class="num" hidden></span></div>
+        <div class="np"><i></i><i></i><i></i><i></i><i></i><i></i><span class="num" hidden></span></div>
+        <div class="np"><i></i><i></i><i></i><i></i><i></i><i></i><span class="num" hidden></span></div>
+        <div class="np"><i></i><i></i><i></i><i></i><i></i><i></i><span class="num" hidden></span></div>
+      </div></div>
+    </div>
+    <div class="task">
+      <h3>Nhiệm vụ</h3>
+      <ol>
+        <li data-k="bottom"><b>Insert</b> › <b>Page Number</b> › <b>Bottom of Page</b></li>
+        <li data-k="center">Chọn số ở giữa: <b>Plain Number 2</b></li>
+        <li data-k="add">Thêm 1 trang, xem số có tự nhảy</li>
+        <li data-k="top">Đổi số lên <b>Top of Page</b></li>
+      </ol>
+      <button class="btn ghost add">＋ Thêm trang</button>
+      <p class="say"></p>
+      <p class="win">Word tự đánh số cho mọi trang! 🎉</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="tocwhat">
+  <div class="hd"><span class="no">03</span><h2>Mục lục là gì?</h2><small>Bấm một dòng để nhảy tới trang</small></div>
+  <div class="row">
+    <div class="tocbox">
+      <h3>Mục lục</h3>
+      <div class="te" data-p="1"><span>Làm quen với robot</span><i></i><b>1</b></div>
+      <div class="te l2" data-p="2"><span>Các bộ phận chính</span><i></i><b>2</b></div>
+      <div class="te l2" data-p="2"><span>An toàn khi lắp ráp</span><i></i><b>2</b></div>
+      <div class="te" data-p="3"><span>Lập trình đầu tiên</span><i></i><b>3</b></div>
+      <div class="te l2" data-p="3"><span>Cho robot chạy thẳng</span><i></i><b>3</b></div>
+      <div class="te" data-p="4"><span>Thi đấu cuối năm</span><i></i><b>4</b></div>
+    </div>
+    <div class="thumbs">
+      <div class="th" data-p="1"><b>Làm quen với robot</b><i></i><i></i><i style="width:60%"></i><small>1</small></div>
+      <div class="th" data-p="2"><em>Các bộ phận chính</em><i></i><em>An toàn khi lắp ráp</em><i></i><small>2</small></div>
+      <div class="th" data-p="3"><b>Lập trình đầu tiên</b><em>Cho robot chạy thẳng</em><i></i><small>3</small></div>
+      <div class="th" data-p="4"><b>Thi đấu cuối năm</b><i></i><i style="width:70%"></i><small>4</small></div>
+    </div>
+  </div>
+  <p class="lead">Mục lục = <mark>tiêu đề</mark> + <mark>số trang</mark></p>
+</section>
+
+<section class="slide" data-id="tocfrom">
+  <div class="hd"><span class="no">03</span><h2>Mục lục lấy từ đâu?</h2></div>
+  <div class="map">
+    <div class="col">
+      <div class="mrow"><small>Heading 1</small>Làm quen với robot</div>
+      <div class="mrow n"><small>Normal</small>Robot có thân, động cơ…</div>
+      <div class="mrow h2"><small>Heading 2</small>Các bộ phận chính</div>
+      <div class="mrow n"><small>Normal</small>Mỗi bộ phận có một nhiệm vụ…</div>
+      <div class="mrow"><small>Heading 1</small>Lập trình đầu tiên</div>
+    </div>
+    <div class="arr">›</div>
+    <div class="col">
+      <div class="mrow">Làm quen với robot</div>
+      <div class="mrow h2">Các bộ phận chính</div>
+      <div class="mrow">Lập trình đầu tiên</div>
+    </div>
+  </div>
+  <p class="lead">Chỉ đoạn có Style <mark>Heading</mark> mới vào mục lục.</p>
+</section>
+
+<section class="slide" data-id="tochow">
+  <div class="hd"><span class="no">03</span><h2>Tạo mục lục tự động</h2></div>
+  <div class="steps grow">
+    <div class="st"><span class="k">Heading 1</span><span class="k">Heading 2</span>Đặt Style cho các tiêu đề</div>
+    <div class="st"><span class="k">References</span>Chọn thẻ References</div>
+    <div class="st"><span class="k">Table of Contents</span>Chọn một kiểu mục lục</div>
+    <div class="st"><span class="k">Update Table</span>Nội dung đổi thì cập nhật lại</div>
+  </div>
+</section>
+
+<section class="slide" data-id="toc">
+  <div class="hd"><span class="no">03</span><h2>Thực hành: Mục lục cho cẩm nang</h2></div>
+  <div class="row">
+    <div class="word">
+      <div class="w-tabs"><button data-tab="File">File</button><button data-tab="Home" class="on">Home</button><button data-tab="Insert">Insert</button><button data-tab="References">References</button><span class="fn">CamNang-Robot.docx</span></div>
+      <div class="w-rib">
+        <div class="pane" data-pane="Home">
+          <div class="grp"><div><button class="rb sm">B</button><button class="rb sm"><i>I</i></button><button class="rb sm"><u>U</u></button></div><b>Font</b></div>
+          <div class="grp"><div class="gal">
+            <button class="sty" data-v="Normal"><span>AaBbCc</span>Normal</button>
+            <button class="sty" data-v="Heading 1"><span>AaBbC</span>Heading 1</button>
+            <button class="sty" data-v="Heading 2"><span>AaBbC</span>Heading 2</button>
+          </div><b>Styles</b></div>
+        </div>
+        <div class="pane" data-pane="References">
+          <div class="grp"><div><button class="rb" data-menu data-m="toc"><i>☰</i>Table of<br>Contents ▾</button><button class="rb upd-r"><i>↻</i>Update<br>Table</button></div><b>Table of Contents</b></div>
+          <div class="grp"><div><button class="rb"><i>ab¹</i>Insert<br>Footnote</button></div><b>Footnotes</b></div>
+        </div>
+      </div>
+      <div class="w-doc"><div class="tocsim">
+        <div class="tp"><small>Trang 1</small><div class="ph">Mục lục sẽ nằm ở đây</div></div>
+        <div class="docp">
+          <div class="dp" data-p="2"><small>Trang 2</small>
+            <p class="pp" data-s="Heading 1">Làm quen với robot</p>
+            <p class="pp bars" data-s="Normal"><i></i><i style="width:55%"></i></p>
+            <p class="pp" data-s="Normal" data-want="Heading 2">Các bộ phận chính</p>
+          </div>
+          <div class="dp" data-p="3"><small>Trang 3</small>
+            <p class="pp" data-s="Normal" data-want="Heading 1">Lập trình đầu tiên</p>
+            <p class="pp" data-s="Heading 2">Cho robot chạy thẳng</p>
+            <p class="pp bars" data-s="Normal"><i style="width:85%"></i></p>
+          </div>
+        </div>
+      </div></div>
+      <div class="dlg" hidden><div>
+        <header>Update Table of Contents</header>
+        <section>
+          <label><input type="radio" name="u" value="num">Update page numbers only</label>
+          <label><input type="radio" name="u" value="all" checked>Update entire table</label>
+        </section>
+        <footer><button class="pri" data-ok>OK</button><button data-cancel>Cancel</button></footer>
+      </div></div>
+    </div>
+    <div class="task">
+      <h3>Nhiệm vụ</h3>
+      <ol>
+        <li data-k="fix">Sửa 2 tiêu đề còn Normal: tên chương › <b>Heading 1</b>, mục nhỏ › <b>Heading 2</b></li>
+        <li data-k="toc"><b>References</b> › <b>Table of Contents</b></li>
+        <li data-k="add">Bấm ＋ thêm phần mới</li>
+        <li data-k="upd">Bấm <b>Update Table</b></li>
+      </ol>
+      <button class="btn ghost add">＋ Thêm phần mới</button>
+      <p class="say"></p>
+      <p class="win">Mục lục đã đúng và đủ! 🎉</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="q2">
+  <div class="hd"><span class="no">03</span><h2>Câu hỏi 2</h2></div>
+  <div class="quiz col grow" data-ans="1">
+    <p class="qq">Word tạo mục lục tự động dựa vào đâu?</p>
+    <div class="opts">
+      <button class="opt">Những chữ in đậm</button>
+      <button class="opt">Các Style Heading 1, Heading 2…</button>
+      <button class="opt">Chữ có cỡ to nhất</button>
+      <button class="opt">Chữ có màu xanh</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="q3">
+  <div class="hd"><span class="no">03</span><h2>Câu hỏi 3</h2></div>
+  <div class="quiz col grow" data-ans="2">
+    <p class="qq">Em vừa thêm 2 trang vào giữa bài. Số trang trong mục lục bị sai. Em làm gì?</p>
+    <div class="opts">
+      <button class="opt">Xóa mục lục rồi gõ tay lại</button>
+      <button class="opt">Lưu tài liệu rồi mở lại</button>
+      <button class="opt">Bấm Update Table</button>
+      <button class="opt">Chèn thêm Page Number</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="end">
+  <div class="hd"><h2>Ghi nhớ</h2></div>
+  <div class="tiles grow">
+    <div class="tile"><div class="ico">⬒</div>Header, Footer<p><b>Insert</b> › Header / Footer. Hiện ở mọi trang.</p></div>
+    <div class="tile"><div class="ico">🔢</div>Số trang<p><b>Insert</b> › Page Number › vị trí › kiểu.</p></div>
+    <div class="tile"><div class="ico">📑</div>Mục lục<p>Đặt Heading › <b>References</b> › Table of Contents. Đổi nội dung thì <b>Update Table</b>.</p></div>
+  </div>
+  <button class="btn again" data-restart>⏮&#xFE0E; Học lại từ đầu</button>
+</section>
+
+</div>
+<script src="../word.js"></script>
+<script>
+/* Khởi động: bấm vào vùng trên/giữa/dưới của trang để tìm phần lặp lại */
+W.sim('hunt', function (sl) {
+  var found = {};
+  W.$$(sl, '[data-z]').forEach(function (z) {
+    z.onclick = function () {
+      var k = z.dataset.z;
+      if (k === 'b') { W.no(); return W.say(sl, 'Phần giữa: mỗi trang một nội dung khác.', 'bad'); }
+      W.$$(sl, '[data-z="' + k + '"]').forEach(function (x) { x.classList.add('lit'); });
+      var tag = sl.querySelector('[data-f="' + k + '"]'); tag.hidden = false; W.pop(tag);
+      found[k] = 1; W.ok();
+      W.say(sl, found.h && found.f ? 'Đúng! Hai vùng này lặp lại ở mọi trang. Số trang thì tự tăng.'
+        : (k === 'f' ? 'Đúng: chân trang lặp lại, chỉ số trang tự tăng. ' : 'Đúng: đầu trang lặp lại. ') + 'Còn một vùng nữa…', 'ok');
+    };
+  });
+});
+
+/* Chèn Header / Footer: gõ ở một trang, mọi trang đổi theo */
+W.sim('hf', function (sl) {
+  var w = sl.querySelector('.word'), ctx = w.querySelector('.w-tabs .ctx'), pages = W.$$(sl, '.pg');
+  function zones(k) { return pages.map(function (p) { return p.querySelector(k === 'h' ? '.hz' : '.fz'); }); }
+  function editing(on) {
+    w.classList.toggle('editing', on); ctx.hidden = !on;
+    W.$$(sl, '.pg input').forEach(function (i) { i.disabled = !on; });
+    if (on) W.tab(w, 'HF'); else if (w.dataset.tab === 'HF') W.tab(w, 'Insert');
+  }
+  function build(k, cols) {
+    var old = W.$$(zones(k)[0], 'input').map(function (i) { return i.value; });
+    zones(k).forEach(function (z) {
+      z.innerHTML = '';
+      for (var c = 0; c < cols; c++) {
+        var i = document.createElement('input');
+        i.placeholder = '[Type here]'; i.value = old[c] || ''; i.dataset.c = c; i.setAttribute('aria-label', (k === 'h' ? 'Đầu trang' : 'Chân trang') + ' cột ' + (c + 1));
+        if (cols === 3) i.style.textAlign = ['left', 'center', 'right'][c];
+        z.appendChild(i);
+      }
+    });
+    editing(true);
+    zones(k)[0].querySelector('input').focus();
+    W.done(sl, k === 'h' ? 'hdr' : 'ftr');
+  }
+  sl.addEventListener('input', function (e) {
+    var i = e.target, z = i.parentNode, k = z.classList.contains('hz') ? 'h' : 'f';
+    zones(k).forEach(function (o) { var t = o.querySelector('[data-c="' + i.dataset.c + '"]'); if (t && t !== i) t.value = i.value; });
+    if (W.$$(zones(k)[0], 'input').some(function (x) { return x.value.trim().length > 1; })) W.done(sl, k === 'h' ? 'htxt' : 'ftxt');
+  });
+  w.addEventListener('click', function (e) {
+    var b = e.target.closest('.rb');
+    if (!b) return;
+    if (b.classList.contains('close-hf')) {
+      editing(false);
+      var left = W.$$(sl, '.task li:not([data-k="close"]):not(.done)').length;
+      if (left) return W.say(sl, 'Còn ' + left + ' nhiệm vụ chưa xong!', 'bad');
+      W.done(sl, 'close'); return W.say(sl, '');
+    }
+    if (!b.dataset.m) return W.say(sl, 'Lệnh này chưa cần dùng.', 'bad');
+    var k = b.dataset.m, name = k === 'h' ? 'Header' : 'Footer';
+    var m = W.menu(b, '<div class="cap">Built-in</div><button data-c="1">▭ Blank</button><button data-c="3">▭▭▭ Blank (Three Columns)</button><hr><button data-c="0">✎ Edit ' + name + '</button><button data-c="-1">✖ Remove ' + name + '</button>');
+    m.onclick = function (ev) {
+      var o = ev.target.closest('button');
+      if (!o) return;
+      W.closeMenus();
+      var c = +o.dataset.c;
+      if (c > 0) build(k, c);
+      else if (c === 0) { if (zones(k)[0].querySelector('input')) editing(true); else W.say(sl, 'Chưa có ' + name + '. Chọn Blank trước nhé.', 'bad'); }
+      else zones(k).forEach(function (z) { z.innerHTML = ''; });
+    };
+  });
+});
+
+/* Số trang: chọn vị trí + kiểu, thêm trang thì số tự nhảy */
+W.sim('pnum', function (sl) {
+  var w = sl.querySelector('.word'), box = sl.querySelector('.pgs'), pos = null, al = 'center';
+  var tpl = box.querySelector('.np').cloneNode(true);
+  var names = { top: 'Top of Page', bottom: 'Bottom of Page', margin: 'Page Margins', cur: 'Current Position' };
+  function render() {
+    W.$$(box, '.np').forEach(function (p, i) {
+      var n = p.querySelector('.num');
+      n.textContent = i + 1;
+      n.className = 'num ' + pos + ' ' + (pos === 'top' || pos === 'bottom' ? al : '');
+      n.hidden = !pos || (pos === 'cur' && i > 0);
+      if (pos === 'cur') p.insertBefore(n, p.children[3]); else p.appendChild(n);
+    });
+  }
+  // chỉ thêm trang khi số đã có ở mọi trang, để nhiệm vụ "thêm trang" luôn làm được (giới hạn 6 trang)
+  function addPage() {
+    if (!pos) return W.say(sl, 'Chèn số trang trước: Insert › Page Number.', 'bad');
+    if (pos === 'cur') return W.say(sl, 'Current Position chỉ có số ở một trang. Chọn Bottom of Page nhé.', 'bad');
+    if (box.children.length >= 6) return W.say(sl, 'Đủ trang rồi! Số đã tự nhảy tới 6.', '');
+    box.appendChild(tpl.cloneNode(true)); render();
+    W.done(sl, 'add'); W.say(sl, 'Trang mới có số ' + box.children.length + ' ngay!', 'ok');
+  }
+  w.addEventListener('click', function (e) {
+    var b = e.target.closest('.rb');
+    if (!b) return;
+    if (b.classList.contains('addp')) return addPage();
+    if (!b.dataset.m) return W.say(sl, 'Lệnh này chưa cần dùng. Số trang ở nút Page Number.', 'bad');
+    var m = W.menu(b, '<button data-p="top">⬒ Top of Page ›</button><button data-p="bottom">⬓ Bottom of Page ›</button><button data-p="margin">▯ Page Margins ›</button><button data-p="cur">I Current Position ›</button><hr><button data-p="fmt">Format Page Numbers…</button><button data-p="off">✖ Remove Page Numbers</button>');
+    m.onclick = function (ev) {
+      var o = ev.target.closest('button');
+      if (!o) return;
+      if (o.dataset.p === 'off') { pos = null; W.closeMenus(); return render(); }
+      if (o.dataset.p === 'fmt') { W.closeMenus(); return W.say(sl, 'Format Page Numbers: đổi kiểu số 1, 2, 3 hay i, ii, iii.', ''); }
+      if (o.dataset.p) {
+        var p = o.dataset.p;
+        m.innerHTML = '<div class="cap">' + names[p] + '</div>' + (p === 'top' || p === 'bottom'
+          ? '<button data-a="left">Plain Number 1 (trái)</button><button data-a="center">Plain Number 2 (giữa)</button><button data-a="right">Plain Number 3 (phải)</button>'
+          : '<button data-a="right">Plain Number</button>');
+        m.dataset.p = p;
+        return;
+      }
+      if (o.dataset.a) {
+        pos = m.dataset.p; al = o.dataset.a; W.closeMenus(); render();
+        if (pos === 'bottom') {
+          W.done(sl, 'bottom');
+          if (al === 'center') { W.done(sl, 'center'); W.say(sl, 'Số nằm giữa chân trang, ở mọi trang.', 'ok'); }
+          else W.say(sl, 'Số đang ở bên ' + (al === 'left' ? 'trái' : 'phải') + '. Chọn Plain Number 2 để số ở giữa.', 'bad');
+        }
+        if (pos === 'top') { W.done(sl, 'top'); W.say(sl, 'Số đã lên đầu trang, ở mọi trang!', 'ok'); }
+        if (pos === 'cur') W.say(sl, 'Current Position: số chỉ chèn một chỗ, tại chỗ đang gõ.', '');
+        else if (pos === 'margin') W.say(sl, 'Số nằm ở lề phải của trang.', '');
+      }
+    };
+  });
+  sl.querySelector('.add').onclick = addPage;
+});
+
+/* Mục lục: bấm một dòng → nhảy tới trang */
+W.sim('tocwhat', function (sl) {
+  W.$$(sl, '.te').forEach(function (t) {
+    t.onclick = function () {
+      W.$$(sl, '.th').forEach(function (p) { p.classList.toggle('go', p.dataset.p === t.dataset.p); });
+      W.pop(sl.querySelector('.th[data-p="' + t.dataset.p + '"]'));
+    };
+  });
+});
+
+/* Tạo mục lục: Heading → References → Table of Contents → Update Table */
+W.sim('toc', function (sl) {
+  var w = sl.querySelector('.word'), tp = sl.querySelector('.tp'), docp = sl.querySelector('.docp'), dlg = sl.querySelector('.dlg');
+  var sel = null, tocKind = 0, snap = '';
+  function heads() { return W.$$(docp, '.pp').filter(function (p) { return /^Heading/.test(p.dataset.s); }).map(function (p) { return { t: p.textContent, l: p.dataset.s === 'Heading 1' ? 1 : 2, p: p.closest('.dp').dataset.p }; }); }
+  function key() { return JSON.stringify(heads()); }
+  function drawToc(list) {
+    tp.innerHTML = '<small>Trang 1</small><div class="tocw"><button class="upd" data-menu>↻ Update Table…</button><h5>' + (tocKind === 1 ? 'Contents' : 'Table of Contents') + '</h5>' +
+      list.map(function (h) { return '<div class="te' + (h.l === 2 ? ' l2' : '') + '"><span>' + h.t + '</span><i></i><b>' + h.p + '</b></div>'; }).join('') + '</div>';
+    tp.querySelector('.upd').onclick = openUpd;
+  }
+  function changed() {
+    if (!tocKind) return;
+    var old = snap !== key();
+    tp.classList.toggle('old', old);
+    if (old) W.say(sl, 'Nội dung đã đổi, mục lục chưa tự cập nhật!', 'bad');
+  }
+  function openUpd() {
+    if (!tocKind) return W.say(sl, 'Chưa có mục lục để cập nhật.', 'bad');
+    W.closeMenus(); dlg.hidden = false;
+  }
+  // mỗi dòng nhớ Style đúng của nó (data-want); dòng nào khác thì nói rõ sai gì
+  function wantAll() { W.$$(docp, '.pp:not([data-want])').forEach(function (p) { p.dataset.want = p.dataset.s; }); }
+  function issueOf(p) {
+    var t = '“' + p.textContent + '”', want = p.dataset.want;
+    if (p.dataset.s === want) return '';
+    if (want === 'Normal') return t + ' là nội dung, không phải tiêu đề: để Normal.';
+    if (p.dataset.s === 'Normal') return t + ' chưa có Heading (cần ' + want + ').';
+    return t + ' là ' + (want === 'Heading 1' ? 'tên chương' : 'mục nhỏ') + ': cần ' + want + '.';
+  }
+  function issue() { return W.$$(docp, '.pp').map(issueOf).filter(Boolean)[0] || ''; }
+  wantAll();
+  docp.addEventListener('click', function (e) {
+    var p = e.target.closest('.pp');
+    if (!p) return;
+    W.$$(docp, '.pp').forEach(function (x) { x.classList.remove('sel'); }); sel = p; p.classList.add('sel');
+  });
+  w.addEventListener('click', function (e) {
+    var t = e.target.closest('.sty'), b = e.target.closest('.rb');
+    if (t) {
+      if (!sel) return W.say(sl, 'Bấm chọn một dòng trước!', 'bad');
+      sel.dataset.s = t.dataset.v; W.pop(sel);
+      var bad = issueOf(sel), rest = issue();
+      if (bad) W.say(sl, bad, 'bad');
+      else if (rest) W.say(sl, 'Đúng! Còn tiêu đề khác chưa đúng Heading.', 'ok');
+      else { W.done(sl, 'fix'); W.say(sl, 'Đủ Heading rồi! Sang thẻ References.', 'ok'); }
+      return changed();
+    }
+    if (!b) return;
+    if (b.classList.contains('upd-r')) return openUpd();
+    if (b.dataset.m !== 'toc') return W.say(sl, 'Lệnh này chưa cần dùng.', 'bad');
+    var m = W.menu(b, '<div class="cap">Built-In</div><button data-k="1">☰ Automatic Table 1</button><button data-k="2">☰ Automatic Table 2</button><button data-k="0">✎ Manual Table</button>');
+    m.onclick = function (ev) {
+      var o = ev.target.closest('button');
+      if (!o) return;
+      W.closeMenus();
+      if (o.dataset.k === '0') return W.say(sl, 'Manual Table phải tự gõ. Chọn Automatic để Word tự lập!', 'bad');
+      tocKind = +o.dataset.k; snap = key(); drawToc(heads()); tp.classList.remove('old'); W.pop(tp);
+      W.done(sl, 'toc');
+      var msg = issue();
+      W.say(sl, msg ? 'Mục lục chưa đúng: ' + msg : 'Word tự lấy các Heading!', msg ? 'bad' : 'ok');
+    };
+  });
+  sl.querySelector('.add').onclick = function (e) {
+    if (docp.querySelector('[data-p="4"]')) return;
+    docp.insertAdjacentHTML('beforeend', '<div class="dp new" data-p="4"><small>Trang 4</small><p class="pp" data-s="Heading 1">Thi đấu cuối năm</p><p class="pp bars" data-s="Normal"><i style="width:80%"></i></p></div>');
+    wantAll(); e.target.disabled = true; W.done(sl, 'add'); changed();
+  };
+  dlg.querySelector('[data-cancel]').onclick = function () { dlg.hidden = true; };
+  dlg.querySelector('[data-ok]').onclick = function () {
+    dlg.hidden = true;
+    var all = dlg.querySelector('input[value="all"]').checked, now = heads(), old = JSON.parse(snap);
+    if (!all) {
+      // chỉ cập nhật số trang: giữ danh sách tiêu đề cũ
+      drawToc(old.map(function (h) { var f = now.filter(function (n) { return n.t === h.t; })[0]; return f ? { t: h.t, l: h.l, p: f.p } : h; }));
+      tp.classList.toggle('old', snap !== key());
+      return W.say(sl, 'Chỉ cập nhật số trang: phần mới chưa vào. Chọn Update entire table!', 'bad');
+    }
+    snap = key(); drawToc(now); tp.classList.remove('old'); W.pop(tp);
+    if (W.isDone(sl, 'add')) { W.done(sl, 'upd'); W.say(sl, 'Mục lục đã cập nhật!', 'ok'); }
+    else W.say(sl, 'Đã cập nhật. Giờ bấm ＋ Thêm phần mới rồi Update lại.', '');
+  };
+});
+</script>
+</body>
+</html>

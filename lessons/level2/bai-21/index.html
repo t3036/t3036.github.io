@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 21: Track Changes trong Microsoft Word</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../word.css">
+<style>
+ins{color:var(--rev);text-decoration:underline 3px}
+del{color:var(--rev);text-decoration:line-through 3px}
+/* bìa */
+.art{flex:none;width:640px;height:720px;position:relative}
+.art .pg{position:absolute;inset:0 120px 0 0;background:#fff;border:3px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -30px #17224099;padding:60px 44px;transform:rotate(2deg);font:34px/1.6 Calibri,Carlito,sans-serif;display:flex;flex-direction:column;gap:24px}
+.art .pg i{display:block;height:14px;border-radius:7px;background:#CDD4E1}
+.art .bal{position:absolute;right:0;top:300px;width:300px;background:#fff;border:3px solid var(--acc);border-radius:18px;padding:20px 24px;font:600 28px/1.3 "Be Vietnam Pro",sans-serif;box-shadow:0 20px 40px -20px #17224099;transform:rotate(-3deg)}
+.art .bal b{color:var(--acc)}
+/* tìm chỗ khác */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;flex:1;min-height:0}
+.doc{background:#fff;border:3px solid var(--line);border-radius:14px;padding:30px 40px;font:38px/1.6 Calibri,Carlito,sans-serif;box-shadow:0 14px 30px -20px #17224080}
+.doc h4{margin:0 0 10px;font:700 30px "Be Vietnam Pro",sans-serif;color:var(--acc3)}
+.doc2{cursor:pointer}
+.doc2 del{display:none}
+.doc2 ins{text-decoration:none;color:inherit;border-radius:6px}
+.doc2 ins.got{background:var(--hl)}
+.doc2.marked del{display:inline}
+.doc2.marked ins{color:var(--rev);text-decoration:underline 3px}
+.stat{display:flex;align-items:center;gap:40px;font-weight:700}
+.stat b{color:var(--acc);font-size:52px}
+/* Track Changes là gì */
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.legend div{background:#fff;border:3px solid var(--c,var(--acc));box-shadow:0 18px 30px -22px var(--c,var(--acc));color:var(--c);border-radius:24px;padding:28px 30px;font-size:38px;font-weight:600;display:flex;flex-direction:column;gap:10px}
+.legend span{font:40px Calibri,Carlito,sans-serif}
+.legend .fmb{border:3px solid var(--rev);border-radius:12px;padding:2px 14px;font:26px "Be Vietnam Pro",sans-serif;color:var(--rev);align-self:flex-start}
+.sample{background:#fff;border:3px solid var(--line);border-radius:24px;padding:36px 44px 36px 70px;font:44px/1.6 Calibri,Carlito,sans-serif;position:relative}
+.sample::before{content:"";position:absolute;left:34px;top:40px;bottom:40px;width:6px;background:var(--rev);border-radius:3px}
+/* Word: tài liệu có đánh dấu */
+.rdoc{font:28px/1.55 Calibri,Carlito,sans-serif;color:#222;display:flex;gap:30px;height:100%}
+.rdoc .txt{flex:1;display:flex;flex-direction:column;gap:14px;padding-left:10px}
+.rdoc h5{margin:0;font:40px "Calibri Light",Calibri,sans-serif;color:#2F5496}
+.rdoc p{margin:0;position:relative}
+.rdoc p:has(.chg)::before,.rdoc p:has(ins,del,.fmt)::before{content:"";position:absolute;left:-26px;top:6px;bottom:6px;width:4px;background:var(--rev);border-radius:2px}
+.rdoc .bals{flex:none;width:290px;display:flex;flex-direction:column;gap:12px;border-left:2px solid #E3E7EE;padding-left:16px}
+.bl{border:2px solid var(--rev);border-radius:10px;padding:8px 12px;font:20px/1.3 "Segoe UI",sans-serif;color:#444;background:#FFF5F5}
+.bl b{color:var(--rev)}
+.err{border-bottom:3px dotted var(--bad);cursor:pointer}
+.err:hover{background:#FFE3E3}
+.chg{cursor:pointer;border-radius:4px}
+.chg.cur{outline:4px solid var(--hl);outline-offset:3px}
+.rdoc[data-view="simple"] del,.rdoc[data-view="none"] del,.rdoc[data-view="orig"] ins{display:none}
+.rdoc[data-view="simple"] ins,.rdoc[data-view="none"] ins,.rdoc[data-view="orig"] del{color:inherit;text-decoration:none}
+.rdoc[data-view="orig"] .fm b{font-weight:inherit}
+.rdoc[data-view="none"] p::before,.rdoc[data-view="orig"] p::before{display:none}
+.rdoc:not([data-view="all"]) .bals{visibility:hidden}
+.rb.tc.on{background:#FFE3E3;border-color:var(--rev);color:var(--rev)}
+.vw{font-size:20px;color:#444}
+/* đồng bộ / không đồng bộ */
+.lanes{display:flex;flex-direction:column;gap:30px;flex:1;justify-content:center}
+.lane{background:#fff;border:3px solid var(--c,var(--acc));box-shadow:0 18px 30px -22px var(--c,var(--acc));border-radius:28px;padding:30px 40px;display:flex;align-items:center;gap:30px}
+.lane h3{width:400px;flex:none;font-size:46px}
+.lane h3 small{display:block;font:500 30px "Be Vietnam Pro",sans-serif;color:var(--mute)}
+.tl{flex:1;display:flex;align-items:center;gap:14px;font-size:32px;font-weight:600}
+.tl span{background:var(--acc2);border-radius:18px;padding:12px 22px;text-align:center;line-height:1.25}
+.tl span small{display:block;font-size:24px;color:var(--mute)}
+.tl i{font-style:normal;color:var(--acc);font-weight:800}
+.tl .both{flex:1;background:var(--hl)}
+.lane .ico{font-size:80px}
+/* góp ý */
+.cdoc{flex:1;display:flex;flex-direction:column;gap:14px;font:30px/1.6 Calibri,Carlito,sans-serif;color:#222}
+.ph{cursor:pointer;border-radius:4px;padding:0 2px}
+.ph:hover{background:#EEF3FC}
+.ph.sel{background:#C7D8F5}
+.ph.cm{background:#E3EDFB;border-bottom:3px solid var(--acc)}
+.cpane{flex:none;width:400px;display:flex;flex-direction:column;gap:14px;border-left:2px solid #E3E7EE;padding-left:16px;overflow:hidden}
+.cmt{border:2px solid var(--acc);border-radius:12px;background:#fff;padding:10px 14px;font:22px/1.35 "Segoe UI",sans-serif;display:flex;flex-direction:column;gap:8px;animation:pop .35s}
+.cmt .who{display:flex;align-items:center;gap:10px;font-weight:700}
+.cmt .who b{width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:18px}
+.cmt .who b.l{background:#103F91}
+.cmt textarea{font:22px "Segoe UI",sans-serif;border:2px solid #C3CDDD;border-radius:8px;padding:6px 10px;height:70px;resize:none}
+.cmt .qk{display:flex;flex-wrap:wrap;gap:6px}
+.cmt .qk button{border:2px solid #C3CDDD;background:#F3F4F7;border-radius:999px;font-size:18px;padding:2px 12px}
+.cmt .act{display:flex;gap:10px;justify-content:flex-end}
+.cmt .act button{border:2px solid #A9BCE3;background:#fff;border-radius:8px;font-size:20px;padding:4px 16px;font-weight:600}
+.cmt .act .post{background:var(--word);color:#fff;border-color:var(--word)}
+.cmt .rep{border-top:2px solid #E3E7EE;padding-top:8px}
+.cmt.done{opacity:.5}
+</style>
+</head>
+<body class="b21" data-label="Bài 21">
+<div id="stage">
+
+<section class="slide cover" data-id="cover">
+  <div class="grow">
+    <div class="num">21</div>
+    <h1>Track Changes trong Microsoft Word</h1>
+    <ol class="toc"><li><b>01</b>Track Changes</li><li><b>02</b>Comment</li></ol>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="pg">
+      <p>Mỗi bạn mang <del>2</del> <ins>3</ins> cuốn sách.</p>
+      <i></i><i style="width:80%"></i>
+      <p>Thi kể chuyện <ins>hay</ins>.</p>
+      <i></i><i style="width:65%"></i><i></i>
+    </div>
+    <div class="bal"><b>💬 Minh:</b> Mấy giờ bắt đầu vậy?</div>
+  </div>
+</section>
+
+<section class="slide" data-id="hunt">
+  <div class="hd"><h2>Minh đã sửa những chỗ nào?</h2><small>Khởi động</small></div>
+  <div class="two">
+    <div class="doc"><h4>Bài của Lan</h4>Thứ sáu này, lớp 7A tổ chức ngày hội đọc sách. Mỗi bạn mang 2 cuốn sách để trao đổi. Buổi sáng có thi kể chuyện, buổi chiều có vẽ tranh.</div>
+    <div class="doc doc2"><h4>Bài Minh đã sửa: bấm vào chỗ khác</h4>Thứ sáu này, lớp 7A tổ chức ngày hội đọc sách. Mỗi bạn mang <del>2</del><ins data-c="1">3</ins> cuốn sách để trao đổi. Buổi sáng có thi kể chuyện<ins data-c="2"> hay</ins>, buổi chiều có vẽ <del>tranh</del><ins data-c="3">bìa sách</ins>.</div>
+  </div>
+  <div class="stat"><span>Tìm được: <b class="nfound">0</b>/3</span><span>⏱ <b class="sec">0</b> giây</span><button class="btn mk">Bật Track Changes</button><p class="say"></p></div>
+</section>
+
+<section class="slide" data-id="what">
+  <div class="hd"><span class="no">01</span><h2>Track Changes là gì?</h2></div>
+  <p class="lead">Ghi lại mọi chỉnh sửa: <mark>ai sửa, sửa gì</mark>.</p>
+  <div class="sample">Mỗi bạn mang <del>2</del> <ins>3</ins> cuốn sách. Thi kể chuyện <ins>hay</ins>, vẽ <del>tranh</del> <ins>bìa sách</ins>.</div>
+  <div class="legend">
+    <div><span><ins>hay</ins></span>Chữ thêm vào</div>
+    <div><span><del>tranh</del></span>Chữ bị xóa</div>
+    <div><span class="fmb">Formatted: Bold</span>Đổi định dạng</div>
+  </div>
+</section>
+
+<section class="slide" data-id="edit">
+  <div class="hd"><span class="no">01</span><h2>Thực hành: Sửa bài giúp Lan</h2></div>
+  <div class="row">
+    <div class="word">
+      <div class="w-tabs"><button data-tab="File">File</button><button data-tab="Home" class="on">Home</button><button data-tab="Insert">Insert</button><button data-tab="Review">Review</button><span class="fn">ThongBao-ThamQuan.docx</span></div>
+      <div class="w-rib">
+        <div class="pane" data-pane="Review">
+          <div class="grp"><div><button class="rb"><i>💬</i>New<br>Comment</button></div><b>Comments</b></div>
+          <div class="grp"><div><button class="rb tc" data-a="tc"><i>✎</i>Track<br>Changes</button></div><b>Tracking</b></div>
+          <div class="grp"><div><button class="rb"><i>✔</i>Accept</button><button class="rb"><i>✖</i>Reject</button></div><b>Changes</b></div>
+        </div>
+      </div>
+      <div class="w-doc"><div class="page" style="padding-left:70px"><div class="rdoc" data-view="all">
+        <div class="txt">
+          <h5>Thông báo tham quan</h5>
+          <p>Thứ hai tuần sau, lớp 7A sẽ đi <span class="err" data-e="1">thăm quan</span> Văn Miếu.</p>
+          <p>Các bạn nhớ mang theo nón, nước uống và <span class="err" data-e="2">và </span>sổ ghi chép.</p>
+          <p>Xe xuất phát lúc <span class="err" data-e="3">7 giờ sáng</span>.</p>
+        </div>
+        <div class="bals"></div>
+      </div></div></div>
+    </div>
+    <div class="task">
+      <h3>Nhiệm vụ</h3>
+      <ol>
+        <li data-k="on"><b>Review</b> › bật <b>Track Changes</b></li>
+        <li data-k="e1">Sửa lỗi “thăm quan”</li>
+        <li data-k="e2">Xóa chữ “và” bị lặp</li>
+        <li data-k="e3">In đậm giờ xuất phát</li>
+      </ol>
+      <p class="say">Bấm vào chỗ gạch chấm đỏ để sửa.</p>
+      <p class="win">Lan sẽ thấy hết chỗ em sửa! 🎉</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="sync">
+  <div class="hd"><span class="no">01</span><h2>Chỉnh sửa không đồng bộ</h2></div>
+  <div class="lanes">
+    <div class="lane"><div class="ico">⏳</div><h3>Không đồng bộ<small>Lần lượt, không cùng lúc</small></h3>
+      <div class="tl"><span>Lan viết<small>Thứ hai</small></span><i>›</i><span>Minh sửa<small>Thứ ba</small></span><i>›</i><span>Lan duyệt<small>Thứ tư</small></span></div></div>
+    <div class="lane"><div class="ico">⚡</div><h3>Đồng bộ<small>Cùng sửa một lúc</small></h3>
+      <div class="tl"><span class="both">Lan + Minh cùng gõ<small>20:00 tối nay</small></span></div></div>
+  </div>
+  <p class="lead">Track Changes là kiểu <mark>không đồng bộ</mark>.</p>
+</section>
+
+<section class="slide" data-id="sort1">
+  <div class="hd"><span class="no">01</span><h2>Cùng lúc hay lần lượt?</h2><small>Bấm thẻ, rồi bấm ô</small></div>
+  <div class="sort col grow">
+    <div class="pool">
+      <button class="chip" data-bin="k">Gửi file Word có Track Changes qua email</button>
+      <button class="chip" data-bin="k">Để lại lời nhắn, tối bạn mới đọc</button>
+      <button class="chip" data-bin="k">Viết thư tay gửi bạn</button>
+      <button class="chip" data-bin="d">Gọi video họp nhóm</button>
+      <button class="chip" data-bin="d">Cả nhóm cùng gõ một tài liệu online lúc 8 giờ tối</button>
+      <button class="chip" data-bin="d">Nói chuyện điện thoại</button>
+    </div>
+    <div class="bins">
+      <div class="bin" data-bin="k"><h3>⏳ Không đồng bộ</h3></div>
+      <div class="bin" data-bin="d"><h3>⚡ Đồng bộ</h3></div>
+    </div>
+    <p class="say"></p>
+  </div>
+</section>
+
+<section class="slide" data-id="steps">
+  <div class="hd"><span class="no">01</span><h2>4 bước theo dõi thay đổi</h2><small>Bấm theo đúng thứ tự</small></div>
+  <div class="order col grow">
+    <div class="steps grow">
+      <button class="st" data-i="1"><span class="ico">✎</span><span><b>Review</b> › bật Track Changes</span></button>
+      <button class="st" data-i="2"><span class="ico">📤</span>Lưu và chia sẻ tài liệu</button>
+      <button class="st" data-i="3"><span class="ico">👁️</span>Chọn cách hiện đánh dấu (Markup)</button>
+      <button class="st" data-i="4"><span class="ico">✅</span>Accept hoặc Reject từng thay đổi</button>
+    </div>
+    <p class="say"></p>
+  </div>
+</section>
+
+<section class="slide" data-id="review">
+  <div class="hd"><span class="no">01</span><h2>Thực hành: Lan duyệt bài</h2></div>
+  <div class="row">
+    <div class="word">
+      <div class="w-tabs"><button data-tab="File">File</button><button data-tab="Home">Home</button><button data-tab="Review" class="on">Review</button><span class="fn">VanMieu-Lan.docx</span></div>
+      <div class="w-rib">
+        <div class="pane" data-pane="Review">
+          <div class="grp"><div><button class="rb tc on"><i>✎</i>Track<br>Changes</button><button class="rb" data-a="view" data-menu><i>👁</i><span class="vw">All Markup</span>▾</button></div><b>Tracking</b></div>
+          <div class="grp"><div><button class="rb" data-a="acc"><i>✔</i>Accept</button><button class="rb" data-a="rej"><i>✖</i>Reject</button><button class="rb" data-a="prev"><i>◀</i>Previous</button><button class="rb" data-a="next"><i>▶</i>Next</button></div><b>Changes</b></div>
+        </div>
+      </div>
+      <div class="w-doc"><div class="page" style="padding-left:70px"><div class="rdoc" data-view="all">
+        <div class="txt">
+          <h5>Chuyến thăm Văn Miếu</h5>
+          <p>Văn Miếu nằm ở <span class="chg" data-c="1"><del>Hà Nội</del><ins>Huế</ins></span>.</p>
+          <p>Đây là trường đại học <span class="chg" data-c="2"><ins>đầu tiên </ins></span>của nước ta.</p>
+          <p>Chúng em <span class="chg" data-c="3"><del>đươc</del><ins>được</ins></span> nghe kể về các vị tiến sĩ.</p>
+          <p>Buổi tham quan <span class="chg fm" data-c="4"><b>rất vui</b></span>!</p>
+        </div>
+        <div class="bals"><div class="bl" data-c="4"><b>Minh</b> Formatted: Font: Bold</div></div>
+      </div></div></div>
+    </div>
+    <div class="task">
+      <h3>Nhiệm vụ</h3>
+      <ol>
+        <li data-k="view">Thử 2 cách hiển thị (nút 👁)</li>
+        <li data-k="all"><b>Next</b> › <b>Accept</b> hoặc <b>Reject</b> cả 4 thay đổi</li>
+        <li data-k="right">Từ chối gợi ý sai</li>
+      </ol>
+      <p class="say"></p>
+      <p class="win">Bài đã sạch và đúng! 🎉</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="q1">
+  <div class="hd"><span class="no">01</span><h2>Câu hỏi 1</h2></div>
+  <div class="quiz col grow" data-ans="1">
+    <p class="qq">Bạn sửa giúp em một lỗi chính tả rất đúng. Em muốn giữ thay đổi này. Em bấm nút nào?</p>
+    <div class="opts">
+      <button class="opt">✖ Reject</button>
+      <button class="opt">✔ Accept</button>
+      <button class="opt">💬 New Comment</button>
+      <button class="opt">✎ Track Changes</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="cwhat">
+  <div class="hd"><span class="no">02</span><h2>Comment</h2></div>
+  <p class="lead">Lời góp ý bên lề, <mark>không sửa vào bài</mark>.</p>
+  <div class="row" style="align-items:center">
+    <div class="doc grow" style="font-size:40px">Ngày hội đọc sách diễn ra ở <span class="ph cm">sân trường</span>. Mỗi bạn mang 3 cuốn sách.</div>
+    <div class="cmt" style="width:520px;font-size:32px;animation:none">
+      <div class="who"><b>M</b>Minh</div><p>Mấy giờ bắt đầu vậy?</p>
+      <div class="rep"><div class="who"><b class="l">L</b>Lan</div><p>8 giờ nhé, mình thêm vào rồi!</p></div>
+      <div class="act"><button tabindex="-1">↩ Reply</button><button tabindex="-1">✓ Resolve</button></div>
+    </div>
+  </div>
+  <div class="path"><span class="k">Chọn chữ</span><i>›</i><span class="k">Review</span><i>›</i><span class="k">💬 New Comment</span><i>›</i><span class="k">Gõ góp ý</span></div>
+</section>
+
+<section class="slide" data-id="cmt">
+  <div class="hd"><span class="no">02</span><h2>Thực hành: Góp ý cho Lan</h2></div>
+  <div class="row">
+    <div class="word">
+      <div class="w-tabs"><button data-tab="File">File</button><button data-tab="Home" class="on">Home</button><button data-tab="Insert">Insert</button><button data-tab="Review">Review</button><span class="fn">NgayHoiDocSach.docx</span></div>
+      <div class="w-rib">
+        <div class="pane" data-pane="Review">
+          <div class="grp"><div><button class="rb" data-a="new"><i>💬</i>New<br>Comment</button><button class="rb"><i>🗑</i>Delete</button></div><b>Comments</b></div>
+          <div class="grp"><div><button class="rb"><i>✎</i>Track<br>Changes</button></div><b>Tracking</b></div>
+        </div>
+      </div>
+      <div class="w-doc"><div class="page" style="padding:30px 24px 30px 40px;display:flex;gap:20px">
+        <div class="cdoc">
+          <h5 style="margin:0;font:40px 'Calibri Light',Calibri,sans-serif;color:#2F5496">Ngày hội đọc sách</h5>
+          <p>Thời gian: <span class="ph">thứ sáu tuần này</span>.</p>
+          <p>Địa điểm: <span class="ph">sân trường</span>.</p>
+          <p>Mỗi bạn mang <span class="ph">3 cuốn sách</span> để trao đổi.</p>
+          <p>Có <span class="ph">thi kể chuyện</span> và <span class="ph">vẽ bìa sách</span>.</p>
+        </div>
+        <div class="cpane"></div>
+      </div></div>
+    </div>
+    <div class="task">
+      <h3>Nhiệm vụ</h3>
+      <ol>
+        <li data-k="sel">Bấm chọn một cụm chữ</li>
+        <li data-k="new"><b>Review</b> › <b>New Comment</b></li>
+        <li data-k="post">Gõ góp ý, bấm <b>Post</b></li>
+        <li data-k="res">Đọc trả lời, bấm <b>Resolve</b></li>
+      </ol>
+      <p class="say"></p>
+      <p class="win">Góp ý xong, bài không bị sửa! 🎉</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="sort2">
+  <div class="hd"><span class="no">02</span><h2>Track Changes hay Comment?</h2><small>Bấm thẻ, rồi bấm ô</small></div>
+  <div class="sort col grow">
+    <div class="pool">
+      <button class="chip" data-bin="t">Sửa “hoc sinh” thành “học sinh”</button>
+      <button class="chip" data-bin="c">Hỏi: “Ảnh này lấy ở đâu?”</button>
+      <button class="chip" data-bin="t">Xóa một câu bị lặp</button>
+      <button class="chip" data-bin="c">Khen: “Mở bài rất hay!”</button>
+      <button class="chip" data-bin="c">Gợi ý: “Nên thêm một ví dụ”</button>
+      <button class="chip" data-bin="t">In đậm tên bài</button>
+    </div>
+    <div class="bins">
+      <div class="bin" data-bin="t"><h3>✎ Track Changes: sửa thẳng vào bài</h3></div>
+      <div class="bin" data-bin="c"><h3>💬 Comment: góp ý bên lề</h3></div>
+    </div>
+    <p class="say"></p>
+  </div>
+</section>
+
+<section class="slide" data-id="q2">
+  <div class="hd"><span class="no">02</span><h2>Câu hỏi 2</h2><small>Chọn 2 đáp án</small></div>
+  <div class="quiz col grow" data-ans="0,2">
+    <p class="qq">Nhóm em cùng hoàn thiện một bài viết: vừa sửa thẳng mà vẫn thấy dấu vết, vừa để lại lời nhắn cho nhau. Dùng hai tính năng nào?</p>
+    <div class="opts">
+      <button class="opt">Track Changes</button>
+      <button class="opt">Header</button>
+      <button class="opt">Comment</button>
+      <button class="opt">Page Number</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="end">
+  <div class="hd"><h2>Ghi nhớ</h2></div>
+  <div class="tiles grow">
+    <div class="tile"><div class="ico">✎</div>Track Changes<p><b>Review</b> › Track Changes. Ghi lại mọi chỗ sửa. Kiểu không đồng bộ.</p></div>
+    <div class="tile"><div class="ico">✅</div>Accept, Reject<p>Đồng ý hoặc không đồng ý từng thay đổi.</p></div>
+    <div class="tile"><div class="ico">💬</div>Comment<p><b>Review</b> › New Comment. Góp ý bên lề, không sửa bài.</p></div>
+  </div>
+  <button class="btn again" data-restart>⏮&#xFE0E; Học lại từ đầu</button>
+</section>
+
+</div>
+<script src="../word.js"></script>
+<script>
+/* Khởi động: tìm 3 chỗ sửa bằng mắt, rồi bật Track Changes để thấy ngay */
+var huntTimer;
+W.sim('hunt', function (sl) {
+  var d2 = sl.querySelector('.doc2'), got = 0, t0 = 0, out = sl.querySelector('.nfound'), sec = sl.querySelector('.sec');
+  clearInterval(huntTimer);
+  function stop() { clearInterval(huntTimer); }
+  d2.onclick = function (e) {
+    if (!t0) { t0 = Date.now(); huntTimer = setInterval(function () { sec.textContent = Math.round((Date.now() - t0) / 1000); }, 500); }
+    var c = e.target.closest('ins[data-c]');
+    if (!c) { W.no(); return; }
+    if (c.classList.contains('got')) return;
+    c.classList.add('got'); W.pop(c); W.ok();
+    out.textContent = ++got;
+    if (got === 3) { stop(); W.say(sl, 'Tìm đủ rồi! Mất ' + sec.textContent + ' giây.', 'ok'); }
+  };
+  sl.querySelector('.mk').onclick = function () {
+    stop(); d2.classList.add('marked'); W.ok();
+    W.say(sl, 'Có Track Changes: nhìn là thấy ngay!', 'ok');
+  };
+});
+
+/* Sửa bài: bật Track Changes thì mọi chỗ sửa được đánh dấu */
+W.sim('edit', function (sl) {
+  var w = sl.querySelector('.word'), tc = w.querySelector('.tc'), bals = sl.querySelector('.bals'), on = false;
+  var fix = {
+    1: ['Sửa thành “tham quan”', '<del>thăm quan</del><ins>tham quan</ins>', 'tham quan'],
+    2: ['Xóa chữ “và” thừa', '<del>và </del>', ''],
+    3: ['In đậm', '<b class="fmt">7 giờ sáng</b>', '<b>7 giờ sáng</b>']
+  };
+  w.addEventListener('click', function (e) {
+    var b = e.target.closest('.rb'), err = e.target.closest('.err');
+    if (b && b.dataset.a === 'tc') {
+      on = !on; tc.classList.toggle('on', on);
+      if (on) W.done(sl, 'on');
+      return W.say(sl, on ? 'Track Changes đang BẬT: mọi chỗ sửa sẽ được ghi lại.' : 'Track Changes đã TẮT.', on ? 'ok' : 'bad');
+    }
+    if (b) return W.say(sl, 'Lệnh này chưa cần dùng.', 'bad');
+    if (!err) return;
+    var k = err.dataset.e, m = W.menu(err, '<button>' + fix[k][0] + '</button>', e);
+    m.onclick = function () {
+      W.closeMenus();
+      err.outerHTML = on ? fix[k][1] : fix[k][2];
+      if (!on) { W.no(); return W.say(sl, 'Lan không biết em đã sửa gì! Bấm ↺ Làm lại, bật Track Changes trước.', 'bad'); }
+      if (k === '3') bals.insertAdjacentHTML('beforeend', '<div class="bl pop"><b>Minh</b> Formatted: Font: Bold</div>');
+      W.done(sl, 'e' + k); W.say(sl, 'Đã ghi lại chỗ sửa (màu đỏ).', 'ok');
+    };
+  });
+});
+
+/* Duyệt bài: xem theo 4 kiểu hiển thị, Accept / Reject từng thay đổi */
+W.sim('review', function (sl) {
+  var w = sl.querySelector('.word'), doc = sl.querySelector('.rdoc'), cur = null, seen = {}, dec = {};
+  var names = { all: 'All Markup', simple: 'Simple Markup', none: 'No Markup', orig: 'Original' };
+  function left() { return W.$$(doc, '.chg'); }
+  function pick(c) { left().forEach(function (x) { x.classList.toggle('cur', x === c); }); cur = c; }
+  doc.addEventListener('click', function (e) { var c = e.target.closest('.chg'); if (c) pick(c); });
+  function decide(acc) {
+    if (!cur) return W.say(sl, left().length ? 'Bấm Next (hoặc bấm vào chữ đỏ) để chọn một thay đổi.' : 'Hết thay đổi rồi!', 'bad');
+    var c = cur, keep;
+    if (c.classList.contains('fm')) keep = acc ? '<b>' + c.textContent + '</b>' : c.textContent;
+    else keep = ((acc ? c.querySelector('ins') : c.querySelector('del')) || { textContent: '' }).textContent;
+    dec[c.dataset.c] = acc;
+    var bl = doc.querySelector('.bl[data-c="' + c.dataset.c + '"]'); if (bl) bl.remove();
+    c.outerHTML = keep; cur = null;
+    if (acc) W.ok();
+    var l = left();
+    if (l.length) { pick(l[0]); return W.say(sl, (acc ? 'Đã đồng ý. ' : 'Đã từ chối. ') + 'Còn ' + l.length + ' thay đổi.', ''); }
+    W.done(sl, 'all');
+    if (dec[1] === false) { W.done(sl, 'right'); W.say(sl, 'Tuyệt! Văn Miếu vẫn ở Hà Nội.', 'ok'); }
+    else { W.no(); W.say(sl, 'Ôi! Văn Miếu ở Hà Nội cơ. Bấm ↺ Làm lại để duyệt lại.', 'bad'); }
+  }
+  w.addEventListener('click', function (e) {
+    var b = e.target.closest('.rb');
+    if (!b) return;
+    var a = b.dataset.a;
+    if (a === 'acc' || a === 'rej') return decide(a === 'acc');
+    if (a === 'next' || a === 'prev') {
+      var l = left(), i = l.indexOf(cur);
+      if (!l.length) return W.say(sl, 'Hết thay đổi rồi!', '');
+      i = i < 0 ? (a === 'next' ? 0 : l.length - 1) : (i + (a === 'next' ? 1 : -1) + l.length) % l.length;
+      return pick(l[i]);
+    }
+    if (a === 'view') {
+      var m = W.menu(b, Object.keys(names).map(function (k) { return '<button data-v="' + k + '">' + names[k] + '</button>'; }).join(''));
+      m.onclick = function (ev) {
+        var o = ev.target.closest('button');
+        if (!o) return;
+        W.closeMenus();
+        doc.dataset.view = o.dataset.v; b.querySelector('.vw').textContent = names[o.dataset.v];
+        seen[o.dataset.v] = 1;
+        var tip = { all: 'Hiện đủ: thêm, xóa, định dạng.', simple: 'Chỉ còn vạch đỏ bên lề báo có sửa.', none: 'Xem bài như khi đã nhận hết.', orig: 'Xem bài gốc của Lan.' };
+        W.say(sl, names[o.dataset.v] + ': ' + tip[o.dataset.v], '');
+        if (Object.keys(seen).length >= 2) W.done(sl, 'view');
+      };
+      return;
+    }
+    W.say(sl, 'Track Changes đang bật sẵn.', '');
+  });
+});
+
+/* Comment: chọn chữ → New Comment → Post → Resolve */
+W.sim('cmt', function (sl) {
+  var w = sl.querySelector('.word'), pane = sl.querySelector('.cpane'), sel = null;
+  W.$$(sl, '.ph').forEach(function (p) {
+    p.onclick = function () { W.$$(sl, '.ph').forEach(function (x) { x.classList.remove('sel'); }); sel = p; p.classList.add('sel'); W.done(sl, 'sel'); };
+  });
+  w.addEventListener('click', function (e) {
+    var b = e.target.closest('.rb');
+    if (!b) return;
+    if (b.dataset.a !== 'new') return W.say(sl, 'Lệnh này chưa cần dùng.', 'bad');
+    if (!sel) return W.say(sl, 'Bấm chọn một cụm chữ trong bài trước!', 'bad');
+    var ph = sel; ph.classList.remove('sel'); ph.classList.add('cm'); sel = null;
+    W.done(sl, 'new');
+    var c = document.createElement('div');
+    c.className = 'cmt';
+    c.innerHTML = '<div class="who"><b>M</b>Minh</div><textarea placeholder="Gõ góp ý…" aria-label="Nội dung góp ý"></textarea>' +
+      '<div class="qk"><button>Mấy giờ bắt đầu?</button><button>Hay quá! 👍</button><button>Nên thêm hình ảnh</button></div>' +
+      '<div class="act"><button class="post">➤ Post</button></div>';
+    pane.appendChild(c);
+    var ta = c.querySelector('textarea'); ta.focus();
+    W.$$(c, '.qk button').forEach(function (q) { q.onclick = function () { ta.value = q.textContent; }; });
+    c.querySelector('.post').onclick = function () {
+      var t = ta.value.trim();
+      if (!t) return W.say(sl, 'Gõ lời góp ý trước khi Post nhé.', 'bad');
+      c.innerHTML = '<div class="who"><b>M</b>Minh</div><p></p>';
+      c.querySelector('p').textContent = t;
+      W.done(sl, 'post'); W.say(sl, 'Góp ý nằm bên lề, chữ trong bài không đổi.', 'ok');
+      setTimeout(function () {
+        c.insertAdjacentHTML('beforeend', '<div class="rep"><div class="who"><b class="l">L</b>Lan</div><p>Cảm ơn bạn, mình sửa ngay!</p></div><div class="act"><button class="res">✓ Resolve</button></div>');
+        c.querySelector('.res').onclick = function () {
+          c.classList.add('done'); this.parentNode.innerHTML = '<span>✓ Resolved</span>';
+          W.done(sl, 'res');
+        };
+      }, 1200);
+    };
+  });
+});
+</script>
+</body>
+</html>
