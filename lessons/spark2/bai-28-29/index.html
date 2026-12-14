@@ -290,6 +290,7 @@ figure.cut figcaption b{display:block;font-size:20px;font-weight:900}
 <main id="app"></main>
 <dialog id="zoom"><div class="slot"></div><p></p><button type="button" onclick="this.closest('dialog').close()">Đóng ✖</button></dialog>
 
+<script src="../../gui-sao.js"></script>
 <script>
 // ---------- Ngân hàng câu hỏi (từ slide Vận dụng). a = chỉ số đáp án đúng ----------
 const Q = {
@@ -695,8 +696,8 @@ const S=[
     const order=[...keys].sort(()=>Math.random()-.5);let i=0,pts=0;
     const next=()=>{const slot=$('.slot',box);$('.prog i',box).style.width=i/order.length*100+'%';
       if(i===order.length){const s=pts>=14?'⭐⭐⭐':pts>=10?'⭐⭐':'⭐';save.best=Math.max(save.best||0,pts);persist();
-        slot.replaceChildren(h(`<div><div class="score">${pts}/16</div><p class="big" style="text-align:center">${s}<br>${pts>=14?'Xuất sắc! Em là chuyên gia cộng tác!':pts>=10?'Tốt lắm! Ôn thêm một chút nữa nhé!':'Cố lên! Em xem lại các trạm rồi thử lại nhé!'}</p><p style="text-align:center">Kỉ lục của em: <b>${save.best}/16</b></p><p style="text-align:center"><button type="button" class="again">🔁 Chơi lại</button></p></div>`));
-        $('.again',slot).onclick=run;pts>=10?finish(box):0;burst(slot,pts>=14?'🏆':'⭐');return}
+        slot.replaceChildren(h(`<div><div class="score">${pts}/16</div><p class="big" style="text-align:center">${s}<br>${pts>=14?'Xuất sắc! Em là chuyên gia cộng tác!':pts>=10?'Tốt lắm! Ôn thêm một chút nữa nhé!':'Cố lên! Em xem lại các trạm rồi thử lại nhé!'}</p><p style="text-align:center">Kỉ lục của em: <b>${save.best}/16</b></p><p style="text-align:center"><button type="button" class="again">🔁 Làm lại các câu hỏi</button></p></div>`));
+        $('.again',slot).onclick=run;const khung=guiSao($('.big',slot),'spark2-b28-29','Bài 28–29: Cộng tác (Collaboration)',s.length,mo);const lai=$('.again',slot).parentNode;lai.style.cssText='width:100%;text-align:center;margin:0';khung.append(lai); /* chưa muốn gửi thì làm lại */ pts>=10?finish(box):0;burst(slot,pts>=14?'🏆':'⭐');return}
       const qEl=mcq(order[i],null,true);const head=h(`<p style="font-weight:900;margin:0 0 6px">Câu ${i+1}/${order.length} · Điểm: ${pts}</p>`);
       const go=h('<button type="button" style="margin-top:10px;background:var(--sun)" hidden>Câu tiếp ➜</button>');
       qEl.addEventListener('done',e=>{if(e.detail.first)pts++;go.hidden=false;go.focus()});
@@ -736,6 +737,11 @@ const S=[
       .forEach(([e,t])=>{const d=document.createElement('div');d.textContent=`${e} ${t}`;card.append(d)});
     $('.out',pl).replaceChildren(card);beep(true);finish(pl)};
   m.append(pl);
+  // Gửi sao (hoặc chọn học tự do) rồi mới hiện các nhiệm vụ sau (giáo viên mở khóa tất cả thì bỏ qua)
+  const note=h('<p class="big" style="text-align:center;font-weight:900">🔒 Làm xong Thử thách 16 câu và chọn em là ai để mở hai nhiệm vụ tiếp theo nhé!</p>');
+  const khoa=on=>[fw,pl].forEach(c=>{c.hidden=on});
+  if(!save.sent&&!save.all){khoa(true);fw.before(note)}
+  function mo(){save.sent=true;persist();khoa(false);note.remove()}
 }},
 ];
 
@@ -780,7 +786,7 @@ document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if
   $('p',d).textContent=cap?plain(cap.innerHTML).replace('👆 Bấm để lật',''):'';d.showModal()});
 // Xóa tiến độ (huy hiệu, sao, kỉ lục); giữ nguyên chế độ mở khóa của giáo viên
 $('#reset').onclick=()=>{if(!confirm('Học lại từ đầu? Huy hiệu và ngôi sao của em sẽ bị xóa.'))return;
-  save.done={};save.acts={};save.p={};save.stars=0;delete save.best;persist();delete $('#app').dataset.all;
+  save.done={};save.acts={};save.p={};save.stars=0;delete save.best;delete save.sent;persist();delete $('#app').dataset.all;
   location.hash==='#s0'?show():location.hash='#s0';toast('🚀 Bắt đầu lại hành trình nào!')};
 const fsOn=()=>document.documentElement.requestFullscreen?.().catch(()=>{});
 $('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():fsOn();
