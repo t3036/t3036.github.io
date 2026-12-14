@@ -58,6 +58,8 @@ var ON_TAP = {
     ['Test 2', 'https://wit.id.vn/20262027/TiH/Spark3_Class5/BaiOnSo2/'],
     ['Test 3', 'https://wit.id.vn/20262027/TiH/Spark3_Class5/BaiOnSo3/'],
     ['Ngẫu nhiên', 'https://wit.id.vn/20262027/TiH/Spark3_Class5/BaiOnSo4/']
+  ], trochoi: [
+    ['Bay tới mặt trăng', 'https://snowt.tuyethn3136.workers.dev/products/bay-toi-mat-trang/']
   ] },
   gs61:   { ten: 'GS6 Level 1', tai: 'https://drive.google.com/drive/u/1/folders/1f3yelu5x2Vu2cnZmChQHKFB4G45Q7Xbv', tests: [
     ['Ôn tập 1 - Test 1', 'https://server4-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv1-can-ban-ve-cong-nghe-test-1-can-ban-ve-cong-nghe-test-2-mvp1tsxb6a21-T1.html', 'Bài 01 đến 11'],
@@ -138,3 +140,4 @@ vePhan(cf.thuchanh, 'Thực hành', '💻', 'luoi-thuc-hanh', 'Thực hành', '�
 vePhan(cf.chude, 'Ôn theo chủ đề', '📚', 'luoi-chu-de', 'Chủ đề');
 vePhan(cf.minitests1, 'Minitest 1', '📋', 'luoi-minitest-1', 'Test', '📋', 'the-de');
 vePhan(cf.minitests, cf.minitests1 ? 'Minitest 2' : 'Minitest','⏱️', 'luoi-minitest', 'Minitest', '⏱️', 'the-minitest');
+vePhan(cf.trochoi, 'Trò chơi', '🎮', 'luoi-tro-choi', 'Trò chơi', '🚀');
