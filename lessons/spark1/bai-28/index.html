@@ -114,6 +114,7 @@ dialog h2.mid{text-align:center;margin:0 44px;color:#b0102f}
 </div>
 <dialog id="dlg"><button class="x" aria-label="Đóng">✕</button><div id="body"></div></dialog>
 
+<script src="../../gui-sao.js"></script>
 <script>
 const pick=(q,o,a,why,more)=>({type:'pick',q,o,a:[].concat(a),why,...more});
 const face=s=>s.replace(/^(.+?)\|/,'<i class="e" aria-hidden="true">$1</i>');
@@ -225,7 +226,7 @@ function open(i){
   }));
 }
 function quiz(n){
-  if(n===FINAL.length){show('<h2 class="mid">Chúc mừng Công dân số!</h2><div class="pics"><img src="img/cup.svg" alt="Cúp vàng"></div><p class="cheer">Em đã vượt qua tất cả thử thách!</p><div class="remind"><h3>📌 NHỚ NHÉ!</h3><p>💛 Luôn <b>TÔN TRỌNG</b> người khác</p><p class="when">Thấy điều sai thì:</p><ol><li><i>✋</i>1. Dừng lại</li><li><i>🗣️</i>2. Báo người lớn</li><li><i>🤝</i>3. Nhận hỗ trợ</li></ol></div>');return;}
+  if(n===FINAL.length){show('<h2 class="mid">Chúc mừng Công dân số!</h2><div class="pics"><img src="img/cup.svg" alt="Cúp vàng"></div><p class="cheer">Em đã vượt qua tất cả thử thách!</p><div class="remind"><h3>📌 NHỚ NHÉ!</h3><p>💛 Luôn <b>TÔN TRỌNG</b> người khác</p><p class="when">Thấy điều sai thì:</p><ol><li><i>✋</i>1. Dừng lại</li><li><i>🗣️</i>2. Báo người lớn</li><li><i>🤝</i>3. Nhận hỗ trợ</li></ol></div>');guiSao($('#body .remind'),'spark1-b28','Bài 28: Công dân số',3);return;}
   show(`<h2>Thử thách cuối · ${n+1}/${FINAL.length}</h2>`);
   $('#body').append(challenge(FINAL[n],()=>{saveStep(n+1);const b=el('button','go','Tiếp ➜');b.onclick=()=>quiz(n+1);$('#body').append(b);}));
 }

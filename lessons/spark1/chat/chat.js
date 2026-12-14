@@ -1,5 +1,6 @@
 /* Spark 1 · "Trò chuyện cùng Bông" (bài 30–31).
-   chatLesson({key, title, end, convs:[{icon, name, score, steps}]}); score:true → cuối phần báo số câu đúng ngay lần đầu.
+   chatLesson({key, ma, ten, title, end, convs:[{icon, name, score, steps}]}); score:true → cuối phần báo số câu đúng ngay lần đầu.
+   Trang phải nạp ../../gui-sao.js; ma, ten: mã và tên bài để gửi số sao (của phần score) ở cuối bài.
    Mỗi step là:
    'chữ'                        tin nhắn của Bông
    {say, img, alt}              tin nhắn kèm ảnh (img trong thư mục img/ của bài); Bông chờ em bấm "Tiếp" mới nhắn tiếp
@@ -112,13 +113,16 @@ function chatLesson(L){
         if((s.img||s.box)&&nx&&!nx.me){await chip('Tiếp ➜');if(my!==ticket)return;}
       }
     }
+    let kq; // [số sao, đúng, tổng] của phần chấm điểm
     if(c.score){
       const ks=c.steps.flatMap((s,k)=>s.pick||s.rows?[i+'.'+k]:[]),g=ks.filter(x=>hit[x]).length,n=ks.length;
-      if(ks.every(x=>x in hit))say(`<h3>${'⭐'.repeat(g>=n*.9?3:g>=n*.6?2:1)}</h3><p>Em trả lời đúng ngay lần đầu <mark>${g}/${n} câu</mark>!${g<n?' Câu nào chưa chắc, em hãy xem lại phần học nhé.':' Tuyệt vời!'}</p>`,'box win');
+      const sao=g>=n*.9?3:g>=n*.6?2:1;
+      if(ks.every(x=>x in hit))kq=[sao,g,n],say(`<h3>${'⭐'.repeat(sao)}</h3><p>Em trả lời đúng ngay lần đầu <mark>${g}/${n} câu</mark>!${g<n?' Câu nào chưa chắc, em hãy xem lại phần học nhé.':' Tuyệt vời!'}</p>`,'box win');
     }
     if(i+1<N){await chip(`Sang phần tiếp: ${L.convs[i+1].icon} ${L.convs[i+1].name} ➜`);if(my===ticket)go(i+1);}
     else{
-      burst(say(L.end,'box win').lastChild);
+      const m=say(L.end,'box win');burst(m.lastChild);
+      if(kq)guiSao(m,L.ma,L.ten,kq[0],undefined,{dung:kq[1],tong:kq[2]});
       for(;;){await chip('↺ Học lại từ đầu');if(my!==ticket)return;if(confirm(ASK)){again();return;}}
     }
   }

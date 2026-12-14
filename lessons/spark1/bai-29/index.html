@@ -90,6 +90,7 @@ figure{position:relative}
   <nav><button class="go" id="prev">⬅ Trang trước</button><span id="num" aria-live="polite"></span><button class="go" id="next">Trang sau ➡</button></nav>
 </div>
 
+<script src="../../gui-sao.js"></script>
 <script>
 const pick=(q,o,a,why)=>({type:'pick',q,o,a:[].concat(a),why});
 /* figs: [lời giảng, [[ảnh, mô tả]]] */
@@ -208,6 +209,7 @@ function render(){
     page.append(box);reveal(page,k);
   }
   $('#page').replaceChildren(page);
+  if(!P)guiSao(page.lastElementChild,'spark1-b29','Bài 29: Giao tiếp và ứng xử trên môi trường số',3);
   nav();
 }
 function restart(){solved={};opened={};try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-open');}catch(e){}cur=0;render();scrollTo(0,0);}
