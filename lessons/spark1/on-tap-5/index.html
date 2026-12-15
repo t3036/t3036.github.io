@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập Chủ đề 5 – Chuyến xe Công dân số</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bien:#0b4a7a;--bien2:#073459;--muc:#15263b;--cam:#ef7a12;--cam-chu:#b85200;--dung:#178a48;--sai:#cf3434;--vang:#ffe27a;
+  --b0:#0f9d8f;--b1:#d99a00;--b2:#e5484d;--b3:#1e88e5}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--muc);font:400 19px/1.55 Lexend,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;line-height:1.2;color:var(--bien)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--cam);outline-offset:3px}
+button:disabled{cursor:default}
+b,mark{color:var(--cam-chu);background:none;font-weight:600}
+
+/* thanh trên */
+.top{display:flex;align-items:center;gap:14px;padding:8px 18px;border-bottom:4px solid var(--bien)}
+.top h1{margin:0;font-size:24px;flex:1}
+.top h1 small{display:block;font:600 14px Lexend,sans-serif;color:var(--cam-chu)}
+.den{font-size:24px;letter-spacing:2px;white-space:nowrap}
+.den .tat{filter:grayscale(1);opacity:.25}
+.diem{font:800 22px "Baloo 2",sans-serif;color:#fff;background:var(--bien);padding:4px 16px;border-radius:999px;white-space:nowrap}
+.diem.nay{animation:nay .5s}
+@keyframes nay{40%{transform:scale(1.25);background:var(--dung)}}
+
+/* bản đồ */
+.map{display:block;width:100%;max-width:1000px;margin:4px auto 0}
+.map .ten-ben{font:800 23px "Baloo 2",sans-serif;fill:var(--bien)}
+.map .may{transition:opacity 1s,transform 1s}
+.map .tan{opacity:0;transform:translate(0,-90px)}
+#mat-troi{transition:opacity 1.2s}
+
+main{max-width:880px;margin:0 auto;padding:6px 16px 28px}
+
+/* khung chung */
+.khung{border:4px solid var(--mau,var(--bien));border-radius:24px;padding:20px 24px;background:#fff;box-shadow:0 7px 0 var(--mau,var(--bien))}
+.giua{text-align:center}
+.lon{font-size:22px;font-weight:600;padding:12px 30px;border-radius:16px;border:3px solid #9a4a00;background:var(--cam);color:#fff;box-shadow:0 5px 0 #9a4a00}
+.lon:active{transform:translateY(3px);box-shadow:0 2px 0 #9a4a00}
+.lon:disabled{background:#c8ced6;border-color:#9aa3ae;box-shadow:0 5px 0 #9aa3ae}
+
+/* mở đầu */
+.mo-dau h2{font-size:clamp(34px,6vw,52px);margin:4px 0 6px}
+.mo-dau .truyen{max-width:36em;margin:0 auto 14px}
+.luat{list-style:none;padding:0;margin:0 auto 20px;display:grid;gap:8px;max-width:34em;text-align:left}
+.luat li{display:flex;gap:12px;align-items:center;border:3px solid var(--bien);border-radius:14px;padding:8px 14px}
+.luat i{font-style:normal;font-size:28px}
+
+/* nhân vật */
+.ke{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.mat{flex:none;width:72px;height:72px;border-radius:50%;background:var(--mau);display:grid;place-items:center;font-size:42px;border:4px solid var(--bien2)}
+.loi{position:relative;margin:6px 0 0;padding:10px 16px;border:3px solid var(--mau);border-radius:16px;background:#fff}
+.loi::before{content:"";position:absolute;left:-13px;top:18px;border:10px solid transparent;border-right-color:var(--mau);border-left:0}
+.loi strong{display:block;font-family:"Baloo 2",sans-serif;color:var(--bien);font-size:20px;line-height:1.1}
+.ben h2{font-size:clamp(30px,5vw,42px);margin:0}
+.ben .bai{margin:0 0 16px;font-weight:600;color:var(--cam-chu)}
+.ben .mat{width:120px;height:120px;font-size:72px;margin:0 auto 10px}
+.ben .loi{max-width:32em;margin:0 auto 20px;text-align:left}
+.ben .loi::before{display:none}
+
+/* câu hỏi */
+.so{margin:0;font-weight:600;color:var(--bien)}
+.hoi{font:600 23px/1.4 Lexend,sans-serif;color:var(--muc);margin:2px 0 4px}
+.huong{margin:0 0 14px;color:#4a5a6d;font-size:17px}
+.dap{display:grid;gap:10px}
+.lua{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:10px 14px;border:3px solid var(--bien);border-radius:16px;background:#fff;line-height:1.4}
+.lua i{flex:none;font:800 22px/1 "Baloo 2",sans-serif;font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bien);color:#fff}
+.lua:hover:not(:disabled){background:#fff6ec}
+.lua[aria-pressed=true]{border-color:var(--cam);background:#fff3e4;box-shadow:0 0 0 3px var(--cam) inset}
+.lua[aria-pressed=true] i{background:var(--cam)}
+.lua.dung,.o-trong.dung,.ds button.dung{border-color:var(--dung);background:#e2f6ea;box-shadow:none}
+.lua.dung i{background:var(--dung)}
+.lua.sai,.o-trong.sai,.ds button.sai{border-color:var(--sai);background:#fde7e7;box-shadow:none}
+.lua.sai i{background:var(--sai)}
+.lua.dung::after{content:"✔";margin-left:auto;font-size:26px;color:var(--dung)}
+.lua.sai::after{content:"✘";margin-left:auto;font-size:26px;color:var(--sai)}
+.lua:disabled{color:var(--muc)}
+
+/* đúng / sai */
+.ds{display:grid;gap:10px}
+.ds li{list-style:none;display:flex;gap:12px;align-items:center;justify-content:space-between;border:3px solid var(--bien);border-radius:16px;padding:10px 14px}
+.ds ul{padding:0;margin:0;display:grid;gap:10px}
+.ds .chon{display:flex;gap:8px;flex:none}
+.ds button{min-width:76px;padding:8px 10px;border:3px solid var(--bien);border-radius:12px;background:#fff;font-weight:600}
+.ds button[aria-pressed=true]:not(:disabled){background:var(--cam);border-color:#9a4a00;color:#fff}
+.ds button.dung,.ds button.sai{color:var(--muc)}
+
+/* ghép */
+.ghep{display:grid;grid-template-columns:1fr minmax(200px,34%);gap:16px;align-items:start}
+.ghep ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.ghep li{border:3px solid var(--bien);border-radius:16px;padding:10px 14px}
+.ghep li p{margin:0 0 8px}
+.o-trong{width:100%;min-height:50px;padding:8px 12px;border:3px dashed var(--bien);border-radius:12px;background:#fff;color:#5b6b7f;font-size:17px}
+.o-trong.co{border-style:solid;border-color:var(--cam);background:#fff3e4;color:var(--muc);font-weight:600}
+.dang-cam .o-trong:not(.co){border-color:var(--cam);background:#fffaf3}
+.o-trong small{display:block;font-weight:400;color:var(--dung)}
+.o-trong:disabled,.ds button:disabled{color:var(--muc);border-style:solid;font-weight:600}
+.kho{display:grid;gap:10px;padding:12px;border-radius:16px;background:var(--bien)}
+.kho p{margin:0;color:#fff;font-size:16px}
+.the-tu{padding:10px 12px;border:3px solid #9a4a00;border-radius:12px;background:var(--cam);color:#fff;font-weight:600;text-align:left}
+.the-tu[aria-pressed=true]{background:var(--vang);color:var(--muc);transform:scale(1.04);box-shadow:0 0 0 4px #fff}
+
+/* gợi ý, nút, kết quả */
+.goi{margin:14px 0 0;padding:10px 16px;border-radius:14px;background:var(--vang);border:3px solid #c79a00}
+.nut{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:18px}
+.nut-goi{padding:10px 18px;border:3px solid #c79a00;border-radius:14px;background:#fff8d6;font-weight:600}
+.nut-goi:disabled{opacity:.45}
+.kq{margin-top:18px;padding:14px 18px;border-radius:16px;border:3px solid;display:grid;gap:6px}
+.kq.dung{border-color:var(--dung);background:#effaf3}
+.kq.sai{border-color:var(--sai);background:#fff3f3}
+.kq h3{margin:0;font-size:26px}
+.kq.dung h3{color:var(--dung)}
+.kq.sai h3{color:var(--sai)}
+.kq p{margin:0}
+.kq .lon{justify-self:end;margin-top:6px}
+
+/* vé xe 20 câu */
+.ve{max-width:880px;margin:0 auto 26px;padding:0 16px}
+.ve ol{list-style:none;margin:0;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border:3px dashed var(--bien);border-radius:16px}
+.ve li{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 16px "Baloo 2",sans-serif;border:2px solid #b9c6d4;color:#7b8a9b}
+.ve li.nay{border:3px solid var(--cam);color:var(--cam-chu)}
+.ve li.dung{background:var(--dung);border-color:var(--dung);color:#fff}
+.ve li.sai{background:var(--sai);border-color:var(--sai);color:#fff}
+
+/* thẻ công dân số */
+.the-cd{max-width:560px;margin:10px auto 0;text-align:left;border:4px solid var(--bien);border-radius:22px;overflow:hidden;position:relative;box-shadow:0 8px 0 var(--bien);animation:hien .7s cubic-bezier(.3,1.5,.6,1)}
+@keyframes hien{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.the-cd header{background:var(--bien);color:#fff;padding:10px 20px;font:800 26px "Baloo 2",sans-serif}
+.the-cd .than{display:flex;gap:18px;padding:18px 20px;align-items:center}
+.the-cd .anh{flex:none;width:96px;height:120px;border-radius:14px;border:3px solid var(--bien);display:grid;place-items:center;font-size:62px;background:var(--vang)}
+.the-cd dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.the-cd dt{color:#4a5a6d}
+.the-cd dd{margin:0;font-weight:600}
+.the-cd .sao{font-size:32px;letter-spacing:4px}
+.the-cd .dau{position:absolute;right:14px;bottom:12px;transform:rotate(-14deg);border:4px solid var(--cam);color:var(--cam-chu);border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;font:800 19px/1.1 "Baloo 2",sans-serif;opacity:.9}
+.chang{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0;padding:0;list-style:none}
+.chang li{border:3px solid var(--mau);border-radius:999px;padding:4px 14px;font-weight:600}
+.xem-lai{max-width:720px;margin:20px auto 0;text-align:left}
+.xem-lai summary{cursor:pointer;font:800 22px "Baloo 2",sans-serif;color:var(--bien)}
+.xem-lai li{margin:10px 0;padding:10px 14px;border-left:6px solid var(--sai);background:#fff6f6;border-radius:0 12px 12px 0}
+
+@media (max-width:640px){
+  body{font-size:17px}
+  .top{padding:6px 10px;gap:8px}
+  .top h1{font-size:19px}
+  .top h1 small{display:none}
+  .den{font-size:18px;letter-spacing:0}
+  .diem{font-size:18px;padding:2px 10px}
+  .khung{padding:14px;border-radius:18px}
+  .hoi{font-size:20px}
+  .mat{width:56px;height:56px;font-size:32px}
+  .ghep{grid-template-columns:1fr}
+  .kho{order:-1}
+  .ds li{flex-direction:column;align-items:stretch}
+  .ds .chon button{flex:1}
+  .the-cd .than{flex-direction:column;align-items:flex-start}
+  .the-cd .dau{width:84px;height:84px;font-size:16px;top:70px;bottom:auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<noscript>Em hãy bật JavaScript để chơi bài ôn tập này nhé.</noscript>
+<header class="top">
+  <h1>Chuyến xe Công dân số<small>Ôn tập Chủ đề 5: Công dân số</small></h1>
+  <div class="den" id="den" role="img" aria-label="Còn 3 lần gợi ý"><span>💡</span><span>💡</span><span>💡</span></div>
+  <div class="diem" id="diem" aria-live="polite">0 / 1000</div>
+</header>
+
+<svg class="map" viewBox="0 0 1000 250" role="img" aria-label="Bản đồ Thị trấn Mạng: xe buýt đi qua 4 bến">
+  <g id="mat-troi" opacity=".12" transform="translate(940,46)">
+    <circle r="26" fill="#ffc928"/>
+    <g stroke="#ffc928" stroke-width="6" stroke-linecap="round"><path d="M0-36v-8M0 36v8M-36 0h-8M36 0h8M-26-26l-6-6M26 26l6 6M-26 26l-6 6M26-26l6-6"/></g>
+  </g>
+  <path id="duong" d="M30,160 C140,160 150,80 250,80 S400,170 500,165 S640,75 740,78 S880,175 970,150" fill="none" stroke="#0b4a7a" stroke-width="26" stroke-linecap="round"/>
+  <path d="M30,160 C140,160 150,80 250,80 S400,170 500,165 S640,75 740,78 S880,175 970,150" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="14 12"/>
+  <text x="975" y="128" font-size="40" text-anchor="middle">🏁</text>
+  <g id="cac-ben"></g>
+  <g id="xe">
+    <g transform="translate(-34,-26)">
+      <rect width="68" height="36" rx="9" fill="#ef7a12" stroke="#073459" stroke-width="3"/>
+      <rect x="8" y="7" width="13" height="12" rx="3" fill="#fff"/>
+      <rect x="25" y="7" width="13" height="12" rx="3" fill="#fff"/>
+      <rect x="44" y="7" width="17" height="14" rx="3" fill="#bfe6ff"/>
+      <circle cx="17" cy="37" r="7" fill="#073459"/><circle cx="51" cy="37" r="7" fill="#073459"/>
+    </g>
+  </g>
+</svg>
+
+<main id="man"></main>
+<nav class="ve" aria-label="Vé xe: 20 câu hỏi"><ol id="ve"></ol></nav>
+
+<script src="../../gui-sao.js"></script>
+<script>
+/* ===== NỘI DUNG (giữ nguyên câu hỏi trong Spark1_QLesson_CongDanSo.docx) ===== */
+const BEN = [
+  {ten:'Cổng Cộng đồng', bai:'Bài 28: Công dân số', mat:'🦉', ai:'Bác Cú',
+   chao:'Chào cháu! Thị trấn Mạng đang bị <b>Mây Xám</b> che kín vì những hành vi xấu trên mạng. Muốn vào thị trấn, cháu phải biết <b>mật mã</b> của người công dân số.', nut:'Mở cổng nào!'},
+  {ten:'Phố Bạn bè', bai:'Bài 29: Giao tiếp và ứng xử trên môi trường số', mat:'👧', ai:'Bạn Na',
+   chao:'Chào bạn! Mình là Na. Mình mới có tài khoản học tập và muốn <b>kết bạn, trò chuyện an toàn</b> trên mạng. Bạn giúp mình nhé!', nut:'Giúp Na nào!'},
+  {ten:'Quảng trường Bình luận', bai:'Bài 30: Hành vi trực tuyến', mat:'👦', ai:'Bạn An',
+   chao:'Mình là An. Ở quảng trường có nhiều <b>bình luận ác ý</b> quá, Mây Xám dày đặc. Cùng mình làm <b>công dân số tốt</b> để thổi tan mây nhé!', nut:'Thổi tan mây!'},
+  {ten:'Bãi biển Dấu chân', bai:'Bài 31: Danh tính kĩ thuật số', mat:'🐢', ai:'Ông Rùa',
+   chao:'Ta là ông Rùa. Trên cát, sóng biển xóa dấu chân. Nhưng trên mạng, <b>dấu chân ở lại rất lâu</b>. Cháu có biết vì sao không?', nut:'Đi dạo bờ biển'}
+];
+const GHEP = [
+  ['Một nhóm người giao tiếp bằng cách sử dụng Internet, thường là với mục đích hoặc mối quan tâm chung.', 'Cộng đồng kỹ thuật số (Digital Community)'],
+  ['Cố ý quấy rối người khác bằng cách đăng trực tuyến bình luận xúc phạm, không liên quan hoặc có hại.', 'Trò đùa (Trolling)'],
+  ['Mức độ bảo vệ mà người dùng có khi sử dụng Internet, đặc biệt là về dữ liệu riêng tư hoặc nhạy cảm.', 'Quyền riêng tư (Privacy)']
+];
+const HOI_GHEP = 'Em hãy ghép mỗi thuật ngữ ở cột bên phải với định nghĩa tương ứng ở cột bên trái.';
+const VI_GHEP = '<b>Cộng đồng kỹ thuật số</b> là nhóm người cùng sở thích trò chuyện qua Internet. <b>Trolling</b> là cố ý đăng bình luận xúc phạm để quấy rối người khác. <b>Quyền riêng tư</b> là việc thông tin riêng của em được bảo vệ khi lên mạng.';
+/* t: mot = chọn 1, nhieu = chọn nhiều, ghep = ghép cặp, ds = đúng/sai. a: đáp án đúng */
+const Q = [
+  {b:0,t:'ghep',hoi:HOI_GHEP,o:GHEP,say:'Ghép đúng 3 mật mã thì cổng sẽ mở!',
+   goi:'Định nghĩa có chữ “<b>nhóm người</b>” nói về một cộng đồng đó.',vi:VI_GHEP},
+
+  {b:1,t:'mot',hoi:'Em hãy cho biết, nhóm nào sau đây thích hợp để trở thành bạn bè trực tuyến?',a:2,
+   o:['Những người em gặp khi chơi trò chơi trực tuyến.','Những người thực hiện giao hàng đến nhà em.','Những người em biết trong cuộc sống thực.'],
+   say:'Mình nên kết bạn trên mạng với ai đây?',
+   goi:'Hãy nghĩ: em đã gặp và <b>thật sự quen</b> người đó ngoài đời chưa?',
+   vi:'Chỉ kết bạn trực tuyến với <b>những người em biết ngoài đời thật</b>. Người gặp trong trò chơi hay người giao hàng vẫn là người lạ khi ở trên mạng.'},
+  {b:1,t:'mot',hoi:'Em hãy cho biết, em có thể nói chuyện với người lạ trực tuyến khi nào?',a:2,
+   o:['Ban ngày','Bất cứ lúc nào','Không bao giờ','Cuối tuần'],
+   say:'Ơ, có một tài khoản lạ nhắn tin rủ mình nói chuyện…',
+   goi:'Người lạ trên mạng có thể nói dối về mình là ai. Có lúc nào an toàn không nhỉ?',
+   vi:'Em <b>không bao giờ</b> nói chuyện với người lạ trên mạng, dù là ban ngày hay cuối tuần. Hãy báo cho bố mẹ hoặc thầy cô biết.'},
+  {b:1,t:'mot',hoi:'Em hãy cho biết, quyền riêng tư kĩ thuật số là gì?',a:2,
+   o:['Trở thành bạn bè trực tuyến chỉ với những người em biết trong thế giới thực.','Sử dụng mật khẩu phức tạp.','Bảo vệ thông tin được lưu trữ hoặc chia sẻ trực tuyến.','Che Camera trên máy tính xách tay khi không sử dụng.'],
+   goi:'Có 3 đáp án là <b>việc làm</b> tốt. Câu hỏi muốn biết quyền riêng tư <b>nghĩa là gì</b>.',
+   vi:'Quyền riêng tư kĩ thuật số là <b>bảo vệ thông tin</b> của em khi lưu hoặc chia sẻ trên mạng. Dùng mật khẩu phức tạp, che camera… là những cách giúp em giữ quyền riêng tư.'},
+  {b:1,t:'ghep',hoi:HOI_GHEP,o:GHEP,say:'Bạn còn nhớ 3 mật mã ở cổng không? Ghép lại cho mình xem nhé!',
+   goi:'Định nghĩa có chữ “<b>bình luận xúc phạm</b>” nói về Trolling đó.',vi:VI_GHEP},
+
+  {b:2,t:'mot',hoi:'Em hãy cho biết, tùy chọn nào đại diện cho đặc điểm của công dân kĩ thuật số tốt?',a:3,
+   o:['Lan truyền tin đồn trên mạng xã hội.','Chia sẻ vị trí của em trên phương tiện truyền thông xã hội.','Sử dụng "Mật khẩu" làm mật khẩu cho tất cả các tài khoản của em.','Giả sử mọi thứ em đăng sẽ được người khác nhìn thấy và chia sẻ.'],
+   say:'Công dân số tốt thì như thế nào nhỉ?',
+   goi:'Ba cách kia đều có thể gây hại. Cách nào khiến em <b>suy nghĩ kĩ trước khi đăng</b>?',
+   vi:'Công dân số tốt luôn nghĩ rằng <b>ai cũng có thể thấy và chia sẻ</b> bài em đăng, nên em suy nghĩ kĩ trước khi đăng. Lan truyền tin đồn, chia sẻ vị trí, dùng chữ “Mật khẩu” làm mật khẩu đều không an toàn.'},
+  {b:2,t:'mot',hoi:'Em hãy cho biết, những hành động nào là một công dân kỹ thuật số tích cực?',a:1,
+   o:['Chia sẻ tên, địa chỉ của mọi người hoặc dữ liệu cá nhân khác.','Báo cáo đe doạ trực tuyến (Cyberbullying).','Viết bình luận tiêu cực trực tuyến.'],
+   goi:'Hành động tích cực giúp <b>bảo vệ</b> mọi người khỏi điều xấu.',
+   vi:'<b>Báo cáo đe doạ trực tuyến</b> giúp bảo vệ bạn bè. Chia sẻ thông tin cá nhân của người khác hay viết bình luận tiêu cực là việc làm sai.'},
+  {b:2,t:'mot',hoi:'Em hãy cho biết, những hành động nào là một công dân kỹ thuật số tiêu cực?',a:2,
+   o:['Bảo vệ thông tin nhạy cảm hoặc thông tin cá nhân trong khi sử dụng Internet.','Báo cáo đe doạ trực tuyến cho một người lớn.','Viết bình luận gây tổn thương về ai đó trực tuyến.'],
+   goi:'Lần này em tìm việc làm <b>xấu</b>, khiến người khác buồn.',
+   vi:'<b>Viết bình luận gây tổn thương</b> người khác là hành vi tiêu cực. Bảo vệ thông tin và báo cáo đe doạ cho người lớn là việc làm tích cực.'},
+  {b:2,t:'mot',hoi:'Em hãy cho biết, việc ai đó sử dụng công nghệ để gây ác ý với người khác được gọi là gì?',a:0,
+   o:['Bắt nạt trên mạng (Cyberbullying)','Trêu đùa (Trolling)','Là một người ngoài cuộc','Là một người bênh vực'],
+   goi:'Trong tiếng Anh, “<b>bully</b>” nghĩa là bắt nạt.',
+   vi:'Dùng điện thoại, máy tính, Internet để làm hại người khác là <b>bắt nạt trên mạng</b>. Người ngoài cuộc chỉ đứng xem, người bênh vực là người giúp đỡ bạn bị bắt nạt.'},
+  {b:2,t:'mot',hoi:'Một người lạ đã đăng bình luận tiêu cực trên mạng xã hội về bạn An. Bạn ấy đã xóa bình luận nhưng người đó lại tiếp tục viết những bình luận ác ý hơn. Em hãy cho biết hành động của người lạ đó được gọi là gì?',a:0,
+   o:['Bắt nạt trực tuyến (Cyberbully)','Một người mạo danh - lừa đảo (Catfish)','Một Hacker (Hacker)','Một kẻ lừa đảo (Scammer)'],
+   say:'Chuyện này xảy ra với chính mình đấy… 😢',
+   goi:'Người đó cứ <b>lặp đi lặp lại</b> việc làm An buồn. Người đó không lừa tiền, cũng không đột nhập máy tính.',
+   vi:'Người cứ liên tục viết bình luận ác ý về An là kẻ <b>bắt nạt trực tuyến</b>. Catfish giả làm người khác, Hacker đột nhập máy tính, Scammer lừa lấy tiền hoặc đồ.'},
+  {b:2,t:'mot',hoi:'Trong các tùy chọn sau, tùy chọn nào là ví dụ về bắt nạt trực tuyến?',a:2,
+   o:['Tạo niềm vui cho một người bạn cùng lớp vào giờ ra chơi.','Bị bỏ rơi khỏi cuộc trò chuyện vào bữa trưa.','Đăng tin nhắn ác ý về ai đó trên phương tiện truyền thông xã hội.','Thích một bài đăng trên phương tiện truyền thông xã hội của một người bạn trực tuyến mà em không biết.'],
+   goi:'“Trực tuyến” là xảy ra <b>trên mạng</b>. Đáp án nào vừa ác ý, vừa ở trên mạng?',
+   vi:'<b>Đăng tin nhắn ác ý</b> về ai đó lên mạng xã hội là bắt nạt trực tuyến. Bị bỏ rơi trong bữa trưa thì buồn, nhưng việc đó xảy ra ngoài đời, không phải trên mạng.'},
+  {b:2,t:'mot',hoi:'Em hãy cho biết, Trolling là gì?',a:1,
+   o:['Cố tình bỏ ai đó ra ngoài.','Cố gắng làm cho ai đó tức giận bằng cách đăng những điều ác ý về họ.','Đăng nhập vào trang cá nhân của người khác và mạo danh người đó.','Chia sẻ thông tin cá nhân về ai đó mà không có sự cho phép của họ.'],
+   goi:'Nhớ mật mã ở cổng: Trolling là cố ý quấy rối bằng <b>bình luận xúc phạm</b>.',
+   vi:'Trolling là <b>cố tình đăng điều ác ý để chọc tức</b> người khác. Đăng nhập trang của người khác để giả làm họ là mạo danh.'},
+  {b:2,t:'ghep',hoi:HOI_GHEP,o:GHEP,say:'Mây Xám đang mỏng dần! Ghép lại 3 mật mã để thổi mạnh hơn nào!',
+   goi:'Định nghĩa có chữ “<b>bảo vệ</b>” nói về Quyền riêng tư đó.',vi:VI_GHEP},
+  {b:2,t:'mot',hoi:'Em đang trò chuyện trực tuyến với một người bạn và một cuộc tranh cãi nảy sinh. Em nên làm gì?',a:2,
+   o:['Nhờ một người bạn khác hỗ trợ em.','Phớt lờ bạn bè của em cho đến khi họ ngừng nói chuyện.','Rời khỏi cuộc trò chuyện.','Tìm bằng chứng để giành chiến thắng trong cuộc tranh luận.'],
+   goi:'Khi đang bực, cách nào giúp hai bạn <b>bình tĩnh</b> lại?',
+   vi:'Khi cãi nhau trên mạng, em nên <b>rời khỏi cuộc trò chuyện</b> để bình tĩnh, rồi nói chuyện lại tử tế sau. Tìm bằng chứng để thắng hay kéo thêm bạn vào chỉ làm cãi nhau to hơn.'},
+  {b:2,t:'mot',hoi:'Em nên làm gì nếu em bị người lạ có hành vi trực tuyến tục tĩu không phù hợp?',a:0,
+   o:['Nói với cha mẹ hoặc giáo viên của em.','Nói với người lạ rằng em không thích hành vi của họ.','Yêu cầu người lạ dừng hành vi.','Trò chuyện với người lạ để giữ họ trực tuyến.'],
+   goi:'Ai là <b>người lớn</b> em tin tưởng nhất?',
+   vi:'Hãy <b>nói ngay với cha mẹ hoặc thầy cô</b>. Em không trò chuyện và không tự giải quyết với người lạ.'},
+
+  {b:3,t:'nhieu',hoi:'Em hãy cho biết, tùy chọn nào sau đây là một phần của dấu chân kĩ thuật số (Digital Footprint) của em? (Chọn 3)',a:[0,2,3],
+   o:['Email em đã gửi.','Họ và tên của em.','Nhận xét của em về bài đăng trên mạng xã hội của một người bạn.','Ảnh em đã đăng lên mạng xã hội.'],
+   say:'Ai đi qua cũng để lại dấu chân. Trên mạng em để lại những gì?',
+   goi:'Dấu chân kĩ thuật số là những gì em <b>đã gửi, đã viết, đã đăng</b> lên mạng.',
+   vi:'<b>Email em đã gửi, nhận xét em viết, ảnh em đăng</b> là dấu vết em để lại trên mạng. Họ tên chỉ là thông tin về em, không phải việc em đã làm trên mạng.'},
+  {b:3,t:'ds',hoi:'Em hãy chọn Đúng nếu là phát biểu đúng và chọn Sai nếu là phát biểu sai.',a:[true,false,true,false],
+   o:['Trực tuyến là mãi mãi.','Em có thể xóa vĩnh viễn các tin nhắn độc hại hoặc các bài đăng trên mạng xã hội khỏi Internet.','Thông tin cá nhân như địa chỉ và số điện thoại không nên được đăng trực tuyến.','Em nên gửi tin nhắn riêng cho bạn cùng lớp mật khẩu của mình trong trường hợp em quên mật khẩu.'],
+   goi:'Thứ gì đã lên mạng thì <b>rất khó biến mất</b>. Mật khẩu chỉ em và bố mẹ được biết.',
+   vi:'Những gì lên mạng có thể ở lại <b>mãi mãi</b> vì người khác có thể đã lưu lại, nên em không xóa hết được. Không đăng địa chỉ, số điện thoại, và <b>không gửi mật khẩu</b> cho bạn bè.'},
+  {b:3,t:'ds',hoi:'Em hãy chọn Đúng nếu là phát biểu đúng về việc đăng thông tin trên Internet hoặc chọn Sai nếu không phải.',a:[false,false,true],
+   o:['Sẽ không ai nhìn thấy nội dung em đã đăng ngoại trừ những người theo dõi em.','Xóa một hình ảnh hoặc Video khỏi phương tiện truyền thông xã hội sẽ được xóa vĩnh viễn.','Những gì em đăng trên Internet có thể ảnh hưởng đến những gì mọi người nghĩ về em.'],
+   goi:'Người theo dõi em cũng có thể <b>chia sẻ</b> bài của em cho người khác xem.',
+   vi:'Bài em đăng có thể được <b>chia sẻ đến người lạ</b>, và dù em xóa thì ai đó có thể đã lưu lại. Những gì em đăng tạo nên hình ảnh của em trong mắt mọi người.'},
+  {b:3,t:'mot',hoi:'Em thấy những bình luận ác ý trong một cuộc trò chuyện trong nhóm trực tuyến. Em nên làm gì nếu em là một công dân tốt của thời đại kỉ nguyên số?',a:1,
+   o:['Bình luận ác ý là OK nếu chúng bị xóa sau khi nhóm đọc chúng.','Những bình luận này sẽ trực tuyến mãi mãi.','Chúng ta chỉ nên đăng những bình luận ác ý trong một cuộc trò chuyện riêng tư.','Em có thể đăng những bình luận ác ý nếu người khác không nhìn thấy chúng.'],
+   goi:'Nhớ lời ông Rùa: trên mạng, dấu chân <b>không bị sóng xóa</b> đi.',
+   vi:'Công dân số tốt hiểu rằng bình luận ác ý sẽ <b>ở trên mạng mãi mãi</b>, dù bị xóa hay ở trong nhóm riêng. Vì vậy em không đăng bình luận ác ý ở bất kì đâu.'},
+  {b:3,t:'mot',hoi:'Em nhập tên của mình vào một công cụ tìm kiếm và kết quả tìm kiếm bao gồm các ảnh mà em đã xóa khỏi trang Web nơi em đã đăng trước đây. Điều này có nghĩa là gì?',a:2,
+   o:['Em cần làm mới trang kết quả tìm kiếm.','Chủ sở hữu trang Web vẫn chưa xóa xong ảnh.','Thông tin được đăng trực tuyến có thể được sao chép hoặc chia sẻ bởi những người khác.','Dữ liệu công cụ tìm kiếm đã không được cập nhật gần đây.'],
+   say:'Câu cuối cùng rồi! Bí mật của dấu chân trên mạng là gì?',
+   goi:'Trước khi em xóa, <b>người khác</b> có thể đã làm gì với bức ảnh?',
+   vi:'Trước khi em xóa, người khác có thể đã <b>sao chép hoặc chia sẻ</b> ảnh của em, nên ảnh vẫn còn trên mạng. Hãy suy nghĩ kĩ trước khi đăng!'}
+];
+// tự kiểm tra dữ liệu: 20 câu × 50 điểm = 1000, đáp án nằm trong danh sách
+console.assert(Q.length * 50 === 1000, 'cần đúng 20 câu');
+Q.forEach((q, k) => console.assert(q.t === 'ghep' || (q.t === 'mot' ? q.o[q.a] : q.t === 'ds' ? q.a.length === q.o.length : q.a.every(x => q.o[x])), 'sai dữ liệu câu ' + (k + 1)));
+
+/* ===== TRẠNG THÁI ===== */
+const S = {i: 0, diem: 0, goi: 3, kq: []};
+const $ = s => document.querySelector(s), man = $('#man');
+const tron = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const SO_CAU = BEN.map((_, b) => Q.filter(q => q.b === b).length);
+
+/* ===== BẢN ĐỒ ===== */
+const duong = $('#duong'), DAI = duong.getTotalLength(), xe = $('#xe');
+const BEN_F = [.17, .42, .67, .88];
+let xeF = 0;
+$('#cac-ben').innerHTML = BEN.map((b, k) => { const p = duong.getPointAtLength(BEN_F[k] * DAI);
+  return `<g transform="translate(${p.x},${p.y})"><circle r="30" fill="#fff" stroke="var(--b${k})" stroke-width="7"/>
+    <text y="11" font-size="30" text-anchor="middle">${b.mat}</text>
+    <text y="${p.y < 120 ? -50 : 62}" class="ten-ben" text-anchor="middle">${b.ten}</text>
+    <g class="may" id="may${k}"><g transform="translate(30,-20) scale(.7)" fill="#7d8796">
+      <circle cx="-20" cy="0" r="17"/><circle cx="2" cy="-10" r="23"/><circle cx="24" cy="1" r="16"/><rect x="-38" y="0" width="76" height="17" rx="8"/></g></g></g>`;
+}).join('');
+function datXe(f) { const p = duong.getPointAtLength(f * DAI); xe.setAttribute('transform', `translate(${p.x},${p.y})`); xeF = f; }
+function chayXe(f) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return datXe(f);
+  const dau = xeF, t0 = performance.now();
+  requestAnimationFrame(function buoc(t) { const k = Math.min(1, (t - t0) / 1500), e = k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
+    datXe(dau + (f - dau) * e); if (k < 1) requestAnimationFrame(buoc); });
+}
+datXe(0);
+
+/* ===== CẬP NHẬT ĐIỂM, ĐÈN GỢI Ý, VÉ, MÂY ===== */
+$('#ve').innerHTML = Q.map((_, k) => `<li>${k + 1}</li>`).join('');
+function capNhat() {
+  $('#diem').textContent = S.diem + ' / 1000';
+  [...$('#den').children].forEach((d, k) => d.classList.toggle('tat', k >= S.goi));
+  $('#den').setAttribute('aria-label', 'Còn ' + S.goi + ' lần gợi ý');
+  [...$('#ve').children].forEach((li, k) => {
+    li.className = k in S.kq ? (S.kq[k] ? 'dung' : 'sai') : k === S.i && man.dataset.man === 'cau' ? 'nay' : '';
+    li.setAttribute('aria-label', 'Câu ' + (k + 1) + (k in S.kq ? (S.kq[k] ? ': đúng' : ': chưa đúng') : ''));
+  });
+  // mỗi câu đúng thổi tan một phần mây của bến đó; trả lời hết đúng thì mây bay mất
+  BEN.forEach((_, b) => { const dung = Q.filter((q, k) => q.b === b && S.kq[k]).length, m = $('#may' + b);
+    m.style.opacity = 1 - dung / SO_CAU[b]; m.classList.toggle('tan', dung === SO_CAU[b]); });
+  $('#mat-troi').setAttribute('opacity', .12 + .88 * S.diem / 1000);
+}
+
+function hienMan(ten, mau, html) {
+  man.dataset.man = ten; man.style.setProperty('--mau', mau);
+  man.innerHTML = html; capNhat();
+  const h = man.querySelector('h2'); h.tabIndex = -1; h.focus({preventScroll: true});
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* ===== MÀN MỞ ĐẦU ===== */
+function moDau() {
+  hienMan('mo', 'var(--bien)', `<section class="khung giua mo-dau">
+    <h2>Chuyến xe Công dân số</h2>
+    <p class="truyen">Thị trấn Mạng đang bị <b>Mây Xám</b> che kín vì những hành vi xấu trên mạng. Em hãy lên xe buýt, đi qua <b>4 bến</b> và trả lời <b>20 câu hỏi</b>. Mỗi câu đúng sẽ thổi tan một phần mây!</p>
+    <ul class="luat">
+      <li><i>🎯</i><span>Mỗi câu đúng được <b>50 điểm</b>. Đúng hết là <b>1000 điểm</b>.</span></li>
+      <li><i>☝️</i><span>Mỗi câu em chỉ trả lời <b>một lần</b> rồi bấm <b>Kiểm tra</b>.</span></li>
+      <li><i>💡</i><span>Cả chuyến đi em có <b>3 lần xem gợi ý</b>. Hãy dùng khi thật cần nhé!</span></li>
+      <li><i>📖</i><span>Sau mỗi câu có lời giải thích <b>Vì sao?</b></span></li>
+    </ul>
+    <button class="lon" id="len-xe">🚌 Lên xe thôi!</button></section>`);
+  $('#len-xe').onclick = () => moBen(0);
+}
+
+/* ===== MÀN ĐẾN BẾN ===== */
+function moBen(b) {
+  const B = BEN[b];
+  chayXe(BEN_F[b] - .065);
+  hienMan('ben', `var(--b${b})`, `<section class="khung giua ben">
+    <div class="mat" aria-hidden="true">${B.mat}</div>
+    <h2>Bến ${b + 1}: ${B.ten}</h2>
+    <p class="bai">${B.bai}</p>
+    <p class="loi"><strong>${B.ai}</strong>${B.chao}</p>
+    <button class="lon" id="bat-dau">${B.nut}</button></section>`);
+  $('#bat-dau').onclick = veCau;
+}
+
+/* ===== CÁC DẠNG CÂU HỎI: mỗi hàm vẽ đáp án, trả về {dung(), hien()} ===== */
+function veMot(q, dap, san) {
+  let chon = -1;
+  dap.innerHTML = q.o.map((t, k) => `<button class="lua" aria-pressed="false"><i>${'ABCD'[k]}</i><span>${t}</span></button>`).join('');
+  const bs = [...dap.children];
+  bs.forEach((b, k) => b.onclick = () => { chon = k; bs.forEach(x => x.setAttribute('aria-pressed', x === b)); san(true); });
+  return {dung: () => chon === q.a,
+    hien: () => bs.forEach((b, k) => { b.disabled = true; b.classList.toggle('dung', k === q.a); b.classList.toggle('sai', k === chon && k !== q.a); })};
+}
+function veNhieu(q, dap, san) {
+  const chon = new Set(), can = q.a.length;
+  dap.innerHTML = q.o.map((t, k) => `<button class="lua" aria-pressed="false"><i>${'ABCD'[k]}</i><span>${t}</span></button>`).join('')
+    + `<p class="huong" aria-live="polite" id="dem">Đã chọn 0 / ${can}</p>`;
+  const bs = [...dap.querySelectorAll('.lua')];
+  bs.forEach((b, k) => b.onclick = () => {
+    if (chon.has(k)) chon.delete(k); else if (chon.size < can) chon.add(k); else return $('#dem').textContent = `Em chỉ chọn ${can} đáp án thôi. Bấm vào đáp án đã chọn để bỏ chọn.`;
+    b.setAttribute('aria-pressed', chon.has(k)); $('#dem').textContent = `Đã chọn ${chon.size} / ${can}`; san(chon.size === can);
+  });
+  return {dung: () => q.a.every(k => chon.has(k)),
+    hien: () => bs.forEach((b, k) => { b.disabled = true; b.classList.toggle('dung', q.a.includes(k)); b.classList.toggle('sai', chon.has(k) && !q.a.includes(k)); })};
+}
+function veDs(q, dap, san) {
+  const chon = q.o.map(() => null);
+  dap.innerHTML = `<div class="ds"><ul>${q.o.map((t, k) => `<li><span>${t}</span><span class="chon" role="group" aria-label="Câu ${k + 1}">
+    <button aria-pressed="false" data-k="${k}" data-v="1">Đúng</button><button aria-pressed="false" data-k="${k}" data-v="">Sai</button></span></li>`).join('')}</ul></div>`;
+  const bs = [...dap.querySelectorAll('button')];
+  bs.forEach(b => b.onclick = () => { const k = +b.dataset.k; chon[k] = !!b.dataset.v;
+    bs.filter(x => +x.dataset.k === k).forEach(x => x.setAttribute('aria-pressed', x === b)); san(!chon.includes(null)); });
+  return {dung: () => chon.every((v, k) => v === q.a[k]),
+    hien: () => bs.forEach(b => { const k = +b.dataset.k, v = !!b.dataset.v; b.disabled = true;
+      b.classList.toggle('dung', v === q.a[k]); b.classList.toggle('sai', v === chon[k] && v !== q.a[k]); })};
+}
+function veGhep(q, dap, san) {
+  const cap = q.o, o = cap.map(() => null); let cam = null;   // o[k] = thẻ đặt vào định nghĩa k; cam = thẻ đang cầm
+  dap.innerHTML = `<div class="ghep"><ol>${cap.map((c, k) => `<li><p>${c[0]}</p><button class="o-trong" data-o="${k}"></button></li>`).join('')}</ol>
+    <div class="kho"><p>Thẻ thuật ngữ</p>${tron(cap.map((_, k) => k)).map(k => `<button class="the-tu" data-t="${k}" aria-pressed="false">${cap[k][1]}</button>`).join('')}</div></div>`;
+  const os = [...dap.querySelectorAll('.o-trong')], ts = [...dap.querySelectorAll('.the-tu')], khung = dap.firstChild;
+  const ve = () => {
+    os.forEach((b, k) => { b.textContent = o[k] == null ? (cam == null ? 'Ô trống' : 'Chạm để đặt thẻ vào đây') : cap[o[k]][1]; b.classList.toggle('co', o[k] != null); });
+    ts.forEach(b => { const t = +b.dataset.t; b.hidden = o.includes(t); b.setAttribute('aria-pressed', t === cam); });
+    khung.classList.toggle('dang-cam', cam != null);
+    khung.querySelector('.kho p').textContent = o.includes(null) ? 'Thẻ thuật ngữ' : 'Đã đặt hết thẻ. Em bấm Kiểm tra nhé!';
+    san(!o.includes(null));
+  };
+  ts.forEach(b => b.onclick = () => { cam = cam === +b.dataset.t ? null : +b.dataset.t; ve(); });
+  os.forEach((b, k) => b.onclick = () => { o[k] = cam; cam = null; ve(); });   // không cầm thẻ mà chạm ô đã có thẻ: trả thẻ về kho
+  ve();
+  return {dung: () => o.every((t, k) => t === k),
+    hien: () => os.forEach((b, k) => { b.disabled = true; b.classList.remove('co'); b.classList.add(o[k] === k ? 'dung' : 'sai');
+      if (o[k] !== k) b.insertAdjacentHTML('beforeend', `<small>Đúng là: ${cap[k][1]}</small>`); })};
+}
+const HUONG = {mot: 'Chọn 1 đáp án.', nhieu: 'Chọn 3 đáp án.', ds: 'Chọn Đúng hoặc Sai cho từng câu.',
+  ghep: 'Chạm vào một thẻ màu cam, rồi chạm vào ô trống dưới định nghĩa phù hợp. Chạm vào ô đã có thẻ để lấy thẻ ra.'};
+
+/* ===== MÀN CÂU HỎI ===== */
+function veCau() {
+  const q = Q[S.i], B = BEN[q.b];
+  hienMan('cau', `var(--b${q.b})`, `<section class="khung">
+    ${q.say ? `<div class="ke"><div class="mat" aria-hidden="true">${B.mat}</div><p class="loi"><strong>${B.ai}</strong>${q.say}</p></div>` : ''}
+    <p class="so">Câu ${S.i + 1} / ${Q.length}</p>
+    <h2 class="hoi">${q.hoi}</h2>
+    <p class="huong">${HUONG[q.t]}</p>
+    <div class="dap"></div>
+    <p class="goi" hidden></p>
+    <div class="nut"><button class="nut-goi"></button><button class="lon" id="kiem-tra" disabled>Kiểm tra</button></div>
+    <div id="kq" aria-live="polite"></div></section>`);
+  const kt = $('#kiem-tra'), ng = man.querySelector('.nut-goi');
+  const r = {mot: veMot, nhieu: veNhieu, ds: veDs, ghep: veGhep}[q.t](q, man.querySelector('.dap'), ok => kt.disabled = !ok);
+  ng.textContent = S.goi ? `💡 Xem gợi ý (còn ${S.goi})` : '💡 Đã hết gợi ý';
+  ng.disabled = !S.goi;
+  ng.onclick = () => { S.goi--; const g = man.querySelector('.goi'); g.innerHTML = '💡 ' + q.goi; g.hidden = false; ng.disabled = true; ng.textContent = '💡 Đã xem gợi ý'; capNhat(); };
+  kt.onclick = () => {
+    const d = r.dung(); r.hien(); S.kq[S.i] = d;
+    if (d) { S.diem += 50; $('#diem').classList.remove('nay'); void $('#diem').offsetWidth; $('#diem').classList.add('nay'); }
+    man.querySelector('.nut').remove();
+    const cuoi = S.i === Q.length - 1, doiBen = !cuoi && Q[S.i + 1].b !== q.b;
+    $('#kq').className = 'kq ' + (d ? 'dung' : 'sai');
+    $('#kq').innerHTML = `<h3>${d ? '🎉 Chính xác! +50 điểm' : '😮 Chưa đúng rồi!'}</h3>
+      ${!d && q.t === 'mot' ? `<p>Đáp án đúng là <b>${'ABCD'[q.a]}. ${q.o[q.a]}</b></p>` : ''}
+      ${!d && q.t !== 'mot' ? `<p>${{nhieu: 'Các đáp án màu xanh là đáp án đúng.', ds: 'Nút màu xanh ở mỗi dòng là đáp án đúng.', ghep: 'Ô màu đỏ là ghép chưa đúng, em xem dòng chữ xanh “Đúng là…” nhé.'}[q.t]}</p>` : ''}
+      <p><b>Vì sao?</b> ${q.vi}</p>
+      <button class="lon" id="di-tiep">${cuoi ? '🏁 Về đích' : doiBen ? '🚌 Đến bến tiếp theo' : 'Câu tiếp theo'}</button>`;
+    capNhat();
+    $('#di-tiep').onclick = () => { S.i++; cuoi ? veDich() : doiBen ? moBen(Q[S.i].b) : veCau(); };
+    $('#kq').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+    $('#di-tiep').focus({preventScroll: true});
+  };
+}
+
+/* ===== VỀ ĐÍCH: THẺ CÔNG DÂN SỐ ===== */
+function dapAn(q) {
+  if (q.t === 'mot') return q.o[q.a];
+  if (q.t === 'nhieu') return q.a.map(k => q.o[k]).join('<br>');
+  if (q.t === 'ds') return q.o.map((s, k) => `${q.a[k] ? 'Đúng' : 'Sai'}: ${s}`).join('<br>');
+  return q.o.map(c => `${c[1]}: ${c[0]}`).join('<br>');
+}
+function veDich() {
+  chayXe(1);
+  const dung = S.kq.filter(Boolean).length, sao = S.diem >= 900 ? 3 : S.diem >= 600 ? 2 : 1;
+  const sai = Q.map((q, k) => [q, k]).filter(([, k]) => !S.kq[k]);
+  hienMan('dich', 'var(--bien)', `<section class="giua">
+    <h2>${S.diem === 1000 ? 'Mây Xám đã tan hết! ☀️' : 'Em đã về đích! 🏁'}</h2>
+    <div class="the-cd" id="the-cd">
+      <header>Thẻ Công dân số</header>
+      <div class="than"><div class="anh" aria-hidden="true">🧒</div>
+        <dl><dt>Hành trình</dt><dd>4 bến, 20 câu hỏi</dd>
+          <dt>Số câu đúng</dt><dd>${dung} / 20</dd>
+          <dt>Điểm</dt><dd><b>${S.diem} / 1000</b></dd>
+          <dt>Gợi ý đã dùng</dt><dd>${3 - S.goi} / 3</dd>
+          <dt>Xếp hạng</dt><dd class="sao" aria-label="${sao} sao">${'⭐'.repeat(sao)}</dd></dl></div>
+      <div class="dau" aria-hidden="true">Đã về<br>đích</div>
+    </div>
+    <ul class="chang" id="chang">${BEN.map((b, k) => `<li style="--mau:var(--b${k})">${b.mat} ${b.ten}: ${Q.filter((q, j) => q.b === k && S.kq[j]).length}/${SO_CAU[k]}</li>`).join('')}</ul>
+    ${sai.length ? `<details class="xem-lai"><summary>📖 Xem lại ${sai.length} câu chưa đúng</summary><ol>${sai.map(([q, k]) =>
+      `<li><strong>Câu ${k + 1}.</strong> ${q.hoi}<br><b>Đáp án:</b><br>${dapAn(q)}<br><b>Vì sao?</b> ${q.vi}</li>`).join('')}</ol></details>` : ''}
+    <p><button class="lon" id="lai">🔄 Chơi lại từ đầu</button></p></section>`);
+  $('#lai').onclick = () => location.reload();
+  guiSao($('#chang'), 'spark1-on-tap-5', 'Ôn tập Chủ đề 5: Công dân số', sao, undefined, {dung, tong: Q.length});
+}
+
+moDau();
+</script>
+</body>
+</html>
