@@ -163,7 +163,7 @@ function banh(c, lop, chu) {
 }
 
 // Chrome giả lập: than = nội dung trang, menu đủ mục để em phải tự tìm
-const chrome = (than, them = '') => `<div class="tr cr ${them}">
+const khungChrome = (than, them = '') => `<div class="tr cr ${them}">
   <div class="tr-tab"><span class="tr-t">🌐 <span class="cr-ten">Google</span></span><span></span><button type="button" class="tr-x" tabindex="-1">— ▢ ✕</button></div>
   <div class="tr-dc"><span>⟵ ⟶ ⟳</span><span class="tr-url">google.com</span><button type="button" title="Bookmark this tab">☆</button><button type="button" class="cr-ba" title="Customize and control Google Chrome">⋮</button></div>
   <div class="tr-than">${than}
@@ -503,7 +503,7 @@ KhienSo({
               ten: 'Tắt GPS', noi: 'Ứng dụng và dịch vụ <b>không theo dõi được vị trí</b> và hành trình di chuyển của em.' },
           ] },
         { loai: 'moPhong', ten: 'Thực hành: xóa lịch sử duyệt web trên Chrome', yeuCau: 'Làm như trên máy thật nhé. Bấm sai 2 lần, chỗ cần bấm sẽ nhấp nháy.',
-          canh: chrome(crGoc + `<div class="cr-ls" hidden><aside><b>History</b><p>Chrome history</p><p>Tabs from other devices</p><button type="button" class="cr-xoa">🗑️ Clear browsing data</button></aside>
+          canh: khungChrome(crGoc + `<div class="cr-ls" hidden><aside><b>History</b><p>Chrome history</p><p>Tabs from other devices</p><button type="button" class="cr-xoa">🗑️ Clear browsing data</button></aside>
               <div class="cr-lsd"><b>Today</b><ul><li>09:30 · Dế Mèn phiêu lưu ký — sachhay.vn</li><li>09:02 · Giày đá bóng size 37 — shopee.vn</li><li>08:40 · Cách vẽ tranh phong cảnh — youtube.com</li><li>08:15 · Bài tập Toán lớp 6 — hoc247.net</li></ul></div></div>
             <div class="cr-hop" hidden><h5>Clear browsing data</h5><p>Time range: <b>All time</b></p><label><input type="checkbox" checked disabled> Browsing history</label><label><input type="checkbox" checked disabled> Cookies and other site data</label><label><input type="checkbox" checked disabled> Cached images and files</label><div><button type="button">Cancel</button><button type="button" class="cr-ok">Clear data</button></div></div>`),
           buoc: [
@@ -518,7 +518,7 @@ KhienSo({
               ghi: 'Lịch sử, cookie và các tệp lưu tạm đã được xóa ➜ trang web khó theo dõi thói quen của em hơn.' },
           ], xongChu: 'Em đã biết xóa lịch sử duyệt web trên Chrome: ⋮ ➜ History ➜ History ➜ Clear browsing data.' },
         { loai: 'moPhong', ten: 'Thực hành: mở cửa sổ ẩn danh trên Chrome và Edge', yeuCau: 'Mở cửa sổ duyệt web riêng tư trên <b>cả hai</b> trình duyệt.',
-          canh: `<div class="hai-tr">${chrome(crGoc + '<div class="an-tb" hidden><span>🕶️</span><b>You’ve gone Incognito</b><p>Lịch sử, cookie, dữ liệu biểu mẫu của cửa sổ này sẽ <b>không được lưu</b> sau khi em đóng nó.</p></div>')}
+          canh: `<div class="hai-tr">${khungChrome(crGoc + '<div class="an-tb" hidden><span>🕶️</span><b>You’ve gone Incognito</b><p>Lịch sử, cookie, dữ liệu biểu mẫu của cửa sổ này sẽ <b>không được lưu</b> sau khi em đóng nó.</p></div>')}
             <div class="tr ed"><div class="tr-tab"><span class="tr-t">🌀 <span class="ed-ten">New tab</span></span></div>
               <div class="tr-dc"><span>⟵ ⟳</span><span class="tr-url">Search or enter web address</span><button type="button" title="Favorites">☆</button><button type="button" class="ed-ba" title="Settings and more (Alt+F)">⋯</button></div>
               <div class="tr-than"><div class="ed-goc cr-goc"><span class="ed-logo">Microsoft Edge</span><div class="cr-tim">🔍 Search the web</div></div>
