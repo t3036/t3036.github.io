@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 23: Máy tính và sức khỏe</title>
+<link rel="stylesheet" href="../khien-so.css">
+<style>
+/* nhóm chat lớp */
+.chat{border:3px solid #e03131;border-radius:16px;overflow:hidden;font-size:17px;font-weight:400;max-width:620px}
+.chat-dau{background:#e03131;color:#fff;font-weight:800;padding:6px 14px}
+.chat p{margin:8px 10px;padding:6px 12px;background:#f1f5f9;border-radius:14px;width:fit-content;max-width:85%}
+.chat b{color:#1e293b}
+.chat .chat-ha{background:#fee2e2;margin-left:auto}
+/* bệnh nhân */
+.bn{border:3px solid #0c8599;border-radius:16px;padding:10px 14px;background:#f0fdff;font-weight:400;font-size:19px;margin-bottom:10px}
+/* giãn cơ */
+.gc{display:flex;gap:20px;align-items:center;flex-wrap:wrap;border:3px solid #0c8599;border-radius:18px;padding:16px}
+.gc>div{flex:1 1 300px}
+.gc .gc-hinh{flex:0 0 140px;font-size:96px;text-align:center}
+.gc-hinh.chay{animation:gc-dong 1s ease-in-out infinite}
+@keyframes gc-dong{50%{transform:rotate(-18deg) scale(1.1)}}
+.gc-ten{color:var(--dem);font-size:22px}
+.gc-dem{font-size:46px;font-weight:900;color:var(--cam);min-height:56px;line-height:1.2}
+/* góc học tập */
+.gh{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,1fr);gap:18px;align-items:center}
+@media(max-width:820px){.gh{grid-template-columns:1fr}}
+.gh-svg{width:100%;border:3px solid #2b8a3e;border-radius:16px;background:#f8fafc}
+.gh-svg line,.gh-svg rect,.gh-svg circle{transition:all .35s}
+.gh-dk{display:grid;gap:10px}
+.gh-dk label{display:grid;gap:2px;font-weight:700;border:2px solid #cbd5e1;border-radius:12px;padding:6px 12px;background:#fff}
+.gh-dk input[type=range]{width:100%;accent-color:var(--cam)}
+.gh-hai{display:flex;justify-content:space-between;font-weight:600;color:#64748b;font-size:14px}
+.gh-dk .gh-o{display:flex;align-items:center;gap:8px;cursor:pointer}
+.gh-o input{width:22px;height:22px;accent-color:var(--cam)}
+.gh-ds{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px}
+.gh-ds li{border:2px solid #fca5a5;background:#fff1f2;border-radius:12px;padding:5px 12px;font-size:17px;font-weight:600}
+.gh-ds li.ok{border-color:#86efac;background:#f0fdf4}
+/* ánh sáng */
+.as{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,1fr);gap:18px;align-items:center}
+@media(max-width:820px){.as{grid-template-columns:1fr}}
+.as-phong{position:relative;height:280px;border:3px solid var(--dem);border-radius:18px;background:linear-gradient(#fefce8 0 72%,#e7d3b0 72%);overflow:hidden}
+.as-ng{position:absolute;left:6%;top:36%;font-size:72px;z-index:2}
+.as-mh{position:absolute;right:5%;top:16%;width:50%;height:54%;background:#fff;border:8px solid #1e293b;border-radius:10px;overflow:hidden}
+.as-chu{padding:6px 8px;line-height:1.3;color:#0f172a}
+.as-loa{position:absolute;inset:0;background:radial-gradient(circle at 35% 35%,#fff 0,#ffffffee 40%,#fff0 80%);opacity:0;transition:opacity .4s}
+.as-phong[data-den="2"] .as-loa{opacity:1}
+.as-den{position:absolute;font-size:40px;z-index:3;transition:left .5s,top .5s}
+.as-tia{position:absolute;inset:0;background:#facc1577;transition:clip-path .5s;z-index:1}
+.as-phong[data-den="1"] .as-den{left:39%;top:34%}
+.as-phong[data-den="1"] .as-tia{clip-path:polygon(41% 46%,6% 34%,6% 70%)}
+.as-phong[data-den="2"] .as-den{left:2%;top:3%}
+.as-phong[data-den="2"] .as-tia{clip-path:polygon(7% 14%,60% 18%,60% 72%)}
+.as-phong[data-den="3"] .as-den{left:28%;top:2%}
+.as-phong[data-den="3"] .as-tia{clip-path:polygon(32% 14%,12% 100%,42% 100%)}
+.as-dk{display:grid;gap:10px}
+.as-ch{display:grid;gap:8px}
+.as-ch button{border:3px solid var(--bien);background:#fff;border-radius:12px;padding:6px 12px;font-weight:700;text-align:left}
+.as-ch button[aria-pressed=true]{background:var(--bien);color:#fff}
+.as-dk label{display:grid;gap:4px;border:2px solid #cbd5e1;border-radius:12px;padding:6px 12px}
+.as-dk input{accent-color:var(--cam)}
+/* 20-20-20 */
+.m20{text-align:center;border:3px solid #1864ab;border-radius:18px;padding:16px;background:linear-gradient(#dbeafe,#fff 70%)}
+.m20-canh{font-size:60px;letter-spacing:12px}
+.m20.chay .m20-canh span{display:inline-block;animation:ks-noi 3s ease-in-out infinite}
+.m20.chay .m20-canh span:nth-child(2){animation-delay:.6s}
+.m20.chay .m20-canh span:nth-child(3){animation-delay:1.2s}
+.m20-so{font-size:96px;font-weight:900;color:#1864ab;line-height:1}
+.m20-loi{max-width:640px;margin:6px auto 0}
+</style>
+</head>
+<body>
+<header class="ks-hero">
+  <div class="ks-hero-chu">
+    <span class="ks-mon">IC3 GS6 · Level 1 · Chủ đề: An toàn bảo mật</span>
+    <h1><span>Bài 23</span>Máy tính và sức khỏe</h1>
+    <p>Phòng khám <b>Bác sĩ Số</b> 🩺 hôm nay rất đông: người bị bắt nạt trên mạng, người đau cổ tay, người mỏi mắt… Em hãy làm <b>trợ lí bác sĩ</b>, học cách bảo vệ cả <b>tinh thần</b> lẫn <b>cơ thể</b> khi dùng máy tính nhé!</p>
+    <div class="ks-luat"><span>🔓 Xong hoạt động trước mới mở hoạt động sau</span><span>⭐ Thử thách cuối: tối đa 3 sao</span><span>💾 Tiến độ được lưu trên máy</span></div>
+  </div>
+  <div class="ks-hero-hinh" aria-hidden="true">🩺</div>
+</header>
+<main id="ks"></main>
+<script src="../khien-so.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// Giãn cơ: 3 động tác, mỗi động tác đếm ngược 5 giây
+function gianCo(el, xong) {
+  const dt = [
+    ['🙌', 'Duỗi cổ tay', 'Duỗi thẳng một tay ra trước, lòng bàn tay hướng ra ngoài. Tay kia kéo nhẹ các ngón tay về phía em.'],
+    ['🙏', 'Gập cổ tay', 'Duỗi thẳng tay, mu bàn tay hướng ra ngoài. Tay kia ấn nhẹ bàn tay xuống.'],
+    ['✊', 'Nắm — xòe bàn tay', 'Nắm chặt tay lại rồi xòe thật rộng các ngón. Làm liên tục, cả hai tay.'],
+  ];
+  el.innerHTML = '<div class="gc"><div class="gc-hinh"></div><div><h4 class="gc-ten"></h4><p class="gc-mo"></p><p class="gc-dem"></p><button type="button" class="ks-nut">▶ Bắt đầu (5 giây)</button></div></div><p class="ks-dem gc-tien"></p>';
+  const hinh = $('.gc-hinh', el), dem = $('.gc-dem', el), nut = $('.ks-nut', el), tien = $('.gc-tien', el);
+  let k = 0;
+  const hien = () => { const [i, t, m] = dt[k]; hinh.textContent = i; $('.gc-ten', el).textContent = `Động tác ${k + 1}/3: ${t}`; $('.gc-mo', el).textContent = m; dem.textContent = ''; tien.textContent = 'Tiến độ: ' + '✅'.repeat(k) + '⬜'.repeat(3 - k); };
+  nut.onclick = () => {
+    nut.disabled = true; hinh.classList.add('chay'); let s = 5; dem.textContent = s;
+    const t = setInterval(() => {
+      dem.textContent = --s || '👍 Tốt lắm!';
+      if (s) return;
+      clearInterval(t); hinh.classList.remove('chay'); KhienSo.am('dung'); nut.disabled = false;
+      if (++k < dt.length) return setTimeout(hien, 700);
+      nut.remove(); tien.textContent = '✅✅✅ Tuyệt vời! Hãy giãn cơ như vậy sau mỗi giờ dùng máy tính nhé.'; xong();
+    }, 1000);
+  };
+  hien();
+}
+
+// Góc học tập: chỉnh ghế, màn hình, chân, đệm cổ tay cho đúng tư thế
+function gocHoc(el, xong) {
+  const s = { ghe: 5, xa: 25, cao: 2, nghieng: 0, cheo: true, dem: false };
+  const GHE = [0, 206, 196, 186, 172, 158];   // vị trí (y) mặt ghế theo mức 1–5; mức 3 là vừa
+  el.innerHTML = `<div class="gh"><svg class="gh-svg" viewBox="0 0 420 262" role="img" aria-label="Hình người ngồi trước máy tính">
+      <rect x="0" y="250" width="420" height="12" fill="#cbd5e1"/>
+      <rect x="196" y="150" width="216" height="9" rx="3" fill="#b45309"/><rect x="206" y="159" width="8" height="91" fill="#92400e"/><rect x="394" y="159" width="8" height="91" fill="#92400e"/>
+      <g fill="#64748b"><rect class="g-ngoi" width="78" height="9" rx="4"/><rect class="g-lung" width="9" height="72" rx="4"/><rect class="g-tru" width="7"/><rect x="62" y="240" width="74" height="7" rx="3"/></g>
+      <rect x="206" y="144" width="50" height="6" rx="2" fill="#334155"/>
+      <rect class="g-chan" width="5" fill="#64748b"/><rect class="g-de" height="4" width="30" rx="2" fill="#64748b"/><rect class="g-man" width="9" height="44" rx="2" fill="#1e293b"/>
+      <line class="g-nhin" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 5"/>
+      <g stroke="#0b4a7d" stroke-width="13" stroke-linecap="round"><line class="g-cheo" stroke="#3b82c4"/><line class="g-dui"/><line class="g-ong"/><line class="g-than"/><line class="g-tay1"/><line class="g-tay2"/></g>
+      <line class="g-ban" stroke="#082b4c" stroke-width="7" stroke-linecap="round"/>
+      <rect class="g-dem" x="190" y="146" width="24" height="7" rx="3.5" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>
+      <circle class="g-dau" r="17" fill="#f5c99b"/><circle class="g-mat" r="2.5" fill="#1e293b"/></svg>
+    <div class="gh-dk">
+      <label>🪑 Độ cao ghế: <b data-v="ghe"></b><input type="range" min="1" max="5" step="1" data-k="ghe"><small class="gh-hai">◀ thấp<span>cao ▶</span></small></label>
+      <label>📏 Khoảng cách màn hình — mắt: <b data-v="xa"></b><input type="range" min="20" max="100" step="5" data-k="xa"><small class="gh-hai">◀ gần<span>xa ▶</span></small></label>
+      <label>🖥️ Độ cao màn hình<input type="range" min="-2" max="2" step="1" data-k="cao"><small class="gh-hai">◀ thấp<span>cao ▶</span></small></label>
+      <label>📐 Nghiêng màn hình: <b data-v="nghieng"></b><input type="range" min="0" max="30" step="5" data-k="nghieng"></label>
+      <label class="gh-o"><input type="checkbox" data-k="cheo"> 🦵 Bắt chéo chân</label>
+      <label class="gh-o"><input type="checkbox" data-k="dem"> 🧽 Đệm kê cổ tay</label></div></div>
+    <ul class="gh-ds"></ul><div class="ks-pk" aria-live="polite"></div>`;
+  const A = (sel, o) => { const n = $(sel, el); for (const k in o) n.setAttribute(k, o[k]); };
+  const ve = () => {
+    const y = GHE[s.ghe], goiY = Math.min(y - 6, 180), chanY = goiY + 68;
+    const hong = [92, y - 6], vai = [98, y - 78], khuyu = [112, y - 36];
+    A('.g-ngoi', { x: 60, y }); A('.g-lung', { x: 54, y: y - 70 }); A('.g-tru', { x: 95, y: y + 9, height: 240 - y - 9 });
+    A('.g-than', { x1: hong[0], y1: hong[1], x2: vai[0], y2: vai[1] });
+    A('.g-dui', { x1: hong[0], y1: hong[1], x2: 168, y2: goiY });
+    A('.g-ong', { x1: 168, y1: goiY, x2: 168, y2: chanY });
+    A('.g-ban', { x1: 168, y1: chanY, x2: 186, y2: chanY });
+    A('.g-cheo', s.cheo ? { x1: 168, y1: goiY, x2: 200, y2: goiY + 40 } : { x1: 168, y1: goiY, x2: 168, y2: goiY });
+    A('.g-tay1', { x1: vai[0], y1: vai[1], x2: khuyu[0], y2: khuyu[1] });
+    A('.g-tay2', { x1: khuyu[0], y1: khuyu[1], x2: 222, y2: 143 });
+    A('.g-dau', { cx: 104, cy: y - 102 }); A('.g-mat', { cx: 114, cy: y - 105 });
+    const mx = 266 + (s.xa - 20) * 1.6, top = 80 - s.cao * 12, lech = top - (y - 105);   // lech: mép trên màn hình so với tầm mắt
+    A('.g-man', { x: mx, y: top, transform: `rotate(${s.nghieng} ${mx + 4.5} ${top + 44})` });
+    A('.g-chan', { x: mx + 2, y: top + 44, height: Math.max(0, 150 - top - 44) });
+    A('.g-de', { x: mx - 11, y: 146 });
+    A('.g-nhin', { x1: 118, y1: y - 105, x2: mx, y2: top + 22 });
+    $('.g-dem', el).style.opacity = s.dem ? 1 : 0;
+    $('[data-v="ghe"]', el).textContent = `mức ${s.ghe}/5`; $('[data-v="xa"]', el).textContent = s.xa + ' cm'; $('[data-v="nghieng"]', el).textContent = s.nghieng + '°';
+    const kt = [
+      [s.ghe === 3, '🪑 Bàn chân đặt thẳng trên sàn, đùi song song với sàn', s.ghe > 3 ? '🪑 Ghế quá cao: chân bị treo lơ lửng' : '🪑 Ghế quá thấp: đầu gối cao hơn hông'],
+      [s.ghe === 3, '💪 Khuỷu tay gập khoảng 90°, cổ tay thẳng khi gõ', s.ghe > 3 ? '💪 Ghế cao quá: cổ tay bị gập xuống khi gõ' : '💪 Ghế thấp quá: phải với tay lên bàn phím'],
+      [s.xa >= 60 && s.xa <= 75, '📏 Màn hình cách mắt khoảng một cánh tay (60–75 cm)', s.xa < 60 ? '📏 Màn hình quá gần mắt (cần khoảng 60–75 cm)' : '📏 Màn hình quá xa: phải rướn người, nheo mắt (cần khoảng 60–75 cm)'],
+      [lech >= -6 && lech <= 14, '🖥️ Mép trên màn hình ngang hoặc thấp hơn tầm mắt một chút', lech < -6 ? '🖥️ Màn hình cao hơn tầm mắt: phải ngửa cổ' : '🖥️ Màn hình thấp quá: phải cúi cổ'],
+      [s.nghieng >= 5 && s.nghieng <= 15, '📐 Màn hình nghiêng lên khoảng 10°', s.nghieng < 5 ? '📐 Nên nghiêng màn hình lên khoảng 10° để đỡ mỏi cổ' : '📐 Nghiêng nhiều quá, dễ bị lóa sáng'],
+      [!s.cheo, '🦵 Không bắt chéo chân', '🦵 Đang bắt chéo chân: máu khó lưu thông, lệch hông'],
+      [s.dem, '🧽 Có đệm kê cổ tay để đỡ cổ tay khi nghỉ gõ', '🧽 Chưa có đệm kê cổ tay'],
+    ];
+    $('.gh-ds', el).innerHTML = kt.map(([ok, d, sai]) => `<li class="${ok ? 'ok' : ''}">${ok ? '✅' : '❌'} ${ok ? d : sai}</li>`).join('');
+    const n = kt.filter(k => k[0]).length;
+    $('.ks-pk', el).innerHTML = n === kt.length ? '<p class="ks-ok">🎉 Tư thế chuẩn rồi! Đây là cách ngồi giúp tránh <b>chấn thương do lặp đi lặp lại (RSI)</b> và mỏi mắt.</p>' : `<p class="ks-dem">Đã đúng <b>${n}/${kt.length}</b> điều kiện.</p>`;
+    if (n === kt.length) xong();
+  };
+  $$('[data-k]', el).forEach(i => {
+    const k = i.dataset.k;
+    if (i.type === 'checkbox') i.checked = s[k]; else i.value = s[k];
+    i.oninput = () => { s[k] = i.type === 'checkbox' ? i.checked : +i.value; ve(); };
+  });
+  ve();
+}
+
+// Ánh sáng và cỡ chữ
+function anhSang(el, xong) {
+  let den = 1, co = 10;
+  el.innerHTML = `<div class="as"><div class="as-phong"><span class="as-den">💡</span><span class="as-tia"></span><span class="as-ng"></span>
+      <div class="as-mh"><p class="as-chu">Bài 23: Máy tính và sức khỏe. Hãy chọn ánh sáng và cỡ chữ phù hợp để đôi mắt luôn khỏe mạnh nhé!</p><i class="as-loa"></i></div></div>
+    <div class="as-dk"><b>💡 Đặt đèn bàn ở đâu?</b><div class="as-ch">${['Chiếu thẳng vào mắt', 'Chiếu thẳng vào màn hình', 'Chiếu từ trên cao, bên cạnh bàn'].map((t, i) => `<button type="button" data-d="${i + 1}">${t}</button>`).join('')}</div>
+      <label><b>🔠 Cỡ chữ (chỉnh độ phân giải): <span class="as-co"></span></b><input type="range" min="8" max="34" step="2" value="${co}"></label></div></div>
+    <ul class="gh-ds"></ul><div class="ks-pk" aria-live="polite"></div>`;
+  const phong = $('.as-phong', el);
+  const ve = () => {
+    phong.dataset.den = den; $('.as-chu', el).style.fontSize = co + 'px'; $('.as-co', el).textContent = co + 'px';
+    $$('.as-ch button', el).forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === den));
+    const okDen = den === 3, okCo = co >= 14 && co <= 22;
+    $('.as-ng', el).textContent = !okDen ? (den === 1 ? '😖' : '😣') : !okCo ? (co < 14 ? '🧐' : '😕') : '😊';
+    $('.gh-ds', el).innerHTML = `<li class="${okDen ? 'ok' : ''}">${okDen ? '✅ 💡 Đèn chiếu từ trên cao, bên cạnh: không chói mắt, màn hình không bị lóa' : den === 1 ? '❌ 💡 Đèn chiếu thẳng vào mắt: chói, nhức mắt' : '❌ 💡 Đèn chiếu thẳng vào màn hình: màn hình bị lóa, khó nhìn'}</li>`
+      + `<li class="${okCo ? 'ok' : ''}">${okCo ? '✅ 🔠 Cỡ chữ dễ đọc, không phải nheo mắt' : co < 14 ? '❌ 🔠 Chữ quá nhỏ: phải nheo mắt, ghé sát màn hình' : '❌ 🔠 Chữ quá to: phải cuộn nhiều, khó đọc trọn câu'}</li>`;
+    if (okDen && okCo) { $('.ks-pk', el).innerHTML = '<p class="ks-ok">🎉 Đôi mắt thoải mái rồi! Nhớ: nguồn sáng <b>không chiếu thẳng vào mắt</b> và <b>điều chỉnh độ phân giải, cỡ chữ</b> cho dễ nhìn.</p>'; xong(); }
+  };
+  $$('.as-ch button', el).forEach(b => b.onclick = () => { den = +b.dataset.d; KhienSo.am(den === 3 ? 'dung' : 'sai'); ve(); });
+  $('input', el).oninput = e => { co = +e.target.value; ve(); };
+  ve();
+}
+
+// Quy tắc 20-20-20: đếm ngược 20 giây, có tiếng "ting" khi xong
+function mat20(el, xong) {
+  el.innerHTML = '<div class="m20"><div class="m20-canh" aria-hidden="true"><span>🌳</span><span>⛰️</span><span>🐦</span></div><div class="m20-so">20</div><p class="m20-loi">Khi bấm bắt đầu, hãy <b>rời mắt khỏi màn hình</b>, nhìn ra cửa sổ hoặc một vật ở xa khoảng <b>6 mét</b>. Nghe tiếng “ting” thì quay lại nhé! (Nếu loa đang tắt, hãy đếm thầm đến 20.)</p><button type="button" class="ks-nut">▶ Bắt đầu 20 giây</button></div>';
+  const so = $('.m20-so', el), loi = $('.m20-loi', el), nut = $('.ks-nut', el);
+  nut.onclick = () => {
+    nut.disabled = true; $('.m20', el).classList.add('chay'); let s = 20;
+    const t = setInterval(() => {
+      so.textContent = --s;
+      if (s === 14) loi.innerHTML = '😌 Chớp mắt chậm vài lần nào…';
+      if (s === 7) loi.innerHTML = '🌬️ Hít thở thật sâu… Mắt đang được nghỉ ngơi.';
+      if (s) return;
+      clearInterval(t); $('.m20', el).classList.remove('chay'); KhienSo.am('xong'); so.textContent = '👀✨'; nut.remove();
+      loi.innerHTML = '🎉 Xong rồi! Cứ <b>20 phút</b> dùng máy tính, nhìn xa <b>6 mét</b> trong <b>20 giây</b>. Và <b>mỗi giờ</b> nhớ đứng dậy vận động nhé!';
+      xong();
+    }, 1000);
+  };
+}
+
+KhienSo({
+  ma: 'l1-b23',
+  huyHieu: '🩺 Bác sĩ Sức khỏe Số',
+  tram: [
+    { ten: 'Mặt trái của Internet', icon: '🌧️', mau: '#c92a2a',
+      gioiThieu: 'Internet rất tuyệt, nhưng cũng có những <b>mặt trái</b> ảnh hưởng đến <b>tinh thần</b> của chúng ta.',
+      ghiNho: '<ul><li><b>Bắt nạt trên mạng</b>: cố ý, lặp đi lặp lại, đe dọa, xúc phạm, bôi nhọ người khác qua thiết bị số — là <b>rủi ro tinh thần lớn nhất</b> với trẻ em, thanh thiếu niên. <b>Quấy rối</b>: rộng hơn, ngoài đời hoặc trên mạng.</li><li>Mặt trái khác: virus, ỷ lại Internet, nghiện Internet, nội dung xấu.</li><li>Cách giải quyết: không mở email lạ, tự suy nghĩ trước, dùng thiết bị cân bằng, chỉ vào trang lành mạnh. Bị bắt nạt: <b>lưu bằng chứng, chặn, báo cáo, kể với người lớn</b>.</li></ul>',
+      hd: [
+        { loai: 'the', ten: 'Những mặt trái của Internet', yeuCau: 'Mở 6 thẻ để nhận diện các mặt trái của Internet.',
+          the: [
+            ['😢', 'Cyberbullying — Bắt nạt trên mạng', 'Hành vi <b>cố ý, lặp đi lặp lại</b> nhằm đe dọa, xúc phạm, bôi nhọ (nói xấu, bịa chuyện) hoặc làm xấu mặt người khác qua thiết bị số: mạng xã hội, tin nhắn, diễn đàn, game online.'],
+            ['😰', 'Harassment — Quấy rối', 'Rộng hơn bắt nạt: mọi hành vi <b>làm phiền, đe dọa, xúc phạm</b> khiến người khác sợ hãi, khó chịu, căng thẳng. Có thể xảy ra <b>ngoài đời thực</b> hoặc <b>trên mạng</b>.'],
+            ['🦠', 'Virus', 'Máy tính có thể bị nhiễm virus ➜ <b>hư hỏng</b> ➜ <b>tốn kém</b>.'],
+            ['📵', 'Ỷ lại (dựa dẫm) vào Internet', 'Lười đọc sách, việc gì cũng tra mạng ➜ <b>suy nghĩ không thấu đáo</b>.'],
+            ['🎮', 'Nghiện Internet', 'Thức khuya, bỏ ăn để lên mạng ➜ <b>lối sống không lành mạnh</b>, không hòa nhập với mọi người.'],
+            ['☠️', 'Nội dung xấu, tội phạm mạng', 'Bị ảnh hưởng bởi <b>nội dung xấu</b>, có thể trở thành <b>nạn nhân của tội phạm mạng</b>.'],
+          ] },
+        { loai: 'phanLoai', ten: 'Có phải bắt nạt trên mạng không?', yeuCau: 'Xếp mỗi tình huống vào giỏ phù hợp.',
+          nhom: ['😢 Bắt nạt trên mạng', '🙂 Không phải bắt nạt'],
+          muc: [
+            ['Liên tục nhắn tin chê bai ngoại hình của một bạn', 0, 'Cố ý và lặp đi lặp lại — đúng là bắt nạt.'],
+            ['Chế ảnh xấu của bạn rồi đăng vào nhóm lớp', 0, 'Làm xấu mặt người khác trên mạng.'],
+            ['Tung tin đồn sai sự thật về bạn lên mạng xã hội', 0, 'Bôi nhọ người khác.'],
+            ['Cố tình đuổi một bạn khỏi nhóm game rồi cả nhóm chế giễu', 0, 'Xúc phạm, cô lập người khác.'],
+            ['Góp ý lịch sự cho bài thuyết trình của bạn', 1, 'Góp ý tôn trọng, không xúc phạm.'],
+            ['Cả lớp gửi lời chúc mừng sinh nhật bạn', 1, 'Lan tỏa điều tích cực.'],
+            ['Nhắn tin hỏi bài bạn một lần', 1, 'Trao đổi bình thường.'],
+          ] },
+        { loai: 'chon', ten: 'Nếu em thấy bắt nạt trên mạng',
+          cau: [{ hoi: `<div class="chat"><div class="chat-dau">💬 Nhóm lớp 6A3 (38 thành viên)</div><p><b>Tuấn:</b> 🤣 ảnh chế bạn Hà nè mọi người ơi [🖼️ ảnh chế]</p><p><b>Khoa:</b> haha xấu quá, đăng thêm đi</p><p><b>Tuấn:</b> mai đăng tiếp, ngày nào cũng đăng 😝</p><p class="chat-ha"><b>Hà:</b> các bạn đừng làm vậy nữa mà… 😢</p></div><p>Em thấy bạn Hà bị chế ảnh và chê bai trong nhóm lớp. Em nên làm gì?</p>`,
+            a: ['Không thả “haha”, không chia sẻ ảnh chế', 'Chụp màn hình làm bằng chứng và báo cho thầy cô hoặc bố mẹ', 'Nhắn tin hỏi thăm, động viên bạn Hà', 'Chửi lại Tuấn thật gay gắt trong nhóm', 'Chia sẻ ảnh chế cho các lớp khác cùng xem', 'Im lặng, coi như không thấy gì'], d: [0, 1, 2],
+            giai: 'Đừng tiếp tay cho bắt nạt; hãy <b>lưu bằng chứng</b>, <b>báo người lớn tin cậy</b> và <b>động viên bạn</b>. Nếu chính em bị bắt nạt: không đáp trả, <b>chặn và báo cáo</b> tài khoản đó, kể với người lớn.' }] },
+        { loai: 'chon', ten: 'Mặt trái nào — cách giải quyết nào?',
+          cau: [{ loai: 'ghep', hoi: 'Nối mỗi vấn đề với cách giải quyết phù hợp.',
+            cap: [
+              ['🦠 Virus lây qua email lạ', 'Không mở những email gửi từ địa chỉ lạ'],
+              ['📵 Ỷ lại vào Internet', 'Cố gắng tự suy nghĩ cách giải quyết trước khi tìm trợ giúp trên Internet'],
+              ['🎮 Nghiện Internet', 'Sử dụng thiết bị điện tử cân bằng, có giờ giấc'],
+              ['☠️ Nội dung xấu', 'Chỉ truy cập những trang web nghiêm túc và lành mạnh'],
+            ] }] },
+      ] },
+    { ten: 'Dùng AI cho đúng', icon: '🤖', mau: '#6741d9',
+      gioiThieu: 'AI có thể là <b>người bạn học tập</b> tuyệt vời — hoặc khiến em <b>lười suy nghĩ</b>. Tất cả phụ thuộc vào cách em dùng!',
+      ghiNho: '<ul><li><b>Lạm dụng AI</b>: giảm khả năng tự suy nghĩ, phụ thuộc câu trả lời có sẵn, suy giảm tư duy độc lập và sáng tạo, nguy cơ rò rỉ dữ liệu, quá nhiều thời gian trước màn hình.</li><li><b>Dùng AI tích cực</b>: học nhanh hơn, giải thích lại kiến thức, gợi ý ngoại ngữ, gợi ý ý tưởng, luyện tập.</li><li>AI là bạn đồng hành, <b>không phải vũ khí</b>: không dùng AI để bắt nạt, quấy rối.</li></ul>',
+      hd: [
+        { loai: 'the', ten: 'Hai mặt của AI', yeuCau: 'Mở 6 thẻ để thấy cả <b>mặt tốt</b> và <b>mặt xấu</b> khi dùng AI.',
+          the: [
+            ['🧠', 'Giảm khả năng tự suy nghĩ', 'Không tự tìm lời giải ➜ <b>tư duy phản biện</b> yếu dần.'],
+            ['📋', 'Phụ thuộc câu trả lời có sẵn', 'Thụ động chấp nhận đáp án của AI mà <b>không tự phân tích</b>.'],
+            ['⚠️', 'Hậu quả của lạm dụng AI', 'Suy giảm <b>tư duy độc lập và sáng tạo</b>; bị <b>thao túng</b> (bị dắt mũi, điều khiển) cảm xúc, hành vi; nguy cơ <b>rò rỉ dữ liệu cá nhân</b> (thông tin riêng bị lộ ra ngoài).'],
+            ['⏰', 'Quá nhiều thời gian trước màn hình', 'Phụ thuộc thiết bị quá mức gây <b>hại cho sức khỏe</b> và giảm giao tiếp ngoài đời.'],
+            ['🚀', 'AI hỗ trợ học tập tích cực', '<b>Học nhanh hơn</b>, <b>giải thích lại</b> kiến thức khó, <b>gợi ý ngoại ngữ</b>, <b>gợi ý ý tưởng</b>, làm <b>bạn luyện tập</b> cùng em.'],
+            ['💗', 'Dùng AI tử tế', 'AI là bạn đồng hành học tập, <b>không phải vũ khí tấn công</b>. Không dùng AI tạo nội dung bắt nạt, quấy rối; hãy kiểm tra, chỉnh sửa và <b>lan truyền điều tích cực</b>!'],
+          ] },
+        { loai: 'phanLoai', ten: 'Dùng AI tích cực hay lạm dụng?', yeuCau: 'Xếp mỗi cách dùng AI vào giỏ phù hợp.',
+          nhom: ['🚀 Tích cực', '⚠️ Lạm dụng'],
+          muc: [
+            ['Nhờ AI giải thích lại phân số theo cách dễ hiểu', 0, 'Giải thích lại kiến thức khó.'],
+            ['Luyện hội thoại tiếng Anh với AI', 0, 'Gợi ý ngoại ngữ, luyện phản xạ.'],
+            ['Xin AI gợi ý ý tưởng rồi tự viết bài', 0, 'AI gợi ý, em tự sáng tạo.'],
+            ['Nhờ AI tạo câu hỏi để tự ôn tập', 0, 'AI là bạn luyện tập.'],
+            ['Chép nguyên bài văn AI viết để nộp cho cô', 1, 'Không tự suy nghĩ, lại thiếu trung thực.'],
+            ['Hỏi AI mọi bài tập mà không tự nghĩ trước', 1, 'Phụ thuộc câu trả lời có sẵn.'],
+            ['Dùng AI tạo ảnh chế để trêu bạn', 1, 'Đó là bắt nạt trên mạng!'],
+            ['Trò chuyện với AI đến 2 giờ sáng', 1, 'Quá nhiều thời gian trước màn hình.'],
+          ] },
+        { loai: 'chon', ten: 'Tình huống với AI',
+          cau: [
+            { hoi: 'Bạn Khoa rủ em dùng AI tạo một bức ảnh chế bạn Lan để đăng lên nhóm lớp “cho vui”. Em sẽ làm gì?', a: ['Từ chối và khuyên Khoa không làm, vì đó là bắt nạt trên mạng', 'Đồng ý, vì chỉ là đùa cho vui', 'Tạo ảnh nhưng chỉ gửi riêng cho vài bạn', 'Nhờ AI làm ảnh thật xấu cho buồn cười hơn'], d: [0], giai: 'Dùng AI để làm xấu mặt người khác là <b>bắt nạt trên mạng</b>. AI là bạn đồng hành, không phải vũ khí tấn công.' },
+            { hoi: 'Cách dùng AI nào giúp em <b>học Toán giỏi lên</b>?', a: ['Tự làm bài trước, chỗ nào chưa hiểu thì nhờ AI giải thích', 'Chụp đề gửi AI rồi chép đáp án', 'Nhờ AI làm hết bài tập về nhà mỗi ngày', 'Không cần tự suy nghĩ vì AI nhanh hơn'], d: [0], giai: 'Tự suy nghĩ trước giúp rèn tư duy; AI chỉ nên giải thích chỗ em còn vướng.' },
+          ] },
+      ] },
+    { ten: 'Bàn tay và cổ tay', icon: '✋', mau: '#0c8599',
+      gioiThieu: 'Gõ phím, bấm chuột hàng giờ liền có thể làm <b>bàn tay, cổ tay</b> bị tổn thương mà em không hề hay biết.',
+      ghiNho: '<ul><li><b>RSI</b> — chấn thương căng thẳng do lặp đi lặp lại: do làm việc lâu, liên tục trên máy tính; ảnh hưởng bàn tay, cổ tay, cánh tay, khuỷu tay, cổ.</li><li><b>Hội chứng ống cổ tay</b> là RSI phổ biến nhất khi dùng máy tính và thiết bị số.</li><li>Phòng tránh: thiết bị <b>công thái học</b>, nghiêng màn hình khoảng <b>10 độ</b>, <b>đệm kê cổ tay</b>, nghỉ giải lao và giãn cơ.</li></ul>',
+      hd: [
+        { loai: 'the', ten: 'Chấn thương do lặp đi lặp lại', yeuCau: 'Mở 5 thẻ để hiểu về RSI và hội chứng ống cổ tay.',
+          the: [
+            ['🔁', 'RSI là gì?', 'Repetitive Strain Injury — <b>chấn thương căng thẳng do lặp đi lặp lại</b>: gặp khi làm việc <b>lâu dài, liên tục</b> trên máy tính. Ảnh hưởng <b>bàn tay, cổ tay, cánh tay</b>, có khi cả <b>khuỷu tay, cổ</b>.'],
+            ['✋', 'Hội chứng ống cổ tay', 'Là RSI <b>phổ biến nhất</b> khi dùng máy tính và thiết bị số: dây thần kinh đi qua cổ tay bị <b>chèn ép</b> (bị đè, bóp chặt).'],
+            ['⚡', 'Triệu chứng', '<b>Tê, châm chích</b> ngón cái, ngón trỏ, ngón giữa (hay bị về đêm); <b>đau lan</b> lên cẳng tay; <b>yếu tay</b>, dễ đánh rơi đồ.'],
+            ['⌨️', 'Nguyên nhân', '<b>Gõ phím, dùng chuột</b> thời gian dài; <b>tư thế tay, cổ tay không đúng</b>; lặp đi lặp lại <b>cùng một động tác</b>.'],
+            ['🛠️', 'Cách giải quyết', 'Dùng thiết bị <b>công thái học</b> — thiết kế vừa vặn với cơ thể người (bàn phím, chuột giữ tay ở tư thế tự nhiên); <b>nghiêng màn hình lên khoảng 10 độ</b> để tránh mỏi cổ; dùng <b>đệm kê cổ tay</b> khi không gõ phím.'],
+          ] },
+        { loai: 'chon', ten: 'Bác sĩ nhí chẩn đoán',
+          cau: [
+            { hoi: '<div class="bn">🧑‍💼 <b>Bệnh nhân: anh Tuấn</b>, nhân viên thiết kế, dùng chuột 9 tiếng mỗi ngày.<br>Triệu chứng: ngón cái, ngón trỏ, ngón giữa hay <b>tê, châm chích</b>, nhất là ban đêm; cầm cốc hay bị <b>rơi</b>.</div>Anh Tuấn có thể bị bệnh gì?',
+              a: ['Hội chứng ống cổ tay', 'Gãy xương hông', 'Rách dây chằng chéo trước', 'Cảm cúm'], d: [0], giai: 'Tê 3 ngón đầu, yếu tay, dùng chuột nhiều giờ: dấu hiệu điển hình của <b>hội chứng ống cổ tay</b>. Gãy xương, rách dây chằng là chấn thương thể thao hoặc tai nạn.' },
+            { hoi: '<div class="bn">👧 <b>Bệnh nhân: bạn Mai</b>, lớp 6, chơi game trên máy tính 4 tiếng liền mỗi tối.<br>Triệu chứng: <b>mỏi cổ tay, đau cánh tay và cổ</b>.</div>Bác sĩ nên khuyên Mai điều gì?',
+              a: ['Nghỉ giải lao, đứng dậy đi lại thường xuyên và dùng đệm kê cổ tay', 'Chơi nhanh hơn cho xong sớm', 'Đổi sang màn hình to hơn', 'Uống thật nhiều nước ngọt'], d: [0], giai: 'Đó là dấu hiệu của <b>RSI</b> do lặp lại động tác quá lâu: cần nghỉ giải lao, ngồi đúng tư thế, dùng thiết bị công thái học.' },
+          ] },
+        { loai: 'tuyChinh', ten: 'Giãn cơ cổ tay cùng bác sĩ', yeuCau: 'Đứng dậy nào! Làm theo <b>3 động tác</b>, mỗi động tác giữ <b>5 giây</b>.', ve: gianCo },
+      ] },
+    { ten: 'Góc học tập chuẩn', icon: '🪑', mau: '#2b8a3e',
+      gioiThieu: 'Ngồi đúng tư thế giúp em học lâu mà <b>không đau lưng, mỏi cổ, mỏi tay</b>.',
+      ghiNho: '<ul><li>Màn hình cách mắt khoảng <b>một cánh tay</b> (24–30 inch ≈ 60–75 cm); mép trên ngang hoặc thấp hơn tầm mắt; nghiêng lên khoảng <b>10 độ</b>.</li><li>Cánh tay gập <b>90 độ</b>, <b>cổ tay thẳng</b>; <b>bàn chân đặt thẳng trên sàn</b>; không bắt chéo chân.</li><li>Dùng <b>bàn phím công thái học</b>, <b>đệm kê cổ tay</b> và <b>nghỉ giải lao</b> khi ngồi lâu.</li></ul>',
+      hd: [
+        { loai: 'the', ten: 'Tư thế đúng khi dùng máy tính', yeuCau: 'Mở 6 thẻ — chúng là “đáp án” cho thử thách tiếp theo đấy!',
+          the: [
+            ['📏', 'Khoảng cách màn hình', 'Màn hình cách mắt khoảng <b>một cánh tay</b> — khoảng <b>24–30 inch</b> (60–75 cm).'],
+            ['👀', 'Độ cao màn hình', 'Mép trên màn hình <b>ngang hoặc thấp hơn tầm mắt một chút</b>; nghiêng màn hình lên khoảng <b>10 độ</b> để không mỏi cổ.'],
+            ['💪', 'Tay và cổ tay', 'Chỉnh <b>độ cao ghế</b> sao cho khuỷu tay ngang mặt bàn: cánh tay gập khoảng <b>90 độ</b>, <b>cổ tay thẳng</b> khi gõ phím. Dùng <b>đệm kê cổ tay</b> khi nghỉ gõ.'],
+            ['🦶', 'Chân', 'Chỉnh ghế để <b>bàn chân đặt thẳng, thoải mái trên sàn</b>, đùi song song với sàn. <b>Không bắt chéo chân</b> khi gõ phím.'],
+            ['🧍', 'Lưng', 'Ngồi <b>thẳng lưng, sát bàn</b>. Đừng ngả người tựa ra xa phía sau rồi phải rướn tay, rướn cổ về phía máy tính.'],
+            ['⏱️', 'Nghỉ giải lao', 'Ngồi lâu thì <b>nghỉ giải lao</b>: mỗi giờ đứng dậy, vươn vai, đi lại để máu lưu thông.'],
+          ] },
+        { loai: 'tuyChinh', ten: 'Thiết lập góc học tập', yeuCau: 'Bạn nhỏ đang ngồi sai tư thế! Kéo các thanh trượt và đánh dấu ô chọn để <b>cả 7 điều kiện</b> đều ✅.', ve: gocHoc },
+      ] },
+    { ten: 'Đôi mắt khỏe', icon: '👀', mau: '#1864ab',
+      gioiThieu: 'Nhìn màn hình quá lâu khiến mắt <b>mỏi, khô, nhìn mờ</b> và còn gây <b>đau đầu</b>.',
+      ghiNho: '<ul><li>Màn hình cách mắt <b>24–30 inch</b> (≈ 60–75 cm), không quá gần; <b>điều chỉnh độ phân giải</b> (cài đặt giúp chữ, hình to hay nhỏ) cho cỡ chữ dễ nhìn.</li><li>Nguồn sáng <b>không chiếu trực tiếp</b> vào mặt (và vào màn hình).</li><li>Tránh nhìn chằm chằm lâu: quy tắc <b>20-20-20</b>; <b>mỗi giờ</b> đứng dậy, đi lại.</li></ul>',
+      hd: [
+        { loai: 'the', ten: 'Bảo vệ đôi mắt', yeuCau: 'Mở 6 thẻ để biết cách giảm mỏi mắt.',
+          the: [
+            ['😵', 'Mỏi mắt do màn hình', 'Làm việc liên tục với máy tính gây <b>nhức mỏi mắt, khô mắt, nhìn mờ, đau đầu</b>.'],
+            ['📏', 'Không ngồi quá gần', 'Đặt màn hình cách mắt từ <b>24 đến 30 inch</b> (khoảng 60–75 cm).'],
+            ['🔠', 'Chỉnh độ phân giải', '<b>Độ phân giải</b> là cài đặt quyết định chữ và hình trên màn hình to hay nhỏ. <b>Điều chỉnh độ phân giải</b> (hoặc phóng to chữ) để chữ có kích thước <b>thoải mái</b> cho mắt, không phải nheo mắt.'],
+            ['💡', 'Ánh sáng', 'Đảm bảo nguồn sáng <b>không chiếu trực tiếp vào mặt</b>, cũng không chiếu thẳng vào màn hình gây lóa.'],
+            ['🌳', 'Quy tắc 20-20-20', 'Cứ <b>20 phút</b>, rời mắt khỏi màn hình, nhìn một vật ở xa khoảng <b>6 mét</b> (20 feet) trong <b>20 giây</b>. Nhớ <b>chớp mắt</b> thường xuyên!'],
+            ['🚶', 'Đứng dậy mỗi giờ', 'Tránh nhìn chằm chằm quá lâu; <b>mỗi giờ một lần</b> đứng dậy, duỗi người, đi bộ để máu lưu thông và mắt được nghỉ.'],
+          ] },
+        { loai: 'tuyChinh', ten: 'Chỉnh ánh sáng và cỡ chữ', yeuCau: 'Chọn vị trí đèn và kéo thanh cỡ chữ để bạn nhỏ <b>đọc thoải mái</b> 😊.', ve: anhSang },
+        { loai: 'tuyChinh', ten: 'Thử thách 20 giây cho đôi mắt', yeuCau: 'Cùng thực hành <b>quy tắc 20-20-20</b> ngay bây giờ!', ve: mat20 },
+      ] },
+  ],
+  cuoi: [
+    { hoi: 'Bạn nên sử dụng hai phương pháp nào để ngăn ngừa các chấn thương liên quan đến máy tính?',
+      a: ['Sử dụng bàn phím công thái học để cổ tay của bạn được đặt ở vị trí tự nhiên hơn.', 'Sử dụng chuột có công tắc để điều chỉnh độ phân giải DPI khi cần.', 'Nâng cấp lên Card đồ họa cao cấp để giảm tình trạng mỏi mắt.', 'Thường xuyên nghỉ giải lao ngắn bằng cách đi lại xung quanh.'], d: [0, 3],
+      giai: 'Bàn phím công thái học giữ cổ tay tự nhiên; nghỉ giải lao giúp cơ thể không lặp một động tác quá lâu. Card đồ họa hay chuột DPI không phòng được chấn thương.' },
+    { hoi: 'Bạn nên sử dụng hai phương pháp nào để giảm tình trạng mỏi mắt khi sử dụng màn hình kỹ thuật số?',
+      a: ['Đều đặn rời mắt khỏi màn hình và tập trung nhìn vào một vật thể ở xa.', 'Nghiêng màn hình trực tiếp về phía mắt của bạn.', 'Chiếu trực tiếp nguồn sáng chính trong phòng vào màn hình.', 'Điều chỉnh độ phân giải màn hình để đặt kích thước văn bản tạo cảm giác thoải mái cho mắt.'], d: [0, 3],
+      giai: 'Nhìn xa định kì (quy tắc 20-20-20) và chỉnh độ phân giải cho chữ dễ đọc giúp mắt đỡ mỏi. Chiếu đèn vào màn hình gây lóa.' },
+    { hoi: 'Bạn nên sử dụng hai phương pháp nào để giảm tình trạng mỏi mắt khi sử dụng màn hình kỹ thuật số?',
+      a: ['Đảm bảo nguồn sáng chính không chiếu trực tiếp vào mắt bạn.', 'Đặt màn hình cao hơn tầm mắt một chút.', 'Chiếu trực tiếp nguồn sáng chính vào màn hình.', 'Đảm bảo màn hình không quá gần mắt bạn.'], d: [0, 3],
+      giai: 'Ánh sáng không chiếu thẳng vào mắt và màn hình không quá gần giúp giảm mỏi mắt. Màn hình nên ngang hoặc thấp hơn tầm mắt một chút, không cao hơn.' },
+    { hoi: 'Bạn nên sử dụng hai phương pháp nào để ngăn ngừa các chấn thương liên quan đến máy tính?',
+      a: ['Điều chỉnh ghế sao cho bàn chân bạn đặt thẳng trên sàn.', 'Sử dụng bàn phím bọc Silicon để giảm thiểu tác động khi nhấn các phím.', 'Nâng cấp Card đồ họa để giảm tình trạng mỏi mắt.', 'Sử dụng bàn phím công thái học để cổ tay của bạn được đặt ở vị trí tự nhiên hơn.'], d: [0, 3],
+      giai: 'Chân đặt thẳng trên sàn và bàn phím công thái học giúp cơ thể ở tư thế tự nhiên, tránh chấn thương.' },
+    { hoi: 'Chấn thương căng thẳng lặp đi lặp lại phổ biến nhất do sử dụng máy tính và thiết bị là gì?',
+      a: ['Rách dây chằng phụ hướng tâm.', 'Hội chứng ống cổ tay.', 'Rách dây chằng chéo trước.', 'Gãy xương hông.'], d: [1],
+      giai: 'Hội chứng ống cổ tay là RSI phổ biến nhất khi dùng máy tính. Các phương án còn lại là chấn thương thể thao hoặc tai nạn.' },
+    { hoi: 'Làm cách nào để người dùng có thể thiết lập một máy tính làm việc để tránh tốt nhất những chấn thương do căng thẳng lặp đi lặp lại?',
+      a: ['Đặt màn hình cách tầm mắt một khoảng bằng cánh tay.', 'Đặt ghế sao cho chân đặt thoải mái trên sàn.', 'Bắt chéo chân khi gõ phím.', 'Đặt cánh tay ở góc 90 độ và đảm bảo cổ tay thẳng trong khi gõ.', 'Nghỉ giải lao khi ngồi trong thời gian dài.', 'Tựa lưng vào ghế khi làm việc.'], d: [0, 1, 3, 4],
+      giai: 'Màn hình cách một cánh tay, chân đặt trên sàn, tay 90° cổ tay thẳng, nghỉ giải lao. Bắt chéo chân gây lệch hông; ngả lưng vào ghế khi làm việc khiến em phải rướn tay, rướn cổ.' },
+    { hoi: 'Rủi ro sức khỏe về tinh thần lớn nhất ở trẻ em và thanh thiếu niên sử dụng công nghệ trực tuyến là gì?',
+      a: ['Nghiện chơi game.', 'Chấn thương do nhắn tin khi đi bộ.', 'Mệt mỏi.', 'Bắt nạt trên mạng (Cyberbullying).'], d: [3],
+      giai: 'Bắt nạt trên mạng ảnh hưởng nặng nề đến tinh thần trẻ em và thanh thiếu niên. Chấn thương khi nhắn tin là rủi ro thể chất.' },
+    { hoi: 'Quy tắc <b>20-20-20</b> giúp bảo vệ mắt là gì?',
+      a: ['Cứ 20 phút, nhìn một vật ở xa khoảng 6 mét trong 20 giây', 'Ngồi cách màn hình đúng 20 cm', 'Chơi game 20 phút, nghỉ 20 phút, rồi chơi tiếp 20 phút', 'Tăng độ sáng màn hình thêm 20%'], d: [0],
+      giai: '20 phút — nhìn xa 20 feet (khoảng 6 mét) — trong 20 giây.' },
+    { hoi: 'Nếu em bị bắt nạt trên mạng, việc <b>KHÔNG nên</b> làm là gì?',
+      a: ['Nhắn tin chửi lại thật gay gắt', 'Chụp màn hình lưu bằng chứng', 'Chặn và báo cáo tài khoản đó', 'Kể với bố mẹ hoặc thầy cô'], d: [0],
+      giai: 'Đáp trả có thể làm mọi chuyện tệ hơn. Hãy lưu bằng chứng, chặn, báo cáo và nhờ người lớn giúp đỡ.' },
+    { hoi: 'Cách dùng AI nào dưới đây là <b>lạm dụng</b> AI?',
+      a: ['Chép nguyên văn bài AI viết để nộp', 'Nhờ AI giải thích lại khái niệm khó', 'Luyện từ vựng tiếng Anh với AI', 'Nhờ AI gợi ý ý tưởng rồi tự viết'], d: [0],
+      giai: 'Chép nguyên văn khiến em không tự suy nghĩ và thiếu trung thực. Các cách còn lại là dùng AI tích cực.' },
+  ],
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 22: Tìm hiểu công nghệ thu thập dữ liệu</title>
+<link rel="stylesheet" href="../khien-so.css">
+<style>
+/* trình duyệt giả lập dùng chung */
+.tr{border:3px solid #475569;border-radius:14px;overflow:hidden;background:#fff;font-size:17px;position:relative}
+.tr-tab{display:flex;align-items:flex-end;gap:4px;background:#dbe3ec;padding:6px 8px 0}
+.tr-t{background:#fff;border-radius:10px 10px 0 0;padding:4px 14px;font-weight:700;font-size:15px}
+.tr-t.mo{background:#eef2f7;color:#64748b}
+.tr-tab>span:last-of-type{margin-right:auto}
+.tr-tab .tr-x{border:0;background:none;font-size:18px;padding:0 10px;color:#334155}
+.tr-dc{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:2px solid #e2e8f0}
+.tr-url{flex:1;background:#f1f5f9;border-radius:99px;padding:3px 14px;font-family:Consolas,monospace;font-size:15px}
+.tr-dc button{border:0;background:none;font-size:20px;padding:0 6px;border-radius:8px}
+.tr-than{position:relative;padding:14px;min-height:200px}
+/* hộp cookie */
+.ck{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.ck{grid-template-columns:1fr}}
+.sh-dau{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #fde68a;padding-bottom:6px;margin-bottom:10px}
+.sh-dau b{color:#92400e;font-size:20px}
+.sh-dau button,.sh-sp button,.tr-sang,.tr-vao,.tr-mo{border:2px solid var(--bien);background:#fff;color:var(--bien);font-weight:700;border-radius:10px;padding:3px 12px;font-size:16px}
+.sh-sp{display:flex;gap:12px;align-items:center;border:2px solid #e2e8f0;border-radius:12px;padding:8px}
+.sh-sp>span{font-size:40px}
+.sh-sp>div{flex:1}
+.qc{margin-top:10px;border:2px dashed #e11d48;border-radius:10px;padding:6px 10px;font-size:15px;color:#9f1239;background:#fff1f2}
+.qc-to{font-size:18px;animation:ks-dich 1.2s 3}
+.tr-tat{position:absolute;inset:0;background:#1e293bee;color:#fff;display:grid;place-content:center;gap:10px;text-align:center;font-weight:700;font-size:20px;z-index:3}
+.hop{border:3px solid #a0522d;border-radius:18px;padding:12px;background:#fffaf0}
+.hop h4{color:#7c2d12}
+.hop ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.hop li{border-radius:12px;padding:6px 10px;font-size:16px;line-height:1.35;animation:ks-ra .4s;border:2px solid}
+.hop li em{display:inline-block;font-style:normal;font-size:13px;font-weight:800;color:#fff;border-radius:99px;padding:0 8px;margin-left:4px}
+.ck-1{background:#f0fdf4;border-color:#16a34a!important}.ck-1 em{background:#16a34a}
+.ck-3{background:#fff1f2;border-color:#e11d48!important}.ck-3 em{background:#e11d48}
+.ck-s{background:#eff6ff;border-color:#2563eb!important}.ck-s em{background:#2563eb}
+.hop .ck-bay{animation:ck-bay .8s forwards}
+@keyframes ck-bay{to{transform:scale(.2) rotate(40deg);opacity:0}}
+.hop-rong{color:#94a3b8;border:0!important}
+/* lịch sử */
+.ls{border:2px solid #cbd5e1;border-radius:12px;overflow:hidden;font-size:17px;font-weight:400}
+.ls p{display:flex;gap:12px;padding:6px 12px;border-top:1px solid #e2e8f0}
+.ls p:first-child{background:#f1f5f9;font-weight:800;border:0}
+.ls time{color:#64748b;font-family:Consolas,monospace}
+.ls small{color:#16a34a;margin-left:auto;font-family:Consolas,monospace}
+/* dấu trang, breadcrumb */
+.tdu-dau{background:#f8fafc;border-bottom:2px solid #e2e8f0;padding:3px 12px;font-size:15px}
+.tdu-bc{font-size:16px;color:#64748b;margin-bottom:10px}
+.tdu-bc button{border:0;background:none;color:#1d4ed8;text-decoration:underline;padding:0 2px;font-size:16px}
+.tdu-ls{position:absolute;top:0;right:0;width:min(360px,100%);background:#fff;border-left:3px solid #475569;border-bottom:3px solid #475569;border-radius:0 0 0 12px;padding:10px 14px;box-shadow:-6px 6px 16px #0003;animation:ks-ra .3s}
+.tdu-ls p{font-size:15px;border-top:1px solid #e2e8f0;padding:3px 0}
+/* cảnh lướt web */
+.lw{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;padding:14px;background:#e3f2f4}
+.lw .tr{flex:1 1 420px;overflow:visible}
+.lw-nha{flex:0 0 150px;background:#fff;border:3px solid #0b7285;border-radius:14px;padding:8px;text-align:center;font-size:40px;line-height:1.1}
+.lw-nha small{display:block;font-size:14px;line-height:1.35;color:#334155;margin-top:4px}
+.lw-html{border:2px dashed #94a3b8;border-radius:10px;padding:8px 12px;font-size:18px}
+.lw-html code{color:#0b7285;font-weight:700}
+.lw .tdu-bc{display:inline-block;padding-right:24px}
+.lw .tr-dc{gap:22px}
+.lw .tr-dc [data-diem]:not(.tr-url){font-size:22px;padding:0 4px}
+.lw .tr-dc [data-diem] .ks-dau{top:-20px}
+.lw .tr-url .ks-dau{right:auto;left:-16px}
+@media(max-width:600px){.lw-nha{flex-basis:100%}}
+/* bản đồ GPS */
+.bd-svg{width:100%;max-width:640px;display:block;margin:auto;border:3px solid #2f9e44;border-radius:16px;background:#e9f5e1}
+.bd-svg text{user-select:none}
+.bd-tia line{stroke:#f59e0b;stroke-width:3;stroke-dasharray:6 6;animation:bd-tia .6s linear infinite}
+@keyframes bd-tia{to{stroke-dashoffset:-12}}
+.bd-duong{transition:stroke-dashoffset 2s ease}
+.bd-dk{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.bd-dk button{border:3px solid #2f9e44;background:#fff;border-radius:12px;padding:6px 14px;font-weight:700;font-size:17px}
+.bd-tt{text-align:center;font-weight:800;margin-top:10px;color:var(--dem)}
+/* bài đăng mạng xã hội */
+.fb{max-width:560px;margin:auto;border:2px solid #cbd5e1;border-radius:14px;padding:14px;background:#fff;display:grid;gap:10px}
+.fb-dau{display:flex;gap:10px;align-items:center}
+.fb-av{font-size:40px}
+.fb-dau small{display:block;color:#64748b;font-size:15px}
+.fb-anh{height:170px;border-radius:12px;background:linear-gradient(#bae6fd,#bbf7d0);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:10px;font-size:60px}
+.fb-anh span{font-size:16px;font-weight:700;background:#fff;border-radius:99px;padding:2px 12px}
+.fb-tag{color:#1d4ed8;font-weight:700}
+/* trò chuyện AI */
+.ai{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,1fr);gap:16px}
+@media(max-width:820px){.ai{grid-template-columns:1fr}}
+.ai-chat{border:3px solid #6741d9;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ai-dau{background:#6741d9;color:#fff;font-weight:800;padding:6px 14px}
+.ai-tn{flex:1;min-height:220px;max-height:320px;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;background:#f8f7ff}
+.ai-tn p{max-width:85%;border-radius:14px;padding:6px 12px;font-size:17px;animation:ks-ra .3s}
+.ai-bot{background:#fff;border:2px solid #d0bfff;align-self:flex-start}
+.ai-em{background:#6741d9;color:#fff;align-self:flex-end}
+.ai-nut{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-top:2px solid #e5dbff}
+.ai-nut button{border:2px solid #6741d9;background:#fff;border-radius:99px;padding:4px 12px;font-weight:700;font-size:16px;color:#5f3dc4}
+.ai-nut button:disabled{opacity:.4}
+.ai-kho{border:3px dashed #6741d9;border-radius:16px;padding:12px}
+.ai-kho h4{color:#5f3dc4;margin-bottom:6px}
+.ai-dl{border:2px solid #e2e8f0;border-radius:12px;padding:5px 10px;margin-top:8px;font-weight:700;color:#94a3b8;font-size:17px}
+.ai-dl small{display:none;font-weight:400;color:#334155;font-size:15px}
+.ai-dl.sang{border-color:#6741d9;background:#f3f0ff;color:#5f3dc4;animation:ks-mo .6s}
+.ai-dl.sang small{display:block}
+/* Chrome, Edge giả lập */
+.cr-ba,.ed-ba{font-weight:900}
+.cr .tr-than,.ed .tr-than{min-height:390px}
+.cr-menu,.ed-menu{position:absolute;top:0;right:8px;z-index:4;width:300px;background:#fff;border:1px solid #94a3b8;border-radius:10px;box-shadow:0 8px 24px #0004;padding:6px 0;animation:ks-ra .2s}
+.cr-menu button,.ed-menu button,.cr-con button{display:flex;justify-content:space-between;width:100%;border:0;background:#fff;text-align:left;padding:5px 16px;font-size:16px}
+.cr-menu button:hover,.ed-menu button:hover,.cr-con button:hover{background:#e8f0fe}
+.cr-menu kbd,.ed-menu kbd,.cr-con kbd{font-family:inherit;color:#64748b;font-size:14px}
+.cr-menu hr,.ed-menu hr{border:0;border-top:1px solid #e2e8f0;margin:4px 0}
+.cr-con{position:absolute;top:128px;right:100%;width:250px;background:#fff;border:1px solid #94a3b8;border-radius:10px;box-shadow:0 8px 24px #0004;padding:6px 0}
+@media(max-width:760px){.cr-menu,.ed-menu{position:static;width:auto;margin-top:8px}.cr-con{position:static;width:auto;box-shadow:none;border:0;border-top:1px solid #e2e8f0;border-radius:0;margin-top:4px}}
+.cr-con p{padding:2px 16px;font-weight:800;font-size:15px;color:#64748b}
+.cr-goc{text-align:center;padding:24px 0}
+.cr-logo{font-size:44px;font-weight:800;letter-spacing:-1px;background:linear-gradient(90deg,#4285f4,#ea4335,#fbbc05,#34a853);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cr-tim{max-width:380px;margin:10px auto 0;border:2px solid #dadce0;border-radius:99px;padding:6px 16px;color:#64748b;text-align:left}
+.cr-ls{display:flex;gap:16px}
+.cr-ls aside{flex:0 0 190px;border-right:2px solid #e2e8f0;padding-right:10px;font-size:16px}
+.cr-ls aside p{padding:3px 0;color:#475569}
+.cr-xoa{margin-top:8px;border:2px solid #1a73e8;background:#fff;color:#1a73e8;border-radius:10px;padding:4px 10px;font-weight:700;font-size:15px;text-align:left}
+.cr-lsd{flex:1}
+.cr-lsd ul{list-style:none;margin:6px 0 0;padding:0}
+.cr-lsd li{border-top:1px solid #e2e8f0;padding:4px 0;font-size:16px}
+.cr-hop{position:absolute;left:50%;top:20px;transform:translateX(-50%);z-index:5;width:min(380px,92%);background:#fff;border-radius:12px;box-shadow:0 10px 40px #0006;padding:14px 18px;display:grid;gap:6px;font-size:16px;animation:ks-ra .3s}
+.cr-hop h5{font-size:19px}
+.cr-hop div{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.cr-hop div button{border:1px solid #94a3b8;background:#fff;border-radius:99px;padding:4px 16px}
+.cr-hop .cr-ok{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.an .tr-than{background:#202124;color:#e8eaed}
+.an .tr-tab{background:#35363a}.an .tr-t{background:#202124;color:#fff}
+.an .tr-dc{background:#35363a;border-color:#202124}.an .tr-url{background:#202124;color:#e8eaed}.an .tr-dc button{color:#e8eaed}
+.an-tb{display:grid;gap:8px;text-align:center;padding:10px}
+.an-tb span{font-size:56px}
+.hai-tr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.hai-tr{grid-template-columns:1fr}}
+.ed .tr-tab{background:#e3e3e3}.ed-logo{font-size:15px;font-weight:800;color:#0f6cbd}
+.ip .tr-than{background:#1f1f1f;color:#fff}.ip .tr-tab{background:#2b2b2b}.ip .tr-t{background:#1f1f1f;color:#fff}
+.ip .tr-dc{background:#2b2b2b;border-color:#1f1f1f}.ip .tr-url{background:#3b3b3b;color:#fff}.ip .tr-dc button{color:#fff}
+.ip-nhan{background:#0f6cbd;color:#fff;border-radius:99px;padding:0 10px;font-size:14px;font-weight:800}
+</style>
+</head>
+<body>
+<header class="ks-hero">
+  <div class="ks-hero-chu">
+    <span class="ks-mon">IC3 GS6 · Level 1 · Chủ đề: An toàn bảo mật</span>
+    <h1><span>Bài 22</span>Tìm hiểu công nghệ thu thập dữ liệu</h1>
+    <p>Mỗi lần lên mạng, em để lại những <b>dấu chân số</b> 👣: cookie, lịch sử duyệt web, vị trí GPS, câu hỏi gửi AI… Hôm nay em là <b>Thám tử Dữ liệu</b>: lần theo dấu chân của chính mình để biết <b>ai đang thu thập gì</b> và <b>làm sao để hạn chế</b>!</p>
+    <div class="ks-luat"><span>🔓 Xong hoạt động trước mới mở hoạt động sau</span><span>⭐ Câu hỏi ⭐: lần trả lời đầu tiên được tính sao</span><span>📌 Cuối mỗi trạm có Ghi nhớ</span><span>💾 Tiến độ được lưu trên máy</span></div>
+  </div>
+  <div class="ks-hero-hinh" aria-hidden="true">🕵️</div>
+</header>
+<main id="ks"></main>
+<script src="../khien-so.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const hien = (c, s) => $(s, c).hidden = false, an = (c, s) => $(s, c).hidden = true;
+
+// hộp cookie: thêm một cookie (lop: ck-1 bên thứ nhất, ck-3 bên thứ ba, ck-s phiên)
+function banh(c, lop, chu) {
+  $('.hop-rong', c)?.remove();
+  const loai = { 'ck-1': 'Bên thứ nhất', 'ck-3': 'Bên thứ ba', 'ck-s': 'Phiên ⏳' }[lop];
+  $('.hop ul', c).insertAdjacentHTML('beforeend', `<li class="${lop}">🍪 ${chu} <em>${loai}</em></li>`);
+}
+
+// Chrome giả lập: than = nội dung trang, menu đủ mục để em phải tự tìm
+const chrome = (than, them = '') => `<div class="tr cr ${them}">
+  <div class="tr-tab"><span class="tr-t">🌐 <span class="cr-ten">Google</span></span><span></span><button type="button" class="tr-x" tabindex="-1">— ▢ ✕</button></div>
+  <div class="tr-dc"><span>⟵ ⟶ ⟳</span><span class="tr-url">google.com</span><button type="button" title="Bookmark this tab">☆</button><button type="button" class="cr-ba" title="Customize and control Google Chrome">⋮</button></div>
+  <div class="tr-than">${than}
+    <div class="cr-menu" hidden>
+      <button type="button">New tab <kbd>Ctrl+T</kbd></button><button type="button">New window <kbd>Ctrl+N</kbd></button><button type="button" data-m="an">New Incognito window <kbd>Ctrl+Shift+N</kbd></button><hr>
+      <button type="button">Passwords and autofill ▸</button><button type="button" data-m="history">History ▸</button><button type="button">Downloads <kbd>Ctrl+J</kbd></button><button type="button">Bookmarks and lists ▸</button><hr>
+      <button type="button">Print… <kbd>Ctrl+P</kbd></button><button type="button">Settings</button><button type="button">Help ▸</button>
+      <div class="cr-con" hidden><p>History</p><button type="button" data-m="history2">History <kbd>Ctrl+H</kbd></button><button type="button">Recently closed</button><button type="button">Tabs from other devices</button></div>
+    </div></div></div>`;
+const crGoc = '<div class="cr-goc"><span class="cr-logo">Google</span><div class="cr-tim">🔍 Tìm kiếm trên Google hoặc nhập URL</div></div>';
+
+// Trò chuyện với AI: mỗi hành động làm sáng một loại dữ liệu dịch vụ nhận được
+function chatAI(el, xong) {
+  const viec = [
+    ['✍️ Gửi câu hỏi', 'Giải thích định luật Newton giúp em với!', '💬 Câu hỏi & nội dung hội thoại', 'Nội dung em hỏi được gửi đến dịch vụ AI để tạo câu trả lời.'],
+    ['📎 Tải tệp lên', '📎 Bai-thuyet-trinh-Khoa-hoc.pptx — kiểm tra giúp em nội dung nhé', '📁 Tệp tải lên', 'Hệ thống cần đọc và xử lí tệp em tải lên.'],
+    ['📷 Gửi ảnh', '📷 [Ảnh chụp đề bài tập Toán] Đọc đề giúp em', '🖼️ Hình ảnh', 'AI đọc ảnh để hiểu đề bài.'],
+    ['🎤 Nói', '🎤 “Trợ lý ơi, đọc to câu trả lời giúp em!”', '🗣️ Giọng nói', 'Hệ thống nhận và xử lí giọng nói để hiểu yêu cầu.'],
+    ['👍 Đánh giá', '👍 Câu trả lời này hữu ích', '⭐ Phản hồi người dùng', 'Đánh giá của em có thể được dùng để cải thiện dịch vụ.'],
+  ];
+  el.innerHTML = `<div class="ai"><div class="ai-chat"><div class="ai-dau">🤖 Trợ lý AI học tập</div><div class="ai-tn"><p class="ai-bot">Chào em! Em cần mình giúp gì nào? 😊</p></div>
+      <div class="ai-nut">${viec.map((v, i) => `<button type="button" data-i="${i}">${v[0]}</button>`).join('')}</div></div>
+    <div class="ai-kho"><h4>📥 Dữ liệu dịch vụ AI đã nhận</h4>${viec.map(v => `<p class="ai-dl">${v[2]}<small>${v[3]}</small></p>`).join('')}</div></div><div class="ks-pk" aria-live="polite"></div>`;
+  const tn = $('.ai-tn', el), dl = $$('.ai-dl', el); let n = 0;
+  $$('.ai-nut button', el).forEach(b => b.onclick = () => {
+    const [, noi] = viec[b.dataset.i]; b.disabled = true;
+    tn.insertAdjacentHTML('beforeend', `<p class="ai-em">${noi}</p>`); tn.scrollTop = tn.scrollHeight;
+    dl[b.dataset.i].classList.add('sang'); KhienSo.am('dung');
+    setTimeout(() => { tn.insertAdjacentHTML('beforeend', '<p class="ai-bot">✅ Mình đã nhận được rồi!</p>'); tn.scrollTop = tn.scrollHeight; }, 400);
+    if (++n === viec.length) {
+      $('.ks-pk', el).innerHTML = '<p class="ks-ok">🎉 Mọi thứ em gõ, tải lên, nói hay bấm đánh giá đều trở thành <b>dữ liệu</b> gửi đến dịch vụ AI. Vì vậy, <b>đừng đưa thông tin cá nhân</b> vào đó nhé!</p>';
+      xong();
+    }
+  });
+}
+
+KhienSo({
+  ma: 'l1-b22',
+  huyHieu: '🕵️ Thám tử Dữ liệu',
+  tram: [
+    { ten: 'Cookie', icon: '🍪', mau: '#a0522d',
+      gioiThieu: 'Không phải bánh quy để ăn đâu nhé! <b>Cookie</b> là những tập tin nhỏ mà trang web “gửi” lại trên máy em.',
+      ghiNho: { cau: [
+        '[[Cookie]] là tập tin nhỏ do trang web tạo ra, giúp duy trì đăng nhập và đưa nội dung phù hợp.',
+        'Cookie không phải virus nhưng có thể được dùng để [[theo dõi thói quen]] lướt web.',
+        '[[First-party]]: do chính trang em đang vào tạo ra. [[Third-party]]: do trang khác nhúng vào, theo dõi em qua nhiều trang.',
+        '[[Session]]: cookie tạm thời, bị xóa khi [[đóng trình duyệt]].',
+      ], thua: ['virus', 'GPS'] },
+      hd: [
+        { loai: 'docHieu', ten: 'Tìm hiểu: cookie là gì, có mấy loại?', yeuCau: 'Đọc lần lượt từng thẻ. Thẻ nào có câu hỏi ✍️, em trả lời đúng mới sang được thẻ sau.',
+          the: [
+            { ic: '🍪', ten: 'Cookie là gì?', noi: '<p>Cookie là <b>tập tin nhỏ</b> do trang web tạo ra và <b>lưu trên máy em</b>.</p><p>Giống <b>vé gửi xe</b> 🎫: lần sau em quay lại, trang web nhìn “vé” là nhận ra em.</p>',
+              hoi: 'Cookie được lưu ở đâu?', a: ['Trên máy của em', 'Trên vệ tinh GPS', 'Trong hộp thư email'], d: 0 },
+            { ic: '🔐', ten: 'Tính năng 1: Duy trì đăng nhập', noi: '<p>Nhờ cookie, khi chuyển sang trang khác của <b>cùng một website</b>, em <b>không phải đăng nhập lại</b>.</p><p class="ks-dh-vd">Đăng nhập ✅ ➜ Trang Sách ✅ ➜ Giỏ hàng ✅</p>' },
+            { ic: '🎯', ten: 'Tính năng 2: Nội dung phù hợp', noi: '<p>Cookie nhớ <b>ngôn ngữ, sở thích, giỏ hàng</b>… để trang web hiện nội dung hợp với em.</p><p>👀 Lưu ý: cookie <b>không phải virus</b>, nhưng có thể được dùng để <b>theo dõi thói quen</b> lướt web của em.</p>',
+              hoi: 'Cookie có phải virus không?', a: ['Không, nhưng có thể dùng để theo dõi thói quen lướt web', 'Có, nó làm hỏng máy', 'Có, nó xóa tệp của em'], d: 0 },
+            { ic: '🏠', ten: 'Loại 1: First-party (bên thứ nhất)', noi: '<p>Do <b>chính trang em đang vào</b> tạo ra.</p><p class="ks-dh-vd">Em đang ở sachhay.vn ➜ 🍪 của sachhay.vn</p><p>Ví dụ: nhớ giỏ hàng, ghi nhớ đăng nhập.</p>' },
+            { ic: '🕸️', ten: 'Loại 2: Third-party (bên thứ ba)', noi: '<p>Do <b>trang khác được nhúng vào</b> trang em đang xem tạo ra, như ô quảng cáo, nút chia sẻ mạng xã hội.</p><p class="ks-dh-vd">Em đang ở sachhay.vn ➜ 🍪 của quangcao.net</p><p>Nó theo dõi em <b>qua nhiều trang web</b>.</p>',
+              hoi: 'Em đang ở sachhay.vn và có một cookie của quangcao.net. Đó là cookie…', a: ['Bên thứ ba (Third-party)', 'Bên thứ nhất (First-party)', 'Phiên (Session)'], d: 0, goiY: 'Hỏi “Ai tạo ra?”: quangcao.net có phải trang em đang vào không?' },
+            { ic: '⏳', ten: 'Loại 3: Session (cookie phiên)', noi: '<p>Chỉ nằm trong <b>bộ nhớ tạm</b>, <b>bị xóa khi đóng trình duyệt</b>.</p><p>💡 Mẹo: hỏi “<b>Ai tạo ra?</b>” để phân biệt First-party với Third-party. Hỏi “<b>Đóng trình duyệt có mất không?</b>”: tự mất là Session.</p>',
+              hoi: 'Cookie nào bị xóa ngay khi em đóng trình duyệt?', a: ['Session (cookie phiên)', 'First-party thông thường', 'Không cookie nào cả'], d: 0 },
+          ] },
+        { loai: 'moPhong', ten: 'Lướt web và xem cookie được tạo ra', chiDan: true, yeuCau: 'Làm theo từng bước và nhìn <b>hộp cookie</b> bên phải thay đổi thế nào.',
+          canh: `<div class="ck"><div class="tr">
+              <div class="tr-tab"><span class="tr-t tr-t1">📚 Trang mới</span><span class="tr-t tr-t2 mo" hidden>📰 Tin Tức 24h</span><span></span><button type="button" class="tr-x tr-dong" title="Đóng trình duyệt">✕</button></div>
+              <div class="tr-dc"><span>⟵ ⟶ ⟳</span><span class="tr-url">Trang mới</span></div>
+              <div class="tr-than">
+                <div class="p0"><p>Trang web em hay vào:</p><button type="button" class="tr-vao">📚 sachhay.vn</button></div>
+                <div class="p1" hidden><div class="sh-dau"><b>📚 Sách Hay</b><span class="sh-tk"><button type="button" class="sh-dn">Đăng nhập</button></span></div>
+                  <div class="sh-sp"><span>📗</span><div><b>Dế Mèn phiêu lưu ký</b><br>Tô Hoài · 45.000đ</div><button type="button" class="sh-gio">🛒 Thêm vào giỏ</button></div>
+                  <div class="qc">📢 Quảng cáo — cung cấp bởi <b>quangcao.net</b></div>
+                  <p style="margin-top:10px"><button type="button" class="tr-sang">📰 Mở trang tintuc24h.vn</button></p></div>
+                <div class="p2" hidden><b>📰 Tin Tức 24h</b><p>⚽ U23 Việt Nam thắng đậm trong trận ra quân…</p><div class="qc qc-to">📢 quangcao.net: <b>📗 Dế Mèn phiêu lưu ký — GIẢM 20%!</b> Mua ngay!</div></div>
+              </div>
+              <div class="tr-tat" hidden>💤 Trình duyệt đã đóng<button type="button" class="tr-mo">🌐 Mở lại trình duyệt, vào sachhay.vn</button></div></div>
+            <div class="hop"><h4>🫙 Hộp cookie trên máy em</h4><ul><li class="hop-rong">(chưa có cookie nào)</li></ul></div></div>`,
+          buoc: [
+            { goi: 'Bấm vào <b>sachhay.vn</b> để vào nhà sách trực tuyến.', dich: '.tr-vao',
+              lam: c => { an(c, '.p0'); hien(c, '.p1'); $('.tr-url', c).textContent = 'sachhay.vn'; $('.tr-t1', c).textContent = '📚 Sách Hay'; banh(c, 'ck-1', '<b>sachhay.vn</b>: nhớ ngôn ngữ Tiếng Việt'); banh(c, 'ck-3', '<b>quangcao.net</b>: mã theo dõi #A17'); },
+              ghi: 'Vừa vào trang đã có 2 cookie: một của <b>chính sachhay.vn</b> (bên thứ nhất), một của <b>quangcao.net</b> — trang khác được nhúng vào qua ô quảng cáo (bên thứ ba).' },
+            { goi: 'Bấm <b>Đăng nhập</b>.', dich: '.sh-dn',
+              lam: c => { $('.sh-tk', c).textContent = '👋 Chào Minh!'; banh(c, 'ck-s', '<b>sachhay.vn</b>: phiên đăng nhập của Minh'); },
+              ghi: '<b>Session cookie</b> (cookie phiên) giữ em ở trạng thái đăng nhập trong lúc lướt web. Nó chỉ nằm trong <b>bộ nhớ tạm</b>.' },
+            { goi: 'Bấm <b>🛒 Thêm vào giỏ</b> cuốn Dế Mèn phiêu lưu ký.', dich: '.sh-gio',
+              lam: c => { $('.sh-gio', c).textContent = '✅ Đã vào giỏ'; banh(c, 'ck-1', '<b>sachhay.vn</b>: giỏ hàng có “Dế Mèn”'); banh(c, 'ck-3', '<b>quangcao.net</b>: #A17 vừa xem sách “Dế Mèn”'); },
+              ghi: 'Cookie bên thứ nhất <b>lưu sản phẩm</b> trong giỏ. Còn cookie bên thứ ba của quangcao.net cũng <b>ghi lại</b> em vừa xem cuốn sách này!' },
+            { goi: 'Giờ em đọc báo: bấm <b>📰 Mở trang tintuc24h.vn</b>.', dich: '.tr-sang',
+              lam: c => { an(c, '.p1'); hien(c, '.p2'); $('.tr-url', c).textContent = 'tintuc24h.vn'; hien(c, '.tr-t2'); $('.tr-t1', c).classList.add('mo'); $('.tr-t2', c).classList.remove('mo'); },
+              ghi: 'Trang tin tức chẳng liên quan gì đến sách, vậy mà quảng cáo <b>biết em vừa xem Dế Mèn</b>! Đó là nhờ <b>cookie bên thứ ba</b> theo dõi em qua nhiều trang web.' },
+            { goi: 'Bấm nút <b>✕</b> ở góc trên để <b>đóng trình duyệt</b>. Nhìn xem cookie nào biến mất!', dich: '.tr-dong',
+              lam: c => { hien(c, '.tr-tat'); const s = $('.ck-s', c); s.classList.add('ck-bay'); setTimeout(() => s.remove(), 800); },
+              ghi: 'Đóng trình duyệt ➜ <b>session cookie</b> bị xóa ngay.' },
+            { goi: 'Bấm <b>Mở lại trình duyệt</b> để vào lại sachhay.vn.', dich: '.tr-mo',
+              lam: c => { an(c, '.tr-tat'); an(c, '.p2'); hien(c, '.p1'); an(c, '.tr-t2'); $('.tr-t1', c).classList.remove('mo'); $('.tr-url', c).textContent = 'sachhay.vn'; $('.sh-tk', c).innerHTML = '<button type="button">Đăng nhập</button> 🛒 1'; },
+              ghi: 'Giỏ hàng <b>vẫn còn</b> Dế Mèn (cookie bên thứ nhất được lưu lại), nhưng em phải <b>đăng nhập lại</b> vì session cookie đã hết hạn.' },
+          ], xongChu: 'Em đã thấy tận mắt 3 loại cookie hoạt động!' },
+        { loai: 'doan', ten: 'Đoán tên 3 loại cookie', yeuCau: 'Nhớ lại mô phỏng vừa rồi và 3 thẻ <b>Loại 1, 2, 3</b> ở hoạt động 1, rồi đoán tên từng loại.',
+          the: [
+            { ic: '🏠', hoi: 'Cookie của <b>sachhay.vn</b> nhớ giỏ hàng, và <b>vẫn còn</b> khi em đóng trình duyệt rồi mở lại. Cookie do <b>chính trang em đang vào</b> tạo ra và được giữ lại như vậy gọi là…', a: ['First-party Cookie (bên thứ nhất)', 'Third-party Cookie (bên thứ ba)', 'Session Cookie (cookie phiên)'], d: 0, goiY: '“First” nghĩa là thứ nhất: chính trang em đang mở.',
+              ten: 'First-party Cookies (bên thứ nhất)', noi: 'Tạo ra từ <b>chính trang web em đang truy cập</b>. Ví dụ: <b>ghi nhớ thông tin đăng nhập</b>, <b>lưu thông tin sản phẩm</b>.' },
+            { ic: '🕸️', hoi: 'Cookie của <b>quangcao.net</b> được nhúng vào sachhay.vn rồi “đi theo” em sang trang tin tức. Đó là…', a: ['First-party Cookie (bên thứ nhất)', 'Third-party Cookie (bên thứ ba)', 'Session Cookie (cookie phiên)'], d: 1, goiY: 'Nó đến từ một trang <b>khác</b> — không phải em, cũng không phải trang em đang vào.',
+              ten: 'Third-party Cookies (bên thứ ba)', noi: 'Tạo ra từ <b>trang web khác</b> và được <b>nhúng vào</b> trang em đang xem. Ví dụ: nút chia sẻ của mạng xã hội dùng cookie bên thứ ba để <b>theo dõi hành động</b> và hiện <b>quảng cáo liên quan</b>.' },
+            { ic: '⏳', hoi: 'Cookie đăng nhập <b>biến mất</b> ngay khi em đóng trình duyệt. Đó là…', a: ['First-party Cookie (bên thứ nhất)', 'Third-party Cookie (bên thứ ba)', 'Session Cookie (cookie phiên)'], d: 2, goiY: 'Nó chỉ sống trong một “phiên” lướt web.',
+              ten: 'Session Cookies (cookie phiên)', noi: 'Chỉ lưu trong <b>bộ nhớ tạm thời</b>, <b>bị xóa khi đóng trình duyệt</b>. Cookie phiên cũng do chính trang em vào tạo ra, nhưng được gọi riêng vì nó chỉ “sống” trong <b>một phiên</b> lướt web. Mẹo: cookie <b>còn lại</b> sau khi tắt trình duyệt (như “Ghi nhớ đăng nhập”) ➜ First-party; cookie <b>tự mất</b> ➜ Session.' },
+          ] },
+        { loai: 'phanLoai', ten: 'Cookie nào đây?', yeuCau: 'Xếp mỗi ví dụ vào đúng loại cookie. Mẹo: cookie <b>còn nhớ cả hôm sau</b> ➜ First-party; cookie <b>tự mất khi đóng trình duyệt</b> ➜ Session.',
+          nhom: ['🏠 First-party', '🕸️ Third-party', '⏳ Session'],
+          muc: [
+            ['Trang bán sách nhớ những cuốn sách em đã thêm vào giỏ', 0, 'Do chính trang bán sách tạo ra.'],
+            ['Em tích “Ghi nhớ đăng nhập”, hôm sau mở trang học tập vẫn còn đăng nhập', 0, 'Cookie do chính trang học tập tạo ra và được giữ lại cả khi tắt máy: cookie bên thứ nhất.'],
+            ['Quảng cáo của một công ty khác “đi theo” em sang trang tin tức', 1, 'Cookie của trang khác nhúng vào, theo dõi qua nhiều trang.'],
+            ['Em đang đọc trang báo. Nút “Chia sẻ lên Facebook” trên trang đó lưu cookie của Facebook để biết em đã đọc bài báo nào', 1, 'Cookie này do Facebook tạo ra chứ không phải trang báo: Facebook là bên thứ ba được nhúng vào trang báo.'],
+            ['Không tích “Ghi nhớ đăng nhập”: đóng trình duyệt rồi mở lại, em phải đăng nhập lại', 2, 'Cookie phiên đã tự xóa khi đóng trình duyệt.'],
+            ['Cookie chỉ nằm trong bộ nhớ tạm, tự xóa khi tắt trình duyệt', 2, 'Đúng là cookie phiên.'],
+          ] },
+        { loai: 'chon', ten: 'Cookie theo dõi em thế nào?',
+          cau: [
+            { sao: true, hoi: 'Các trang web sử dụng hai phương pháp nào để theo dõi thói quen duyệt Web trực tuyến của khách truy cập?',
+              a: ['Cookie bên thứ nhất (First-party Cookies).', 'Cookie bên thứ ba (Third-party Cookies).', 'Đường hầm VPN.', 'Nhận dạng khuôn mặt.'], d: [0, 1],
+              goiY: 'Nhớ lại hộp cookie trong mô phỏng: hai loại cookie nào ghi lại việc em làm?',
+              giai: 'Cả cookie bên thứ nhất (theo dõi em trên chính trang đó) và bên thứ ba (theo dõi em qua nhiều trang) đều được dùng để theo dõi thói quen duyệt web. VPN (mạng riêng ảo — đường truyền được mã hóa, đã học ở Bài 21) là cách bảo vệ, không phải để theo dõi.' },
+          ] },
+      ] },
+    { ten: 'Dấu vết trên trình duyệt', icon: '🧭', mau: '#0b7285',
+      gioiThieu: 'Trình duyệt web cũng “ghi nhật kí” về em. Cùng xem nó ghi những gì nhé!',
+      ghiNho: { cau: [
+        '[[Lịch sử duyệt web]] ghi tên, URL các trang em đã vào và thời gian — có thể dùng để theo dõi em.',
+        '[[Bookmark]] lưu trang để vào lại sau; [[Breadcrumb]] giúp lần lại các bước trên một trang web.',
+        '[[HTML]]: ngôn ngữ tạo trang web. [[ISP]]: công ty kết nối em với Internet. [[DNS]]: “danh bạ” chỉ vị trí tài nguyên trên Internet.',
+      ], thua: ['Cookie', 'GPS'] },
+      hd: [
+        { loai: 'chon', ten: 'Lịch sử duyệt web “kể chuyện”',
+          cau: [{ hoi: `<p><b>Lịch sử duyệt web</b> (Browsing History) là các bản ghi gồm <b>tên và URL</b> của các trang web em đã truy cập. Đây là lịch sử trên máy của bạn Nam (mới nhất ở trên cùng):</p>
+            <div class="ls"><p><time>Giờ</time>Trang web</p><p><time>20:05</time>Bài tập Toán 6 — phân số<small>hoc247.net</small></p><p><time>19:31</time>Lịch thi đấu U23 Việt Nam<small>vnexpress.net</small></p><p><time>19:25</time>Giày đá bóng size 37 giá rẻ<small>shopee.vn</small></p><p><time>19:10</time>Cách sút bóng xoáy như Messi<small>youtube.com</small></p><p><time>19:02</time>Kết quả bóng đá hôm nay<small>bongda.vn</small></p></div>
+            <p>Chỉ nhìn lịch sử, em đoán được điều gì về Nam?</p>`,
+            a: ['Nam rất thích bóng đá và đang muốn mua giày đá bóng', 'Nam thích nấu ăn', 'Nam đang học tiếng Nhật', 'Không đoán được gì cả'], d: [0],
+            giai: 'Chỉ cần nhìn lịch sử là biết sở thích, thói quen và cả <b>giờ giấc</b> của Nam. Vì vậy lịch sử trình duyệt có thể được dùng để <b>theo dõi mọi trang web</b> em đã truy cập và lúc nào em truy cập.' }] },
+        { loai: 'hinh', ten: 'Bên trong một lần lướt web', yeuCau: 'Có <b>6 chỗ</b> trên hình là những từ hay gặp khi lướt web. Bấm vào từng dấu <b>?</b>. Ở mỗi chỗ, em cần đoán đúng mới mở được thông tin.',
+          canh: `<div class="lw"><div class="lw-nha" data-diem="2">📡<small>Modem nhà em<br>Nhà mạng: VNPT / Viettel / FPT…</small></div>
+            <div class="tr"><div class="tr-tab"><span class="tr-t">📗 Dế Mèn phiêu lưu ký</span></div>
+              <div class="tr-dc"><span>⟵ ⟶ ⟳</span><span class="tr-url" data-diem="1">sachhay.vn/sach/truyen-thieu-nhi/de-men</span><span data-diem="4" title="Dấu trang">☆</span><span data-diem="5" title="Lịch sử">🕘</span></div>
+              <div class="tr-than"><div class="tdu-bc" data-diem="3">Trang chủ › Sách › Truyện thiếu nhi › Dế Mèn phiêu lưu ký</div>
+                <div class="lw-html" data-diem="0"><code>&lt;h1&gt;</code><b>Dế Mèn phiêu lưu ký</b><code>&lt;/h1&gt;</code><br><code>&lt;p&gt;</code>Tô Hoài · 45.000đ<code>&lt;/p&gt;</code></div></div></div></div>`,
+          diem: [
+            { ic: '📜', nhan: 'Nội dung trang web', hoi: 'Trang web được “xây” bằng một <b>ngôn ngữ đánh dấu</b>, như các dòng mã &lt;h1&gt;, &lt;p&gt; trên hình. Ngôn ngữ đó là…', a: ['HTML', 'ISP', 'DNS'], d: 0,
+              goiY: 'Tên đầy đủ: <i>HyperText <b>M</b>arkup Language</i> — Markup nghĩa là đánh dấu.', ten: 'HTML', noi: 'HyperText Markup Language: <b>ngôn ngữ đánh dấu</b> dùng để tạo các trang web. Mọi trang em xem đều được “xây” bằng HTML.' },
+            { ic: '📒', nhan: 'Thanh địa chỉ', hoi: 'Em gõ “sachhay.vn”, nhưng máy tính cần <b>địa chỉ số</b> của máy chủ. Hệ thống nào “tra danh bạ” giúp?', a: ['DNS', 'Bookmark', 'Cookie'], d: 0,
+              goiY: 'Giống danh bạ điện thoại: tra tên ra số. Tên viết tắt có chữ N = Name (tên).', ten: 'DNS — Domain Name Service', noi: 'Như <b>danh bạ của Internet</b>. Đề thi gọi là “thư mục phân cấp ánh xạ vị trí của các tài nguyên trên Internet”. Nói dễ hiểu: <b>máy chủ</b> là máy tính lưu trang web; DNS đổi tên <code>sachhay.vn</code> thành <b>địa chỉ số</b> của máy chủ đó để máy em tìm đến.' },
+            { ic: '🏢', nhan: 'Modem và nhà mạng', hoi: 'Công ty lắp mạng và <b>kết nối nhà em với Internet</b> (VNPT, Viettel, FPT…) gọi là…', a: ['ISP', 'HTML', 'GPS'], d: 0,
+              goiY: '<i>Internet Service Provider</i> — nhà cung cấp dịch vụ Internet.', ten: 'ISP', noi: 'Internet Service Provider: <b>công ty kết nối người dùng với Internet</b>.' },
+            { ic: '🍞', nhan: 'Dòng đường dẫn', hoi: 'Dòng “Trang chủ › Sách › Truyện thiếu nhi › …” giúp em…', a: ['Lần lại các bước đã đi trên trang web', 'Lưu mật khẩu', 'Chặn quảng cáo'], d: 0,
+              goiY: 'Giống chuyện cổ tích: rắc vụn bánh mì để tìm đường về.', ten: 'Breadcrumb — “vụn bánh mì”', noi: 'Dòng đường dẫn cho phép em <b>truy xuất lại các bước</b> của mình trên một trang web.' },
+            { ic: '⭐', nhan: 'Ngôi sao ☆', hoi: 'Ngôi sao ☆ trên thanh địa chỉ dùng để…', a: ['Lưu trang web để mở lại nhanh lần sau', 'Chấm trang web 5 sao', 'Xóa lịch sử'], d: 0,
+              goiY: 'Giống kẹp một tờ giấy đánh dấu vào cuốn sách.', ten: 'Bookmark (Dấu trang)', noi: 'Cho phép em <b>lưu một trang web</b> để truy cập lại nhanh lần sau.' },
+            { ic: '🕘', nhan: 'Chiếc đồng hồ', hoi: 'Bấm chiếc đồng hồ 🕘 sẽ mở ra danh sách các trang em đã vào, kèm thời gian. Danh sách đó là…', a: ['Lịch sử duyệt web', 'Dấu trang (Bookmark)', 'Cookie'], d: 0,
+              goiY: 'Nhớ lại danh sách các trang web của bạn Nam ở hoạt động trước.', ten: 'Lịch sử duyệt web', noi: 'Bản ghi <b>tên và URL</b> các trang em đã vào, kèm <b>thời gian</b> — giống lịch sử của bạn Nam em vừa xem.' },
+          ] },
+        { loai: 'moPhong', ten: 'Thực hành: Dấu trang, Breadcrumb và Lịch sử', chiDan: true,
+          canh: `<div class="tr tdu"><div class="tr-tab"><span class="tr-t">📗 Dế Mèn phiêu lưu ký</span></div>
+            <div class="tr-dc"><span>⟵ ⟶ ⟳</span><span class="tr-url">sachhay.vn/sach/truyen-thieu-nhi/de-men</span><button type="button" class="tdu-sao" title="Lưu dấu trang">☆</button><button type="button" class="tdu-mls" title="Lịch sử">🕘</button></div>
+            <div class="tdu-dau" hidden>📑 Dấu trang: <b>Dế Mèn phiêu lưu ký</b></div>
+            <div class="tr-than"><div class="tdu-bc"><button type="button">Trang chủ</button> › <button type="button" data-c="sach">Sách</button> › <button type="button">Truyện thiếu nhi</button> › <span>Dế Mèn phiêu lưu ký</span></div>
+              <div class="tdu-trang">📗 <b>Dế Mèn phiêu lưu ký</b> — Tô Hoài<br>Cuộc phiêu lưu của chú Dế Mèn qua thế giới loài vật.</div>
+              <div class="tdu-ls" hidden><b>🕘 Lịch sử (History)</b><p>09:31 · Sách — sachhay.vn/sach</p><p>09:30 · Dế Mèn phiêu lưu ký — sachhay.vn/sach/…/de-men</p><p>09:12 · Bài tập Toán 6 — hoc247.net</p><p>08:55 · Kết quả bóng đá — bongda.vn</p></div></div></div>`,
+          buoc: [
+            { goi: 'Em thích cuốn sách này! Bấm ngôi sao <b>☆</b> trên thanh địa chỉ để lưu <b>Dấu trang (Bookmark)</b>.', dich: '.tdu-sao',
+              lam: c => { $('.tdu-sao', c).textContent = '⭐'; hien(c, '.tdu-dau'); }, ghi: 'Đã lưu! Lần sau em chỉ cần bấm vào dấu trang là mở lại được ngay.' },
+            { goi: 'Giờ em muốn xem các sách khác. Bấm chữ <b>Sách</b> trên dòng <b>Breadcrumb</b> để quay về mục Sách.', dich: '[data-c="sach"]',
+              lam: c => { $('.tdu-bc', c).innerHTML = '<button type="button">Trang chủ</button> › <span>Sách</span>'; $('.tdu-trang', c).innerHTML = '📚 <b>Sách</b>: Truyện thiếu nhi · Khoa học · Ngoại ngữ · Kĩ năng sống'; $('.tr-url', c).textContent = 'sachhay.vn/sach'; },
+              ghi: 'Breadcrumb giúp em <b>lần lại các bước</b> đã đi trên trang web mà không phải bấm “Quay lại” nhiều lần.' },
+            { goi: 'Bấm nút <b>🕘 Lịch sử</b> để xem trình duyệt đã ghi lại những gì.', dich: '.tdu-mls',
+              lam: c => hien(c, '.tdu-ls'), ghi: 'Trình duyệt ghi lại <b>mọi trang</b> em đã vào và <b>thời gian</b>. Ai dùng chung máy này cũng có thể xem!' },
+          ], xongChu: 'Em đã dùng thành thạo Bookmark, Breadcrumb và Lịch sử!' },
+        { loai: 'chon', ten: 'Thuật ngữ của người lướt web',
+          cau: [
+            { sao: true, loai: 'ghep', hoi: 'Ghép nối thuật ngữ với định nghĩa của nó phù hợp.',
+              cap: [
+                ['HyperText Markup Language (HTML)', 'Một ngôn ngữ đánh dấu được sử dụng để tạo các trang Web.'],
+                ['Internet Service Provider (ISP)', 'Một công ty kết nối người dùng với Internet.'],
+                ['Cookie', 'Một tập tin văn bản theo dõi hoạt động của người dùng trên một trang Web.'],
+                ['Breadcrumb', 'Cho phép người dùng truy xuất lại các bước của họ trên một trang Web.'],
+                ['Domain Name Service (DNS)', 'Một thư mục phân cấp ánh xạ vị trí của các tài nguyên trên Internet.'],
+              ],
+              goiY: 'Nhớ lại các chỗ em vừa khám phá trên hình lướt web, và “hộp cookie” ở Trạm 1.' },
+            { sao: true, loai: 'ds', hoi: 'Chọn Đúng hoặc Sai cho mỗi phát biểu liên quan đến vấn đề an ninh kỹ thuật số.',
+              cau: [
+                ['Cookie có thể hữu ích, như lưu trữ Username hoặc sở thích của bạn cho một trang Web cụ thể.', true],
+                ['Lịch sử trình duyệt có thể được sử dụng để theo dõi mọi trang Web bạn đã truy cập và khi bạn đang truy cập.', true],
+                ['Dấu trang (Bookmark) cho phép bạn lưu một trang Web để truy cập sau.', true],
+                ['Khi bạn đặt tùy chọn trên một trang Web, thông tin sẽ được lưu trữ trên trang Web.', false],
+              ],
+              goiY: 'Cookie là tập tin được lưu ở đâu: trên máy của em hay trên trang web?',
+              giai: 'Tùy chọn em đặt trên một trang web được lưu bằng <b>cookie trên máy của em</b>, không phải trên trang web.' },
+          ] },
+      ] },
+    { ten: 'GPS và vị trí', icon: '🛰️', mau: '#2f9e44',
+      gioiThieu: 'Điện thoại biết em đang ở đâu nhờ <b>vệ tinh</b> trên trời. Tiện lợi — nhưng cũng cần cẩn thận!',
+      ghiNho: { cau: [
+        '[[GPS]] (Hệ thống định vị toàn cầu) dùng [[vệ tinh]] truyền tín hiệu để xác định vị trí thiết bị.',
+        '[[Theo dõi điều hướng]] (Navigation Tracking) dựa trên GPS; [[Google Maps]] cho biết vị trí, chỉ đường, dự đoán thời gian đến.',
+        'Đăng vị trí thật lên mạng ➜ người khác biết em [[không có ở nhà]] và nơi có thể tìm thấy em.',
+      ], thua: ['Cookie', 'Wi-Fi'] },
+      hd: [
+        { loai: 'doan', ten: 'Đố vui: GPS hoạt động thế nào?', yeuCau: 'Đoán đúng để mở thông tin về <b>GPS</b>. Bí quá thì bấm <b>💡 Xin gợi ý</b>!',
+          the: [
+            { ic: '🛰️', hoi: 'GPS là viết tắt của <i>Global Positioning System</i>. Dịch ra tiếng Việt là…', a: ['Hệ thống định vị toàn cầu', 'Mạng xã hội toàn cầu', 'Trình duyệt web'], d: 0, goiY: '<i>Global</i> = toàn cầu, <i>Positioning</i> = xác định vị trí.',
+              ten: 'GPS', noi: '<b>Hệ thống định vị toàn cầu</b>: dùng <b>vệ tinh</b> bay quanh Trái Đất truyền tín hiệu để xác định vị trí của thiết bị.' },
+            { ic: '🧭', hoi: 'Ứng dụng ghi lại đường em đi và <b>hướng dẫn lộ trình</b> dựa trên GPS. Việc này gọi là…', a: ['Theo dõi điều hướng (Navigation Tracking)', 'Duyệt web ẩn danh', 'Chặn cookie'], d: 0, goiY: '<i>Navigation</i> nghĩa là dẫn đường.',
+              ten: 'Theo dõi điều hướng', noi: 'Navigation Tracking: dựa trên GPS để <b>ghi nhận</b> và <b>hướng dẫn lộ trình</b> di chuyển.' },
+            { ic: '🗺️', hoi: 'Ứng dụng bản đồ báo: “Dự kiến 8 phút — đường đông xe”. Nó dựa vào gì để dự đoán?', a: ['Tốc độ di chuyển và tình hình giao thông', 'Màu áo của em', 'Thời tiết năm ngoái'], d: 0, goiY: 'Đường đông hay vắng thì đi nhanh hay chậm?',
+              ten: 'Google Maps', noi: 'Dịch vụ GPS giúp biết <b>vị trí hiện tại</b>, <b>chỉ đường</b> và <b>dự đoán thời gian đến</b> dựa trên tốc độ và tình hình giao thông.' },
+            { ic: '👁️', hoi: 'Trang web và ứng dụng có thể dùng GPS của em để…', a: ['Theo dõi em: biết em ở đâu, hay đi đâu', 'Sạc pin điện thoại', 'Làm ảnh đẹp hơn'], d: 0, goiY: 'GPS cho biết vị trí. Ai biết vị trí của em thì biết được gì?',
+              ten: 'Trang web cũng theo dõi', noi: 'Các trang web và ứng dụng có thể dùng GPS để <b>theo dõi người dùng</b>.' },
+          ] },
+        { loai: 'moPhong', ten: 'Bật GPS và tìm đường', chiDan: true,
+          canh: `<svg class="bd-svg" viewBox="0 0 440 250" role="img" aria-label="Bản đồ khu phố">
+              <path d="M0 160H440M110 0V250M310 0V250M110 70H310" stroke="#fff" stroke-width="18" fill="none"/>
+              <path d="M0 160H440M110 0V250M310 0V250M110 70H310" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 8" fill="none"/>
+              <path class="bd-duong" d="M60 160H110V70H290V45" stroke="#1c7ed6" stroke-width="7" stroke-linecap="round" fill="none" stroke-dasharray="360" stroke-dashoffset="360"/>
+              <g class="bd-tia" opacity="0"><line x1="40" y1="30" x2="58" y2="140"/><line x1="220" y1="22" x2="62" y2="140"/><line x1="405" y1="30" x2="66" y2="142"/></g>
+              <g font-size="26"><text x="22" y="32">🛰️</text><text x="205" y="26">🛰️</text><text x="392" y="34">🛰️</text></g>
+              <g font-size="30"><text x="38" y="205">🏠</text><text x="275" y="42">🏫</text><text x="170" y="215">📚</text><text class="bd-pho" x="330" y="210">🍜</text><text x="350" y="120">🏥</text></g>
+              <text class="bd-ghim" x="45" y="150" font-size="30" opacity="0">📍</text></svg>
+            <div class="bd-dk"><button type="button" class="bd-gps">📍 Bật định vị GPS</button><button type="button" class="bd-truong">🏫 Chỉ đường đến trường</button><button type="button" class="bd-an">🍜 Tìm quán ăn gần đây</button><button type="button" class="bd-tat">🔕 Tắt GPS</button></div>
+            <p class="bd-tt">📴 GPS đang tắt — ứng dụng chưa biết em ở đâu.</p>`,
+          buoc: [
+            { goi: 'Bấm <b>📍 Bật định vị GPS</b>.', dich: '.bd-gps',
+              lam: c => { $('.bd-tia', c).setAttribute('opacity', 1); setTimeout(() => $('.bd-ghim', c).setAttribute('opacity', 1), 600); $('.bd-tt', c).textContent = '📡 3 vệ tinh đã xác định được vị trí của em: ngay trước cửa nhà.'; },
+              ghi: 'GPS dùng <b>vệ tinh</b> truyền tín hiệu để xác định vị trí thiết bị của em.' },
+            { goi: 'Bấm <b>🏫 Chỉ đường đến trường</b>.', dich: '.bd-truong',
+              lam: c => { $('.bd-duong', c).style.strokeDashoffset = 0; $('.bd-tt', c).textContent = '🕒 Dự kiến 8 phút · Đường Lê Lợi hơi đông xe'; },
+              ghi: 'Đây là <b>theo dõi điều hướng</b>: ứng dụng chỉ đường và <b>dự đoán thời gian đến</b> dựa trên tốc độ, tình hình giao thông — giống <b>Google Maps</b>.' },
+            { goi: 'Đói bụng rồi! Bấm <b>🍜 Tìm quán ăn gần đây</b>.', dich: '.bd-an',
+              lam: c => { const p = $('.bd-pho', c); p.setAttribute('font-size', 46); p.setAttribute('y', 222); $('.bd-tt', c).textContent = '🍜 Phở Hà Nội — cách em 350 m, đang mở cửa'; },
+              ghi: 'GPS giúp <b>tìm cửa hàng, doanh nghiệp gần</b> người dùng. Nó còn giúp <b>tìm thiết bị bị mất</b> hay xem vị trí người thân.' },
+            { goi: 'Em dùng bản đồ xong rồi. Bấm <b>🔕 Tắt GPS</b> khi không dùng nữa.', dich: '.bd-tat',
+              lam: c => { $('.bd-tia', c).setAttribute('opacity', 0); $('.bd-ghim', c).setAttribute('opacity', 0); $('.bd-duong', c).style.strokeDashoffset = 360; $('.bd-tt', c).textContent = '📴 GPS đã tắt — ứng dụng không theo dõi được vị trí của em nữa.'; },
+              ghi: 'Tắt GPS khi không dùng ➜ ứng dụng và dịch vụ <b>không thể thu thập vị trí</b>, hành trình di chuyển của em.' },
+          ], xongChu: 'Em đã biết GPS giúp gì và cách tắt nó khi không cần!' },
+        { loai: 'chon', ten: 'GPS và theo dõi điều hướng',
+          cau: [
+            { sao: true, hoi: 'Hãy chọn cụm từ thích hợp vào khẳng định sau: Theo dõi điều hướng sử dụng __________ để truyền tín hiệu xác định vị trí của thiết bị trên Internet?',
+              a: ['Vòng quay của trái đất', 'Vệ tinh', 'Định vị toàn cầu', 'Lực hấp dẫn'], d: [1],
+              goiY: 'Trong mô phỏng, có 3 thứ trên trời “chiếu tia” xuống điện thoại của em.',
+              giai: 'GPS dùng <b>vệ tinh</b> truyền tín hiệu để xác định vị trí thiết bị. “Định vị toàn cầu” là tên của cả hệ thống GPS, còn thứ thật sự truyền tín hiệu là vệ tinh.' },
+            { sao: true, hoi: 'Dịch vụ GPS nào cung cấp cho người dùng vị trí của họ, chỉ đường đến nơi họ sẽ đến và thời gian đến ước tính của họ dựa trên tốc độ hiện tại của người dùng và điều kiện giao thông trên tuyến đường của họ?',
+              a: ['Google Drive', 'Google Maps', 'Google Planet', 'iMap'], d: [1],
+              goiY: 'Nhớ lại thẻ 🗺️ trong “Đố vui: GPS hoạt động thế nào?”.',
+              giai: 'Google Maps là dịch vụ GPS ứng dụng theo dõi điều hướng: vị trí hiện tại, chỉ đường, dự đoán thời gian đến.' },
+            { sao: true, hoi: 'Bạn có một chiếc điện thoại thông minh. Bạn bè của bạn đã phát hiện ra một ứng dụng có thể hiển thị trên bản đồ nơi đặt điện thoại thông minh của bạn. Họ muốn bạn tải xuống cùng một ứng dụng để họ có thể biết vị trí của bạn mọi lúc. Ứng dụng có thể lập bản đồ vị trí điện thoại thông minh của bạn sử dụng công nghệ nào?',
+              a: ['Mapping', 'Navigation Tracking', 'Spyware', 'Social Media'], d: [1],
+              goiY: 'Công nghệ dựa trên GPS để ghi nhận vị trí và lộ trình — nhớ lại thẻ 🧭.',
+              giai: 'Navigation Tracking (theo dõi điều hướng) dựa trên GPS để ghi nhận vị trí và lộ trình của thiết bị. Mapping chỉ là vẽ bản đồ; Spyware là phần mềm gián điệp cài lén (Bài 21), còn ở đây em tự cài ứng dụng.' },
+            { sao: true, hoi: 'Những cách nào mà người dùng có thể sử dụng theo dõi điều hướng trong cuộc sống hàng ngày của họ?',
+              a: ['Để truy cập chỉ đường.', 'Đặt đồ ăn và vật dụng.', 'Để gọi cho bạn bè của họ.', 'Để theo dõi thiết bị hoặc thành viên gia đình.', 'Để tìm các doanh nghiệp gần người dùng.'], d: [0, 3, 4],
+              goiY: 'Đọc lại phần 💡 sau các bước “Chỉ đường” và “Tìm quán ăn” trong mô phỏng.',
+              giai: 'Theo dõi điều hướng giúp chỉ đường, tìm thiết bị hoặc người thân, tìm cửa hàng gần mình. Đặt đồ ăn là việc của ứng dụng mua hàng; GPS chỉ giúp tìm ra chỗ, không tự đặt đồ.' },
+          ] },
+        { loai: 'phanLoai', ten: 'Có ích hay làm lộ thông tin?', yeuCau: 'Xếp mỗi cách dùng vị trí vào giỏ phù hợp.',
+          nhom: ['😀 Dùng GPS có ích', '😟 Có thể làm lộ thông tin'],
+          muc: [
+            ['Tìm đường đến nhà sách mới', 0, 'Truy cập chỉ đường.'],
+            ['Tìm quán ăn, cửa hàng gần nhà', 0, 'Tìm doanh nghiệp gần người dùng.'],
+            ['Tìm lại điện thoại bị thất lạc', 0, 'Theo dõi thiết bị.'],
+            ['Bố mẹ xem vị trí của em khi em đi học về', 0, 'Theo dõi thành viên gia đình.'],
+            ['“Check-in” vị trí nhà mình lên mạng xã hội', 1, 'Ai cũng biết nhà em ở đâu.'],
+            ['Đăng ảnh tự sướng (selfie) kèm vị trí ngay lúc vừa chụp', 1, 'Người khác biết ngay em đang ở đâu.'],
+            ['Chia sẻ vị trí trực tiếp cho người lạ quen qua game', 1, 'Rất nguy hiểm với người chưa gặp ngoài đời.'],
+            ['Đăng “Cả nhà đi du lịch 1 tuần” kèm vị trí', 1, 'Kẻ xấu biết nhà em đang không có ai.'],
+          ] },
+        { loai: 'soi', ten: 'Bài đăng này làm lộ gì?', yeuCau: 'Minh Anh vừa đăng bài này. Bấm vào <b>4 chỗ</b> làm lộ thông tin của bạn ấy.', dem: '🚨 Chỗ làm lộ thông tin',
+          html: `<div class="fb"><div class="fb-dau"><span class="fb-av">😎</span><div><b>Minh Anh</b><small><span data-co="Chế độ <b>Công khai</b> 🌎: ai trên mạng cũng xem được, kể cả người lạ.">🌎 Công khai</span> · vừa xong</small></div></div>
+            <p><span data-co="Kẻ xấu biết <b>nhà em không có ai</b> suốt một tuần.">Cả nhà mình đi Đà Lạt 1 tuần nè, nhà trống trơn luôn 😆</span></p>
+            <div class="fb-anh">🤳<span data-co="<b>Check-in vị trí</b> ngay lúc này cho biết <b>nơi mọi người có thể tìm thấy em</b>.">📍 Đang ở Hồ Xuân Hương, Đà Lạt</span></div>
+            <p class="fb-tag"><span data-co="Tên trường, lớp cho người lạ biết <b>nơi em có mặt mỗi ngày</b>.">#THCSNguyenDu #6A3</span></p></div>`,
+          ketQua: '🛡️ Cách đăng an toàn hơn: <b>đợi về nhà rồi mới đăng</b>, <b>không gắn vị trí</b>, không ghi tên trường lớp, chọn chế độ <b>Bạn bè</b> thay vì Công khai.' },
+        { loai: 'chon', ten: 'Vị trí và quyền riêng tư',
+          cau: [
+            { sao: true, hoi: 'Người dùng tiết lộ thông tin gì cho người khác khi họ đăng vị trí thực của họ trực tuyến?',
+              a: ['Họ không có ở nhà.', 'Nơi mọi người có thể tìm thấy họ.', 'Khi một doanh nghiệp địa phương mở ra.'], d: [0, 1],
+              goiY: 'Nhớ lại bài đăng của Minh Anh: “nhà trống trơn” và “📍 Đang ở…”.',
+              giai: 'Đăng vị trí thật cho người khác biết em đang không có ở nhà và nơi có thể tìm thấy em.' },
+            { sao: true, hoi: 'Bạn có một chiếc điện thoại thông minh. Trong buổi học hôm nay, bạn đã học về các vấn đề bảo mật cá nhân liên quan đến tính năng theo dõi điều hướng. Hai hoạt động trực tuyến phổ biến nào cho biết khả năng bảo mật cá nhân của bạn bằng cách theo dõi điều hướng?',
+              a: ['“Kiểm tra” vị trí thực của bạn trên các trang mạng xã hội.', 'Chơi trò chơi trực tuyến.', 'Đăng lên blog.', 'Tải lên ảnh kỳ nghỉ hè năm ngoái.', 'Đăng thông tin vị trí với một bức ảnh tự sướng bạn vừa chụp.'], d: [0, 4],
+              goiY: '“Kiểm tra” ở đây là check-in. Hoạt động nào cho biết em đang ở đâu <b>ngay lúc này</b>?',
+              giai: 'Check-in vị trí và đăng ảnh kèm vị trí ngay lúc chụp đều làm lộ nơi em đang có mặt.' },
+            { sao: true, hoi: 'Các trang web sử dụng hai phương pháp nào để theo dõi thói quen duyệt Web trực tuyến của khách truy cập?',
+              a: ['Cookie bên thứ nhất (First-party Cookies).', 'Vị trí GPS.', 'Đường hầm VPN.', 'Duyệt Web ở chế độ riêng tư/ẩn danh.'], d: [0, 1],
+              goiY: 'Câu này khác câu ở Trạm 1: không có Third-party. Trong 4 lựa chọn, hai thứ nào giúp trang web <b>thu thập thông tin về em</b>, hai thứ nào là cách <b>bảo vệ</b> em?',
+              giai: 'Cookie bên thứ nhất ghi lại hoạt động của em trên trang; GPS cho trang web biết em ở đâu, nên cũng là một cách theo dõi người dùng. VPN và duyệt ẩn danh là cách bảo vệ riêng tư, không phải để theo dõi. (Câu này giống một câu ở Trạm 1 nhưng các lựa chọn khác nhau, nên đáp án cũng khác.)' },
+          ] },
+      ] },
+    { ten: 'Dữ liệu em gửi đi', icon: '📤', mau: '#6741d9',
+      gioiThieu: 'Nhiều dịch vụ số thu thập dữ liệu để <b>ghi nhớ tùy chọn</b>, <b>cải thiện trải nghiệm</b> hoặc <b>bảo vệ hệ thống</b>. Với công cụ AI, dữ liệu còn nhiều hơn nữa!',
+      ghiNho: { cau: [
+        'Dữ liệu quen thuộc: [[cookie]] (tập tin nhỏ trang web lưu trên máy em), lịch sử duyệt web, [[dữ liệu biểu mẫu]] (tên, email, lớp em điền khi đăng kí).',
+        'Với công cụ AI: câu hỏi và hội thoại, [[tệp tải lên]] (bài PowerPoint, tài liệu), hình ảnh, [[giọng nói]] (khi em nói với trợ lý), phản hồi người dùng.',
+        'Mọi thứ em gửi đi đều là dữ liệu ➜ đừng đưa [[thông tin cá nhân]] vào.',
+      ], thua: ['GPS', 'vệ tinh'] },
+      hd: [
+        { loai: 'tuyChinh', ten: 'Trò chuyện với trợ lý AI', yeuCau: 'Bấm lần lượt <b>5 nút</b> bên dưới khung chat và xem bảng <b>Dữ liệu dịch vụ AI đã nhận</b> sáng lên.', ve: chatAI },
+        { loai: 'chon', ten: 'Ví dụ nào — loại dữ liệu nào?', yeuCau: '<b>Dữ liệu biểu mẫu</b> là thông tin em điền vào các ô của mẫu đăng kí: tên, email, lớp…',
+          cau: [{ loai: 'ghep', hoi: 'Nối mỗi ví dụ với loại dữ liệu mà dịch vụ số thu thập.', goiY: 'Nhớ lại bảng “Dữ liệu dịch vụ AI đã nhận” và những gì em đã học ở Trạm 1, 2.',
+            cap: [
+              ['Website mua sách ghi nhớ sản phẩm em đã xem', 'Cookie'],
+              ['Em hay tìm “bài tập Toán lớp 6” nên được gợi ý nội dung liên quan', 'Lịch sử duyệt web'],
+              ['Điền tên, email, lớp khi đăng kí ứng dụng học tập', 'Dữ liệu biểu mẫu'],
+              ['Hỏi AI “Giải thích định luật Newton”', 'Câu hỏi & nội dung hội thoại'],
+              ['Tải bài PowerPoint lên công cụ AI để nhờ kiểm tra', 'Tệp tải lên'],
+              ['Đánh giá câu trả lời của AI là “hữu ích”', 'Phản hồi người dùng'],
+            ] }] },
+      ] },
+    { ten: 'Hạn chế thu thập dữ liệu', icon: '🧹', mau: '#1864ab',
+      gioiThieu: 'Em không thể “tàng hình” trên mạng, nhưng có thể <b>giảm bớt dấu chân số</b> của mình.',
+      ghiNho: { cau: [
+        'Xóa [[lịch sử duyệt web]]: Chrome ⋮ ➜ History ➜ History ➜ Clear browsing data.',
+        'Duyệt web [[ẩn danh]] không lưu lịch sử, cookie, dữ liệu biểu mẫu — Chrome gọi là Incognito, Edge gọi là [[InPrivate]].',
+        'Dùng [[chương trình quản lí mật khẩu]] để lưu mật khẩu an toàn; cài tiện ích chống theo dõi.',
+        '[[Chặn cookie]] trong cài đặt trình duyệt; [[tắt GPS]] khi không dùng bản đồ.',
+      ], thua: ['Bookmark', 'bật GPS'] },
+      hd: [
+        { loai: 'doan', ten: 'Đố vui: bảo vệ quyền riêng tư', yeuCau: 'Mỗi tình huống cần một cách <b>hạn chế thu thập dữ liệu</b>. Chọn đúng để mở thông tin. Bí quá thì bấm <b>💡 Xin gợi ý</b>!',
+          the: [
+            { ic: '🗑️', hoi: 'Em dùng chung máy với anh trai và không muốn anh biết hôm qua em đã xem những trang nào. Em có thể…', a: ['Xóa lịch sử duyệt web', 'Bật GPS', 'Tăng độ sáng màn hình'], d: 0, goiY: 'Trình duyệt ghi “nhật kí” những trang em đã vào.',
+              ten: 'Xóa lịch sử duyệt web', noi: 'Xóa thường xuyên để <b>hạn chế thu thập dữ liệu</b> và người dùng chung máy không xem được em đã vào đâu.' },
+            { ic: '🕶️', hoi: 'Em mượn máy tính ở thư viện để tra cứu. Cách nào giúp máy <b>không lưu</b> lịch sử, cookie, dữ liệu biểu mẫu của em?', a: ['Mở cửa sổ duyệt web riêng tư / ẩn danh', 'Mở thật nhiều thẻ', 'Tắt loa'], d: 0, goiY: 'Chrome gọi chế độ này là Incognito, Edge gọi là InPrivate.',
+              ten: 'Duyệt web riêng tư / ẩn danh', noi: '<b>Không lưu</b> lịch sử duyệt web, dữ liệu biểu mẫu, lịch sử tìm kiếm; cookie chỉ tạm thời và <b>bị xóa khi đóng cửa sổ ẩn danh</b>. Lợi ích chính: <b>người dùng chung máy</b> không biết em đã xem gì.' },
+            { ic: '⚠️', hoi: 'Khi duyệt web ẩn danh, ai <b>vẫn có thể</b> biết em vào trang nào?', a: ['Trang web, nhà trường, nhà mạng (ISP)', 'Không ai biết cả', 'Chỉ người dùng chung máy với em'], d: 0, goiY: 'Ẩn danh chỉ không lưu lại trên máy em thôi.',
+              ten: 'Ẩn danh ≠ tàng hình!', noi: 'Trong lúc em duyệt, trang web và quảng cáo <b>vẫn có thể theo dõi</b> em; nhà trường, nhà mạng (ISP) vẫn biết em vào đâu. Trang web còn nhận ra máy em qua <b>vân tay kĩ thuật số</b>: những cài đặt riêng của trình duyệt, giống như dấu vân tay.' },
+            { ic: '🔑', hoi: 'Em có 8 tài khoản, khó nhớ hết 8 mật khẩu mạnh. Công cụ nào giúp em?', a: ['Chương trình quản lí mật khẩu', 'Dùng chung một mật khẩu', 'Viết mật khẩu lên mặt bàn'], d: 0, goiY: 'Một công cụ chuyên <b>lưu trữ và bảo vệ</b> mật khẩu.',
+              ten: 'Chương trình quản lí mật khẩu', noi: '<b>Lưu trữ và bảo vệ mật khẩu</b> an toàn, giúp mỗi tài khoản có một mật khẩu mạnh riêng.' },
+            { ic: '🧱', hoi: 'Quảng cáo gắn “trình theo dõi” lên trang web để thu thập thông tin cá nhân. Công cụ chặn chúng là…', a: ['Tiện ích chống theo dõi', 'Trình chống phân mảnh đĩa', 'Bộ gõ tiếng Việt'], d: 0, goiY: 'Tên công cụ có chữ “theo dõi”.',
+              ten: 'Tiện ích chống theo dõi', noi: '<b>Chặn các công cụ theo dõi</b> mà trang web hoặc quảng cáo dùng. (Trình chống phân mảnh đĩa chỉ sắp xếp lại ổ cứng cho máy chạy nhanh, không bảo vệ quyền riêng tư.)' },
+            { ic: '🚫', hoi: 'Cài đặt nào làm trang web <b>không lưu được</b> thói quen mua sắm, sở thích của em?', a: ['Chặn cookie', 'Bật thông báo', 'Tăng âm lượng'], d: 0, goiY: 'Nhớ lại “hộp cookie” ở Trạm 1.',
+              ten: 'Chặn cookie', noi: 'Trang web <b>không lưu được</b> hành vi duyệt web, sở thích, thói quen mua sắm của em.' },
+            { ic: '📍', hoi: 'Làm sao để ứng dụng không theo dõi được <b>hành trình di chuyển</b> của em?', a: ['Tắt GPS khi không dùng', 'Đổi hình nền', 'Bật Bluetooth'], d: 0, goiY: 'Nhớ lại nút cuối cùng trong mô phỏng bản đồ.',
+              ten: 'Tắt GPS', noi: 'Ứng dụng và dịch vụ <b>không theo dõi được vị trí</b> và hành trình di chuyển của em.' },
+          ] },
+        { loai: 'moPhong', ten: 'Thực hành: xóa lịch sử duyệt web trên Chrome', yeuCau: 'Làm như trên máy thật nhé. Bấm sai 2 lần, chỗ cần bấm sẽ nhấp nháy.',
+          canh: chrome(crGoc + `<div class="cr-ls" hidden><aside><b>History</b><p>Chrome history</p><p>Tabs from other devices</p><button type="button" class="cr-xoa">🗑️ Clear browsing data</button></aside>
+              <div class="cr-lsd"><b>Today</b><ul><li>09:30 · Dế Mèn phiêu lưu ký — sachhay.vn</li><li>09:02 · Giày đá bóng size 37 — shopee.vn</li><li>08:40 · Cách vẽ tranh phong cảnh — youtube.com</li><li>08:15 · Bài tập Toán lớp 6 — hoc247.net</li></ul></div></div>
+            <div class="cr-hop" hidden><h5>Clear browsing data</h5><p>Time range: <b>All time</b></p><label><input type="checkbox" checked disabled> Browsing history</label><label><input type="checkbox" checked disabled> Cookies and other site data</label><label><input type="checkbox" checked disabled> Cached images and files</label><div><button type="button">Cancel</button><button type="button" class="cr-ok">Clear data</button></div></div>`),
+          buoc: [
+            { goi: 'Bấm nút <b>⋮</b> (Customize and control Google Chrome) ở góc trên bên phải.', dich: '.cr-ba', lam: c => hien(c, '.cr-menu') },
+            { goi: 'Trong menu, chọn <b>History</b>.', dich: '[data-m="history"]', lam: c => hien(c, '.cr-con') },
+            { goi: 'Trong menu con hiện ra, chọn <b>History</b> một lần nữa.', dich: '[data-m="history2"]',
+              lam: c => { an(c, '.cr-menu'); an(c, '.cr-goc'); hien(c, '.cr-ls'); $('.tr-url', c).textContent = 'chrome://history'; $('.cr-ten', c).textContent = 'History'; },
+              ghi: 'Đây là trang <b>Lịch sử</b>: Chrome ghi lại mọi trang em đã vào, kèm thời gian.' },
+            { goi: 'Bấm <b>Clear browsing data</b> (Xóa dữ liệu duyệt web) ở cột bên trái.', dich: '.cr-xoa', lam: c => hien(c, '.cr-hop') },
+            { goi: 'Các ô cần xóa đã được chọn. Bấm <b>Clear data</b>.', dich: '.cr-ok',
+              lam: c => { an(c, '.cr-hop'); $('.cr-lsd ul', c).innerHTML = '<li>✨ Không còn mục nào trong lịch sử.</li>'; },
+              ghi: 'Lịch sử, cookie và các tệp lưu tạm đã được xóa ➜ trang web khó theo dõi thói quen của em hơn.' },
+          ], xongChu: 'Em đã biết xóa lịch sử duyệt web trên Chrome: ⋮ ➜ History ➜ History ➜ Clear browsing data.' },
+        { loai: 'moPhong', ten: 'Thực hành: mở cửa sổ ẩn danh trên Chrome và Edge', yeuCau: 'Mở cửa sổ duyệt web riêng tư trên <b>cả hai</b> trình duyệt.',
+          canh: `<div class="hai-tr">${chrome(crGoc + '<div class="an-tb" hidden><span>🕶️</span><b>You’ve gone Incognito</b><p>Lịch sử, cookie, dữ liệu biểu mẫu của cửa sổ này sẽ <b>không được lưu</b> sau khi em đóng nó.</p></div>')}
+            <div class="tr ed"><div class="tr-tab"><span class="tr-t">🌀 <span class="ed-ten">New tab</span></span></div>
+              <div class="tr-dc"><span>⟵ ⟳</span><span class="tr-url">Search or enter web address</span><button type="button" title="Favorites">☆</button><button type="button" class="ed-ba" title="Settings and more (Alt+F)">⋯</button></div>
+              <div class="tr-than"><div class="ed-goc cr-goc"><span class="ed-logo">Microsoft Edge</span><div class="cr-tim">🔍 Search the web</div></div>
+                <div class="an-tb ed-ip" hidden><span>🕵️</span><b>Browsing InPrivate</b><p>Edge sẽ <b>xóa lịch sử duyệt web, cookie và dữ liệu</b> khi em đóng tất cả cửa sổ InPrivate.</p></div>
+                <div class="ed-menu" hidden><button type="button">New tab <kbd>Ctrl+T</kbd></button><button type="button">New window <kbd>Ctrl+N</kbd></button><button type="button" data-m="ip">New InPrivate window <kbd>Ctrl+Shift+N</kbd></button><hr><button type="button">Zoom</button><button type="button">Favorites</button><button type="button">History</button><button type="button">Downloads</button><hr><button type="button">Settings</button></div></div></div></div>`,
+          buoc: [
+            { goi: 'Trên <b>Chrome</b> (bên trái): bấm nút <b>⋮</b>.', dich: '.cr-ba', lam: c => hien(c, '.cr-menu') },
+            { goi: 'Chọn <b>New Incognito window</b> (cửa sổ ẩn danh mới).', dich: '[data-m="an"]',
+              lam: c => { an(c, '.cr-menu'); an(c, '.cr .cr-goc'); hien(c, '.cr .an-tb'); $('.cr', c).classList.add('an'); $('.cr-ten', c).textContent = 'New Incognito tab'; $('.cr .tr-url', c).textContent = 'Search Google or type a URL'; },
+              ghi: 'Cửa sổ <b>Incognito</b> có màu tối để em dễ nhận ra.' },
+            { goi: 'Trên <b>Edge</b> (bên phải): bấm nút <b>⋯</b> (Settings and more).', dich: '.ed-ba', lam: c => hien(c, '.ed-menu') },
+            { goi: 'Chọn <b>New InPrivate window</b>.', dich: '[data-m="ip"]',
+              lam: c => { an(c, '.ed-menu'); an(c, '.ed-goc'); hien(c, '.ed-ip'); $('.ed', c).classList.add('ip'); $('.ed-ten', c).innerHTML = 'InPrivate <span class="ip-nhan">InPrivate</span>'; },
+              ghi: 'Edge gọi chế độ này là <b>InPrivate</b>. Nhớ nhé: ẩn danh chỉ giúp <b>người dùng chung máy</b> không biết em đã duyệt gì.' },
+          ], xongChu: 'Chrome: ⋮ ➜ New Incognito window · Edge: ⋯ ➜ New InPrivate window.' },
+        { loai: 'chon', ten: 'Lợi ích của duyệt web ẩn danh',
+          cau: [
+            { sao: true, hoi: 'Đâu là lợi ích của việc duyệt Web “ở chế độ riêng tư” hoặc “ẩn danh”?',
+              a: ['Cookie sẽ không báo cáo thông tin về bạn cho bên thứ ba.', 'Những người khác sẽ không biết được các hoạt động duyệt web của bạn dù sử dụng cùng một thiết bị.', 'Không thể sử dụng vân tay kỹ thuật số để theo dõi các hoạt động trên trình duyệt của bạn.', 'Trình duyệt web của bạn chặn quảng cáo.'], d: [1],
+              goiY: 'Nhớ thẻ “Ẩn danh ≠ tàng hình”: ẩn danh giúp ai không biết em đã xem gì?',
+              giai: 'Chế độ ẩn danh không lưu lịch sử trên máy, nên người dùng chung thiết bị không biết em đã duyệt gì. Nó không chặn quảng cáo và không làm em “tàng hình”: trong lúc em duyệt, cookie vẫn có thể gửi thông tin cho bên thứ ba, và <b>vân tay kĩ thuật số</b> (cách trang web nhận ra máy em qua cài đặt của trình duyệt) vẫn hoạt động.' },
+          ] },
+        { loai: 'chinh', ten: 'Bảng điều khiển quyền riêng tư', yeuCau: 'Chọn cách bảo vệ quyền riêng tư cho từng mục để <b>mức riêng tư đạt 100%</b>.', dau: '🕵️ Mức riêng tư của em',
+          dong: [
+            ['🍪', 'Cookie bên thứ ba', 'Quảng cáo đang theo em qua nhiều trang', ['Cho phép', 'Chặn'], 1, 'Chặn cookie giúp trang web không lưu được thói quen của em.'],
+            ['📍', 'GPS khi không dùng bản đồ', 'Ứng dụng vẫn đang đọc vị trí', ['Bật', 'Tắt'], 1, 'Tắt GPS: ứng dụng không thu thập được hành trình của em.'],
+            ['🧱', 'Tiện ích chống theo dõi', 'Trình duyệt chưa có', ['Chưa cài', 'Cài đặt'], 1, 'Tiện ích này chặn công cụ theo dõi của trang web, quảng cáo.'],
+            ['🔑', 'Cách lưu mật khẩu', 'Em có 8 tài khoản', ['Một mật khẩu cho mọi nơi', 'Trình quản lí mật khẩu'], 1, 'Trình quản lí mật khẩu lưu và bảo vệ mật khẩu an toàn.'],
+            ['🖥️', 'Dùng máy tính chung ở thư viện', 'Nhiều người dùng máy này', ['Cửa sổ thường', 'Cửa sổ ẩn danh'], 1, 'Ẩn danh: người dùng sau không thấy lịch sử của em.'],
+            ['🕘', 'Lịch sử duyệt web cũ', '3 tháng chưa xóa', ['Giữ lại hết', 'Xóa đi'], 1, 'Xóa lịch sử giúp hạn chế thu thập dữ liệu.'],
+          ] },
+        { loai: 'chon', ten: 'Công cụ bảo vệ quyền riêng tư',
+          cau: [
+            { sao: true, loai: 'ds', hoi: 'Bạn hãy chọn Đúng hoặc Sai với các công cụ có thể giúp bảo vệ quyền riêng tư kỹ thuật số của mình.',
+              cau: [['Trình chống phân mảnh đĩa.', false], ['Chương trình quản lý mật khẩu.', true], ['Tiện ích bổ sung chống theo dõi của trình duyệt.', true]],
+              goiY: 'Công cụ nào chỉ làm máy chạy nhanh hơn, không liên quan đến thông tin cá nhân?',
+              giai: '<b>Quyền riêng tư kĩ thuật số</b> là quyền giữ kín thông tin của em trên mạng. Trình chống phân mảnh đĩa chỉ sắp xếp lại dữ liệu trên ổ cứng cho máy chạy nhanh hơn, không liên quan đến việc theo dõi hay thu thập dữ liệu cá nhân.' },
+            { sao: true, hoi: 'Đâu là hai hành động bạn có thể thực hiện để giúp duy trì quyền riêng tư kỹ thuật số của bản thân?',
+              a: ['Định cấu hình cài đặt trình duyệt Web của bạn để chặn Cookie.', 'Tắt GPS trên thiết bị của bạn khi không sử dụng thường xuyên.', 'Chỉ sử dụng Email trường học của bạn để gửi thông tin cá nhân.', 'Lưu trữ tài liệu cá nhân của bạn trên vị trí lưu trữ đám mây.'], d: [0, 1],
+              goiY: 'Nhớ lại Bảng điều khiển quyền riêng tư vừa làm: hai mục 🍪 và 📍.',
+              giai: 'Chặn cookie và tắt GPS giúp hạn chế thu thập dữ liệu về thói quen và vị trí của em.' },
+          ] },
+      ] },
+  ],
+});
+</script>
+</body>
+</html>

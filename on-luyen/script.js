@@ -70,7 +70,10 @@ var ON_TAP = {
     ['', '']
   ], baihoc: [
     ['Bài 19', '../lessons/level1/bai-19/index.html', 'Sự cần thiết của bảo mật thông tin'],
-    ['Bài 20', '../lessons/level1/bai-20/index.html', 'Các mối nguy hiểm khi sử dụng công nghệ kĩ thuật số']
+    ['Bài 20', '../lessons/level1/bai-20/index.html', 'Các mối nguy hiểm khi sử dụng công nghệ kĩ thuật số'],
+    ['Bài 21', '../lessons/level1/bai-21/index.html', 'Cách phòng chống rủi ro khi sử dụng công nghệ kĩ thuật số'],
+    ['Bài 22', '../lessons/level1/bai-22/index.html', 'Tìm hiểu công nghệ thu thập dữ liệu'],
+    ['Bài 23', '../lessons/level1/bai-23/index.html', 'Máy tính và sức khỏe']
   ] },
   gs62:   { ten: 'GS6 Level 2', tests: [
     ['Ôn tập 1 - Test 1', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-can-ban-ve-cong-nghe-mw1i45b2axov-T1.html', 'Bài 01 đến 07'],

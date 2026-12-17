@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 21: Cách phòng chống rủi ro khi sử dụng công nghệ kĩ thuật số</title>
+<link rel="stylesheet" href="../khien-so.css">
+<style>
+/* máy tính bị bệnh */
+.pc{padding:14px;background:#334155}
+.pc-man{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:linear-gradient(135deg,#1e40af,#0e7490);border:6px solid #0f172a;border-bottom:0;border-radius:12px 12px 0 0;padding:16px;min-height:300px}
+.pc-tep,.pc-qc,.pc-phim,.pc-cham{border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.35}
+.pc-tep{background:#ffffffe6;font-family:Consolas,monospace;font-size:14px}
+.pc-tep span:not(.ks-dau){display:block}
+.pc-qc{background:#fde047;border:3px solid #dc2626;color:#7f1d1d;font-weight:800;text-align:center;transform:rotate(2deg)}
+.pc-qc u{display:inline-block;background:#dc2626;color:#fff;border-radius:8px;padding:0 10px;margin-top:4px;text-decoration:none}
+.pc-phim{background:#0f172a;color:#e2e8f0;font-size:30px;text-align:center}
+.pc-phim small{display:block;font:14px Consolas,monospace;color:#fca5a5}
+.pc-cham{background:#fff;color:#334155}
+.pc-cham i{display:block;height:10px;margin:6px 0;border-radius:99px;background:linear-gradient(90deg,#16a34a 18%,#e2e8f0 18%)}
+.pc-task{display:flex;gap:12px;align-items:center;background:#0f172a;color:#fff;border-radius:0 0 12px 12px;padding:6px 12px;font-size:15px}
+.pc-task .pc-gio{margin-left:auto}
+.pc-khien{background:#1e293b;border-radius:8px;padding:2px 10px}
+/* quán cà phê */
+.qcf{position:relative;padding:14px;min-height:330px;background:linear-gradient(#fef3c7 0 62%,#d6a77a 62%);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr auto;gap:12px;align-items:end}
+.qcf-bien{grid-column:1/3;align-self:start;font-weight:900;font-size:22px;color:#7c2d12}
+.qcf-wifi{align-self:start;justify-self:end;background:#fff;border:3px solid #0e7490;border-radius:12px;padding:6px 12px;font-weight:700;font-size:16px;line-height:1.3}
+.qcf-wifi small{display:block;font-weight:400;color:#64748b}
+.qcf-vat{background:#fff;border:3px solid #78350f;border-radius:14px;padding:8px 10px;text-align:center;font-size:36px;line-height:1.1}
+.qcf-vat small{display:block;font-size:14px;line-height:1.3;color:#334155;margin-top:4px}
+.qcf-vat b{color:var(--ok)}
+.qcf-nguoi{grid-column:1/-1;font-size:34px}
+.qcf-nguoi small{font-size:15px;font-weight:700;color:#7c2d12}
+@media(max-width:600px){.qcf{grid-template-columns:1fr 1fr}.qcf-bien{grid-column:1/-1}.qcf-wifi{grid-column:1/-1;justify-self:start}}
+/* điện thoại của Minh */
+.dtm{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;padding:16px;background:#e7d7c1 repeating-linear-gradient(90deg,#0000 0 60px,#0000000a 60px 62px)}
+.dtm-may{width:250px;background:#0f172a;border-radius:34px;padding:12px 10px;box-shadow:0 10px 0 #0003}
+.dtm-man{background:linear-gradient(#a5d8ff,#d0bfff);border-radius:24px;padding:10px;display:grid;gap:9px;min-height:440px;align-content:start}
+.dtm-tt{display:flex;justify-content:space-between;font-weight:800;font-size:14px;color:#0f172a}
+.dtm-man>div{background:#ffffffe8;border-radius:14px;padding:6px 10px;font-size:14px;line-height:1.35}
+.dtm-man small{display:block;color:#64748b}
+.dtm-khoa{text-align:center;font-weight:800}
+.dtm-quyen span:not(.ks-dau){display:inline-block;margin-top:4px;border:2px solid #475569;border-radius:8px;padding:0 6px;font-size:13px}
+.dtm-ban{display:grid;gap:10px;max-width:220px}
+.dtm-ban>div{background:#fff;border:3px solid #78350f;border-radius:14px;padding:8px 12px;font-size:15px;line-height:1.35}
+.dtm-ban .to{font-size:34px;line-height:1}
+/* trạm kiểm dịch */
+.mq-av{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:3px solid var(--dem);border-radius:18px;padding:12px 16px;background:#f8fafc}
+.mq-khien{font-size:54px}
+.mq-av>div:last-child{flex:1 1 260px}
+.mq-thanh{height:12px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin-top:6px}
+.mq-thanh i{display:block;height:100%;width:0;background:var(--ok);transition:width 1.4s linear}
+.mq-ds{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+.mq-ds li{display:flex;gap:12px;align-items:center;border:3px solid #b8c7d9;border-radius:14px;padding:8px 12px;flex-wrap:wrap;transition:background .3s}
+.mq-ds li>span:nth-child(2){flex:1 1 220px;line-height:1.3}
+.mq-ds small{display:block;color:#64748b;font-size:15px}
+.mq-ic{font-size:32px}
+.mq-ds .ks-nut{margin:0;padding:6px 16px;font-size:17px}
+.mq-ds li.doc{border-color:var(--no);background:#fee2e2}
+.mq-ds li.sach{border-color:var(--ok);background:#f0fdf4}
+.mq-kq{font-weight:800}
+.mq-ds li.dang .mq-ic{animation:ks-lac .5s infinite}
+.mq-cach{border:3px dashed var(--no);border-radius:14px;padding:10px 14px;font-weight:700;color:#7f1d1d}
+.mq-cl span{display:inline-block;background:#fee2e2;border-radius:10px;padding:2px 10px;margin:4px 6px 0 0}
+/* đường hầm VPN */
+.vpn-canh{position:relative;display:flex;align-items:center;gap:10px;border:3px solid var(--dem);border-radius:18px;padding:20px 14px 70px;background:#f8fafc;overflow:hidden}
+.vpn-may{flex:0 0 120px;text-align:center;font-size:54px;line-height:1.1}
+.vpn-may small{display:block;font-size:14px;font-weight:700;color:var(--dem)}
+.vpn-duong{position:relative;flex:1;height:44px;border-top:4px dashed #94a3b8}
+.vpn-ham{position:absolute;inset:-22px 0 auto;height:44px;border-radius:22px;background:linear-gradient(#0e7490,#164e63);opacity:0;transition:opacity .5s}
+.vpn.bat .vpn-ham{opacity:1}
+.vpn-goi{position:absolute;top:-21px;left:0;font-size:15px;font-weight:800;white-space:nowrap;background:#fff;border:2px solid var(--cam);border-radius:10px;padding:2px 8px;opacity:0}
+.vpn-goi.chay{animation:vpn-bay 2s linear forwards}
+@keyframes vpn-bay{0%{left:0;transform:none;opacity:1}100%{left:100%;transform:translateX(-100%);opacity:1}}
+@media(max-width:600px){.vpn-canh{padding-bottom:120px}.vpn-may{flex-basis:78px;font-size:38px}.vpn-may small{font-size:12px}.vpn-goi{font-size:12px;padding:2px 5px}.vpn-hacker{width:92%;font-size:32px}.vpn-nghe{font-size:14px;max-width:none}}
+.vpn-hacker{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;font-size:40px}
+.vpn-nghe{font-size:16px;font-weight:700;background:#fff;border:2px solid #64748b;border-radius:12px;padding:4px 10px;max-width:330px}
+.vpn-dk{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.vpn-dk .ks-nut{margin:0}
+.vpn-cong{display:flex;align-items:center;gap:10px;font-weight:800;cursor:pointer;border:3px solid var(--dem);border-radius:99px;padding:6px 16px;background:#fff}
+.vpn-cong input{width:26px;height:26px;accent-color:var(--ok)}
+/* SSO */
+.sso{display:grid;gap:14px}
+.sso-dn{border:3px solid #b8c7d9;border-radius:16px;padding:14px;text-align:center;background:#fff}
+.sso-gg,.sso-vao{font-weight:800;border:3px solid var(--bien);background:#fff;border-radius:12px;padding:8px 18px;color:var(--bien)}
+.sso-form p{font-family:Consolas,monospace;border:2px solid #cbd5e1;border-radius:10px;padding:4px 12px;max-width:340px;margin:6px auto;text-align:left}
+.sso-ok{font-weight:800;color:var(--ok)}
+.sso-app{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sso-a{border:3px dashed #94a3b8;border-radius:16px;background:#fff;padding:10px;font-weight:800;font-size:20px;filter:grayscale(1);transition:all .3s}
+.sso-a small{display:block;font-size:14px;color:#64748b}
+.sso-a.mo{border-style:solid;border-color:var(--ok);filter:none;background:#f0fdf4}
+.sso-man{border:3px solid var(--ok);border-radius:16px;padding:12px 16px;background:#fff;animation:ks-ra .4s}
+/* email */
+.mail{border:2px solid #cbd5e1;border-radius:12px;overflow:hidden;font-size:18px}
+.mail-dau{background:#f1f5f9;padding:10px 14px;border-bottom:2px solid #cbd5e1}
+.mail-n{display:inline-block;width:70px;color:#64748b;font-weight:700}
+.mail-than{padding:12px 16px;display:grid;gap:8px}
+.mail-link{color:#1d4ed8;text-decoration:underline}
+/* prompt */
+.pr{border:3px solid #6366f1;border-radius:16px;overflow:hidden}
+.pr-dau{background:#6366f1;color:#fff;font-weight:800;padding:6px 14px}
+.pr-chu{padding:14px 16px;font-size:19px;line-height:1.9}
+</style>
+</head>
+<body>
+<header class="ks-hero">
+  <div class="ks-hero-chu">
+    <span class="ks-mon">IC3 GS6 · Level 1 · Chủ đề: An toàn bảo mật</span>
+    <h1><span>Bài 21</span>Cách phòng chống rủi ro khi sử dụng công nghệ kĩ thuật số</h1>
+    <p>Chào mừng em gia nhập <b>Biệt đội Khiên Số</b>! Thành phố Số đang bị 5 loại rủi ro tấn công: <b>phần mềm độc hại</b>, <b>mạng không an toàn</b>, <b>kẻ lừa đảo</b>, <b>điện thoại hớ hênh</b> và <b>AI dùng sai cách</b>. Vượt qua 5 trạm để trở thành Hiệp sĩ Khiên Số nhé!</p>
+    <div class="ks-luat"><span>🔓 Xong hoạt động trước mới mở hoạt động sau</span><span>⭐ Câu hỏi ⭐: lần trả lời đầu tiên được tính sao</span><span>📌 Cuối mỗi trạm có Ghi nhớ</span><span>💾 Tiến độ được lưu trên máy</span></div>
+  </div>
+  <div class="ks-hero-hinh" aria-hidden="true">🛡️</div>
+</header>
+<main id="ks"></main>
+<script src="../khien-so.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// Trạm kiểm dịch: phải cập nhật trình diệt virus trước, rồi quét hết 5 tệp
+function quetVirus(el, xong) {
+  const tep = [
+    ['📄', 'bai-tap-toan.docx', 'Tải từ Google Classroom của lớp', 0],
+    ['🎮', 'game-mien-phi-crack.exe', 'Tải từ một trang web lạ', 1],
+    ['💾', 'USB của bạn Nam', 'Vừa cắm vào máy tính', 1],
+    ['🖼️', 'anh-lop-6A.jpg', 'Cô chủ nhiệm gửi qua email trường', 0],
+    ['🎁', 'qua-tang.zip', 'Email lạ: “Bạn đã trúng thưởng!”', 1],
+  ];
+  el.innerHTML = `<div class="mq-av"><span class="mq-khien">🛡️</span><div><b>Trình diệt virus</b><p class="mq-tt">⚠️ Dữ liệu nhận diện virus đã cũ: <b>90 ngày</b> chưa cập nhật.</p><div class="mq-thanh"><i></i></div><button type="button" class="ks-nut mq-cn">🔄 Cập nhật ngay</button></div></div>
+    <ul class="mq-ds">${tep.map((t, i) => `<li data-i="${i}"><span class="mq-ic">${t[0]}</span><span><b>${t[1]}</b><small>${t[2]}</small></span><button type="button" class="ks-nut ks-nut2">🔍 Quét</button><span class="mq-kq"></span></li>`).join('')}</ul>
+    <div class="mq-cach">🗄️ Khu cách ly: <span class="mq-cl"></span></div><div class="ks-pk" aria-live="polite"></div>`;
+  let moi = false, quet = 0;
+  $('.mq-cn', el).onclick = e => {
+    e.currentTarget.disabled = true; e.currentTarget.textContent = '⏳ Đang cập nhật…'; $('.mq-thanh i', el).style.width = '100%';
+    setTimeout(() => { moi = true; $('.mq-tt', el).innerHTML = '✅ Đã cập nhật! Giờ trình diệt virus nhận ra được <b>cả virus mới nhất</b>.'; $('.mq-cn', el).remove(); KhienSo.am('dung'); }, 1400);
+  };
+  $$('.mq-ds .ks-nut', el).forEach(b => b.onclick = () => {
+    if (!moi) { KhienSo.am('sai'); return KhienSo.bao('⚠️ Trình diệt virus đã cũ, <b>không nhận ra virus mới</b>! Hãy cập nhật trước.'); }
+    const li = b.closest('li'), t = tep[li.dataset.i];
+    b.disabled = true; b.textContent = '⏳ Đang quét…'; li.classList.add('dang');
+    setTimeout(() => {
+      b.remove(); li.classList.remove('dang'); quet++;
+      if (t[3]) { li.classList.add('doc'); $('.mq-kq', li).textContent = '🦠 Có virus! Đã cách ly'; $('.mq-cl', el).insertAdjacentHTML('beforeend', `<span>${t[0]} ${t[1]}</span>`); KhienSo.am('lat'); }
+      else { li.classList.add('sach'); $('.mq-kq', li).textContent = '✅ An toàn'; KhienSo.am('dung'); }
+      if (quet === tep.length) {
+        $('.ks-pk', el).innerHTML = '<p class="ks-ok">🎉 Quét xong 5/5 tệp, chặn được <b>3 tệp nhiễm virus</b>! Nhớ nhé: <b>cập nhật</b> trình diệt virus và <b>quét mọi tệp tải về, mọi USB</b> trước khi mở.</p>';
+        xong();
+      }
+    }, 1000);
+  });
+}
+
+// Đường hầm VPN: gửi một lần khi tắt VPN, một lần khi bật VPN
+function vpn(el, xong) {
+  el.innerHTML = `<div class="vpn"><div class="vpn-canh">
+      <div class="vpn-may">💻<small>Laptop của em<br>☕ Wi-Fi quán cà phê</small></div>
+      <div class="vpn-duong"><div class="vpn-ham"></div><span class="vpn-goi"></span></div>
+      <div class="vpn-may">🎮<small>Diễn đàn trò chơi<br>(http, không có 🔒)</small></div>
+      <div class="vpn-hacker">🕵️<span class="vpn-nghe">Kẻ gian cùng quán đang nghe lén Wi-Fi…</span></div>
+    </div>
+    <div class="vpn-dk"><button type="button" class="ks-nut">📨 Gửi mật khẩu</button><label class="vpn-cong"><input type="checkbox" autocomplete="off"> <span>VPN: TẮT</span></label></div></div>
+    <div class="ks-pk" aria-live="polite"></div>`;
+  const khung = $('.vpn', el), hop = $('input', el), goi = $('.vpn-goi', el), nghe = $('.vpn-nghe', el), pk = $('.ks-pk', el), gui = $('.ks-nut', el);
+  let tat = false, bat = false;
+  hop.onchange = () => { khung.classList.toggle('bat', hop.checked); $('.vpn-cong span', el).textContent = 'VPN: ' + (hop.checked ? 'BẬT 🔒' : 'TẮT'); };
+  gui.onclick = () => {
+    const co = hop.checked; gui.disabled = hop.disabled = true;
+    goi.textContent = co ? '🔒 x7#qK!9@zP' : '🔑 matkhau: meomeo123';
+    goi.classList.remove('chay'); void goi.offsetWidth; goi.classList.add('chay');
+    nghe.textContent = '👂 Đang nghe lén…';
+    setTimeout(() => {
+      gui.disabled = hop.disabled = false;
+      if (co) {
+        bat = true; KhienSo.am('dung');
+        nghe.innerHTML = '😖 Chỉ thấy “x7#qK!9@zP”… Không đọc được gì!';
+        pk.innerHTML = `<p class="ks-ok">✅ Có VPN, dữ liệu đi trong <b>đường hầm được mã hóa</b>. Kẻ gian chỉ thấy những kí tự lộn xộn.</p>${tat ? '' : '<p class="ks-giai">👉 Giờ em hãy <b>tắt VPN</b> rồi gửi lại, để xem chuyện gì xảy ra khi không có VPN nhé!</p>'}`;
+      } else {
+        tat = true; KhienSo.am('sai');
+        nghe.innerHTML = '😈 Đọc được rồi: <b>matkhau: meomeo123</b>';
+        pk.innerHTML = `<p class="ks-no">😱 Không có VPN, kẻ gian trên cùng Wi-Fi công cộng <b>đọc được mật khẩu</b> của em!${bat ? '' : ' Giờ hãy <b>bật VPN</b> rồi gửi lại.'}</p>`;
+      }
+      if (tat && bat) { pk.insertAdjacentHTML('beforeend', '<p class="ks-giai">💡 Tốt nhất là <b>không dùng Wi-Fi công cộng</b> khi đăng nhập tài khoản. Nếu bắt buộc phải dùng, hãy bật <b>VPN</b>.</p>'); xong(); }
+    }, 2100);
+  };
+}
+
+KhienSo({
+  ma: 'l1-b21',
+  huyHieu: '🛡️ Hiệp sĩ Khiên Số',
+  tram: [
+    { ten: 'Phần mềm độc hại', icon: '🦠', mau: '#c2255c',
+      gioiThieu: 'Những “con bọ” vô hình có thể chui vào máy tính qua <b>tệp tải về</b>, <b>USB</b> hay <b>email lạ</b>.',
+      ghiNho: { cau: [
+        'Luôn [[cập nhật]] chương trình chống virus và [[quét virus]] thường xuyên.',
+        'Quét mọi tệp [[tải về]] từ Internet và mọi [[USB]], CD, DVD kết nối với máy tính.',
+        'Cài tiện ích chống [[Spyware]]/Adware; dùng [[Windows Defender]] để theo dõi phần mềm gián điệp.',
+      ], thua: ['tắt', 'Bluetooth', 'xóa lịch sử'] },
+      hd: [
+        { loai: 'hinh', ten: 'Khám bệnh cho chiếc máy tính', yeuCau: 'Máy tính của bạn Tú có nhiều chỗ bất thường. Bấm vào từng dấu <b>?</b> và đoán xem “kẻ phá hoại” nào đang gây ra chuyện đó.',
+          canh: `<div class="pc"><div class="pc-man">
+              <div class="pc-tep" data-diem="0"><span>📄 baitap.docx</span><span>📄 baitap (2).docx</span><span>📄 baitap (3).docx</span><span>📄 baitap (4).docx</span><span>📄 baitap (5).docx …</span></div>
+              <div class="pc-qc" data-diem="1">🎉 CHÚC MỪNG!<br>Bạn trúng iPhone!<br><u>Bấm nhận ngay</u></div>
+              <div class="pc-phim" data-diem="2">⌨️👁️<small>…m·a·t·k·h·a·u…</small></div>
+              <div class="pc-cham" data-diem="3">⏳ Đang mở Word…<i></i>Đã chờ <b>5 phút</b> rồi!</div>
+            </div><div class="pc-task"><span>⊞</span><span class="pc-khien" data-diem="4">🛡️ Windows Defender</span><span class="pc-gio">10:30</span></div></div>`,
+          diem: [
+            { ic: '🦠', nhan: 'Tệp tự sinh ra hàng loạt', hoi: 'Tệp “baitap.docx” tự sinh ra hàng chục bản sao. Kẻ nào biết <b>tự nhân bản</b>, lây từ tệp này sang tệp khác?', a: ['Virus', 'Adware', 'Windows Defender'], d: 0,
+              goiY: 'Nó lây lan giống bệnh cúm lây từ người này sang người khác.', ten: 'Virus', noi: 'Chương trình xấu biết <b>tự nhân bản</b>, lây từ tệp này sang tệp khác. Nó có thể làm hỏng dữ liệu, làm máy chạy chậm hoặc không khởi động được.' },
+            { ic: '📢', nhan: 'Quảng cáo tự bật lên', hoi: 'Cửa sổ quảng cáo cứ tự bật lên, trang chủ trình duyệt bị đổi. Thủ phạm là…', a: ['Adware — phần mềm quảng cáo', 'Virus', 'VPN'], d: 0,
+              goiY: '“Ad” là viết tắt của <i>advertisement</i>, nghĩa là quảng cáo.', ten: 'Adware — phần mềm quảng cáo', noi: 'Liên tục <b>bật quảng cáo</b> phiền phức, tự đổi trang chủ, dụ em bấm vào trang lạ. ⚠️ Đừng bao giờ bấm vào quảng cáo “trúng thưởng”!' },
+            { ic: '🕵️', nhan: 'Con mắt trên bàn phím', hoi: 'Một chương trình lén <b>ghi lại mọi phím em gõ</b>, cả mật khẩu, rồi gửi cho kẻ xấu. Đó là…', a: ['Spyware — phần mềm gián điệp', 'Adware', 'Phần mềm diệt virus'], d: 0,
+              goiY: '“Spy” trong tiếng Anh nghĩa là gián điệp.', ten: 'Spyware — phần mềm gián điệp', noi: 'Lén <b>theo dõi</b> em: ghi lại trang web em vào, phím em gõ (cả mật khẩu!) rồi gửi cho kẻ xấu.' },
+            { ic: '🚨', nhan: 'Máy chạy chậm bất thường', hoi: 'Mở Word mất 5 phút, quảng cáo lạ hiện liên tục, tệp tự sinh ra. Đây là dấu hiệu gì?', a: ['Máy có thể đã nhiễm phần mềm độc hại', 'Máy đang tự cập nhật bình thường', 'Màn hình bị bẩn'], d: 0,
+              goiY: 'Nhìn lại những chỗ bất thường khác trên màn hình này.', ten: 'Dấu hiệu máy bị nhiễm', noi: 'Máy <b>chậm bất thường</b>, quảng cáo lạ, tệp tự biến mất hoặc đổi tên, trình duyệt tự mở trang lạ ➜ báo người lớn và <b>quét virus</b> ngay.' },
+            { ic: '🪟', nhan: 'Tấm khiên dưới thanh tác vụ', hoi: 'Tấm khiên 🛡️ dưới thanh tác vụ là <b>Windows Defender</b>, có sẵn trong Windows. Nó giúp gì cho máy?', a: ['Theo dõi hệ thống, phát hiện phần mềm gián điệp và virus', 'Phát nhạc khi khởi động máy', 'Làm Internet chạy nhanh hơn'], d: 0,
+              goiY: 'Hình tấm khiên cho em biết nó dùng để bảo vệ.', ten: 'Windows Defender — “bác sĩ” có sẵn', noi: '<b>Windows Defender</b> có sẵn trong Windows, giúp <b>theo dõi hệ thống</b>, phát hiện phần mềm gián điệp và virus. Hãy để nó luôn bật!' },
+          ] },
+        { loai: 'doan', ten: 'Chọn tấm khiên cho từng tình huống', yeuCau: 'Mỗi tình huống cần một <b>tấm khiên</b> chống phần mềm độc hại. Chọn cách làm đúng để mở tấm khiên. Bí quá thì bấm <b>💡 Xin gợi ý</b>!',
+          the: [
+            { ic: '🔄', hoi: 'Máy báo: “Chương trình diệt virus có bản mới”. Em nên…', a: ['Cập nhật ngay', 'Bấm “Để sau” mãi', 'Gỡ chương trình đi'], d: 0, goiY: 'Virus mới xuất hiện mỗi ngày. Chương trình cũ không nhận ra chúng.',
+              ten: 'Khiên: Cập nhật thường xuyên', noi: 'Luôn <b>cập nhật</b> chương trình phòng chống virus để nhận ra cả những virus mới.' },
+            { ic: '🔍', hoi: 'Đã lâu máy chưa được kiểm tra. Việc nên làm <b>định kì</b> là…', a: ['Quét virus, ví dụ mỗi tuần một lần', 'Chờ máy hỏng rồi mới quét', 'Không cần làm gì'], d: 0, goiY: 'Giống như đi khám sức khỏe định kì.',
+              ten: 'Khiên: Quét virus thường xuyên', noi: '<b>Quét virus</b> định kì bằng chương trình chống virus.' },
+            { ic: '📥', hoi: 'Em vừa tải một tệp bài tập từ Internet. Trước khi mở, em…', a: ['Quét tệp đó bằng chương trình chống virus', 'Mở ngay cho nhanh', 'Đổi tên tệp cho đẹp'], d: 0, goiY: 'Tệp trên Internet có thể bị cài kèm mã độc.',
+              ten: 'Khiên: Quét tệp tải về', noi: 'Luôn <b>quét tất cả tập tin tải về</b> từ Internet trước khi mở.' },
+            { ic: '🧹', hoi: 'Máy bị Adware làm phiền. Em có thể cài thêm…', a: ['Ứng dụng chống Spyware/Adware đáng tin cậy', 'Thêm thật nhiều trò chơi', 'Một hình nền mới'], d: 0, goiY: 'Chọn thứ có chữ “chống” nhé.',
+              ten: 'Khiên: Chống Spyware/Adware', noi: 'Cài ứng dụng, tiện ích <b>chống Spyware/Adware</b> miễn phí, đáng tin cậy.' },
+          ] },
+        { loai: 'tuyChinh', ten: 'Trạm kiểm dịch: quét trước khi mở', yeuCau: 'Có 5 tệp đang chờ vào máy. Hãy <b>cập nhật</b> trình diệt virus, rồi bấm <b>Quét</b> từng tệp. Tệp nhiễm virus sẽ bị đưa vào khu cách ly.', ve: quetVirus },
+        { loai: 'phanLoai', ten: 'Nên hay không nên?', yeuCau: 'Bấm chọn một thẻ, rồi bấm vào giỏ phù hợp (hoặc kéo thả thẻ vào giỏ).',
+          nhom: ['👍 Nên làm', '👎 Không nên làm'],
+          muc: [
+            ['Quét USB của bạn trước khi mở tệp', 0, 'USB có thể mang virus từ máy khác sang.'],
+            ['Bật cập nhật tự động cho phần mềm diệt virus', 0, 'Cập nhật giúp nhận ra virus mới.'],
+            ['Tắt phần mềm diệt virus cho máy chạy nhanh hơn', 1, 'Tắt đi là để máy “không có áo giáp”.'],
+            ['Mở ngay tệp “qua-tang.exe” trong email lạ', 1, 'Tệp chạy được (.exe) từ người lạ rất có thể là virus.'],
+            ['Tải game “bẻ khóa” (crack) từ trang web lạ', 1, 'Phần mềm bẻ khóa thường bị cài kèm mã độc.'],
+            ['Để Windows Defender theo dõi máy', 0, 'Windows Defender giúp phát hiện phần mềm gián điệp.'],
+            ['Bấm “Để sau” mãi khi máy nhắc cập nhật', 1, 'Bỏ qua cập nhật là để ngỏ cửa cho virus.'],
+            ['Quét tệp vừa tải về trước khi mở', 0, 'Tệp tải từ Internet có thể chứa mã độc.'],
+          ] },
+        { loai: 'chon', ten: 'Tình huống USB',
+          cau: [
+            { sao: true, hoi: 'Bạn Nam cắm USB của một bạn cùng lớp vào máy tính để chép bài. Nam nên làm gì <b>trước tiên</b>?',
+              a: ['Quét USB bằng chương trình chống virus.', 'Mở ngay tất cả các tệp trong USB.', 'Tắt Windows Defender để chép nhanh hơn.', 'Xóa hết dữ liệu trong máy tính.'], d: [0],
+              giai: 'Mọi thiết bị kết nối (USB, CD, DVD…) đều cần được quét virus trước khi mở tệp.' },
+          ] },
+      ] },
+    { ten: 'Kết nối mạng', icon: '📶', mau: '#0e7490',
+      gioiThieu: 'Giảm thiểu rủi ro kết nối mạng là biết dùng Internet an toàn để bảo vệ <b>tài khoản, dữ liệu và thiết bị</b> của mình.',
+      ghiNho: { cau: [
+        'Hạn chế dùng [[Wi-Fi công cộng]] (quán cà phê, sân bay…), nhất là khi đăng nhập tài khoản.',
+        'Nếu bắt buộc phải dùng, hãy bật [[VPN]] để tạo đường truyền được mã hóa.',
+        '[[SSO]]: đăng nhập một lần, vào được nhiều ứng dụng — mật khẩu chính phải thật mạnh.',
+        'Đừng chơi trò [[Điền và đăng]] làm lộ thông tin cá nhân.',
+        'Cài [[tiện ích chống theo dõi]] cho trình duyệt để bảo vệ quyền riêng tư.',
+      ], thua: ['Bluetooth', 'Cookie'] },
+      hd: [
+        { loai: 'docHieu', ten: 'Tìm hiểu: VPN và SSO', yeuCau: 'Đọc lần lượt từng thẻ. Thẻ nào có câu hỏi ✍️, em trả lời đúng mới sang được thẻ sau.',
+          the: [
+            { ic: '☕', ten: 'Wi-Fi công cộng có gì nguy hiểm?', noi: '<p>Wi-Fi ở <b>quán cà phê, sân bay</b> thường không cần mật khẩu. Ai ở đó cũng dùng chung mạng này.</p><p>Kẻ gian dùng chung mạng có thể <b>nghe lén</b> dữ liệu em gửi đi.</p><p class="ks-dh-vd">💻 ── 🔑 matkhau123 ──▶ 🌐<br>👂 Kẻ gian: “Đọc được rồi!”</p>' },
+            { ic: '🚇', ten: 'VPN — Mạng riêng ảo', noi: '<p><b>VPN</b> (<i>Virtual Private Network</i>) tạo một <b>đường hầm được mã hóa</b> giữa máy em và Internet.</p><p><b>Mã hóa</b> là biến dữ liệu thành kí tự lộn xộn, chỉ nơi nhận mới đọc lại được.</p><p class="ks-dh-vd">💻 ══ 🔒 x7#qK!9@zP ══▶ 🌐<br>👂 Kẻ gian: “Chẳng hiểu gì cả!”</p>',
+              hoi: 'Khi em bật VPN, kẻ nghe lén nhìn thấy gì?', a: ['Những kí tự lộn xộn, không đọc được', 'Mật khẩu thật của em', 'Màn hình máy tính của em'], d: 0 },
+            { ic: '👉', ten: 'Khi nào dùng VPN?', noi: '<p>Tốt nhất là <b>không dùng Wi-Fi công cộng</b> khi đăng nhập tài khoản.</p><p>Nếu <b>bắt buộc</b> phải dùng, hãy <b>bật VPN trước</b> khi gửi thông tin.</p>' },
+            { ic: '🔑', ten: 'SSO — Đăng nhập một lần', noi: '<p><b>SSO</b> (<i>Single Sign-On</i>): đăng nhập <b>một</b> tài khoản là vào được <b>nhiều</b> dịch vụ, không phải nhập lại mật khẩu.</p><p class="ks-dh-vd">🔑 Đăng nhập Google 1 lần<br>➜ 📧 Gmail · 📁 Drive · ▶️ YouTube</p><p>Giống <b>một chiếc chìa khóa mở nhiều cánh cửa</b>.</p>',
+              hoi: 'Dùng SSO, em phải đăng nhập mấy lần để vào cả Gmail, Drive và YouTube?', a: ['Một lần', 'Ba lần, mỗi dịch vụ một lần', 'Không cần đăng nhập lần nào'], d: 0 },
+            { ic: '🛡️', ten: 'Lợi ích và lưu ý của SSO', noi: '<p>✅ Chỉ cần nhớ <b>một bộ tài khoản</b>.</p><p>✅ Tài khoản được <b>quản lí tập trung</b>, dễ bật <b>xác minh 2 bước</b> ➜ <b>bảo mật tốt hơn</b>.</p><p>⚠️ SSO <b>vẫn cần mật khẩu</b>. Một chìa mở nhiều cửa, nên mật khẩu phải <b>thật mạnh</b>.</p>',
+              hoi: 'Vì sao mật khẩu của tài khoản SSO phải thật mạnh?', a: ['Vì lộ nó là lộ tất cả các dịch vụ', 'Vì SSO không cần mật khẩu', 'Vì mật khẩu mạnh làm mạng nhanh hơn'], d: 0 },
+          ] },
+        { loai: 'hinh', ten: 'Một buổi chiều ở quán cà phê',
+          yeuCau: 'Quán cà phê có 5 chỗ liên quan đến <b>an toàn mạng</b>. Bấm vào từng dấu <b>?</b> để khám phá.',
+          canh: `<div class="qcf"><div class="qcf-bien">☕ Quán Cà Phê Mây</div>
+              <div class="qcf-wifi" data-diem="0">📶 Wi-Fi: <b>Free_WiFi_May</b><small>Mật khẩu: không cần</small></div>
+              <div class="qcf-vat" data-diem="1">💻<small>Laptop chị Mai<br><b>🔒 VPN: BẬT</b></small></div>
+              <div class="qcf-vat" data-diem="2">📱<small>“Tên thú cưng + tên đường nhà bạn = nghệ danh của bạn! 👇”</small></div>
+              <div class="qcf-vat" data-diem="3">🔑<small>Đăng nhập bằng Google<br>Gmail · Drive · YouTube</small></div>
+              <div class="qcf-nguoi"><span class="qcf-vat" data-diem="4" style="display:inline-block;font-size:30px">🧩<small>Tiện ích: đã chặn 12 trình theo dõi</small></span> 🕵️ <small>Người lạ ngồi góc quán…</small></div></div>`,
+          diem: [
+            { ic: '☕', nhan: 'Wi-Fi miễn phí của quán', hoi: 'Wi-Fi của quán không cần mật khẩu. Dùng nó để đăng nhập ngân hàng thì sao?', a: ['Có thể bị kẻ gian dùng chung mạng nghe lén, đánh cắp mật khẩu', 'Hoàn toàn an toàn vì là Wi-Fi của quán', 'Mạng sẽ chạy nhanh hơn'], d: 0,
+              goiY: 'Nhìn người lạ ngồi góc quán — người đó cũng dùng chung Wi-Fi này.', ten: 'Wi-Fi công cộng', noi: 'Wi-Fi ở <b>quán cà phê, sân bay, trung tâm thương mại</b>… thường không được bảo mật. Người dùng chung mạng có thể tìm cách <b>đánh cắp mật khẩu</b> hoặc dữ liệu.' },
+            { ic: '🚇', nhan: 'Laptop bật VPN', hoi: 'Laptop của chị Mai bật <b>VPN</b>. VPN tạo ra thứ gì?', a: ['Một đường truyền được mã hóa, như đường hầm bí mật', 'Một mạng Wi-Fi miễn phí mới', 'Một phần mềm diệt virus'], d: 0,
+              goiY: 'Nhớ lại thẻ 🚇 VPN ở hoạt động “Tìm hiểu” vừa rồi.', ten: 'VPN — Mạng riêng ảo', noi: 'VPN tạo một <b>đường truyền được mã hóa</b>. Dù có người nghe lén, họ chỉ thấy những kí tự lộn xộn.' },
+            { ic: '📝', nhan: 'Bài đăng “nghệ danh”', hoi: 'Bài đăng: “Tên thú cưng + tên đường nhà bạn = nghệ danh của bạn!”. Trả lời bài này có hại gì?', a: ['Lộ thông tin cá nhân — có thể là câu trả lời cho câu hỏi bảo mật tài khoản', 'Không hại gì, chỉ để vui', 'Làm điện thoại hết pin'], d: 0,
+              goiY: 'Khi quên mật khẩu, trang web hay hỏi: “Tên thú cưng đầu tiên của bạn là gì?”', ten: 'Trò “Điền và đăng”', noi: 'Những bài đăng kiểu này dụ em để lộ <b>thông tin cá nhân</b>. Đừng chơi trò <b>“Điền và đăng”</b>!' },
+            { ic: '🔑', nhan: 'Nút “Đăng nhập bằng Google”', hoi: 'Đăng nhập Google <b>một lần</b> là vào được cả Gmail, Drive, YouTube. Cách này gọi là…', a: ['SSO — Đăng nhập một lần', 'VPN', 'Wi-Fi công cộng'], d: 0,
+              goiY: 'Nhớ lại thẻ 🔑 SSO ở hoạt động “Tìm hiểu” vừa rồi.', ten: 'SSO — Đăng nhập một lần', noi: 'Em vẫn cần <b>mật khẩu</b>, chỉ là nhập <b>một lần</b>. <b>Thông tin xác thực</b> (tên đăng nhập, mật khẩu) được nhà cung cấp tài khoản (ví dụ Google) <b>quản lí tập trung</b> và bảo vệ. Nên bật <b>xác minh 2 bước</b>: sau mật khẩu, nhập thêm mã gửi về điện thoại.' },
+            { ic: '🧩', nhan: 'Mảnh ghép trên trình duyệt', hoi: 'Mảnh ghép 🧩 là một <b>tiện ích mở rộng</b> chặn các trang web theo dõi em. Nó bảo vệ điều gì?', a: ['Quyền riêng tư khi lướt web', 'Pin của máy', 'Tốc độ Wi-Fi'], d: 0,
+              goiY: 'Nó không cho người khác biết em xem gì, bấm gì.', ten: 'Tiện ích chống theo dõi', noi: '<b>Tiện ích mở rộng trình duyệt chống theo dõi</b> (anti-tracking extension) chặn các công cụ theo dõi, giữ <b>quyền riêng tư</b> cho em.' },
+          ] },
+        { loai: 'tuyChinh', ten: 'Đường hầm bí mật VPN', yeuCau: 'Em ngồi ở quán cà phê và cần gửi mật khẩu lên một trang web <b>không có 🔒 https</b>. Hãy gửi thử khi <b>TẮT VPN</b>, sau đó <b>BẬT VPN</b> rồi gửi lại. Quan sát kẻ nghe lén nhé!', ve: vpn },
+        { loai: 'chon', ten: 'Tình huống ở sân bay',
+          cau: [
+            { sao: true, hoi: 'Em đang ở sân bay và <b>bắt buộc</b> phải dùng Wi-Fi miễn phí để gửi bài tập qua email. Cách nào an toàn nhất?',
+              a: ['Bật VPN trước khi gửi.', 'Tắt phần mềm diệt virus cho mạng nhanh hơn.', 'Chọn Wi-Fi tên “Free_WiFi_SieuNhanh” vì nó nhanh nhất.', 'Gửi kèm mật khẩu email trong thư cho chắc chắn.'], d: [0],
+              giai: 'VPN tạo đường truyền được mã hóa, kẻ nghe lén trên Wi-Fi công cộng không đọc được dữ liệu.' },
+          ] },
+        { loai: 'moPhong', ten: 'Một chìa khóa — nhiều cánh cửa (SSO)', chiDan: true,
+          canh: `<div class="sso"><div class="sso-dn"><button type="button" class="sso-gg">🔑 Đăng nhập bằng tài khoản Google</button>
+              <div class="sso-form" hidden><p>📧 minhanh.hs@gmail.com</p><p>🔒 ••••••••••••</p><button type="button" class="sso-vao">Đăng nhập</button></div>
+              <p class="sso-ok" hidden>✅ Đã đăng nhập <b>1 lần</b> duy nhất</p></div>
+            <div class="sso-app">${['📧 Gmail', '📁 Drive', '▶️ YouTube', '🏫 Classroom', '🗺️ Maps'].map(a => `<button type="button" class="sso-a">${a}<small>🔒 Chưa đăng nhập</small></button>`).join('')}</div>
+            <div class="sso-man" hidden></div></div>`,
+          buoc: [
+            { goi: 'Bấm <b>Đăng nhập bằng tài khoản Google</b>.', dich: '.sso-gg', lam: c => { $('.sso-gg', c).hidden = true; $('.sso-form', c).hidden = false; } },
+            { goi: 'Tài khoản và mật khẩu đã được nhập sẵn. Bấm <b>Đăng nhập</b>.', dich: '.sso-vao',
+              lam: c => { $('.sso-form', c).hidden = true; $('.sso-ok', c).hidden = false; $$('.sso-a', c).forEach((a, i) => setTimeout(() => { a.classList.add('mo'); $('small', a).textContent = '✅ Vào được ngay'; }, 250 * i)); },
+              ghi: 'Chỉ <b>một lần</b> đăng nhập mà cả 5 dịch vụ đều nhận ra em!' },
+            { goi: 'Bấm mở <b>📁 Drive</b> để xem tài liệu của em.', dich: '.sso-a:nth-child(2)',
+              lam: c => { const m = $('.sso-man', c); m.hidden = false; m.innerHTML = '📁 <b>Drive của Minh Anh</b>: Bai-tap-Tin-hoc.docx · Anh-lop-6A.jpg — <b>không cần nhập lại mật khẩu!</b>'; },
+              ghi: 'Lợi ích của SSO: <b>chỉ cần nhớ một bộ tài khoản</b>; vào được email, tài liệu, ứng dụng, trang web; <b>bảo mật mạnh hơn</b> vì được quản lí tập trung, dễ bật xác minh 2 bước. SSO <b>vẫn cần mật khẩu</b>, chỉ là em không phải nhập lại nhiều lần. ⚠️ Một chìa mở nhiều cửa, nên mật khẩu này phải <b>thật mạnh</b> và giữ bí mật!' },
+          ] },
+        { loai: 'chon', ten: 'Lợi ích của SSO',
+          cau: [
+            { sao: true, hoi: 'Bạn vừa đăng ký một tài khoản trên Google. Tài khoản mới của bạn sử dụng Đăng nhập một lần (SSO - Single Sign On). Ba lợi ích của Đăng nhập một lần là gì?',
+              a: ['SSO thuộc sở hữu và điều hành của chính phủ.', 'Sau khi đăng nhập, bạn có thể truy cập Email, bộ nhớ tài liệu, ứng dụng và các trang Web khác của mình với toàn quyền truy cập.', 'Bạn chỉ cần nhớ một tập hợp các chi tiết đăng nhập.', 'Thông tin xác thực được lưu trữ trên Amazon, Facebook và Google.', 'Bạn có bảo mật mạnh mẽ hơn.', 'Bạn có thể đăng ký mà không cần sử dụng mật khẩu.'], d: [1, 2, 4],
+              goiY: 'Nhớ lại phần 💡 ở bước cuối của hoạt động SSO vừa làm.',
+              giai: 'SSO: đăng nhập một lần ➜ dùng được nhiều dịch vụ, chỉ nhớ một bộ tài khoản, bảo mật được quản lí tập trung (dễ bật xác minh nhiều lớp).' },
+          ] },
+        { loai: 'phanLoai', ten: 'An toàn hay mạo hiểm?', yeuCau: 'Xếp mỗi việc làm vào giỏ phù hợp.',
+          nhom: ['✅ An toàn', '⚠️ Mạo hiểm'],
+          muc: [
+            ['Dùng Wi-Fi sân bay (không mật khẩu) để đăng nhập ngân hàng', 1, 'Wi-Fi công cộng có thể bị nghe lén.'],
+            ['Dùng Wi-Fi của nhà mình, có mật khẩu chỉ người nhà biết', 0, 'Người lạ không vào được mạng nhà em, nên an toàn hơn Wi-Fi công cộng.'],
+            ['Bắt buộc phải dùng Wi-Fi quán cà phê, em bật VPN trước khi đăng nhập', 0, 'Khi không tránh được Wi-Fi công cộng, VPN mã hóa dữ liệu của em.'],
+            ['Kết nối Wi-Fi lạ tên “Free_WiFi_SieuNhanh”', 1, 'Kẻ xấu có thể tạo Wi-Fi giả để bẫy người dùng.'],
+            ['Chơi “Điền và đăng”: tên trường tiểu học + tên thú cưng đầu tiên', 1, 'Đây thường là câu trả lời cho câu hỏi bảo mật.'],
+            ['Chỉ nhập thông tin trên trang web an toàn (có 🔒 https và đúng tên trang)', 0, 'Trang https mã hóa dữ liệu khi gửi đi. Nhưng trang giả cũng có thể có https, nên luôn kiểm tra đúng tên trang!'],
+            ['Dùng chung một mật khẩu cho mọi tài khoản', 1, 'Lộ một mật khẩu là lộ tất cả.'],
+          ] },
+        { loai: 'chon', ten: 'Bảo vệ quyền riêng tư khi lên mạng',
+          cau: [
+            { sao: true, hoi: 'Hai cách mà mọi người có thể vô tình xâm phạm bảo mật trực tuyến của họ là gì?',
+              a: ['Theo dõi những người họ biết.', 'Điền và đăng.', 'Mã hóa email bằng PII.', 'Chỉ nhập thông tin vào các trang web an toàn.', 'Sử dụng Wi-Fi công cộng để truy cập ngân hàng và các tài khoản cá nhân khác.'], d: [1, 4],
+              giai: 'Trò “Điền và đăng” làm lộ thông tin cá nhân; Wi-Fi công cộng có thể bị nghe lén. (PII là thông tin nhận dạng cá nhân.)' },
+            { sao: true, hoi: 'Bạn đã gặp rắc rối bởi rất nhiều phần mềm độc hại lây nhiễm vào máy tính của bạn. Sau khi làm sạch phần mềm độc hại khỏi máy tính, bạn muốn cải thiện quyền riêng tư kỹ thuật số và tăng cường bảo mật của mình. Điều nào sau đây sẽ bảo vệ quyền riêng tư kỹ thuật số của bạn và tăng cường bảo mật khi duyệt các trang web?',
+              a: ['Xóa lịch sử trình duyệt của bạn.', 'Tiện ích mở rộng trình duyệt chống theo dõi.', 'Một giấy phép Creative Commons.', 'Chuyển sang trình duyệt nguồn mở.'], d: [1],
+              giai: 'Tiện ích chống theo dõi chặn các công cụ theo dõi em khi lướt web. Xóa lịch sử chỉ xóa dấu vết trên máy; Creative Commons là giấy phép bản quyền; trình duyệt nguồn mở không tự chặn theo dõi.' },
+          ] },
+      ] },
+    { ten: 'Lừa đảo trực tuyến', icon: '🎣', mau: '#6741d9',
+      gioiThieu: '<b>Phishing</b> giống như đi câu cá: kẻ gian thả “mồi” là email, tin nhắn giả để câu mật khẩu và thông tin của em.',
+      ghiNho: { cau: [
+        'Tìm hiểu các chiêu lừa và [[xác định người gửi]] trước khi làm theo yêu cầu.',
+        'Không bấm vào [[liên kết]] trong email; hãy đăng nhập [[trực tiếp]] từ trang web chính thức.',
+        'Kiểm tra [[thanh địa chỉ]] có đúng tên trang hợp pháp; cài tiện ích [[chống lừa đảo]] cho trình duyệt.',
+      ], thua: ['trả lời email', 'mật khẩu'] },
+      hd: [
+        { loai: 'doan', ten: 'Đố vui: em có bị “mắc câu” không?', yeuCau: 'Mỗi thẻ là một tình huống. Chọn cách xử lí đúng để mở <b>bí kíp chống lừa đảo</b>. Bí quá thì bấm <b>💡 Xin gợi ý</b>!',
+          the: [
+            { ic: '📚', hoi: 'Tin nhắn: “Chúc mừng! Bạn trúng iPhone. Nạp thẻ 100.000đ để nhận quà.” Đây là…', a: ['Một chiêu lừa đảo quen thuộc', 'Quà thật từ cửa hàng', 'Tin nhắn của thầy cô'], d: 0, goiY: 'Quà thật thì không bắt em trả tiền trước.',
+              ten: 'Bí kíp 1: Tìm hiểu các chiêu lừa', noi: 'Biết trước các chiêu (trúng thưởng, tài khoản bị khóa, nhờ nạp thẻ…) giúp em nhận ra ngay khi gặp.' },
+            { ic: '🕵️', hoi: 'Tài khoản của bạn Hùng nhắn: “Cho mình mượn 200.000đ, chuyển gấp nhé!”. Em làm gì trước?', a: ['Gọi điện hoặc hỏi trực tiếp Hùng xem có đúng bạn ấy nhắn không', 'Chuyển tiền ngay vì là bạn thân', 'Gửi mật khẩu cho bạn'], d: 0, goiY: 'Tài khoản của bạn có thể đã bị kẻ xấu chiếm.',
+              ten: 'Bí kíp 2: Xác định người gửi', noi: '<b>Xác định đối tượng</b> trước khi làm theo yêu cầu: có đúng người quen không? Có đúng địa chỉ chính thức không?' },
+            { ic: '📧', hoi: 'Email nào <b>đáng ngờ</b> hơn?', a: ['“KHẨN CẤP!!! Tài khoản bị khóa sau 24 giờ, xát minh ngai!”', '“Thông báo lịch nghỉ Tết của trường”', '“Nhắc lịch kiểm tra Toán tuần sau” — từ email của cô chủ nhiệm'], d: 0, goiY: 'Để ý lời lẽ gấp gáp và lỗi chính tả.',
+              ten: 'Bí kíp 3: Xem xét kĩ email', noi: 'Lời lẽ <b>gấp gáp, đe dọa</b>, sai chính tả, quà <b>quá hấp dẫn</b> đều là dấu hiệu đáng ngờ.' },
+            { ic: '🧩', hoi: 'Phần cài thêm nào cho trình duyệt sẽ <b>cảnh báo</b> khi em vào trang giả mạo?', a: ['Tiện ích chống lừa đảo', 'Trò chơi trực tuyến', 'Bộ gõ tiếng Việt'], d: 0, goiY: 'Tên của nó có chữ “chống”.',
+              ten: 'Bí kíp 4: Tiện ích chống lừa đảo', noi: 'Cài <b>tiện ích bổ sung chống lừa đảo</b> cho trình duyệt.' },
+            { ic: '🚫', hoi: 'Email có nút “👉 Đăng nhập để nhận quà”. Em nên…', a: ['Không bấm — tự gõ địa chỉ trang chính thức nếu muốn kiểm tra', 'Bấm thử xem sao', 'Chuyển email cho tất cả bạn bè'], d: 0, goiY: 'Nút trong email có thể dẫn tới trang giả.',
+              ten: 'Bí kíp 5: Không bấm link trong email', noi: '<b>Tránh nhấp vào liên kết</b> trong email. Muốn đăng nhập, hãy tự gõ địa chỉ hoặc mở ứng dụng chính thức.' },
+            { ic: '🔗', hoi: 'Địa chỉ nào là trang Facebook <b>thật</b>?', a: ['facebook.com', 'faceb00k-login.xyz', 'facebook.com.nhan-qua.top'], d: 0, goiY: 'So từng chữ cái: chữ “o” hay số “0”? Rồi xem phần cuối cùng của địa chỉ.',
+              ten: 'Bí kíp 6: Kiểm tra thanh địa chỉ', noi: '<b>Tên miền</b> là tên riêng của trang web trên thanh địa chỉ, ví dụ <code>facebook.com</code>. Nó phải đúng <b>tên trang web hợp pháp</b>: <code>facebook.com</code> ✅ — <code>faceb00k-login.xyz</code> ❌.' },
+          ] },
+        { loai: 'soi', ten: 'Thám tử email: tìm 6 dấu hiệu lừa đảo', yeuCau: 'Bấm vào những chỗ <b>đáng ngờ</b> trong email dưới đây. Có tất cả <b>6 dấu hiệu</b>!', dem: '🎣 Dấu hiệu lừa đảo đã tìm',
+          html: `<div class="mail"><div class="mail-dau">
+              <p><span class="mail-n">Từ:</span><span data-co="Địa chỉ người gửi <b>giả mạo</b>: “g00gle” dùng số 0 thay chữ o, đuôi .xyz không phải của Google.">Google Support &lt;canh-bao@g00gle-baomat.xyz&gt;</span></p>
+              <p><span class="mail-n">Tới:</span>ban@gmail.com</p>
+              <p><span class="mail-n">Chủ đề:</span><span data-co="Tạo cảm giác <b>gấp gáp, đe dọa</b> (KHẨN CẤP, 24 giờ) để em làm theo mà không kịp suy nghĩ.">⚠️ KHẨN CẤP!!! Tài khoản của bạn sẽ bị KHÓA sau 24 giờ</span></p></div>
+            <div class="mail-than">
+              <p><span data-co="Không gọi đúng tên em mà chỉ gọi chung chung <b>“Khách hàng thân mến”</b>.">Khách hàng thân mến,</span></p>
+              <p>Chúng tôi phát hiện tài khoản của bạn có hoạt động bất thường. <span data-co="Lỗi <b>chính tả</b>: “xát minh”, “ngai lập tức”. Công ty thật rất hiếm khi viết sai như vậy.">Vui lòng xát minh tài khoản ngai lập tức</span> để không bị mất dữ liệu.</p>
+              <p><span class="mail-link" data-co="Đường link dẫn tới <b>trang giả mạo</b> g00gle-login.xyz, không phải accounts.google.com.">👉 http://g00gle-login.xyz/xac-minh</span></p>
+              <p><span data-co="Trang web thật <b>không bao giờ</b> yêu cầu em gửi mật khẩu qua email.">Hãy trả lời email này kèm tên đăng nhập và mật khẩu của bạn.</span></p>
+              <p>Trân trọng,<br>Đội ngũ Google</p></div></div>`,
+          ketQua: '🛡️ Gặp email như vậy: <b>không bấm link</b>, không trả lời, báo cho người lớn và xóa email. Muốn kiểm tra tài khoản, hãy tự vào <b>trực tiếp</b> trang web chính thức.' },
+        { loai: 'phanLoai', ten: 'Địa chỉ thật hay giả?', yeuCau: 'Mẹo: tìm <b>tên miền</b> nằm giữa “https://” và dấu “/” tiếp theo, rồi đọc <b>từ phải sang trái</b>: <b>hai phần cuối cùng</b> mới là tên thật của trang (ví dụ <code>accounts.google.<b>com</b></code> ➜ google.com). Tên thật phải viết đúng từng chữ.',
+          nhom: ['✅ Trang thật', '🎣 Trang giả mạo'],
+          muc: [
+            ['<code>https://accounts.google.com</code>', 0, 'Tên miền google.com chính thức.'],
+            ['<code>http://g00gle-dangnhap.xyz</code>', 1, 'Số 0 thay chữ o, đuôi .xyz lạ.'],
+            ['<code>https://www.facebook.com</code>', 0, 'Đúng tên miền facebook.com.'],
+            ['<code>https://facebook.com.nhan-qua.top</code>', 1, 'Đọc từ phải sang trái: hai phần cuối là nhan-qua.top — đó mới là tên thật của trang, không phải facebook.com!'],
+            ['<code>https://shopee.vn</code>', 0, 'Đúng tên miền shopee.vn.'],
+            ['<code>http://shopee-tang-qua.vip</code>', 1, 'Tên lạ kèm “tặng quà” — chiêu dụ quen thuộc.'],
+            ['<code>https://www.youtube.com</code>', 0, 'Đúng tên miền youtube.com.'],
+            ['<code>https://y0utube-premium-free.com</code>', 1, 'Số 0 thay chữ o, lại còn mời “free”.'],
+          ] },
+        { loai: 'chon', ten: 'Chống Phishing',
+          cau: [
+            { sao: true, hoi: 'Người dùng có thể làm gì để bảo vệ mình khỏi các cuộc tấn công lừa đảo (Phishing)?',
+              a: ['Đăng nhập vào tài khoản trực tiếp từ trang Web của nền tảng.', 'Sử dụng cùng một mật khẩu cho tất cả các tài khoản.', 'Đăng nhập vào tài khoản bằng liên kết được gửi trong Email.', 'Chuyển tiếp tất cả các Email không quen thuộc cho một người biết nhiều về công nghệ.'], d: [0],
+              giai: 'Tự vào trang web chính thức thì không bị dẫn tới trang giả. Link trong email có thể là bẫy; dùng chung mật khẩu thì lộ một là lộ hết. Chuyển tiếp email lạ cho người khác chỉ làm cái bẫy lan rộng hơn; nếu nghi ngờ, em hãy <b>nói trực tiếp</b> với người lớn và không bấm vào link.' },
+          ] },
+      ] },
+    { ten: 'Điện thoại thông minh', icon: '📱', mau: '#2b8a3e',
+      gioiThieu: 'Điện thoại luôn ở bên em, chứa ảnh, tin nhắn, tài khoản… nên càng cần được <b>bảo vệ cẩn thận</b>.',
+      ghiNho: { cau: [
+        'Luôn [[giữ thiết bị bên mình]]; khóa máy bằng [[mật mã]], vân tay hoặc khuôn mặt.',
+        'Chỉ tải ứng dụng từ [[nguồn tin cậy]] và [[quản lí quyền]] của ứng dụng khi cài.',
+        '[[Tắt]] Wi-Fi, Bluetooth, GPS khi không dùng; [[cập nhật]] hệ điều hành thường xuyên.',
+      ], thua: ['Bật', 'trang web lạ'] },
+      hd: [
+        { loai: 'hinh', ten: 'Soi chiếc điện thoại “hớ hênh” của Minh', yeuCau: 'Điện thoại của Minh đang để trên bàn thư viện. Bấm vào <b>7 dấu ?</b> và trả lời đúng câu hỏi ở mỗi chỗ để tìm ra 7 quy tắc giữ điện thoại an toàn.',
+          canh: `<div class="dtm"><div class="dtm-may"><div class="dtm-man">
+              <div class="dtm-tt"><span>10:30</span><span>📶 🔵 📍</span></div>
+              <div class="dtm-khoa" data-diem="0">🔓 Không khóa màn hình<small>Ai cầm lên cũng mở được</small></div>
+              <div data-diem="1">📶 Wi-Fi · 🔵 Bluetooth · 📍 GPS: <b>đang BẬT</b><small>Minh không dùng đến cái nào</small></div>
+              <div data-diem="2">⬆️ Có bản cập nhật hệ điều hành<small>Đã bấm “Để sau” 9 lần</small></div>
+              <div class="dtm-quyen" data-diem="3">🔦 “Đèn pin” muốn truy cập <b>Danh bạ</b> và <b>Tin nhắn</b><br><span>Cho phép</span> <span>Từ chối</span></div>
+              <div data-diem="4">📦 game-hay.apk<small>Tải từ web-la.xyz</small></div>
+              <div data-diem="5">📶 Đã tự kết nối: Free_WiFi_ThuVien</div>
+            </div></div>
+            <div class="dtm-ban"><div data-diem="6"><span class="to">📚</span><br>Bàn thư viện — Minh để máy ở đây rồi đi lấy sách</div></div></div>`,
+          diem: [
+            { ic: '👆', nhan: 'Màn hình không khóa', hoi: 'Ai cầm máy của Minh cũng mở được. Minh nên…', a: ['Khóa bằng mật mã, vân tay hoặc khuôn mặt', 'Để máy úp xuống bàn', 'Đổi hình nền'], d: 0,
+              goiY: 'Cần một “ổ khóa” mà chỉ Minh mở được.', ten: 'Khóa màn hình', noi: 'Bảo mật thiết bị bằng <b>mật mã, vân tay, nhận diện khuôn mặt</b>… để người khác không mở được.' },
+            { ic: '📴', nhan: 'Wi-Fi, Bluetooth, GPS đều bật', hoi: 'Wi-Fi, Bluetooth và GPS đều đang bật dù Minh không dùng đến. Minh nên…', a: ['Tắt chúng đi khi không dùng', 'Cứ để bật cho tiện', 'Chỉ cần tắt màn hình là đủ'], d: 0,
+              goiY: 'Bật mà không dùng thì máy dễ bị thiết bị lạ dò tìm, bị theo dõi vị trí, lại tốn pin.', ten: 'Tắt khi không dùng', noi: '<b>Tắt Wi-Fi, Bluetooth và GPS</b> khi không sử dụng — không bị thiết bị lạ dò tìm, không bị theo dõi vị trí, lại tiết kiệm pin.' },
+            { ic: '⬆️', nhan: 'Bản cập nhật bị hoãn', hoi: 'Ngoài tính năng mới, bản cập nhật hệ điều hành còn giúp gì?', a: ['Vá các lỗ hổng bảo mật', 'Xóa bớt ảnh cũ', 'Làm máy nặng hơn'], d: 0,
+              goiY: 'Lỗ hổng là “chỗ hở” mà kẻ xấu có thể chui vào.', ten: 'Cập nhật hệ điều hành', noi: 'Bản cập nhật <b>vá lỗ hổng bảo mật</b>. Hãy cập nhật ngay khi có thể, đừng bấm “Để sau” mãi.' },
+            { ic: '🛂', nhan: 'App đèn pin xin quyền lạ', hoi: 'App đèn pin xin đọc Danh bạ và Tin nhắn. Minh nên…', a: ['Từ chối — đèn pin không cần những quyền đó', 'Cho phép hết cho nhanh', 'Chỉ cho đọc Tin nhắn, không cho đọc Danh bạ'], d: 0,
+              goiY: 'Đèn pin chỉ cần bật đèn thôi.', ten: 'Quản lí quyền ứng dụng', noi: 'Khi cài app, xem nó <b>xin quyền</b> gì. Chỉ cấp những quyền app thật sự cần.' },
+            { ic: '🏪', nhan: 'Tệp cài game từ web lạ', hoi: 'Tệp game-hay.apk được tải từ trang web lạ. Nơi an toàn để tải app là…', a: ['Cửa hàng chính thức: CH Play (Google Play), App Store', 'Trang web nào có nút “Tải miễn phí”', 'Link người lạ gửi trong game'], d: 0,
+              goiY: 'Nơi đó kiểm tra ứng dụng trước khi cho mọi người tải.', ten: 'Tải app từ nguồn tin cậy', noi: 'Chỉ cài ứng dụng từ <b>cửa hàng chính thức</b>: CH Play (Google Play), App Store.' },
+            { ic: '📚', nhan: 'Tự kết nối Wi-Fi thư viện', hoi: 'Điện thoại tự kết nối vào “Free_WiFi_ThuVien” không cần mật khẩu. Điều gì có thể xảy ra?', a: ['Kẻ gian dùng chung mạng có thể nghe lén dữ liệu', 'Điện thoại sẽ sạc pin nhanh hơn', 'Không sao cả, Wi-Fi miễn phí luôn an toàn'], d: 0,
+              goiY: 'Nhớ lại kẻ nghe lén ở quán cà phê (Trạm 2).', ten: 'Hạn chế Wi-Fi công cộng', noi: 'Wi-Fi miễn phí ở nơi đông người có thể bị <b>nghe lén</b>. Đừng để máy tự kết nối vào mạng lạ.' },
+            { ic: '🎒', nhan: 'Máy bỏ lại trên bàn', hoi: 'Minh để điện thoại trên bàn thư viện rồi đi lấy sách. Minh nên…', a: ['Mang điện thoại theo bên mình', 'Nhờ một người lạ ngồi cạnh trông hộ', 'Cứ để lại, chỉ đi 5 phút thôi'], d: 0,
+              goiY: 'Ở nơi công cộng, điện thoại để ngoài tầm mắt rất dễ bị lấy mất hoặc bị xem trộm.', ten: 'Luôn giữ bên mình', noi: 'Không để điện thoại <b>ngoài tầm mắt</b> ở nơi công cộng: thư viện, căng-tin, xe buýt…' },
+          ] },
+        { loai: 'chinh', ten: 'Cài đặt điện thoại an toàn', yeuCau: 'Giờ đến lượt em sửa điện thoại của Minh. Chọn cách an toàn cho từng mục để <b>mức an toàn đạt 100%</b>.', dau: '🛡️ Mức an toàn của điện thoại',
+          dong: [
+            ['👆', 'Khóa màn hình', 'Hiện tại ai cầm máy cũng mở được', ['Không khóa', 'Mật mã / vân tay'], 1, 'Khóa màn hình giúp người lạ không mở được điện thoại.'],
+            ['📶', 'Wi-Fi', 'Minh đang không dùng mạng', ['Bật', 'Tắt'], 1, 'Tắt Wi-Fi khi không dùng để tránh tự kết nối vào mạng lạ.'],
+            ['🔵', 'Bluetooth', 'Không có tai nghe nào đang kết nối', ['Bật', 'Tắt'], 1, 'Bluetooth bật liên tục có thể bị thiết bị lạ dò tìm.'],
+            ['📍', 'Vị trí (GPS)', 'Minh không dùng bản đồ', ['Bật', 'Tắt'], 1, 'Tắt GPS khi không dùng để ứng dụng không theo dõi vị trí.'],
+            ['🔦', 'App “Đèn pin” xin đọc Danh bạ, Tin nhắn', 'Đèn pin đâu cần danh bạ?', ['Cho phép', 'Từ chối'], 1, 'Chỉ cấp những quyền ứng dụng thật sự cần.'],
+            ['📲', 'Nguồn cài game mới', 'Minh muốn cài một game', ['Tải tệp cài đặt (.apk) từ trang web lạ', 'CH Play / App Store'], 1, 'Cửa hàng chính thức kiểm tra ứng dụng trước khi cho tải.'],
+            ['⬆️', 'Cập nhật hệ điều hành', 'Có bản vá bảo mật mới', ['Để sau', 'Cập nhật ngay'], 1, 'Cập nhật vá các lỗ hổng mà kẻ xấu có thể lợi dụng.'],
+            ['📚', 'Ra khỏi thư viện 5 phút', 'Điện thoại đang để trên bàn', ['Để lại trên bàn', 'Mang theo bên mình'], 1, 'Luôn giữ thiết bị bên mình ở nơi công cộng.'],
+          ] },
+        { loai: 'chon', ten: 'Ba nguyên tắc giữ điện thoại an toàn',
+          cau: [
+            { sao: true, hoi: 'Bạn cần duy trì bảo mật cho điện thoại thông minh của mình. Đâu là ba nguyên tắc bạn cần tuân thủ?',
+              a: ['Không để thiết bị của bạn ngoài tầm giám sát ở nơi công cộng hoặc ở những khu vực dễ tiếp cận.', 'Chỉ cập nhật Hệ điều hành điện thoại thông minh nếu bạn cần một tính năng mới được cung cấp trong bản cập nhật.', 'Luôn sử dụng thiết bị chống sốc điện trong khi sạc thiết bị.', 'Sử dụng cáp kết nối USB 3.0 trở lên khi kết nối với máy tính mới.', 'Tắt Wi-Fi và Bluetooth khi bạn không sử dụng.', 'Tránh sử dụng mạng Wi-Fi công cộng.'], d: [0, 4, 5],
+              goiY: 'Đối chiếu với 7 quy tắc em vừa tìm ra trên điện thoại của Minh.',
+              giai: 'Giữ máy bên mình, tắt Wi-Fi và Bluetooth khi không dùng, tránh Wi-Fi công cộng. Hệ điều hành cần cập nhật thường xuyên để vá lỗi bảo mật, không chỉ khi cần tính năng mới.' },
+          ] },
+      ] },
+    { ten: 'Dùng AI an toàn', icon: '🤖', mau: '#1864ab',
+      gioiThieu: 'AI (trí tuệ nhân tạo) là trợ thủ học tập tuyệt vời — nếu em biết dùng <b>đúng cách và an toàn</b>.',
+      ghiNho: { cau: [
+        'Trước khi hỏi AI: xác định [[mục đích]] học tập, kiểm tra công cụ có [[được phép]] dùng không.',
+        'Loại bỏ [[dữ liệu cá nhân]] khỏi prompt.',
+        '[[Kiểm chứng]] kết quả với sách hoặc nguồn tin cậy, rồi [[viết lại]] bằng lời văn của mình trước khi dùng.',
+        'Kết quả sai hoặc thiếu: bỏ phần sai, hoặc hỏi lại [[rõ ràng]] hơn.',
+      ], thua: ['sao chép', 'tin hết'] },
+      hd: [
+        { loai: 'sapXep', ten: '5 bước dùng AI an toàn', yeuCau: 'Bấm các thẻ theo <b>đúng thứ tự</b> từ bước 1 đến bước 5. (<b>Prompt</b> là câu lệnh em gõ để hỏi AI.)',
+          buoc: [
+            ['🎯 Xác định mục đích học tập', 'Rõ ràng em dùng AI để làm gì: học từ mới, tóm tắt bài…'],
+            ['✅ Kiểm tra công cụ có được phép dùng không', 'Tuân thủ quy định của nhà trường và hướng dẫn của thầy cô.'],
+            ['✂️ Loại bỏ dữ liệu cá nhân khỏi prompt', 'Không nhập tên, email, số điện thoại hay thông tin nhạy cảm vào câu lệnh.'],
+            ['🔍 Đọc và kiểm chứng kết quả', 'Không tin hoàn toàn vào AI; so sánh với sách giáo khoa và nguồn tin cậy.'],
+            ['✍️ Ghi nhận hoặc chỉnh sửa trước khi dùng', 'Sửa lại theo ý hiểu của mình và ghi rõ có tham khảo AI.'],
+          ] },
+        { loai: 'soi', xoa: true, ten: 'Làm sạch prompt', yeuCau: 'Prompt dưới đây có <b>4 chỗ</b> chứa <b>dữ liệu cá nhân</b> (còn gọi là <b>PII</b> — thông tin nhận dạng cá nhân: họ tên, địa chỉ, số điện thoại, email…). Bấm vào để xóa chúng trước khi gửi cho AI!', dem: '✂️ Thông tin cá nhân đã xóa',
+          khongPhai: '🙂 Phần này không phải thông tin cá nhân — AI cần nó để hiểu câu hỏi.',
+          html: `<div class="pr"><div class="pr-dau">🤖 Hỏi trợ lý AI</div><p class="pr-chu"><span data-co="<b>Họ tên</b> — AI không cần biết em là ai để trả lời.">Mình tên là Trần Minh Anh</span>, <span data-co="<b>Trường, lớp</b> — cho biết nơi em có mặt mỗi ngày.">học lớp 6A3 trường THCS Nguyễn Du</span>. <span data-co="<b>Số điện thoại</b> — tuyệt đối không chia sẻ.">Số điện thoại của mình là 0912 345 678</span>, <span data-co="<b>Email</b> — có thể bị dùng để gửi thư rác, lừa đảo.">email là minhanh2013@gmail.com</span>. Hãy giải thích giúp mình quang hợp là gì, thật dễ hiểu cho học sinh lớp 6.</p></div>`,
+          ketQua: '✨ Prompt an toàn: “Hãy giải thích giúp mình quang hợp là gì, thật dễ hiểu cho học sinh lớp 6.” — vẫn đủ ý để AI trả lời mà <b>không lộ thông tin</b> của em!' },
+        { loai: 'chon', ten: 'Prompt nào an toàn?',
+          cau: [
+            { sao: true, hoi: 'Prompt nào dưới đây <b>an toàn nhất</b> khi hỏi AI?',
+              a: ['“Giải thích giúp em vòng tuần hoàn của nước cho học sinh lớp 6.”', '“Em là Lan, lớp 6A2, số điện thoại 0987 123 456, giải thích vòng tuần hoàn của nước.”', '“Mật khẩu email của em là lan123, hãy nhớ giúp em.”', '“Nhà em ở số 12 Lê Lợi, chỉ đường từ nhà em đến trường.”'], d: [0],
+              giai: 'Prompt an toàn không chứa tên, số điện thoại, mật khẩu hay địa chỉ nhà.' },
+          ] },
+        { loai: 'doan', ten: '5 câu hỏi trước khi dùng một công cụ AI', yeuCau: 'Mỗi tình huống nhắc em một <b>câu hỏi cần tự đặt ra</b> trước khi dùng công cụ AI. Chọn cách làm đúng để mở câu hỏi đó.',
+          the: [
+            { ic: '🛡️', hoi: 'Một trang AI lạ bắt em tải và cài tệp “AI-sieu-xin.exe” mới cho dùng. Em nên…', a: ['Dừng lại — chưa chắc công cụ này an toàn', 'Cài ngay vì miễn phí', 'Tắt chương trình diệt virus rồi cài cho nhanh'], d: 0, goiY: 'Tệp .exe lạ có thể chứa mã độc.',
+              ten: 'Câu hỏi 1: Công cụ này có an toàn không?', noi: 'Đảm bảo công cụ <b>bảo mật dữ liệu</b> tốt, không chứa mã độc hay phần mềm độc hại.' },
+            { ic: '🙊', hoi: 'Công cụ AI đòi em nhập họ tên, số điện thoại, địa chỉ nhà trước khi dùng. Em nên…', a: ['Không cung cấp những thông tin nhạy cảm đó', 'Nhập đầy đủ cho nhanh', 'Nhập thông tin của bạn thân thay cho mình'], d: 0, goiY: 'Nhớ lại hoạt động “Làm sạch prompt”.',
+              ten: 'Câu hỏi 2: Có yêu cầu thông tin cá nhân không?', noi: '<b>Tuyệt đối không</b> cung cấp thông tin nhạy cảm như tên, email, số điện thoại.' },
+            { ic: '🔐', hoi: 'Công cụ cho chọn: “Dùng ở chế độ khách” hoặc “Đăng nhập bằng tài khoản có số điện thoại”. Nếu được phép, em ưu tiên…', a: ['Chế độ khách', 'Tài khoản có số điện thoại', 'Mượn tài khoản của một người lạ trên mạng'], d: 0, goiY: 'Cách nào ít lộ thông tin hơn?',
+              ten: 'Câu hỏi 3: Có cần đăng nhập không?', noi: 'Nếu được, ưu tiên <b>chế độ khách</b> hoặc tài khoản không gắn với thông tin nhạy cảm.' },
+            { ic: '📖', hoi: 'AI đưa ra một con số về dân số Việt Nam nhưng không ghi nguồn. Em nên…', a: ['Kiểm tra lại trong sách hoặc trang tin cậy', 'Tin ngay và chép vào vở', 'Hỏi lại AI y hệt câu cũ, AI trả lời giống là đúng'], d: 0, goiY: 'AI có thể sai, thiếu hoặc bịa thông tin.',
+              ten: 'Câu hỏi 4: Kết quả có nguồn không?', noi: 'Luôn kiểm tra <b>trích dẫn</b> và đối chiếu để đảm bảo thông tin chính xác.' },
+            { ic: '👩‍🏫', hoi: 'Cô giao bài “Tự viết đoạn văn tả mẹ”. Bạn Tú định nhờ AI viết hộ rồi nộp. Tú đã quên tự hỏi…', a: ['Việc này có đúng yêu cầu của cô không?', 'Công cụ có miễn phí không?', 'Công cụ có giao diện đẹp không?'], d: 0, goiY: 'Đề bài nói rõ: “Tự viết”.',
+              ten: 'Câu hỏi 5: Có đúng yêu cầu của thầy cô không?', noi: 'Làm đúng đề bài, tuân thủ quy định và <b>không gian lận</b> trong học tập.' },
+          ] },
+        { loai: 'phanLoai', ten: 'Nhận được kết quả từ AI — làm gì?', yeuCau: 'Xếp mỗi cách làm vào giỏ phù hợp.',
+          nhom: ['👍 Nên', '👎 Không nên'],
+          muc: [
+            ['Sao chép nguyên văn câu trả lời của AI để nộp bài', 1, 'Dùng AI để tham khảo, không copy toàn bộ.'],
+            ['So sánh với sách giáo khoa hoặc hỏi lại thầy cô', 0, 'Đối chiếu giúp phát hiện chỗ AI trả lời sai.'],
+            ['Viết lại bằng lời văn của mình', 0, 'Diễn đạt theo hiểu biết của chính em.'],
+            ['Tin 100% vì AI không bao giờ sai', 1, 'AI có thể sai, thiếu hoặc bịa thông tin.'],
+            ['Bỏ đi những phần sai hoặc không liên quan', 0, 'Đó là cách xử lí khi kết quả sai, thiếu.'],
+            ['Đặt lại câu lệnh rõ ràng, chi tiết hơn khi kết quả chưa đúng', 0, 'Prompt rõ ràng giúp AI trả lời chính xác hơn.'],
+            ['Ghi rõ có tham khảo AI', 0, 'Trung thực về nguồn tham khảo.'],
+            ['Nhờ AI làm hộ bài kiểm tra rồi nộp', 1, 'Đó là gian lận trong học tập.'],
+          ] },
+      ] },
+  ],
+});
+</script>
+</body>
+</html>
