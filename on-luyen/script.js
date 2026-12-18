@@ -1,5 +1,5 @@
 // minitests (tùy chọn): danh sách Minitest, hiện ở phần riêng bên dưới nếu có link.
-// thuchanh (tùy chọn): phần "Thực hành", cùng định dạng.
+// thuchanhword, thuchanhexcel (tùy chọn): phần "Thực hành Word" / "Thực hành Excel", cùng định dạng.
 // chude (tùy chọn): phần "Ôn theo chủ đề", cùng định dạng.
 // baihoc (tùy chọn): phần "Bài học" (tách riêng khỏi bài ôn luyện), cùng định dạng.
 // Mỗi bài: ['Tên bài', 'link', 'ghi chú bài học (tùy chọn, chỉ hiện nếu có)']. Tên '' thì hiện "Bài ôn N"; link '' = chưa có (7 bài).
@@ -76,16 +76,20 @@ var ON_TAP = {
     ['Bài 23', '../lessons/level1/bai-23/index.html', 'Máy tính và sức khỏe']
   ] },
   gs62:   { ten: 'GS6 Level 2', tests: [
-    ['Ôn tập 1 - Test 1', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-can-ban-ve-cong-nghe-mw1i45b2axov-T1.html', 'Bài 01 đến 07'],
-    ['Ôn tập 1 - Test 2', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-can-ban-ve-cong-nghe-mw1i45b2axov-T2.html', 'Bài 01 đến 07'],
-    ['Ôn tập 2', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-giao-tiep-ki-thuat-so-mwyg02vf5gol.html', 'Bài 08 đến 09'],
-    ['Ôn tập 3 - Test 1', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-cong-dan-so-mxfi1eoylo6c-T1.html', 'Bài 10 đến 11'],
+    // ['Ôn tập 1 - Test 1', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-can-ban-ve-cong-nghe-mw1i45b2axov-T1.html', 'Bài 01 đến 07'],
+    // ['Ôn tập 1 - Test 2', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-can-ban-ve-cong-nghe-mw1i45b2axov-T2.html', 'Bài 01 đến 07'],
+    // ['Ôn tập 2', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-giao-tiep-ki-thuat-so-mwyg02vf5gol.html', 'Bài 08 đến 09'],
+    // ['Ôn tập 3 - Test 1', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-cong-dan-so-mxfi1eoylo6c-T1.html', 'Bài 10 đến 11'],
     ['Ôn tập 3 - Test 2', 'https://server5-ic3.netlify.app/bai-on-luyen-hoc-sinh-gs6-lv2-cong-dan-so-mxfi1eoylo6c-T2.html', 'Bài 10 đến 11'],
     ['', ''],
     ['', '']
-  ], thuchanh: [
-    ['Thực hành Word', 'https://snowt.tuyethn3136.workers.dev/products/msoffice/word/word-simulator'],
-    ['Thực hành Excel', 'https://snowt.tuyethn3136.workers.dev/products/msoffice/excel/excel-macro']
+  ], thuchanhword: [
+    // ['Thực hành Word', 'https://snowt.tuyethn3136.workers.dev/products/msoffice/word/word-simulator'],
+    ['Header và Footer', 'https://snowt.tuyethn3136.workers.dev/products/msoffice/word/word-project.html?da=2'],
+    ['Style và mục lục', 'https://snowt.tuyethn3136.workers.dev/products/msoffice/word/word-project.html?da=3'],
+    ['Track Changes', 'https://snowt.tuyethn3136.workers.dev/products/msoffice/word/word-project.html?da=4'],
+  ], thuchanhexcel: [
+    ['Tính năng Macro', 'https://snowt.tuyethn3136.workers.dev/products/msoffice/excel/excel-macro'],
   ] },
   gs63:   { ten: 'GS6 Level 3', tests: [
     ['', ''],
@@ -139,7 +143,8 @@ if (cf.baihoc) {
   document.getElementById('luoi').before(h0);
 }
 vePhan(cf.baihoc, 'Bài học', '📖', 'luoi-bai-hoc', 'Bài', '📖');
-vePhan(cf.thuchanh, 'Thực hành', '💻', 'luoi-thuc-hanh', 'Thực hành', '💻');
+vePhan(cf.thuchanhword, 'Thực hành Word', '<img src="../lessons/spark2/van-phong-15-21/img/word.svg" alt="" style="height:1.2em;width:1.2em;vertical-align:-.2em">', 'luoi-thuc-hanh-word', 'Thực hành', '<img src="../lessons/spark2/van-phong-15-21/img/word.svg" alt="" style="height:1.2em;width:1.2em;vertical-align:-.2em">');
+vePhan(cf.thuchanhexcel, 'Thực hành Excel', '<img src="../lessons/spark2/van-phong-15-21/img/excel.svg" alt="" style="height:1.2em;width:1.2em;vertical-align:-.2em">', 'luoi-thuc-hanh-excel', 'Thực hành', '<img src="../lessons/spark2/van-phong-15-21/img/excel.svg" alt="" style="height:1.2em;width:1.2em;vertical-align:-.2em">');
 vePhan(cf.chude, 'Ôn theo chủ đề', '📚', 'luoi-chu-de', 'Chủ đề');
 vePhan(cf.minitests1, 'Minitest 1', '📋', 'luoi-minitest-1', 'Test', '📋', 'the-de');
 vePhan(cf.minitests, cf.minitests1 ? 'Minitest 2' : 'Minitest','⏱️', 'luoi-minitest', 'Minitest', '⏱️', 'the-minitest');
