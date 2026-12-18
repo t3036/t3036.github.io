@@ -9,8 +9,8 @@ var ON_TAP = {
     ['', 'https://tinhoc247.github.io/ic3-spark-lv1/bai-kiem-tra-hoc-sinh-spark-lv1-an-toan-va-bao-mat-mvac5zpz6c3l.html'],
     ['', 'https://tinhoc247.github.io/ic3-spark-lv1/bai-kiem-tra-hoc-sinh-spark-lv1-quan-ly-thong-tin-mvt0ftsteq4u.html'],
     ['', 'https://tinhoc247.github.io/ic3-spark-lv1/bai-kiem-tra-hoc-sinh-spark-lv1-sang-tao-noi-dung-mwxbn9esuu0l.html'],
-    ['', ''],
-    ['', ''],
+    ['', 'https://server1-ic3.netlify.app/bai-kiem-tra-hoc-sinh-spark-lv1-cong-dan-so-mxoeg54o1adf.html'],
+    // ['', 'https://server1-ic3.netlify.app/bai-kiem-tra-hoc-sinh-spark-lv1-giao-tiep-ki-thuat-so-mxoeh2mwtiic.html'],
     ['', '']
   ] , minitests: [
     ['Minitest 1', 'https://wit.id.vn/20262027/TiH/Spark1_Class3/BAI1/'],

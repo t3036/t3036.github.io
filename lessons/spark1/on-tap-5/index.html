@@ -11,7 +11,7 @@
 :root{--bien:#0b4a7a;--bien2:#073459;--muc:#15263b;--cam:#ef7a12;--cam-chu:#b85200;--dung:#178a48;--sai:#cf3434;--vang:#ffe27a;
   --b0:#0f9d8f;--b1:#d99a00;--b2:#e5484d;--b3:#1e88e5}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--muc);font:400 19px/1.55 Lexend,system-ui,sans-serif}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(circle at 12% 18%,#fff1c2 0 90px,transparent 91px),radial-gradient(circle at 92% 70%,#c9f0e6 0 140px,transparent 141px),linear-gradient(#cfe9fb 0,#e9f6ff 320px,#fff4dc 100%) fixed;color:var(--muc);font:400 19px/1.55 Lexend,system-ui,sans-serif}
 h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;line-height:1.2;color:var(--bien)}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:4px solid var(--cam);outline-offset:3px}
@@ -19,26 +19,31 @@ button:disabled{cursor:default}
 b,mark{color:var(--cam-chu);background:none;font-weight:600}
 
 /* thanh trên */
-.top{display:flex;align-items:center;gap:14px;padding:8px 18px;border-bottom:4px solid var(--bien)}
-.top h1{margin:0;font-size:24px;flex:1}
-.top h1 small{display:block;font:600 14px Lexend,sans-serif;color:var(--cam-chu)}
+.top{background:var(--bien);color:#fff;display:flex;align-items:center;gap:14px;padding:8px 18px;border-bottom:4px solid var(--bien)}
+.top h1{margin:0;font-size:24px;flex:1;min-width:0;color:#fff}
+.top h1 small{display:block;font:600 14px Lexend,sans-serif;color:var(--vang)}
 .den{font-size:24px;letter-spacing:2px;white-space:nowrap}
 .den .tat{filter:grayscale(1);opacity:.25}
-.diem{font:800 22px "Baloo 2",sans-serif;color:#fff;background:var(--bien);padding:4px 16px;border-radius:999px;white-space:nowrap}
+.cau-so{font:800 22px "Baloo 2",sans-serif;color:#fff;white-space:nowrap}
+.diem{font:800 22px "Baloo 2",sans-serif;color:var(--muc);background:var(--vang);padding:4px 16px;border-radius:999px;white-space:nowrap}
+.nut-kt{font:700 16px Lexend,sans-serif;color:#fff;text-decoration:none;border:2px solid #fff;padding:4px 14px;border-radius:999px;white-space:nowrap}
+.nut-kt:hover,.nut-kt:focus-visible{background:#fff;color:var(--bien)}
 .diem.nay{animation:nay .5s}
 @keyframes nay{40%{transform:scale(1.25);background:var(--dung)}}
 
 /* bản đồ */
-.map{display:block;width:100%;max-width:1000px;margin:4px auto 0}
+.map{display:block;width:100%;max-width:1800px;max-height:15vh;margin:auto auto 0;padding-top:8px}
 .map .ten-ben{font:800 23px "Baloo 2",sans-serif;fill:var(--bien)}
 .map .may{transition:opacity 1s,transform 1s}
 .map .tan{opacity:0;transform:translate(0,-90px)}
+.map>path,.map>text,#cac-ben>g{opacity:.35;transition:opacity .5s}
+#cac-ben>g.hien{opacity:1}
 #mat-troi{transition:opacity 1.2s}
 
-main{max-width:880px;margin:0 auto;padding:6px 16px 28px}
+main{width:100%;max-width:1600px;margin:0 auto;padding:4px 24px 16px}
 
 /* khung chung */
-.khung{border:4px solid var(--mau,var(--bien));border-radius:24px;padding:20px 24px;background:#fff;box-shadow:0 7px 0 var(--mau,var(--bien))}
+.khung{border:4px solid var(--mau,var(--bien));border-radius:24px;padding:20px 24px;background:linear-gradient(#fff,#fffaf0);box-shadow:0 7px 0 var(--mau,var(--bien))}
 .giua{text-align:center}
 .lon{font-size:22px;font-weight:600;padding:12px 30px;border-radius:16px;border:3px solid #9a4a00;background:var(--cam);color:#fff;box-shadow:0 5px 0 #9a4a00}
 .lon:active{transform:translateY(3px);box-shadow:0 2px 0 #9a4a00}
@@ -46,13 +51,16 @@ main{max-width:880px;margin:0 auto;padding:6px 16px 28px}
 
 /* mở đầu */
 .mo-dau h2{font-size:clamp(34px,6vw,52px);margin:4px 0 6px}
-.mo-dau .truyen{max-width:36em;margin:0 auto 14px}
-.luat{list-style:none;padding:0;margin:0 auto 20px;display:grid;gap:8px;max-width:34em;text-align:left}
+.mo-dau .truyen{max-width:52em;font-size:22px;margin:0 auto 14px}
+.luat{list-style:none;padding:0;margin:0 auto 20px;display:grid;gap:10px;max-width:60em;text-align:left;grid-template-columns:repeat(auto-fit,minmax(24em,1fr))}
 .luat li{display:flex;gap:12px;align-items:center;border:3px solid var(--bien);border-radius:14px;padding:8px 14px}
 .luat i{font-style:normal;font-size:28px}
 
 /* nhân vật */
-.ke{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.ke{display:flex;gap:12px;align-items:center;justify-content:center;flex:2;min-width:0}
+.ke .mat{width:56px;height:56px;font-size:32px}
+.ke .loi{color:var(--muc);margin:0;padding:6px 14px;font-size:17px;line-height:1.35}
+.ke .loi strong{font-size:17px;display:inline;margin-right:8px}
 .mat{flex:none;width:72px;height:72px;border-radius:50%;background:var(--mau);display:grid;place-items:center;font-size:42px;border:4px solid var(--bien2)}
 .loi{position:relative;margin:6px 0 0;padding:10px 16px;border:3px solid var(--mau);border-radius:16px;background:#fff}
 .loi::before{content:"";position:absolute;left:-13px;top:18px;border:10px solid transparent;border-right-color:var(--mau);border-left:0}
@@ -60,14 +68,14 @@ main{max-width:880px;margin:0 auto;padding:6px 16px 28px}
 .ben h2{font-size:clamp(30px,5vw,42px);margin:0}
 .ben .bai{margin:0 0 16px;font-weight:600;color:var(--cam-chu)}
 .ben .mat{width:120px;height:120px;font-size:72px;margin:0 auto 10px}
-.ben .loi{max-width:32em;margin:0 auto 20px;text-align:left}
+.ben .loi{max-width:48em;margin:0 auto 20px;text-align:left}
 .ben .loi::before{display:none}
 
 /* câu hỏi */
-.so{margin:0;font-weight:600;color:var(--bien)}
 .hoi{font:600 23px/1.4 Lexend,sans-serif;color:var(--muc);margin:2px 0 4px}
 .huong{margin:0 0 14px;color:#4a5a6d;font-size:17px}
 .dap{display:grid;gap:10px}
+@media (min-width:900px){.dap:has(>.lua){grid-template-columns:1fr 1fr}.khung{padding:14px 28px}.hoi{font-size:25px}}
 .lua{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:10px 14px;border:3px solid var(--bien);border-radius:16px;background:#fff;line-height:1.4}
 .lua i{flex:none;font:800 22px/1 "Baloo 2",sans-serif;font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bien);color:#fff}
 .lua:hover:not(:disabled){background:#fff6ec}
@@ -91,16 +99,16 @@ main{max-width:880px;margin:0 auto;padding:6px 16px 28px}
 .ds button.dung,.ds button.sai{color:var(--muc)}
 
 /* ghép */
-.ghep{display:grid;grid-template-columns:1fr minmax(200px,34%);gap:16px;align-items:start}
-.ghep ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.ghep li{border:3px solid var(--bien);border-radius:16px;padding:10px 14px}
+.ghep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:stretch}
+.ghep ol{margin:0;padding:0;list-style:none;display:grid;grid-auto-rows:1fr;gap:12px}
+.ghep li{border:3px solid var(--bien);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center}
 .ghep li p{margin:0 0 8px}
 .o-trong{width:100%;min-height:50px;padding:8px 12px;border:3px dashed var(--bien);border-radius:12px;background:#fff;color:#5b6b7f;font-size:17px}
 .o-trong.co{border-style:solid;border-color:var(--cam);background:#fff3e4;color:var(--muc);font-weight:600}
 .dang-cam .o-trong:not(.co){border-color:var(--cam);background:#fffaf3}
 .o-trong small{display:block;font-weight:400;color:var(--dung)}
 .o-trong:disabled,.ds button:disabled{color:var(--muc);border-style:solid;font-weight:600}
-.kho{display:grid;gap:10px;padding:12px;border-radius:16px;background:var(--bien)}
+.kho{display:grid;align-content:space-evenly;gap:10px;padding:12px;border-radius:16px;background:var(--bien)}
 .kho p{margin:0;color:#fff;font-size:16px}
 .the-tu{padding:10px 12px;border:3px solid #9a4a00;border-radius:12px;background:var(--cam);color:#fff;font-weight:600;text-align:left}
 .the-tu[aria-pressed=true]{background:var(--vang);color:var(--muc);transform:scale(1.04);box-shadow:0 0 0 4px #fff}
@@ -110,25 +118,19 @@ main{max-width:880px;margin:0 auto;padding:6px 16px 28px}
 .nut{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:18px}
 .nut-goi{padding:10px 18px;border:3px solid #c79a00;border-radius:14px;background:#fff8d6;font-weight:600}
 .nut-goi:disabled{opacity:.45}
-.kq{margin-top:18px;padding:14px 18px;border-radius:16px;border:3px solid;display:grid;gap:6px}
+.kq{margin-top:10px;padding:8px 16px;border-radius:16px;border:3px solid;display:grid;grid-template-columns:1fr auto;column-gap:20px;row-gap:2px;align-items:center}
+.kq>*{grid-column:1}
 .kq.dung{border-color:var(--dung);background:#effaf3}
 .kq.sai{border-color:var(--sai);background:#fff3f3}
-.kq h3{margin:0;font-size:26px}
+.kq h3{margin:0;font-size:22px}
 .kq.dung h3{color:var(--dung)}
 .kq.sai h3{color:var(--sai)}
-.kq p{margin:0}
-.kq .lon{justify-self:end;margin-top:6px}
+.kq p{margin:0;font-size:17px;line-height:1.4}
+.kq .lon{grid-column:2;grid-row:1/span 4;margin:0;white-space:nowrap}
 
-/* vé xe 20 câu */
-.ve{max-width:880px;margin:0 auto 26px;padding:0 16px}
-.ve ol{list-style:none;margin:0;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border:3px dashed var(--bien);border-radius:16px}
-.ve li{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 16px "Baloo 2",sans-serif;border:2px solid #b9c6d4;color:#7b8a9b}
-.ve li.nay{border:3px solid var(--cam);color:var(--cam-chu)}
-.ve li.dung{background:var(--dung);border-color:var(--dung);color:#fff}
-.ve li.sai{background:var(--sai);border-color:var(--sai);color:#fff}
 
 /* thẻ công dân số */
-.the-cd{max-width:560px;margin:10px auto 0;text-align:left;border:4px solid var(--bien);border-radius:22px;overflow:hidden;position:relative;box-shadow:0 8px 0 var(--bien);animation:hien .7s cubic-bezier(.3,1.5,.6,1)}
+.the-cd{max-width:760px;margin:10px auto 0;text-align:left;border:4px solid var(--bien);border-radius:22px;overflow:hidden;position:relative;box-shadow:0 8px 0 var(--bien);animation:hien .7s cubic-bezier(.3,1.5,.6,1)}
 @keyframes hien{from{transform:scale(.6) rotate(-4deg);opacity:0}}
 .the-cd header{background:var(--bien);color:#fff;padding:10px 20px;font:800 26px "Baloo 2",sans-serif}
 .the-cd .than{display:flex;gap:18px;padding:18px 20px;align-items:center}
@@ -138,9 +140,19 @@ main{max-width:880px;margin:0 auto;padding:6px 16px 28px}
 .the-cd dd{margin:0;font-weight:600}
 .the-cd .sao{font-size:32px;letter-spacing:4px}
 .the-cd .dau{position:absolute;right:14px;bottom:12px;transform:rotate(-14deg);border:4px solid var(--cam);color:var(--cam-chu);border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;font:800 19px/1.1 "Baloo 2",sans-serif;opacity:.9}
-.chang{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0;padding:0;list-style:none}
-.chang li{border:3px solid var(--mau);border-radius:999px;padding:4px 14px;font-weight:600}
-.xem-lai{max-width:720px;margin:20px auto 0;text-align:left}
+.tk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch;max-width:1100px;margin:10px auto 0}
+.tk .the-cd{margin:0;max-width:none;display:flex;flex-direction:column}
+.tk .the-cd .than{flex:1;gap:20px;padding:12px 20px}
+.tk .the-cd .anh{width:100px;height:120px;font-size:64px}
+.tk .the-cd dl{font-size:20px;gap:6px 14px}
+.tk-phai{display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:left}
+.tk-phai h3{margin:0;font-size:26px}
+.chang{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.chang li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border:3px solid var(--mau);border-radius:16px;padding:8px 16px;font-weight:600;background:linear-gradient(90deg,color-mix(in srgb,var(--mau) 28%,#fff) var(--p),#fff var(--p))}
+.chang .mat{width:44px;height:44px;font-size:26px;border-width:3px}
+.chang b{font:800 24px "Baloo 2",sans-serif;color:var(--muc)}
+.tk-phai .lon{align-self:center}
+.xem-lai{max-width:1000px;margin:20px auto 0;text-align:left}
 .xem-lai summary{cursor:pointer;font:800 22px "Baloo 2",sans-serif;color:var(--bien)}
 .xem-lai li{margin:10px 0;padding:10px 14px;border-left:6px solid var(--sai);background:#fff6f6;border-radius:0 12px 12px 0}
 
@@ -149,15 +161,20 @@ main{max-width:880px;margin:0 auto;padding:6px 16px 28px}
   .top{padding:6px 10px;gap:8px}
   .top h1{font-size:19px}
   .top h1 small{display:none}
+  .top{flex-wrap:wrap}
+  .ke{order:5;flex-basis:100%}
   .den{font-size:18px;letter-spacing:0}
   .diem{font-size:18px;padding:2px 10px}
   .khung{padding:14px;border-radius:18px}
   .hoi{font-size:20px}
   .mat{width:56px;height:56px;font-size:32px}
+  .kq{grid-template-columns:1fr}
+  .kq .lon{grid-column:1;grid-row:auto;justify-self:end;margin-top:6px}
   .ghep{grid-template-columns:1fr}
   .kho{order:-1}
   .ds li{flex-direction:column;align-items:stretch}
   .ds .chon button{flex:1}
+  .tk{grid-template-columns:1fr}
   .the-cd .than{flex-direction:column;align-items:flex-start}
   .the-cd .dau{width:84px;height:84px;font-size:16px;top:70px;bottom:auto}
 }
@@ -168,19 +185,26 @@ main{max-width:880px;margin:0 auto;padding:6px 16px 28px}
 <noscript>Em hãy bật JavaScript để chơi bài ôn tập này nhé.</noscript>
 <header class="top">
   <h1>Chuyến xe Công dân số<small>Ôn tập Chủ đề 5: Công dân số</small></h1>
+  <div class="ke" id="ke"></div>
+  <div class="cau-so" id="cau-so"></div>
   <div class="den" id="den" role="img" aria-label="Còn 3 lần gợi ý"><span>💡</span><span>💡</span><span>💡</span></div>
   <div class="diem" id="diem" aria-live="polite">0 / 1000</div>
+  <a class="nut-kt" href="kiem-tra.html">📝 Kiểm tra</a>
 </header>
 
-<svg class="map" viewBox="0 0 1000 250" role="img" aria-label="Bản đồ Thị trấn Mạng: xe buýt đi qua 4 bến">
-  <g id="mat-troi" opacity=".12" transform="translate(940,46)">
+<main id="man"></main>
+
+<svg class="map" viewBox="0 -12 2000 152" role="img" aria-label="Bản đồ Thị trấn Mạng: xe buýt đi qua 4 bến">
+  <g id="mat-troi" opacity=".12" transform="translate(1900,32)">
     <circle r="26" fill="#ffc928"/>
     <g stroke="#ffc928" stroke-width="6" stroke-linecap="round"><path d="M0-36v-8M0 36v8M-36 0h-8M36 0h8M-26-26l-6-6M26 26l6 6M-26 26l-6 6M26-26l6-6"/></g>
   </g>
-  <path id="duong" d="M30,160 C140,160 150,80 250,80 S400,170 500,165 S640,75 740,78 S880,175 970,150" fill="none" stroke="#0b4a7a" stroke-width="26" stroke-linecap="round"/>
-  <path d="M30,160 C140,160 150,80 250,80 S400,170 500,165 S640,75 740,78 S880,175 970,150" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="14 12"/>
-  <text x="975" y="128" font-size="40" text-anchor="middle">🏁</text>
+  <path id="duong" d="M60,85 C280,85 300,61 500,61 S800,88 1000,86 S1280,59 1480,60 S1760,89 1940,82" fill="none" stroke="#0b4a7a" stroke-width="26" stroke-linecap="round"/>
+  <g id="doan"></g>
+  <path d="M60,85 C280,85 300,61 500,61 S800,88 1000,86 S1280,59 1480,60 S1760,89 1940,82" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="14 12"/>
+  <text x="1950" y="62" font-size="40" text-anchor="middle">🏁</text>
   <g id="cac-ben"></g>
+  <g id="khoi" fill="#6b7480"></g>
   <g id="xe">
     <g transform="translate(-34,-26)">
       <rect width="68" height="36" rx="9" fill="#ef7a12" stroke="#073459" stroke-width="3"/>
@@ -191,9 +215,6 @@ main{max-width:880px;margin:0 auto;padding:6px 16px 28px}
     </g>
   </g>
 </svg>
-
-<main id="man"></main>
-<nav class="ve" aria-label="Vé xe: 20 câu hỏi"><ol id="ve"></ol></nav>
 
 <script src="../../gui-sao.js"></script>
 <script>
@@ -217,7 +238,7 @@ const HOI_GHEP = 'Em hãy ghép mỗi thuật ngữ ở cột bên phải với 
 const VI_GHEP = '<b>Cộng đồng kỹ thuật số</b> là nhóm người cùng sở thích trò chuyện qua Internet. <b>Trolling</b> là cố ý đăng bình luận xúc phạm để quấy rối người khác. <b>Quyền riêng tư</b> là việc thông tin riêng của em được bảo vệ khi lên mạng.';
 /* t: mot = chọn 1, nhieu = chọn nhiều, ghep = ghép cặp, ds = đúng/sai. a: đáp án đúng */
 const Q = [
-  {b:0,t:'ghep',hoi:HOI_GHEP,o:GHEP,say:'Ghép đúng 3 mật mã thì cổng sẽ mở!',
+  {b:0,t:'ghep',hoi:HOI_GHEP,o:GHEP,say:'Đúng 3 mật mã thì cổng sẽ mở!',
    goi:'Định nghĩa có chữ “<b>nhóm người</b>” nói về một cộng đồng đó.',vi:VI_GHEP},
 
   {b:1,t:'mot',hoi:'Em hãy cho biết, nhóm nào sau đây thích hợp để trở thành bạn bè trực tuyến?',a:2,
@@ -234,8 +255,6 @@ const Q = [
    o:['Trở thành bạn bè trực tuyến chỉ với những người em biết trong thế giới thực.','Sử dụng mật khẩu phức tạp.','Bảo vệ thông tin được lưu trữ hoặc chia sẻ trực tuyến.','Che Camera trên máy tính xách tay khi không sử dụng.'],
    goi:'Có 3 đáp án là <b>việc làm</b> tốt. Câu hỏi muốn biết quyền riêng tư <b>nghĩa là gì</b>.',
    vi:'Quyền riêng tư kĩ thuật số là <b>bảo vệ thông tin</b> của em khi lưu hoặc chia sẻ trên mạng. Dùng mật khẩu phức tạp, che camera… là những cách giúp em giữ quyền riêng tư.'},
-  {b:1,t:'ghep',hoi:HOI_GHEP,o:GHEP,say:'Bạn còn nhớ 3 mật mã ở cổng không? Ghép lại cho mình xem nhé!',
-   goi:'Định nghĩa có chữ “<b>bình luận xúc phạm</b>” nói về Trolling đó.',vi:VI_GHEP},
 
   {b:2,t:'mot',hoi:'Em hãy cho biết, tùy chọn nào đại diện cho đặc điểm của công dân kĩ thuật số tốt?',a:3,
    o:['Lan truyền tin đồn trên mạng xã hội.','Chia sẻ vị trí của em trên phương tiện truyền thông xã hội.','Sử dụng "Mật khẩu" làm mật khẩu cho tất cả các tài khoản của em.','Giả sử mọi thứ em đăng sẽ được người khác nhìn thấy và chia sẻ.'],
@@ -267,8 +286,6 @@ const Q = [
    o:['Cố tình bỏ ai đó ra ngoài.','Cố gắng làm cho ai đó tức giận bằng cách đăng những điều ác ý về họ.','Đăng nhập vào trang cá nhân của người khác và mạo danh người đó.','Chia sẻ thông tin cá nhân về ai đó mà không có sự cho phép của họ.'],
    goi:'Nhớ mật mã ở cổng: Trolling là cố ý quấy rối bằng <b>bình luận xúc phạm</b>.',
    vi:'Trolling là <b>cố tình đăng điều ác ý để chọc tức</b> người khác. Đăng nhập trang của người khác để giả làm họ là mạo danh.'},
-  {b:2,t:'ghep',hoi:HOI_GHEP,o:GHEP,say:'Mây Xám đang mỏng dần! Ghép lại 3 mật mã để thổi mạnh hơn nào!',
-   goi:'Định nghĩa có chữ “<b>bảo vệ</b>” nói về Quyền riêng tư đó.',vi:VI_GHEP},
   {b:2,t:'mot',hoi:'Em đang trò chuyện trực tuyến với một người bạn và một cuộc tranh cãi nảy sinh. Em nên làm gì?',a:2,
    o:['Nhờ một người bạn khác hỗ trợ em.','Phớt lờ bạn bè của em cho đến khi họ ngừng nói chuyện.','Rời khỏi cuộc trò chuyện.','Tìm bằng chứng để giành chiến thắng trong cuộc tranh luận.'],
    goi:'Khi đang bực, cách nào giúp hai bạn <b>bình tĩnh</b> lại?',
@@ -301,53 +318,76 @@ const Q = [
    goi:'Trước khi em xóa, <b>người khác</b> có thể đã làm gì với bức ảnh?',
    vi:'Trước khi em xóa, người khác có thể đã <b>sao chép hoặc chia sẻ</b> ảnh của em, nên ảnh vẫn còn trên mạng. Hãy suy nghĩ kĩ trước khi đăng!'}
 ];
-// tự kiểm tra dữ liệu: 20 câu × 50 điểm = 1000, đáp án nằm trong danh sách
-console.assert(Q.length * 50 === 1000, 'cần đúng 20 câu');
+// tự kiểm tra dữ liệu: 18 câu, điểm = 1000 × số câu đúng / 18 (làm tròn)
+console.assert(Q.length === 18, 'cần đúng 18 câu');
 Q.forEach((q, k) => console.assert(q.t === 'ghep' || (q.t === 'mot' ? q.o[q.a] : q.t === 'ds' ? q.a.length === q.o.length : q.a.every(x => q.o[x])), 'sai dữ liệu câu ' + (k + 1)));
 
 /* ===== TRẠNG THÁI ===== */
 const S = {i: 0, diem: 0, goi: 3, kq: []};
+// lưu tiến độ để tải lại trang vẫn chơi tiếp: i = câu sẽ làm tiếp theo
+const KHOA = 'spark1-on-tap-5';
+function luu(i) { try { localStorage.setItem(KHOA, JSON.stringify({n: Q.length, i, diem: S.diem, goi: S.goi,
+  kq: Array.from({length: Q.length}, (_, k) => k in S.kq ? +S.kq[k] : null)})); } catch (e) {} }
 const $ = s => document.querySelector(s), man = $('#man');
 const tron = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const SO_CAU = BEN.map((_, b) => Q.filter(q => q.b === b).length);
 
 /* ===== BẢN ĐỒ ===== */
 const duong = $('#duong'), DAI = duong.getTotalLength(), xe = $('#xe');
-const BEN_F = [.17, .42, .67, .88];
+// vị trí bến theo tỉ lệ số câu: bến có nhiều câu thì đoạn đường phía sau dài hơn
+const BEN_F = (() => { let c = 0; return SO_CAU.map(n => { const f = .07 + .82 * c / Q.length; c += n; return f; }); })();
 let xeF = 0;
 $('#cac-ben').innerHTML = BEN.map((b, k) => { const p = duong.getPointAtLength(BEN_F[k] * DAI);
   return `<g transform="translate(${p.x},${p.y})"><circle r="30" fill="#fff" stroke="var(--b${k})" stroke-width="7"/>
     <text y="11" font-size="30" text-anchor="middle">${b.mat}</text>
-    <text y="${p.y < 120 ? -50 : 62}" class="ten-ben" text-anchor="middle">${b.ten}</text>
+    <text y="${k % 2 ? -36 : 50}" class="ten-ben" text-anchor="middle">${b.ten}</text>
     <g class="may" id="may${k}"><g transform="translate(30,-20) scale(.7)" fill="#7d8796">
       <circle cx="-20" cy="0" r="17"/><circle cx="2" cy="-10" r="23"/><circle cx="24" cy="1" r="16"/><rect x="-38" y="0" width="76" height="17" rx="8"/></g></g></g>`;
 }).join('');
-function datXe(f) { const p = duong.getPointAtLength(f * DAI); xe.setAttribute('transform', `translate(${p.x},${p.y})`); xeF = f; }
-function chayXe(f) {
+let doan = null, khoi = [];   // doan: đoạn đường đang tô màu; khoi: các cục khói đang bay
+function datXe(f, rung = 0) { const p = duong.getPointAtLength(f * DAI);
+  xe.setAttribute('transform', `translate(${p.x},${p.y + rung * (Math.random() - .5) * 5}) rotate(${rung * (Math.random() - .5) * 8})`); xeF = f;
+  if (doan) doan.el.style.strokeDasharray = `0 ${doan.tu * DAI} ${Math.max(0, f - doan.tu) * DAI} ${DAI}`; }
+function phunKhoi(p) { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('cx', p.x - 36 + Math.random() * 6); c.setAttribute('cy', p.y - 8); c.setAttribute('r', 6);
+  $('#khoi').appendChild(c); khoi.push({c, t: performance.now(), x: p.x - 36, y: p.y - 8}); }
+function bayKhoi(t) { khoi = khoi.filter(k => { const a = (t - k.t) / 900;
+    if (a >= 1) { k.c.remove(); return false; }
+    k.c.setAttribute('cy', k.y - 40 * a); k.c.setAttribute('cx', k.x - 18 * a); k.c.setAttribute('r', 6 + 12 * a); k.c.setAttribute('opacity', .7 * (1 - a)); return true; }); }
+// ok: undefined = chạy thường (không tô màu); true = chạy trơn tru, đoạn xanh; false = xe hỏng, rung, phun khói, đoạn đỏ
+function chayXe(f, ok) {
+  if (ok !== undefined) { const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    el.setAttribute('d', duong.getAttribute('d')); el.setAttribute('fill', 'none'); el.setAttribute('stroke-width', 26);
+    el.setAttribute('stroke', ok ? '#178a48' : '#cf3434'); $('#doan').appendChild(el); doan = {el, tu: xeF}; }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return datXe(f);
-  const dau = xeF, t0 = performance.now();
-  requestAnimationFrame(function buoc(t) { const k = Math.min(1, (t - t0) / 1500), e = k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
-    datXe(dau + (f - dau) * e); if (k < 1) requestAnimationFrame(buoc); });
+  const dau = xeF, dai = ok === false ? 2600 : ok ? 1400 : 1500, t0 = performance.now(); let lanKhoi = 0;
+  requestAnimationFrame(function buoc(t) { const k = Math.min(1, (t - t0) / dai);
+    // hỏng: chạy giật cục (đi - khựng - đi - khựng); trơn tru: nhanh dần rồi chậm dần
+    const e = ok === false ? k - Math.sin(10 * Math.PI * k) / (10 * Math.PI) : k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
+    datXe(dau + (f - dau) * e, ok === false && k < 1 ? 1 : 0);
+    if (ok === false && t - lanKhoi > 90) { lanKhoi = t; phunKhoi(duong.getPointAtLength(xeF * DAI)); }
+    bayKhoi(t); if (k < 1 || khoi.length) requestAnimationFrame(buoc); else bayKhoi(t); });
 }
+// xe đứng ở mốc đến bến b, rồi chia đều đoạn đến bến kế cho các câu của bến đó
+const DEN = b => b >= BEN.length ? 1 : BEN_F[b] - .035;
+function xeSauCau(i) { const b = Q[i].b, j = Q.slice(0, i + 1).filter(q => q.b === b).length; return DEN(b) + (DEN(b + 1) - DEN(b)) * j / SO_CAU[b]; }
 datXe(0);
 
 /* ===== CẬP NHẬT ĐIỂM, ĐÈN GỢI Ý, VÉ, MÂY ===== */
-$('#ve').innerHTML = Q.map((_, k) => `<li>${k + 1}</li>`).join('');
 function capNhat() {
   $('#diem').textContent = S.diem + ' / 1000';
   [...$('#den').children].forEach((d, k) => d.classList.toggle('tat', k >= S.goi));
   $('#den').setAttribute('aria-label', 'Còn ' + S.goi + ' lần gợi ý');
-  [...$('#ve').children].forEach((li, k) => {
-    li.className = k in S.kq ? (S.kq[k] ? 'dung' : 'sai') : k === S.i && man.dataset.man === 'cau' ? 'nay' : '';
-    li.setAttribute('aria-label', 'Câu ' + (k + 1) + (k in S.kq ? (S.kq[k] ? ': đúng' : ': chưa đúng') : ''));
-  });
+  $('#cau-so').textContent = 'Câu ' + Math.min(S.i + 1, Q.length) + ' / ' + Q.length;
+  [...$('#cac-ben').children].forEach((g, b) => g.classList.toggle('hien', Q[Math.min(S.i, Q.length - 1)].b === b));
   // mỗi câu đúng thổi tan một phần mây của bến đó; trả lời hết đúng thì mây bay mất
   BEN.forEach((_, b) => { const dung = Q.filter((q, k) => q.b === b && S.kq[k]).length, m = $('#may' + b);
     m.style.opacity = 1 - dung / SO_CAU[b]; m.classList.toggle('tan', dung === SO_CAU[b]); });
   $('#mat-troi').setAttribute('opacity', .12 + .88 * S.diem / 1000);
 }
 
-function hienMan(ten, mau, html) {
+function hienMan(ten, mau, html, ke = '') {
+  $('#ke').innerHTML = ke; $('#ke').style.setProperty('--mau', mau);
   man.dataset.man = ten; man.style.setProperty('--mau', mau);
   man.innerHTML = html; capNhat();
   const h = man.querySelector('h2'); h.tabIndex = -1; h.focus({preventScroll: true});
@@ -358,9 +398,9 @@ function hienMan(ten, mau, html) {
 function moDau() {
   hienMan('mo', 'var(--bien)', `<section class="khung giua mo-dau">
     <h2>Chuyến xe Công dân số</h2>
-    <p class="truyen">Thị trấn Mạng đang bị <b>Mây Xám</b> che kín vì những hành vi xấu trên mạng. Em hãy lên xe buýt, đi qua <b>4 bến</b> và trả lời <b>20 câu hỏi</b>. Mỗi câu đúng sẽ thổi tan một phần mây!</p>
+    <p class="truyen">Thị trấn Mạng đang bị <b>Mây Xám</b> che kín vì những hành vi xấu trên mạng. Em hãy lên xe buýt, đi qua <b>4 bến</b> và trả lời <b>18 câu hỏi</b>. Mỗi câu đúng sẽ thổi tan một phần mây!</p>
     <ul class="luat">
-      <li><i>🎯</i><span>Mỗi câu đúng được <b>50 điểm</b>. Đúng hết là <b>1000 điểm</b>.</span></li>
+      <li><i>🎯</i><span>Mỗi câu đúng được khoảng <b>55 điểm</b>. Đúng hết là <b>1000 điểm</b>.</span></li>
       <li><i>☝️</i><span>Mỗi câu em chỉ trả lời <b>một lần</b> rồi bấm <b>Kiểm tra</b>.</span></li>
       <li><i>💡</i><span>Cả chuyến đi em có <b>3 lần xem gợi ý</b>. Hãy dùng khi thật cần nhé!</span></li>
       <li><i>📖</i><span>Sau mỗi câu có lời giải thích <b>Vì sao?</b></span></li>
@@ -372,7 +412,7 @@ function moDau() {
 /* ===== MÀN ĐẾN BẾN ===== */
 function moBen(b) {
   const B = BEN[b];
-  chayXe(BEN_F[b] - .065);
+  chayXe(DEN(b));
   hienMan('ben', `var(--b${b})`, `<section class="khung giua ben">
     <div class="mat" aria-hidden="true">${B.mat}</div>
     <h2>Bến ${b + 1}: ${B.ten}</h2>
@@ -434,32 +474,33 @@ function veGhep(q, dap, san) {
       if (o[k] !== k) b.insertAdjacentHTML('beforeend', `<small>Đúng là: ${cap[k][1]}</small>`); })};
 }
 const HUONG = {mot: 'Chọn 1 đáp án.', nhieu: 'Chọn 3 đáp án.', ds: 'Chọn Đúng hoặc Sai cho từng câu.',
-  ghep: 'Chạm vào một thẻ màu cam, rồi chạm vào ô trống dưới định nghĩa phù hợp. Chạm vào ô đã có thẻ để lấy thẻ ra.'};
+  ghep: 'Chạm thẻ cam, rồi chạm ô trống. Chạm ô đã có thẻ để lấy ra.'};
 
 /* ===== MÀN CÂU HỎI ===== */
 function veCau() {
   const q = Q[S.i], B = BEN[q.b];
   hienMan('cau', `var(--b${q.b})`, `<section class="khung">
-    ${q.say ? `<div class="ke"><div class="mat" aria-hidden="true">${B.mat}</div><p class="loi"><strong>${B.ai}</strong>${q.say}</p></div>` : ''}
-    <p class="so">Câu ${S.i + 1} / ${Q.length}</p>
     <h2 class="hoi">${q.hoi}</h2>
     <p class="huong">${HUONG[q.t]}</p>
     <div class="dap"></div>
     <p class="goi" hidden></p>
     <div class="nut"><button class="nut-goi"></button><button class="lon" id="kiem-tra" disabled>Kiểm tra</button></div>
-    <div id="kq" aria-live="polite"></div></section>`);
+    <div id="kq" aria-live="polite"></div></section>`,
+    q.say ? `<div class="mat" aria-hidden="true">${B.mat}</div><p class="loi"><strong>${B.ai}</strong>${q.say}</p>` : '');
   const kt = $('#kiem-tra'), ng = man.querySelector('.nut-goi');
   const r = {mot: veMot, nhieu: veNhieu, ds: veDs, ghep: veGhep}[q.t](q, man.querySelector('.dap'), ok => kt.disabled = !ok);
   ng.textContent = S.goi ? `💡 Xem gợi ý (còn ${S.goi})` : '💡 Đã hết gợi ý';
   ng.disabled = !S.goi;
-  ng.onclick = () => { S.goi--; const g = man.querySelector('.goi'); g.innerHTML = '💡 ' + q.goi; g.hidden = false; ng.disabled = true; ng.textContent = '💡 Đã xem gợi ý'; capNhat(); };
+  ng.onclick = () => { S.goi--; const g = man.querySelector('.goi'); g.innerHTML = '💡 ' + q.goi; g.hidden = false; ng.disabled = true; ng.textContent = '💡 Đã xem gợi ý'; capNhat(); luu(S.i); };
   kt.onclick = () => {
     const d = r.dung(); r.hien(); S.kq[S.i] = d;
-    if (d) { S.diem += 50; $('#diem').classList.remove('nay'); void $('#diem').offsetWidth; $('#diem').classList.add('nay'); }
-    man.querySelector('.nut').remove();
+    let them = 0; if (d) { const cu = S.diem; S.diem = Math.round(1000 * S.kq.filter(Boolean).length / Q.length); them = S.diem - cu; $('#diem').classList.remove('nay'); void $('#diem').offsetWidth; $('#diem').classList.add('nay'); }
+    luu(S.i + 1);
+    man.querySelector('.nut').remove(); man.querySelector('.huong').hidden = true; man.querySelector('.goi').hidden = true;
     const cuoi = S.i === Q.length - 1, doiBen = !cuoi && Q[S.i + 1].b !== q.b;
     $('#kq').className = 'kq ' + (d ? 'dung' : 'sai');
-    $('#kq').innerHTML = `<h3>${d ? '🎉 Chính xác! +50 điểm' : '😮 Chưa đúng rồi!'}</h3>
+    chayXe(xeSauCau(S.i), d);
+    $('#kq').innerHTML = `<h3>${d ? `🎉 Chính xác! +${them} điểm` : '😮 Chưa đúng rồi!'}</h3>
       ${!d && q.t === 'mot' ? `<p>Đáp án đúng là <b>${'ABCD'[q.a]}. ${q.o[q.a]}</b></p>` : ''}
       ${!d && q.t !== 'mot' ? `<p>${{nhieu: 'Các đáp án màu xanh là đáp án đúng.', ds: 'Nút màu xanh ở mỗi dòng là đáp án đúng.', ghep: 'Ô màu đỏ là ghép chưa đúng, em xem dòng chữ xanh “Đúng là…” nhé.'}[q.t]}</p>` : ''}
       <p><b>Vì sao?</b> ${q.vi}</p>
@@ -484,25 +525,43 @@ function veDich() {
   const sai = Q.map((q, k) => [q, k]).filter(([, k]) => !S.kq[k]);
   hienMan('dich', 'var(--bien)', `<section class="giua">
     <h2>${S.diem === 1000 ? 'Mây Xám đã tan hết! ☀️' : 'Em đã về đích! 🏁'}</h2>
+    <div class="tk">
     <div class="the-cd" id="the-cd">
       <header>Thẻ Công dân số</header>
       <div class="than"><div class="anh" aria-hidden="true">🧒</div>
-        <dl><dt>Hành trình</dt><dd>4 bến, 20 câu hỏi</dd>
-          <dt>Số câu đúng</dt><dd>${dung} / 20</dd>
+        <dl><dt>Hành trình</dt><dd>4 bến, ${Q.length} câu hỏi</dd>
+          <dt>Số câu đúng</dt><dd>${dung} / ${Q.length}</dd>
           <dt>Điểm</dt><dd><b>${S.diem} / 1000</b></dd>
           <dt>Gợi ý đã dùng</dt><dd>${3 - S.goi} / 3</dd>
           <dt>Xếp hạng</dt><dd class="sao" aria-label="${sao} sao">${'⭐'.repeat(sao)}</dd></dl></div>
       <div class="dau" aria-hidden="true">Đã về<br>đích</div>
     </div>
-    <ul class="chang" id="chang">${BEN.map((b, k) => `<li style="--mau:var(--b${k})">${b.mat} ${b.ten}: ${Q.filter((q, j) => q.b === k && S.kq[j]).length}/${SO_CAU[k]}</li>`).join('')}</ul>
+    <div class="tk-phai">
+      <h3>Kết quả từng bến</h3>
+      <ul class="chang" id="chang">${BEN.map((b, k) => { const n = Q.filter((q, j) => q.b === k && S.kq[j]).length;
+        return `<li style="--mau:var(--b${k});--p:${100 * n / SO_CAU[k]}%"><span class="mat" aria-hidden="true">${b.mat}</span><span>${b.ten}</span><b>${n}/${SO_CAU[k]}</b></li>`; }).join('')}</ul>
+    </div></div>
+    <button class="lon" id="lai" style="margin-top:22px">🔄 Chơi lại từ đầu</button>
+    <div id="gui"></div>
     ${sai.length ? `<details class="xem-lai"><summary>📖 Xem lại ${sai.length} câu chưa đúng</summary><ol>${sai.map(([q, k]) =>
-      `<li><strong>Câu ${k + 1}.</strong> ${q.hoi}<br><b>Đáp án:</b><br>${dapAn(q)}<br><b>Vì sao?</b> ${q.vi}</li>`).join('')}</ol></details>` : ''}
-    <p><button class="lon" id="lai">🔄 Chơi lại từ đầu</button></p></section>`);
-  $('#lai').onclick = () => location.reload();
-  guiSao($('#chang'), 'spark1-on-tap-5', 'Ôn tập Chủ đề 5: Công dân số', sao, undefined, {dung, tong: Q.length});
+      `<li><strong>Câu ${k + 1}.</strong> ${q.hoi}<br><b>Đáp án:</b><br>${dapAn(q)}<br><b>Vì sao?</b> ${q.vi}</li>`).join('')}</ol></details>` : ''}</section>`);
+  $('#lai').onclick = () => { try { localStorage.removeItem(KHOA); } catch (e) {} location.reload(); };
+  guiSao($('#gui'), 'spark1-on-tap-5', 'Ôn tập Chủ đề 5: Công dân số', sao, undefined, {dung, tong: Q.length});
 }
 
-moDau();
+// khôi phục: vẽ lại các đoạn đường xanh/đỏ, đặt xe đúng chỗ, rồi vào lại màn đang chơi dở
+function khoiPhuc(sv) {
+  S.i = sv.i; S.diem = sv.diem; S.goi = sv.goi; sv.kq.forEach((v, k) => { if (v !== null) S.kq[k] = !!v; });
+  for (let k = 0; k < S.i; k++) { const tu = k ? xeSauCau(k - 1) : DEN(0), den = xeSauCau(k);
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    el.setAttribute('d', duong.getAttribute('d')); el.setAttribute('fill', 'none'); el.setAttribute('stroke-width', 26);
+    el.setAttribute('stroke', S.kq[k] ? '#178a48' : '#cf3434'); el.style.strokeDasharray = `0 ${tu * DAI} ${(den - tu) * DAI} ${DAI}`;
+    $('#doan').appendChild(el); }
+  datXe(S.i ? xeSauCau(S.i - 1) : 0);
+  if (S.i >= Q.length) veDich(); else if (!S.i || Q[S.i].b !== Q[S.i - 1].b) moBen(Q[S.i].b); else veCau();
+}
+let sv = null; try { sv = JSON.parse(localStorage.getItem(KHOA)); } catch (e) {}
+if (sv && sv.n === Q.length && Number.isInteger(sv.i) && sv.i >= 0 && sv.i <= Q.length && (sv.i || sv.goi < 3)) khoiPhuc(sv); else moDau();
 </script>
 </body>
 </html>
