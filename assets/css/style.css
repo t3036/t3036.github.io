@@ -295,6 +295,8 @@ body:has(.thanh-menu)>.chan-trang{margin-top:auto}
   background: #2f6fd6;
   color: #fff;
 }
+.khung.spark .nut-hd.nut-ghi-nho { background: #f3e8ff; color: #7c3aed; }
+.khung.spark .nut-hd.nut-ghi-nho:hover { background: #7c3aed; color: #fff; }
 .khung.spark .nut-hd.nut-kiem-tra {
   background: #dcf5e3;
   color: #1c7a3d;

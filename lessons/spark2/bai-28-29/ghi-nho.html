@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Cộng tác · Spark lv2</title>
+<style>
+  :root { --sea:#0b5d8f; --sea2:#1479b8; --deep:#063a5c; --org:#f07c1b; --ok:#1f9d55; --bad:#d64545; --line:#d8e2ea; --mute:#4a6378; --ink:#17324a; }
+  * { box-sizing:border-box; }
+  html { font-size:18px; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; color:var(--ink); min-height:100vh; background:#fff9f1; }
+  .k { color:var(--org); font-weight:700; }
+  button { font:inherit; cursor:pointer; }
+  button:focus-visible { outline:3px solid var(--org); outline-offset:3px; }
+
+  /* thanh trên: tên bài + 4 bước, bước nào màu nấy */
+  .top { background:var(--deep); color:#fff; padding:12px 40px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; border-bottom:5px solid var(--org); }
+  .top h1 { margin:0; font-size:1.8rem; }
+  .steps { display:flex; flex:0 1 680px; }
+  .steps button { flex:1; background:none; border:0; color:#fff; display:flex; flex-direction:column; align-items:center; gap:6px; position:relative; opacity:.55; padding:0 4px; }
+  .steps button:nth-child(1){--a:#3aa0e8} .steps button:nth-child(2){--a:#21b39a} .steps button:nth-child(3){--a:#9b6cf0} .steps button:nth-child(4){--a:#f07c1b}
+  .steps button:not(:last-child)::after { content:""; position:absolute; top:24px; left:calc(50% + 28px); right:calc(-50% + 28px); height:4px; border-radius:2px; background:#ffffff40; }
+  .steps .n { width:50px; height:50px; border-radius:50%; background:#ffffff26; display:grid; place-items:center; font-size:1.5rem; border:3px solid transparent; }
+  .steps small { font-weight:700; font-size:.95rem; }
+  .steps .on { opacity:1; } .steps .on .n { background:var(--a); border-color:#fff; transform:scale(1.08); }
+  .steps .done { opacity:1; } .steps .done .n { background:var(--ok); }
+  .steps .done:not(:last-child)::after { background:var(--ok); }
+  .steps button:disabled { cursor:default; }
+
+  main { max-width:1480px; margin:28px auto; padding:0 40px; }
+  section { display:none; animation:in .35s; } section.on { display:block; }
+  section:nth-of-type(1){--a:#1479b8;--at:#e6f2fc} section:nth-of-type(2){--a:#12806f;--at:#e3f5f1} section:nth-of-type(3){--a:#7b4bd1;--at:#f1ebfd} section:nth-of-type(4){--a:#f07c1b;--at:#fff1e4}
+  @keyframes in { from { opacity:0; transform:translateY(10px); } }
+  .ask { display:flex; gap:16px; align-items:center; margin-bottom:24px; }
+  .ask .ic { flex:none; width:64px; height:64px; border-radius:18px; background:var(--a); display:grid; place-items:center; font-size:2rem; box-shadow:0 4px 0 #0002; }
+  .ask h2 { margin:0; font-size:1.7rem; color:var(--a); }
+  .ask p { margin:4px 0 0; font-size:1.15rem; color:var(--mute); }
+
+  /* nút chung */
+  .go { display:flex; justify-content:center; gap:14px; margin-top:26px; flex-wrap:wrap; }
+  .btn { border:2px solid var(--a,var(--sea)); background:#fff; color:var(--a,var(--sea)); padding:12px 30px; border-radius:14px; font-weight:700; font-size:1.15rem; }
+  .btn:hover { background:var(--at,#e7f2fa); }
+  .btn.main { background:var(--org); border-color:var(--org); color:#fff; box-shadow:0 4px 0 #b85a0c; }
+  .btn.main:hover { filter:brightness(1.07); }
+  .btn.main:active { transform:translateY(3px); box-shadow:0 1px 0 #b85a0c; }
+  .btn:disabled { opacity:.4; cursor:default; filter:none; transform:none; }
+
+  /* bước 1: thẻ lật, mỗi thẻ một màu */
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+  .card { perspective:900px; height:200px; border:0; background:none; padding:0; }
+  .card:nth-child(1){--c:#1479b8;--t:#e6f2fc} .card:nth-child(2){--c:#f07c1b;--t:#fff1e4} .card:nth-child(3){--c:#12806f;--t:#e3f5f1} .card:nth-child(4){--c:#7b4bd1;--t:#f1ebfd}
+  .card .in { position:relative; width:100%; height:100%; transition:transform .55s; transform-style:preserve-3d; }
+  .card.flip .in { transform:rotateY(180deg); }
+  .card:not(.flip):hover .in { transform:translateY(-4px); }
+  .face { position:absolute; inset:0; -webkit-backface-visibility:hidden; backface-visibility:hidden; border-radius:22px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:18px; text-align:center; }
+  .front { background:var(--c) radial-gradient(circle at 85% 15%,#ffffff30 0 38px,transparent 39px); color:#fff; font-size:clamp(1.1rem,1.75vw,1.45rem); white-space:nowrap; font-weight:800; box-shadow:0 6px 0 #0002; }
+  .front span { font-size:3.2rem; line-height:1; }
+  .front::after { content:"↻"; position:absolute; top:12px; right:14px; width:32px; height:32px; border-radius:50%; background:#fff; color:var(--c); font-size:1.1rem; display:grid; place-items:center; }
+  .back { background:var(--t); border:3px solid var(--c); transform:rotateY(180deg); font-size:1.35rem; line-height:1.4; font-weight:600; }
+  .back small { font-size:.85rem; font-weight:700; color:#fff; background:var(--c); padding:2px 12px; border-radius:20px; }
+  .back b { color:var(--c); }
+  .flipped { text-align:center; font-weight:700; font-size:1.05rem; color:var(--mute); margin:14px 0 0; }
+  h3 { color:var(--a); margin:30px 0 14px; text-align:center; font-size:1.3rem; }
+  .flow { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  .flow .st { flex:1 1 130px; background:#fff; border-radius:16px; padding:12px 8px; text-align:center; border:2px solid var(--line); font-size:1rem; color:var(--mute); }
+  .flow .st:nth-of-type(1){border-color:#9cc9ec} .flow .st:nth-of-type(2){border-color:#9fd8cc} .flow .st:nth-of-type(4){border-color:#c9b4f3} .flow .st:nth-of-type(5){border-color:#f5c08f}
+  .flow .st.hl { border-color:var(--org); background:#fff1e4; }
+  .flow .st b { color:var(--ink); font-weight:700; }
+  .flow .st span { display:block; font-size:1.8rem; margin-bottom:2px; }
+  .flow i { align-self:center; color:var(--org); font-weight:800; font-size:1.4rem; font-style:normal; }
+
+  /* bước 2: từng tình huống */
+  .dots { display:flex; gap:10px; justify-content:center; margin-bottom:16px; }
+  .dots i { width:16px; height:16px; border-radius:50%; background:var(--line); transition:.2s; }
+  .dots i.cur { background:var(--a); transform:scale(1.3); } .dots i.ok { background:var(--ok); } .dots i.bad { background:var(--bad); }
+  .scene { background:#fff; border-radius:24px; padding:32px 48px; text-align:center; box-shadow:0 4px 16px #12806f1a; border-top:8px solid var(--a); }
+  .scene.ok { border-top-color:var(--ok); background:linear-gradient(#e8f7ee,#fff 40%); } .scene.bad { border-top-color:var(--bad); background:linear-gradient(#fdeaea,#fff 40%); }
+  .scene .t { font-size:1.6rem; font-weight:700; line-height:1.5; margin:4px 0 26px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:760px; margin:0 auto; }
+  .two button { border:0; color:#fff; border-radius:16px; padding:18px 8px; font-size:1.25rem; font-weight:800; }
+  .two .yes { background:var(--ok); box-shadow:0 4px 0 #146b39; } .two .no { background:var(--bad); box-shadow:0 4px 0 #9c2f2f; }
+  .two button:hover:not(:disabled) { filter:brightness(1.08); }
+  .two button:disabled { opacity:.3; cursor:default; }
+  .two button.picked { opacity:1; }
+  .why { margin-top:20px; padding:16px 18px; border-radius:14px; background:var(--at); text-align:left; font-size:1.2rem; }
+  .big { font-size:3.8rem; color:var(--a); font-weight:800; }
+
+  /* bước 3: chọn 3 */
+  .count { display:inline-block; background:var(--a); color:#fff; border-radius:20px; padding:2px 14px; font-weight:800; }
+  .count.full { background:var(--ok); }
+  .pick { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .chip { background:#fff; border:2px solid var(--line); border-radius:16px; padding:18px; text-align:left; font-size:1.2rem; font-weight:600; display:flex; gap:14px; align-items:center; color:var(--ink); }
+  .chip::before { content:""; flex:none; width:32px; height:32px; border-radius:9px; border:2px solid #b3a3d9; display:grid; place-items:center; color:#fff; font-weight:800; }
+  .chip:hover:not(:disabled) { border-color:var(--a); background:var(--at); }
+  .chip.sel { border-color:var(--a); background:var(--at); } .chip.sel::before { content:"✓"; background:var(--a); border-color:var(--a); }
+  .chip.ok { border-color:var(--ok); background:#e8f7ee; } .chip.ok::before { content:"✓"; background:var(--ok); border-color:var(--ok); }
+  .chip.bad { border-color:var(--bad); background:#fdeaea; } .chip.bad::before { content:"✕"; background:var(--bad); border-color:var(--bad); }
+  .chip:disabled { cursor:default; }
+  .chip.miss { border-style:dashed; } .chip.miss::after { content:"Đáp án"; margin-left:auto; background:var(--ok); color:#fff; font-size:.8rem; font-weight:700; padding:2px 8px; border-radius:8px; }
+  .msg { text-align:center; font-weight:700; font-size:1.2rem; margin-top:18px; min-height:1.4em; }
+
+  /* hoàn thành */
+  .end { background:#fff; border-radius:24px; padding:28px 24px; text-align:center; box-shadow:0 4px 16px #f07c1b1f; border-top:8px solid var(--a); }
+  .end h2 { color:var(--a); margin:6px 0 20px; font-size:2rem; }
+  .score { display:flex; gap:18px; justify-content:center; flex-wrap:wrap; }
+  .score div { border-radius:18px; padding:16px 26px; min-width:220px; font-size:1.1rem; }
+  .score div:nth-child(1) { background:#e3f5f1; } .score div:nth-child(2) { background:#f1ebfd; }
+  .score div:nth-child(1) b { color:#12806f; } .score div:nth-child(2) b { color:#7b4bd1; }
+  .score b { display:block; font-size:2.4rem; }
+  .tip { background:var(--deep); color:#fff; border-radius:18px; padding:20px; margin-top:22px; font-size:1.25rem; line-height:1.7; }
+  .tip b { color:#ffc48e; }
+
+  @media (max-width:900px){ .cards { grid-template-columns:repeat(2,1fr); } .pick { grid-template-columns:1fr 1fr; } .top { justify-content:center; } }
+  @media (max-width:520px){ html { font-size:16px; } .two, .pick { grid-template-columns:1fr; } .steps small { font-size:.75rem; } main { padding:0 14px; } .scene { padding:20px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Ôn tập <span class="k">Cộng tác</span></h1>
+  <nav class="steps" aria-label="Các bước">
+    <button data-go="0"><span class="n">🃏</span><small>Thẻ nhớ</small></button>
+    <button data-go="1"><span class="n">🔍</span><small>Bạn góp ý?</small></button>
+    <button data-go="2"><span class="n">🧩</span><small>Chọn 3 yếu tố</small></button>
+    <button data-go="3"><span class="n">🏁</span><small>Hoàn thành</small></button>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <div class="ask"><span class="ic">🃏</span><div><h2>Bốn khái niệm cần nhớ</h2><p>Bấm vào <span class="k">từng thẻ</span> để lật xem nghĩa.</p></div></div>
+    <div class="cards" id="cards"></div>
+    <p class="flipped" id="flipped"></p>
+    <h3>Quy trình cộng tác</h3>
+    <div class="flow">
+      <div class="st"><span>🎯</span><b>Chung mục tiêu</b></div><i>›</i>
+      <div class="st"><span>👂</span><b>Lắng nghe, góp sức, tập trung</b></div><i>›</i>
+      <div class="st hl"><span>👀</span><b>Bạn góp ý</b><br>peer review</div><i>›</i>
+      <div class="st"><span>✏️</span><b>Sửa bài</b><br>editing</div><i>›</i>
+      <div class="st"><span>🚀</span><b>Xuất bản</b></div>
+    </div>
+    <div class="go"><button class="btn main" data-go="1">Tiếp tục →</button></div>
+  </section>
+
+  <section>
+    <div class="ask"><span class="ic">🔍</span><div><h2>Đây có phải là đánh giá ngang hàng?</h2><p>Peer review = <span class="k">bạn học</span> xem và góp ý sản phẩm của bạn.</p></div></div>
+    <div id="sort"></div>
+  </section>
+
+  <section>
+    <div class="ask"><span class="ic">🧩</span><div><h2>Ba yếu tố để cộng tác thành công</h2><p>Chọn đúng <span class="k">3</span> ô rồi bấm Kiểm tra. <span class="count" id="cnt">0/3</span></p></div></div>
+    <div class="pick" id="pick3"></div>
+    <div class="msg" id="msg3"></div>
+    <div class="go">
+      <button class="btn" id="reset3">↺ Làm lại</button>
+      <button class="btn main" id="check3" disabled>Kiểm tra</button>
+      <button class="btn main" id="next3" data-go="3" hidden>Xem kết quả →</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="end">
+      <div style="font-size:3.5rem">🎉</div>
+      <h2>Bạn đã ôn xong!</h2>
+      <div class="score">
+        <div><b id="s2">–</b>tình huống peer review</div>
+        <div><b id="s3">–</b>yếu tố cộng tác</div>
+      </div>
+      <div class="tip">Cộng tác = <b>chung mục tiêu</b> · Peer review = <b>bạn học</b> góp ý<br>Thành công nhờ: <b>lắng nghe & góp sức</b>, <b>mục tiêu rõ ràng</b>, <b>tập trung</b></div>
+      <div class="go"><button class="btn" id="again">↺ Ôn lại từ đầu</button></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const CARDS = [
+  ["🤝","Cộng tác","Collaboration","Cùng làm vì <b>mục tiêu chung</b>"],
+  ["💬","Phản hồi","Feedback","<b>Góp ý</b> để làm tốt hơn"],
+  ["👀","Đánh giá ngang hàng","Peer review","<b>Bạn học</b> góp ý bài của nhau"],
+  ["✏️","Chỉnh sửa","Editing","<b>Sửa lỗi</b> cho bài hoàn chỉnh"],
+];
+const SORT = [
+  ["Nhận phản hồi từ bạn học trước khi xuất bản bài luận.", true, "Bạn học góp ý trước khi xuất bản → đúng là peer review."],
+  ["Chia sẻ bài với các bạn cùng lớp để nhận phản hồi.", true, "Bạn cùng lớp xem và góp ý → peer review."],
+  ["Tự đọc lại và đánh giá bài viết của chính bạn.", false, "Đây là tự đánh giá, không có bạn học tham gia."],
+  ["Nhờ cha mẹ hoặc giáo viên cho lời khuyên về bài viết.", false, "Cha mẹ, giáo viên không phải bạn học, nên không phải \"ngang hàng\"."],
+  ["Nộp bài luận mà không hề sửa hoặc điều chỉnh.", false, "Không ai góp ý, cũng không chỉnh sửa gì."],
+  ["Cho điểm các bạn vào cuối dự án theo khối lượng công việc.", false, "Đây là chấm điểm, không phải góp ý để cải thiện sản phẩm."],
+];
+const FACTORS = [
+  ["Lắng nghe và tham gia đóng góp.", true],
+  ["Mọi người có chung niềm tin.", false],
+  ["Mục tiêu và kỳ vọng rõ ràng.", true],
+  ["Cả nhóm đã từng làm việc với nhau trước đây.", false],
+  ["Tập trung hoàn thành nhiệm vụ.", true],
+  ["Cả nhóm đều là bạn bè của nhau.", false],
+];
+const $ = s => document.querySelector(s);
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const secs = document.querySelectorAll("main section"), stepBtns = document.querySelectorAll(".steps button");
+const done = [false, false, false, false];
+
+// chuyển bước: thanh trên hoặc nút data-go
+function go(i) {
+  secs.forEach((s, j) => s.classList.toggle("on", j === i));
+  stepBtns.forEach((b, j) => { b.classList.toggle("on", j === i); b.classList.toggle("done", done[j] && j !== i); });
+  stepBtns[3].disabled = !done[2]; // chưa chấm bước 3 thì chưa vào màn Hoàn thành
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+const finish = i => { done[i] = true; stepBtns[i].classList.add("done"); stepBtns[3].disabled = !done[2]; };
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b && !b.disabled) go(+b.dataset.go); });
+function resetAll() {
+  flipped.clear(); document.querySelectorAll(".card").forEach(c => c.classList.remove("flip")); showFlipped();
+  si = 0; sortRight = 0; results = []; showSort();
+  $("#reset3").click(); done.fill(false); $("#s2").textContent = $("#s3").textContent = "–";
+  go(0);
+}
+
+// 1. thẻ lật
+const flipped = new Set();
+const showFlipped = () => $("#flipped").textContent = flipped.size < 4 ? `Đã lật ${flipped.size}/4 thẻ` : "✅ Đã lật đủ 4 thẻ!";
+CARDS.forEach(([ic, vi, en, def], i) => {
+  const c = h("button", "card");
+  c.setAttribute("aria-label", vi + ": bấm để lật");
+  c.innerHTML = `<div class="in"><div class="face front"><span>${ic}</span>${vi}</div><div class="face back"><small>${en}</small>${def}</div></div>`;
+  c.onclick = () => { c.classList.toggle("flip"); flipped.add(i); showFlipped(); if (flipped.size === 4) finish(0); };
+  $("#cards").append(c);
+});
+showFlipped();
+
+// 2. từng tình huống peer review
+let si = 0, sortRight = 0, results = [];
+function showSort() {
+  const box = $("#sort"); box.innerHTML = "";
+  box.append(h("div", "dots", SORT.map((_, i) => `<i class="${results[i] || (i === si ? "cur" : "")}"></i>`).join("")));
+  if (si >= SORT.length) {
+    $("#s2").textContent = `${sortRight}/${SORT.length}`; finish(1);
+    const r = h("div", "scene", `<div class="big">${sortRight}/${SORT.length}</div><p class="t">tình huống phân loại đúng</p>`);
+    const go = h("div", "go", `<button class="btn">↺ Làm lại</button><button class="btn main" data-go="2">Tiếp tục →</button>`);
+    go.firstChild.onclick = () => { si = 0; sortRight = 0; results = []; showSort(); };
+    r.append(go); box.append(r); return;
+  }
+  const [text, yes, why] = SORT[si];
+  const sc = h("div", "scene", `<p class="t">${text}</p>`), two = h("div", "two");
+  const y = h("button", "yes", "👀 Là peer review"), n = h("button", "no", "🚫 Không phải");
+  const pick = (v, b) => {
+    const right = v === yes; if (right) sortRight++;
+    results[si] = right ? "ok" : "bad";
+    y.disabled = n.disabled = true; b.classList.add("picked");
+    sc.classList.add(right ? "ok" : "bad");
+    box.firstChild.children[si].className = results[si];
+    const fb = h("div", "why", (right ? "✅ <b>Đúng!</b> " : "❌ <b>Chưa đúng.</b> ") + why);
+    const nx = h("div", "go", `<button class="btn main">${si === SORT.length - 1 ? "Xem kết quả" : "Tình huống tiếp →"}</button>`);
+    nx.firstChild.onclick = () => { si++; showSort(); };
+    sc.append(fb, nx); nx.firstChild.focus();
+  };
+  y.onclick = () => pick(true, y); n.onclick = () => pick(false, n);
+  two.append(y, n); sc.append(two); box.append(sc);
+}
+showSort();
+
+// 3. chọn 3 yếu tố (không cho chọn quá 3)
+const chips = FACTORS.map(([t]) => {
+  const c = h("button", "chip", t);
+  c.onclick = () => {
+    const n = chips.filter(x => x.classList.contains("sel")).length;
+    if (!c.classList.contains("sel") && n >= 3) { $("#msg3").textContent = "Chỉ chọn 3 ô thôi! Bỏ bớt một ô trước nhé."; return; }
+    c.classList.toggle("sel"); count();
+  };
+  $("#pick3").append(c); return c;
+});
+function count() {
+  const n = chips.filter(c => c.classList.contains("sel")).length;
+  $("#cnt").textContent = n + "/3"; $("#cnt").classList.toggle("full", n === 3);
+  $("#check3").disabled = n !== 3; $("#msg3").textContent = "";
+}
+$("#check3").onclick = () => {
+  let right = 0;
+  chips.forEach((c, i) => {
+    c.disabled = true;
+    if (FACTORS[i][1]) c.classList.add("ok", ...(c.classList.contains("sel") ? [] : ["miss"])); else if (c.classList.contains("sel")) c.classList.add("bad");
+    if (FACTORS[i][1] && c.classList.contains("sel")) right++;
+  });
+  $("#s3").textContent = right + "/3";
+  $("#msg3").textContent = right === 3 ? "🎉 Chính xác cả 3!" : `Đúng ${right}/3. Ô xanh là đáp án đúng. Nhóm không cần là bạn bè hay từng làm chung.`;
+  $("#check3").hidden = true; $("#next3").hidden = false; finish(2);
+};
+$("#reset3").onclick = () => { chips.forEach(c => { c.disabled = false; c.className = "chip"; }); $("#check3").hidden = false; $("#next3").hidden = true; count(); };
+$("#again").onclick = resetAll;
+
+go(0);
+</script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 [
   { "ma": "spark2-b28-29", "khoi": 4, "ten": "Bài 28–29: Cộng tác (Collaboration)", "url": "lessons/spark2/bai-28-29/index.html" },
+  { "ma": "spark2-b30", "khoi": 4, "ten": "Bài 30: Ánh sáng xanh và công thái học", "url": "lessons/spark2/bai-30/index.html" },
+  { "ma": "spark2-b31", "khoi": 4, "ten": "Bài 31: Ảnh hưởng của sử dụng thiết bị điện tử đến sức khỏe", "url": "lessons/spark2/bai-31/index.html" },
   { "ma": "spark1-b28", "khoi": 3, "ten": "Bài 28: Công dân số", "url": "lessons/spark1/bai-28/index.html" },
   { "ma": "spark1-b29", "khoi": 3, "ten": "Bài 29: Giao tiếp và ứng xử trên môi trường số", "url": "lessons/spark1/bai-29/index.html" },
   { "ma": "spark1-b30", "khoi": 3, "ten": "Bài 30: Hành vi trực tuyến", "url": "lessons/spark1/bai-30/index.html" },

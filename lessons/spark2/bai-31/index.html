@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 31: Ảnh hưởng của sử dụng thiết bị điện tử đến sức khỏe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="../hanh-trinh/kit.css">
+<style>
+  /* đồng hồ màn hình */
+  .so-gio { text-align: center; font: 600 60px/1 'Baloo 2', sans-serif; color: var(--xanh-dam); }
+  .so-gio small { font-size: 26px; }
+  .thanh-gio { position: relative; height: 32px; margin: 12px 0 4px; border-radius: 99px; background: #e2e8f0; overflow: hidden; }
+  .thanh-gio div { height: 100%; width: 0; border-radius: 99px; background: var(--la); transition: width .2s, background .2s; }
+  .thanh-gio::after { content: '2 giờ'; position: absolute; top: 0; bottom: 0; left: 25%; border-left: 4px dashed #0f172a; padding: 0 6px; font-weight: 600; font-size: 16px; line-height: 32px; color: #0f172a; background: #fff9; }
+  .mat-cuoi { font-size: 56px; text-align: center; transition: .2s; }
+  /* bấm lặp lại */
+  .bam-lap { text-align: center; }
+  .bam-lap .ban-tay { font-size: 80px; display: inline-block; transition: filter .2s; }
+  .bam-lap .nut { font-size: 22px; padding: 12px 40px; }
+  .thanh-moi { height: 22px; max-width: 420px; margin: 12px auto; border-radius: 99px; background: #e2e8f0; overflow: hidden; }
+  .thanh-moi div { height: 100%; width: 0; background: linear-gradient(90deg, #facc15, #f97316, #dc2626); transition: width .1s; }
+  /* cán cân */
+  .can { position: relative; height: 300px; max-width: 520px; margin: 0 auto; }
+  .can-tru { position: absolute; left: 50%; bottom: 0; width: 14px; height: 252px; margin-left: -7px; background: #64748b; border-radius: 6px 6px 0 0; }
+  .can-tru::after { content: ''; position: absolute; bottom: -4px; left: -40px; width: 94px; height: 14px; border-radius: 8px; background: #475569; }
+  .can-don { position: absolute; left: 10%; right: 10%; top: 44px; height: 12px; border-radius: 99px; background: #334155; transition: transform .5s; }
+  .dia { position: absolute; top: 56px; width: 44%; min-height: 110px; padding: 8px; border-radius: 0 0 50% 50% / 0 0 30% 30%; border: 2px solid; background: #fff; transition: transform .5s; display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; justify-content: center; }
+  .dia-trai { left: 0; border-color: #2563eb; } .dia-phai { right: 0; border-color: var(--la); }
+  .dia-ten { width: 100%; text-align: center; font-weight: 600; font-size: 15px; }
+  .dia-trai .dia-ten { color: #2563eb; } .dia-phai .dia-ten { color: var(--la); }
+  .hd-can button.vat { padding: 4px 12px; border-radius: 8px; font-weight: 500; font-size: 15px; background: #fff; border: 1.5px solid #94a3b8; }
+  .hd-can .dia button.vat { border-color: currentColor; }
+  .kho-vat { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; padding: 12px; border-radius: 16px; background: #f4f7f9; }
+  .kho-vat .vat.tt { border-color: #2563eb; } .kho-vat .vat.nt { border-color: var(--la); }
+  .chi-so { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; font-weight: 600; }
+  .chi-so span { padding: 4px 12px; border-radius: 99px; background: #f1f5f9; }
+  .chi-so .ok { background: var(--la-nhat); color: #14532d; } .chi-so .chua { background: var(--do-nhat); color: #991b1b; }
+  @media (max-width: 600px) { .can { height: 340px; } .can-tru { height: 292px; } .dia { min-height: 140px; } }
+</style>
+</head>
+<body data-ma="spark2-b31" data-ten="Bài 31: Ảnh hưởng của sử dụng thiết bị điện tử đến sức khỏe">
+<header class="hero">
+  <p class="so-bai">Bài 31 · An toàn và bảo mật</p>
+  <h1>Thiết bị điện tử &amp; <em>sức khỏe của em</em></h1>
+  <p>Ảnh hưởng của sử dụng thiết bị điện tử đến sức khỏe – đi qua 6 trạm để trở thành người dùng thông minh.</p>
+</header>
+<nav id="banDo" aria-label="Các trạm"></nav>
+
+<main>
+<!-- TRẠM 1 -->
+<section class="tram" data-icon="sunrise" data-ten="Khởi động">
+  <h2><span class="bieu-tuong"></span>Em hãy suy nghĩ và trả lời</h2>
+  <p class="loi-dan">Trạm này không có đáp án sai. Em hãy trả lời <b>thật lòng</b> nhé.</p>
+  <div class="hd" id="dongHo">
+    <div class="hd-dau"><span class="the" data-ic="timer">Đồng hồ màn hình</span></div>
+    <p class="de">Trung bình mỗi ngày, <b>ngoài giờ học</b>, em dùng điện thoại, máy tính, TV bao nhiêu giờ? Kéo thanh trượt nhé.</p>
+    <div class="mat-cuoi emo" id="matCuoi">😊</div>
+    <div class="so-gio"><span id="soGio">0</span> <small>giờ</small></div>
+    <div class="thanh-gio"><div id="thanhGio"></div></div>
+    <input type="range" id="gio" min="0" max="8" step="0.5" value="0" aria-label="Số giờ dùng màn hình">
+    <p style="text-align:center;margin:10px 0 0"><button class="nut" id="nutGio" data-ic="check">Xong</button></p>
+    <p class="bao" id="baoGio" role="status"></p>
+  </div>
+  <div class="hd" id="kd2"></div>
+  <div class="hd" id="kd3"></div>
+</section>
+
+<!-- TRẠM 2 -->
+<section class="tram" data-icon="phone" data-ten="Màn hình quá lâu">
+  <h2><span class="bieu-tuong"></span>Tác động xấu khi dùng màn hình lâu</h2>
+  <p class="loi-dan">Máy tính, điện thoại, TV, máy tính bảng… đều có <b>màn hình</b>. Dùng quá lâu thì cơ thể em sẽ ra sao?</p>
+  <div class="hd" id="st1"></div>
+  <div class="hd" id="st2">
+  </div>
+  <div class="hd" id="st3">
+  </div>
+  <div class="hd" id="ic1"></div>
+  <div class="hd" id="ic2"></div>
+  <div class="hd" id="ic3"></div>
+  <div class="hd" id="ic4"></div>
+  <div class="hd" id="ic5"></div>
+  <div class="hd" id="ic6"></div>
+  <div class="hd" id="st4"></div>
+</section>
+
+<!-- TRẠM 3 -->
+<section class="tram" data-icon="hand" data-ten="RSI">
+  <h2><span class="bieu-tuong"></span>Chấn thương do áp lực lặp đi lặp lại (RSI)</h2>
+  <p class="loi-dan">Gõ phím, bấm chuột, vuốt màn hình… làm <b>một thao tác</b> mãi thì bàn tay sẽ ra sao?</p>
+  <div class="hd" id="bamLap">
+    <div class="hd-dau"><span class="the" data-ic="wrench">Thử nghiệm</span></div>
+    <p class="de">Em hãy bấm nút <b>thật nhanh 40 lần</b> liên tục, giống như đang bấm chuột không nghỉ.</p>
+    <div class="bam-lap">
+      <div class="ban-tay emo" id="banTay">✋</div>
+      <div class="thanh-moi"><div id="thanhMoi"></div></div>
+      <p style="margin:0 0 10px;font-weight:800">Đã bấm: <span id="soBam">0</span>/40</p>
+      <button class="nut" id="nutBam" data-ic="pointer">Bấm</button>
+    </div>
+    <p class="bao" id="baoBam" role="status"></p>
+  </div>
+  <div class="hd" id="rsi1"></div>
+  <div class="hd" id="rsi2">
+  </div>
+  <div class="hd" id="ic7"></div>
+  <div class="hd" id="rsi3">
+  </div>
+  <div class="hd" id="rsi4"></div>
+</section>
+
+<!-- TRẠM 4 -->
+<section class="tram" data-icon="scale" data-ten="Cân bằng">
+  <h2><span class="bieu-tuong"></span>Sử dụng phương tiện kĩ thuật số cân bằng</h2>
+  <p class="loi-dan">Cân bằng là dành thời gian <b>trực tuyến</b> (dùng màn hình) và <b>ngoại tuyến</b> (không dùng màn hình) một cách lành mạnh.</p>
+  <div class="hd hd-can" id="canBang">
+    <div class="hd-dau"><span class="the" data-ic="wrench">Thực hành: Cán cân một ngày</span></div>
+    <p class="de">Một ngày của bạn Minh đang <b>lệch</b> về màn hình. Em hãy giúp Minh: bấm vào hoạt động để <b>bỏ ra</b> hoặc <b>thêm vào</b> sao cho cán cân <b>thăng bằng</b> và màn hình giải trí <b>không quá 2 giờ</b>.</p>
+    <p class="huong-dan">Mỗi hoạt động là 1 giờ. Học online là học tập nên không tính vào 2 giờ giải trí.<br>Bấm hoạt động trên cán cân để bỏ ra, bấm hoạt động trong hộp bên dưới để thêm vào.</p>
+    <div class="can">
+      <div class="can-tru"></div>
+      <div class="can-don" id="canDon"></div>
+      <div class="dia dia-trai" id="diaTrai"><div class="dia-ten">Trực tuyến</div></div>
+      <div class="dia dia-phai" id="diaPhai"><div class="dia-ten">Ngoại tuyến</div></div>
+    </div>
+    <div class="chi-so" id="chiSo"></div>
+    <div class="kho-vat" id="khoVat"></div>
+    <p class="bao" id="baoCan" role="status"></p>
+  </div>
+  <div class="hd" id="cb1">
+  </div>
+  <div class="hd" id="ic8"></div>
+</section>
+
+<!-- TRẠM 5 -->
+<section class="tram" data-icon="bot" data-ten="Dùng AI đúng cách">
+  <h2><span class="bieu-tuong"></span>Ảnh hưởng của việc lạm dụng AI</h2>
+  <p class="loi-dan">AI rất giỏi, nhưng nếu em <b>việc gì cũng hỏi AI</b> thì sao nhỉ?</p>
+  <div class="hd" id="ai1">
+  </div>
+  <div class="hd" id="ai2">
+  </div>
+  <div class="hd" id="ai3"></div>
+</section>
+
+<!-- TRẠM 6 -->
+<section class="tram" data-icon="flag" data-ten="Về đích">
+  <h2><span class="bieu-tuong"></span>Về đích</h2>
+  <p class="loi-dan" style="text-align:center">Số sao được tính từ <b>8 câu hỏi IC3</b> em đã làm trong các trạm.</p>
+  <div id="ketQua"></div>
+  <div class="van-dung">
+    <h3 data-ic="house">Vận dụng ở nhà</h3>
+    <p style="margin:0">Em làm xong việc nào thì đánh dấu việc đó nhé.</p>
+    <h4>1. Kiểm tra Screen Time của em</h4>
+    <label><input type="checkbox"><span>Mở tính năng Screen Time (iPhone) hoặc Digital Wellbeing (Android) trên điện thoại.</span></label>
+    <label><input type="checkbox"><span>Xem tổng thời gian dùng màn hình hôm qua và tuần trước.</span></label>
+    <label><input type="checkbox"><span>Ứng dụng nào em dùng nhiều nhất? Có phù hợp không?</span></label>
+    <label><input type="checkbox"><span>Lập kế hoạch: em sẽ giảm thời gian dùng ứng dụng nào và thay bằng hoạt động gì?</span></label>
+    <h4>2. Thực hành dùng AI đúng cách</h4>
+    <label><input type="checkbox"><span>Chọn 1 bài toán trong sách giáo khoa – tự giải trước mà không hỏi AI.</span></label>
+    <label><input type="checkbox"><span>Sau khi tự giải xong, hỏi AI: “Kiểm tra bài giải này của tôi có đúng không?”</span></label>
+    <label><input type="checkbox"><span>So sánh: tự giải trước rồi nhờ AI kiểm tra khác gì so với hỏi AI ngay từ đầu?</span></label>
+    <label><input type="checkbox"><span>Ghi nhận: cách nào giúp em học được nhiều hơn?</span></label>
+  </div>
+</section>
+</main>
+
+<script src="../../gui-sao.js"></script>
+<script src="../hanh-trinh/kit.js"></script>
+<script>
+const anh = f => `<img src="hinh/${f}.webp" alt="">`;
+const DS = { nhanNut: ['Đúng', 'Sai'] }, CK = { nhanNut: ['Có', 'Không'] };
+K.tao({
+  kd2: { loai: 'tuDanhGia', hinh: 'hinh/kd-2.webp', de: 'Sau khi dùng thiết bị điện tử lâu, em thường cảm thấy thế nào?', cac: [
+    ['👁️ Mỏi mắt', 'Mắt em đang “kêu cứu” đấy. Trạm 2 sẽ cho em biết vì sao.'],
+    ['🤕 Đau đầu', 'Đau đầu là một tác động xấu khi dùng màn hình <b>quá lâu</b>.'],
+    ['🥱 Buồn ngủ, mệt mỏi', 'Cơ thể em cần <b>nghỉ ngơi</b> và <b>vận động</b> rồi.'],
+    ['😄 Bình thường', 'Tốt quá. Cùng học cách giữ sức khỏe <b>lâu dài</b> nhé.']] },
+  kd3: { loai: 'tuDanhGia', hinh: 'hinh/kd-3.webp', de: 'Nếu em luôn hỏi AI trước khi tự suy nghĩ, điều đó có tốt không?', cac: [
+    ['👍 Tốt', 'Hmm… Em sẽ có câu trả lời ở <b>trạm 5</b>, hãy xem em có đổi ý không nhé.'],
+    ['👎 Không tốt', 'Em đoán hay đấy. Trạm 5 sẽ giải thích <b>vì sao</b>.'],
+    ['🤔 Em chưa chắc', 'Không sao. Cùng tìm câu trả lời ở <b>trạm 5</b> nhé.']] },
+
+  st1: { loai: 'chon', hinh: 'hinh/thiet-bi.webp', de: '<b>Screen Time</b> là gì?', cac: ['Tên một trò chơi điện tử', 'Thời gian sử dụng màn hình', 'Giờ đi ngủ', 'Một loại màn hình mới'],
+    dung: 1, goiY: '“Screen” là màn hình, “Time” là thời gian.', giai: '<b>Screen Time</b> là thời gian sử dụng màn hình: máy tính, điện thoại, TV, máy tính bảng.' },
+  st2: { loai: 'chon', de: 'Trẻ từ 6 – 12 tuổi <b>không nên</b> dùng màn hình quá bao lâu mỗi ngày (ngoài học tập)?', cac: ['30 phút', '2 giờ', '5 giờ', '8 giờ'],
+    dung: 1, goiY: 'Nhớ lại vạch đứt trên thanh “Đồng hồ màn hình” ở trạm 1.', giai: 'Khuyến nghị: trẻ 6 – 12 tuổi <b>không quá 2 giờ/ngày</b> ngoài học tập. Dùng quá nhiều có thể ảnh hưởng sức khỏe <b>thể chất</b> và <b>tinh thần</b>.' },
+  st3: { loai: 'phanLoai', de: 'Dùng màn hình quá lâu ảnh hưởng đến <b>những phần nào</b> của em? Em hãy xếp mỗi thẻ vào đúng nhóm.',
+    gio: [anh('g-mat') + 'Mắt', anh('g-xuong') + 'Cơ xương khớp', anh('g-tam-li') + 'Tâm lí', anh('g-tong-the') + 'Sức khỏe tổng thể'],
+    the: [['Mỏi mắt', 0], ['Khô mắt', 0], ['Nhìn mờ', 0], ['Nguy cơ cận thị', 0],
+      ['Đau cổ, vai gáy', 1], ['Đau lưng', 1], ['Đau cổ tay, ngón tay', 1],
+      ['Lo lắng', 2], ['Tự ti', 2], ['Giảm giao tiếp trực tiếp', 2],
+      ['Ít vận động, dễ béo phì', 3], ['Khó ngủ', 3], ['Giảm tập trung', 3]],
+    giai: 'Màn hình quá lâu ảnh hưởng đến cả <b>mắt</b>, <b>cơ xương khớp</b>, <b>tâm lí</b> và <b>sức khỏe tổng thể</b> của em.' },
+
+  ic1: { loai: 'dungSai', ...CK, diem: true, ic3: true, de: 'Với mỗi câu phát biểu về kết quả do dùng máy tính trong thời gian dài, em hãy chọn <b>Có</b> hoặc <b>Không</b>.',
+    cau: [['Khô mắt', 0], ['Đau cổ', 0], ['Mắt nhìn mờ', 0]] },
+  ic2: { loai: 'dungSai', ...DS, diem: true, ic3: true, de: 'Với mỗi câu phát biểu về việc xem màn hình lâu, em hãy chọn <b>Đúng</b> hoặc <b>Sai</b>.',
+    cau: [['Em có thể bị đau cổ và vai', 0], ['Em có thể phát triển bệnh mù màu', 1], ['Em có thể bị đau đầu', 0]],
+    giai: 'Xem màn hình lâu <b>không</b> gây bệnh mù màu.' },
+  ic3: { loai: 'dungSai', ...DS, diem: true, ic3: true, de: 'Với mỗi câu phát biểu về việc xem màn hình lâu, em hãy chọn <b>Đúng</b> hoặc <b>Sai</b>.',
+    cau: [['Có thể gây tự ti', 0], ['Có thể ảnh hưởng các kĩ năng xã hội', 0], ['Có thể giúp cải thiện kết quả học tập', 1]],
+    giai: 'Xem màn hình quá lâu làm em <b>giảm tập trung</b>, không giúp học tốt hơn.' },
+  ic4: { loai: 'chon', diem: true, ic3: true, de: 'Em hãy cho biết, mối nguy hiểm phổ biến của thời gian sử dụng màn hình kéo dài là gì?', cac: [
+    'Mất nước (Dehydration)', 'Khó ngủ (Difficulty Sleeping)', 'Mệt mỏi hoặc đau chân (Tired or Sore Feet)', 'Điểm kém (Poor Grades)'], dung: 1 },
+  ic5: { loai: 'dungSai', ...DS, diem: true, ic3: true, de: 'Em hãy chọn <b>Đúng</b> hoặc <b>Sai</b> với mỗi phát biểu về việc xem màn hình lâu.',
+    cau: [['Cải thiện dáng người', 1], ['Tăng cường thị lực', 1], ['Ảnh hưởng chất lượng giấc ngủ', 0]] },
+  ic6: { loai: 'chon', diem: true, ic3: true, de: 'Em hãy cho biết, điều gì <b>KHÔNG</b> phải là mối nguy hiểm phổ biến của thời gian sử dụng thiết bị kéo dài?', cac: [
+    'Mắt căng thẳng hoặc mệt mỏi', 'Đau lưng và cổ', 'Mệt mỏi hoặc đau chân', 'Khó ngủ'], dung: 2,
+    giai: 'Dùng thiết bị thường là <b>ngồi một chỗ</b>, nên ít gây mỏi chân.' },
+  st4: { loai: 'keoTu', de: 'Em hãy hoàn thành câu ghi nhớ.',
+    cau: 'Khi làm việc liên tục với máy tính, em có thể bị [béo phì] vì ít hoạt động thể chất, và [khó ngủ] khi dành quá nhiều thời gian tiếp xúc với điện thoại, máy tính. Trẻ 6 – 12 tuổi không nên dùng màn hình quá [2 giờ] mỗi ngày ngoài học tập.',
+    thua: ['cao lớn', '6 giờ'], giai: 'Em đã nắm được tác động xấu của màn hình rồi.' },
+
+  rsi1: { loai: 'chon', de: 'Em vừa bấm liên tục và thấy mỏi tay. Nếu ngày nào cũng gõ phím, bấm chuột, vuốt màn hình hàng giờ không nghỉ, bàn tay em có thể bị gì?', cac: [
+    'Tay khỏe hơn, to hơn', 'Chấn thương do áp lực lặp đi lặp lại (RSI)', 'Không bị gì cả', 'Tay dài ra'],
+    dung: 1, goiY: 'Làm <b>một thao tác</b> lặp đi lặp lại quá nhiều lần…',
+    giai: '<b>RSI</b> là tổn thương xảy ra khi làm <b>cùng một thao tác</b> liên tục trong <b>thời gian dài</b>, ví dụ gõ bàn phím, dùng chuột, vuốt màn hình.' },
+  rsi2: { loai: 'phanLoai', de: 'Thẻ nào là <b>triệu chứng của RSI</b>? Em hãy xếp vào đúng nhóm.',
+    gio: ['✋ Triệu chứng RSI', '🚫 Không phải triệu chứng RSI'],
+    the: [['Tê bàn tay', 0], ['Đau ngón tay', 0], ['Đau cổ tay', 0], ['Đau lưng', 0], ['Sốt', 1], ['Vấn đề tiêu hoá', 1], ['Hắt hơi, sổ mũi', 1]],
+    giai: 'Triệu chứng thường gặp của RSI: <b>tê bàn tay</b>, <b>đau ngón tay</b>, <b>đau cổ tay</b>, <b>đau lưng</b>.' },
+  ic7: { loai: 'chon', diem: true, ic3: true, de: 'Trong các tùy chọn sau, tùy chọn nào là triệu chứng của chấn thương do áp lực lặp đi lặp lại (RSI)?', cac: [
+    'Bàn tay bị tê', 'Vấn đề tiêu hoá', 'Căng mỏi mắt', 'Sốt'], dung: 0 },
+  rsi3: { loai: 'phanLoai', de: 'Việc nào giúp <b>phòng tránh RSI</b>, việc nào làm RSI <b>nặng hơn</b>?',
+    gio: ['🛡️ Giúp phòng tránh RSI', '⚠️ Làm RSI nặng hơn'],
+    the: [['Nghỉ 5 – 10 phút sau mỗi 30 – 60 phút làm việc', 0], ['Ngồi lưng thẳng, chân đặt vững, màn hình ngang tầm mắt', 0], ['Dùng bàn phím, chuột, đệm cổ tay công thái học', 0],
+      ['Chơi game liên tục 3 tiếng không nghỉ', 1], ['Nằm vuốt điện thoại hàng giờ', 1], ['Gõ phím khi cổ tay gập mạnh', 1]],
+    giai: 'Lắng nghe cơ thể – <b>nghỉ ngơi hợp lí</b> – bảo vệ sức khỏe mỗi ngày.' },
+  rsi4: { loai: 'keoTu', de: 'Em hãy hoàn thành câu ghi nhớ về RSI.',
+    cau: 'RSI là tổn thương xảy ra khi làm cùng một [thao tác] liên tục trong thời gian [dài]. Để phòng tránh, em cần [nghỉ giải lao] thường xuyên, ngồi đúng [tư thế] và dùng thiết bị công thái học.',
+    thua: ['ngắn', 'chạy nhảy'] },
+
+  cb1: { loai: 'keoTu', de: 'Em hãy hoàn thành 4 bí quyết sống cân bằng.',
+    cau: '⏰ Giới hạn màn hình không quá [2 giờ]/ngày ngoài học tập. 🤸 Đứng dậy [vận động] hoặc tập thể dục mỗi giờ. 🌙 Không dùng điện thoại [1 giờ] trước khi ngủ. 👀 Nghỉ mắt theo quy tắc [20-20-20].',
+    thua: ['5 giờ', '10-10-10'], giai: 'Sử dụng phương tiện kĩ thuật số cân bằng – <b>học tốt hơn, sống khỏe hơn, hạnh phúc hơn.</b>' },
+  ic8: { loai: 'ghep', diem: true, ic3: true, de: 'Em hãy ghép nối từng thuật ngữ ở bên trái với định nghĩa tương ứng ở bên phải.', cap: [
+    ['Sử dụng phương tiện truyền thông theo cách cân bằng', 'Sử dụng thời gian trực tuyến và ngoại tuyến một cách lành mạnh.'],
+    ['Dữ liệu cá nhân', 'Tên, địa chỉ, mật khẩu của em.'],
+    ['Chấn thương do áp lực lặp đi lặp lại', 'Dùng bàn tay quá nhiều gây tổn thương cổ tay và ngón tay của em.']] },
+
+  ai1: { loai: 'phanLoai', de: 'Lạm dụng AI và dùng AI đúng cách khác nhau thế nào? Em hãy xếp mỗi thẻ vào đúng nhóm.',
+    gio: ['😟 Lạm dụng AI có thể khiến em…', '🙂 Dùng AI đúng cách giúp em…'],
+    the: [['Ít tự suy nghĩ, nhanh quên', 0], ['Phụ thuộc vào AI, không tự làm được', 0], ['Giảm khả năng tự giải quyết vấn đề', 0], ['Học kém hiệu quả nếu chép đáp án mà không hiểu', 0],
+      ['Gợi ý ý tưởng, mở rộng hiểu biết', 1], ['Giải thích khái niệm khó cho dễ hiểu', 1], ['Luyện tập sau khi học xong', 1], ['Kiểm tra lại bài làm, sửa lỗi và rút kinh nghiệm', 1]] },
+  ai2: { loai: 'thuTu', icon: 'star', nhan: 'Nguyên tắc vàng', de: 'Nguyên tắc vàng khi dùng AI có 3 bước. Em hãy sắp xếp đúng thứ tự.',
+    buoc: ['🤔 Tự suy nghĩ, tự làm trước', '🙋 Hỏi khi cần, khi gặp khó khăn', '🎯 Dùng AI có mục đích, để học tốt hơn'],
+    giai: 'Tự làm trước – hỏi khi cần – dùng AI có mục đích.' },
+  ai3: { loai: 'chon', de: 'Bài toán về nhà hơi khó. Bạn Lan nên làm gì <b>đầu tiên</b>?', cac: [
+    'Chụp ảnh đề bài gửi AI để lấy đáp án ngay', 'Tự đọc kĩ đề và thử giải trước', 'Bỏ qua không làm', 'Chép bài của bạn'],
+    dung: 1, giai: 'Tự giải trước, sau đó mới nhờ AI <b>kiểm tra</b> – em sẽ học được nhiều hơn.' },
+});
+
+/* Đồng hồ màn hình */
+{
+  const hd = $('#dongHo'), r = $('#gio');
+  const ve = () => {
+    const g = +r.value, mau = g <= 2 ? 'var(--la)' : g <= 4 ? 'var(--cam)' : 'var(--do)';
+    $('#soGio').textContent = String(g).replace('.', ',');
+    $('#thanhGio').style.width = g / 8 * 100 + '%'; $('#thanhGio').style.background = mau;
+    $('#matCuoi').textContent = g <= 2 ? '😊' : g <= 4 ? '😐' : '😵';
+  };
+  r.oninput = ve;
+  $('#nutGio').onclick = () => {
+    const g = +r.value, bao = $('#baoGio'); bao.className = 'bao dung';
+    bao.innerHTML = g <= 2 ? 'Tốt lắm. Em đang dùng màn hình <b>trong giới hạn</b> khuyến nghị: không quá <b>2 giờ/ngày</b> ngoài học tập.'
+      : 'Em đang dùng <b>hơn 2 giờ</b> mỗi ngày. Khuyến nghị cho trẻ 6 – 12 tuổi là <b>không quá 2 giờ/ngày</b> ngoài học tập. Bài học hôm nay sẽ giúp em.';
+    r.disabled = true; $('#nutGio').remove(); K.xong(hd);
+  };
+}
+
+/* Bấm lặp lại */
+{
+  const hd = $('#bamLap'); let n = 0;
+  $('#nutBam').onclick = () => {
+    if (n >= 40) return;
+    $('#soBam').textContent = ++n; $('#thanhMoi').style.width = n / 40 * 100 + '%';
+    $('#banTay').style.filter = `sepia(${n / 40}) saturate(${1 + n / 8}) hue-rotate(-${n}deg)`;
+    $('#banTay').textContent = n < 15 ? '✋' : n < 30 ? '🖐️' : '😣';
+    if (n < 40) return;
+    $('#nutBam').disabled = true;
+    const bao = $('#baoBam'); bao.className = 'bao dung';
+    bao.innerHTML = 'Ngón tay em có thấy <b>mỏi</b> không? Mới 40 lần đã mỏi, vậy mà mỗi ngày em có thể bấm chuột, gõ phím <b>hàng nghìn lần</b>.';
+    K.xong(hd);
+  };
+}
+
+/* Cán cân một ngày */
+{
+  const hd = $('#canBang');
+  const VAT = [['📺 Xem video', 1, 1], ['🎮 Chơi game', 1, 1], ['💬 Nhắn tin, mạng xã hội', 1, 1], ['💻 Học online (học tập)', 1, 0],
+    ['📚 Đọc sách', 0], ['⚽ Đá bóng', 0], ['🎨 Vẽ tranh', 0], ['🤸 Tập thể dục', 0], ['👨‍👩‍👧 Giúp bố mẹ', 0]];
+  const trenCan = new Set([0, 1, 2, 3]);
+  function ve() {
+    const tt = [...trenCan].filter(i => VAT[i][1]), nt = [...trenCan].filter(i => !VAT[i][1]);
+    const giaiTri = tt.filter(i => VAT[i][2]).length, lech = tt.length - nt.length;
+    const goc = Math.max(-10, Math.min(10, -lech * 4)), dy = Math.sin(goc * Math.PI / 180) * ($("#canDon").offsetWidth / 2 || 200);
+    $('#canDon').style.transform = `rotate(${goc}deg)`;
+    $('#diaTrai').style.transform = `translateY(${-dy}px)`; $('#diaPhai').style.transform = `translateY(${dy}px)`;
+    const nut = i => { const b = tao('button', 'vat ' + (VAT[i][1] ? 'tt' : 'nt'), VAT[i][0]); b.onclick = () => { if (hd.classList.contains('xong')) return; trenCan.has(i) ? trenCan.delete(i) : trenCan.add(i); ve(); }; return b; };
+    $('#diaTrai').replaceChildren($('#diaTrai .dia-ten'), ...tt.map(nut));
+    $('#diaPhai').replaceChildren($('#diaPhai .dia-ten'), ...nt.map(nut));
+    $('#khoVat').replaceChildren(...VAT.map((_, i) => i).filter(i => !trenCan.has(i)).map(nut));
+    const ok1 = giaiTri <= 2, ok2 = lech === 0 && tt.length > 0;
+    $('#chiSo').innerHTML = `<span class="${ok1 ? 'ok' : 'chua'}">Màn hình giải trí: ${giaiTri} giờ${ok1 ? '' : ' (quá 2 giờ)'}</span><span class="${ok2 ? 'ok' : 'chua'}">${ok2 ? 'Thăng bằng' : lech > 0 ? 'Lệch về màn hình' : 'Lệch về ngoại tuyến'}</span>`;
+    if (ok1 && ok2 && !hd.classList.contains('xong')) {
+      const bao = $('#baoCan'); bao.className = 'bao dung';
+      bao.innerHTML = 'Một ngày thật <b>cân bằng</b>. Minh vừa dùng màn hình hợp lí, vừa có thời gian <b>vận động, đọc sách, chơi ngoài trời</b>.';
+      K.xong(hd);
+    }
+  }
+  ve();
+}
+
+K.batDau();
+</script>
+</body>
+</html>
