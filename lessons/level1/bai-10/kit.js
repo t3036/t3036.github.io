@@ -651,7 +651,6 @@
       bPrev.disabled = i === 0; bNext.disabled = i === N - 1;
       tabs[i].scrollIntoView({ inline: 'center', block: 'nearest' });
       window.scrollTo({ top: 0 });
-      document.title = secs[i].title + ' · ' + cfg.title;
     }
     document.addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;

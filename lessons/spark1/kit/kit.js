@@ -12,7 +12,6 @@
 
   document.documentElement.style.setProperty('--ac', L.color);
   document.documentElement.style.setProperty('--ac2', L.color2);
-  document.title = 'Bài ' + L.no + ' – ' + L.title;
   document.body.innerHTML = `
     <header class="hd"><a class="back" href="../../../spark-lv1.html">⬅ Danh sách</a><span class="badge">Bài ${L.no}</span><span class="ttl">${L.title}</span>
       <div class="chips" id="chips"></div><button class="help-btn" id="helpb" title="Phím tắt (H)">?</button></header>

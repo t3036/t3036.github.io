@@ -1073,7 +1073,6 @@ window.addEventListener('resize', () => updateScrollHint());
    ============================================================ */
 document.getElementById('lessonName').innerHTML =
   '<span>' + LESSON.icon + '</span> ' + LESSON.title;
-document.title = LESSON.title;
 
 /* Ngăn điều hướng bên trái: danh sách bài của khối, lấy từ spark-lv1/2/3.html.
    Mở bằng nút ☰; bấm ra ngoài, nút ✕ hoặc Esc để đóng. */

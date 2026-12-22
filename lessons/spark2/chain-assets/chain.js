@@ -447,7 +447,6 @@
     drawAll(); if (!fresh) goto(c); else window.scrollTo(0, 0);
   }
   function init() {
-    document.title = 'Bài ' + L.no + ' · ' + L.title + ' – Spark 2';
     $('#title').textContent = L.title; $('#lno').textContent = 'Bài ' + L.no + ' · ' + L.topic;
     $('#badge').textContent = L.icon; document.documentElement.style.setProperty('--acc', L.acc); document.documentElement.style.setProperty('--acc-d', L.accD);
     applyCfg();

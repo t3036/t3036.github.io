@@ -29,7 +29,6 @@ function speak(txt){if(!viVoice)return;try{speechSynthesis.cancel();const u=new 
 
 /* ---------- khung trang ---------- */
 document.documentElement.style.setProperty('--h',L.hue);if(L.pale)document.documentElement.classList.add('pale');
-document.title=L.emoji+' Bài '+L.no+' · '+L.title;
 let fs=parseInt(lsGet('k5fs'))||20;const setFs=n=>{fs=Math.max(15,Math.min(30,n));document.documentElement.style.setProperty('--fs',fs+'px');lsSet('k5fs',fs)};setFs(fs);
 const setTheme=t=>{document.documentElement.dataset.theme=t;lsSet('k5theme',t)};
 setTheme(lsGet('k5theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
