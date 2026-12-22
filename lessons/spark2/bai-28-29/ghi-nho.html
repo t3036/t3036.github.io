@@ -107,6 +107,8 @@
   .score div:nth-child(1) { background:#e3f5f1; } .score div:nth-child(2) { background:#f1ebfd; }
   .score div:nth-child(1) b { color:#12806f; } .score div:nth-child(2) b { color:#7b4bd1; }
   .score b { display:block; font-size:2.4rem; }
+  .sao { font-size:3rem; line-height:1.2; margin-top:20px; }
+  .loi { font-size:1.25rem; font-weight:700; margin:8px 0 0; }
   .tip { background:var(--deep); color:#fff; border-radius:18px; padding:20px; margin-top:22px; font-size:1.25rem; line-height:1.7; }
   .tip b { color:#ffc48e; }
 
@@ -142,7 +144,7 @@
   </section>
 
   <section>
-    <div class="ask"><span class="ic">🔍</span><div><h2>Đây có phải là đánh giá ngang hàng?</h2><p>Peer review = <span class="k">bạn học</span> xem và góp ý sản phẩm của bạn.</p></div></div>
+    <div class="ask"><span class="ic">🔍</span><div><h2>Đây có phải là đánh giá ngang hàng?</h2><p>Peer review = <span class="k">bạn học</span> xem và góp ý sản phẩm của nhau.</p></div></div>
     <div id="sort"></div>
   </section>
 
@@ -160,17 +162,20 @@
   <section>
     <div class="end">
       <div style="font-size:3.5rem">🎉</div>
-      <h2>Bạn đã ôn xong!</h2>
+      <h2>Em đã ôn xong!</h2>
       <div class="score">
         <div><b id="s2">–</b>tình huống peer review</div>
         <div><b id="s3">–</b>yếu tố cộng tác</div>
       </div>
+      <div class="sao" id="sao" role="img"></div>
+      <p class="loi" id="loi"></p>
       <div class="tip">Cộng tác = <b>chung mục tiêu</b> · Peer review = <b>bạn học</b> góp ý<br>Thành công nhờ: <b>lắng nghe & góp sức</b>, <b>mục tiêu rõ ràng</b>, <b>tập trung</b></div>
       <div class="go"><button class="btn" id="again">↺ Ôn lại từ đầu</button></div>
     </div>
   </section>
 </main>
 
+<script src="../../gui-sao.js"></script>
 <script>
 const CARDS = [
   ["🤝","Cộng tác","Collaboration","Cùng làm vì <b>mục tiêu chung</b>"],
@@ -181,15 +186,15 @@ const CARDS = [
 const SORT = [
   ["Nhận phản hồi từ bạn học trước khi xuất bản bài luận.", true, "Bạn học góp ý trước khi xuất bản → đúng là peer review."],
   ["Chia sẻ bài với các bạn cùng lớp để nhận phản hồi.", true, "Bạn cùng lớp xem và góp ý → peer review."],
-  ["Tự đọc lại và đánh giá bài viết của chính bạn.", false, "Đây là tự đánh giá, không có bạn học tham gia."],
-  ["Nhờ cha mẹ hoặc giáo viên cho lời khuyên về bài viết.", false, "Cha mẹ, giáo viên không phải bạn học, nên không phải \"ngang hàng\"."],
+  ["Tự đọc lại và đánh giá bài viết của chính em.", false, "Đây là tự đánh giá, không có bạn học tham gia."],
+  ["Nhờ cha mẹ hoặc giáo viên cho lời khuyên về bài viết của em.", false, "Cha mẹ, giáo viên không phải bạn học, nên không phải \"ngang hàng\"."],
   ["Nộp bài luận mà không hề sửa hoặc điều chỉnh.", false, "Không ai góp ý, cũng không chỉnh sửa gì."],
   ["Cho điểm các bạn vào cuối dự án theo khối lượng công việc.", false, "Đây là chấm điểm, không phải góp ý để cải thiện sản phẩm."],
 ];
 const FACTORS = [
   ["Lắng nghe và tham gia đóng góp.", true],
   ["Mọi người có chung niềm tin.", false],
-  ["Mục tiêu và kỳ vọng rõ ràng.", true],
+  ["Mục tiêu và kì vọng rõ ràng.", true],
   ["Cả nhóm đã từng làm việc với nhau trước đây.", false],
   ["Tập trung hoàn thành nhiệm vụ.", true],
   ["Cả nhóm đều là bạn bè của nhau.", false],
@@ -205,13 +210,32 @@ function go(i) {
   stepBtns.forEach((b, j) => { b.classList.toggle("on", j === i); b.classList.toggle("done", done[j] && j !== i); });
   stepBtns[3].disabled = !done[2]; // chưa chấm bước 3 thì chưa vào màn Hoàn thành
   window.scrollTo({ top: 0, behavior: "smooth" });
+  if (i === 3) ketQua();
+}
+// màn Hoàn thành: tính sao (ngưỡng như bộ hanh-trinh), đủ 3 sao mới hiện ô nộp bài
+let dungB3 = null, khungGui = null, diemGui = -1;
+function boGui() { khungGui?.remove(); khungGui = null; diemGui = -1; }
+function ketQua() {
+  const du2 = si >= SORT.length, du = du2 && dungB3 !== null, tong = SORT.length + 3, dung = sortRight + (dungB3 || 0);
+  $("#s2").textContent = du2 ? `${sortRight}/${SORT.length}` : "–";
+  $("#s3").textContent = dungB3 === null ? "–" : dungB3 + "/3";
+  const sao = !du ? 0 : dung / tong >= .85 ? 3 : dung / tong >= .6 ? 2 : 1;
+  $("#sao").textContent = "★".repeat(sao) + "☆".repeat(3 - sao); $("#sao").style.color = sao ? "#f5a800" : "#9fb0bd";
+  $("#sao").setAttribute("aria-label", sao + " trên 3 sao");
+  $("#loi").textContent = !du ? `Em làm xong ${du2 ? "bước Chọn 3 yếu tố" : "bước Bạn góp ý?"} rồi quay lại đây để nhận sao nhé!`
+    : sao === 3 ? `Em đúng ${dung}/${tong} câu, đạt 3 sao. Em nộp bài ở khung dưới đây nhé!`
+    : `Em đúng ${dung}/${tong} câu. Đúng từ ${Math.ceil(tong * .85)} câu là đạt 3 sao và được nộp bài. Em ôn lại rồi thử tiếp nhé!`;
+  if (sao < 3) return boGui();
+  if (diemGui === dung) return; // xem lại bước khác rồi quay về: giữ khung đã nộp
+  boGui(); diemGui = dung;
+  khungGui = guiSao($("#loi"), "spark2-b28-29", "Bài 28–29: Cộng tác (Collaboration)", sao, null, { dung, tong });
 }
 const finish = i => { done[i] = true; stepBtns[i].classList.add("done"); stepBtns[3].disabled = !done[2]; };
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b && !b.disabled) go(+b.dataset.go); });
 function resetAll() {
   flipped.clear(); document.querySelectorAll(".card").forEach(c => c.classList.remove("flip")); showFlipped();
   si = 0; sortRight = 0; results = []; showSort();
-  $("#reset3").click(); done.fill(false); $("#s2").textContent = $("#s3").textContent = "–";
+  boGui(); $("#reset3").click(); done.fill(false); $("#s2").textContent = $("#s3").textContent = "–";
   go(0);
 }
 
@@ -233,7 +257,7 @@ function showSort() {
   const box = $("#sort"); box.innerHTML = "";
   box.append(h("div", "dots", SORT.map((_, i) => `<i class="${results[i] || (i === si ? "cur" : "")}"></i>`).join("")));
   if (si >= SORT.length) {
-    $("#s2").textContent = `${sortRight}/${SORT.length}`; finish(1);
+    finish(1);
     const r = h("div", "scene", `<div class="big">${sortRight}/${SORT.length}</div><p class="t">tình huống phân loại đúng</p>`);
     const go = h("div", "go", `<button class="btn">↺ Làm lại</button><button class="btn main" data-go="2">Tiếp tục →</button>`);
     go.firstChild.onclick = () => { si = 0; sortRight = 0; results = []; showSort(); };
@@ -280,11 +304,11 @@ $("#check3").onclick = () => {
     if (FACTORS[i][1]) c.classList.add("ok", ...(c.classList.contains("sel") ? [] : ["miss"])); else if (c.classList.contains("sel")) c.classList.add("bad");
     if (FACTORS[i][1] && c.classList.contains("sel")) right++;
   });
-  $("#s3").textContent = right + "/3";
-  $("#msg3").textContent = right === 3 ? "🎉 Chính xác cả 3!" : `Đúng ${right}/3. Ô xanh là đáp án đúng. Nhóm không cần là bạn bè hay từng làm chung.`;
+  dungB3 = right;
+  $("#msg3").textContent = right === 3 ? "🎉 Chính xác cả 3! Lắng nghe và góp sức, biết rõ cần làm gì, tập trung làm thì nhóm sẽ thành công." : `Đúng ${right}/3. Ô xanh là đáp án đúng. Nhóm không cần là bạn bè hay từng làm chung.`;
   $("#check3").hidden = true; $("#next3").hidden = false; finish(2);
 };
-$("#reset3").onclick = () => { chips.forEach(c => { c.disabled = false; c.className = "chip"; }); $("#check3").hidden = false; $("#next3").hidden = true; count(); };
+$("#reset3").onclick = () => { dungB3 = null; chips.forEach(c => { c.disabled = false; c.className = "chip"; }); $("#check3").hidden = false; $("#next3").hidden = true; count(); };
 $("#again").onclick = resetAll;
 
 go(0);
