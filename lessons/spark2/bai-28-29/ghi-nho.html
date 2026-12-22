@@ -4,184 +4,315 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spark 2 - Ôn tập bài 28-29</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>
-  :root { --sea:#0b5d8f; --sea2:#1479b8; --deep:#063a5c; --org:#f07c1b; --ok:#1f9d55; --bad:#d64545; --line:#d8e2ea; --mute:#4a6378; --ink:#17324a; }
+  /* Trang ghi nhớ = tài liệu chung của nhóm: tab, con trỏ có tên, góp ý bên lề. Xanh lá và cam đất chỉ dành cho đúng / chưa đúng. */
+  :root { --nen:#dfeaf8; --chu:#1b2a4a; --chu2:#4a5a78; --xanh:#2457d6; --dam:#17357f; --nhat:#eaf1ff; --la:#15803d; --la-nhat:#e3f5e9; --cam:#a8480a; --cam-nhat:#fff0dc; --vien:#8292b0; --ke:#d5dfee; }
   * { box-sizing:border-box; }
-  html { font-size:18px; }
-  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; color:var(--ink); min-height:100vh; background:#fff9f1; }
-  .k { color:var(--org); font-weight:700; }
-  button { font:inherit; cursor:pointer; }
-  button:focus-visible { outline:3px solid var(--org); outline-offset:3px; }
+  [hidden] { display:none !important; }
+  body { margin:0; min-height:100vh; font:400 19px/1.5 "Be Vietnam Pro",system-ui,sans-serif; color:var(--chu); background:var(--nen); }
+  h1, h2, h3, .btn, .front, .opt, .score b, .big { font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif; }
+  h1, h2, h3, p { margin:0; text-wrap:pretty; }
+  h1, h2, h3 { line-height:1.2; }
+  h2 { font-size:34px; font-weight:800; } h3 { font-size:25px; font-weight:700; }
+  button { font:inherit; color:inherit; cursor:pointer; } button:disabled { cursor:default; }
+  :focus-visible { outline:3px solid var(--xanh); outline-offset:3px; }
+  .ic { width:26px; height:26px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .hint { color:var(--chu2); margin-top:4px; }
+  mark { color:var(--dam); font-weight:600; background:#cfe0ff; padding:1px 4px; }
 
-  /* thanh trên: tên bài + 4 bước, bước nào màu nấy */
-  .top { background:var(--deep); color:#fff; padding:12px 40px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; border-bottom:5px solid var(--org); }
-  .top h1 { margin:0; font-size:1.8rem; }
-  .steps { display:flex; flex:0 1 680px; }
-  .steps button { flex:1; background:none; border:0; color:#fff; display:flex; flex-direction:column; align-items:center; gap:6px; position:relative; opacity:.55; padding:0 4px; }
-  .steps button:nth-child(1){--a:#3aa0e8} .steps button:nth-child(2){--a:#21b39a} .steps button:nth-child(3){--a:#9b6cf0} .steps button:nth-child(4){--a:#f07c1b}
-  .steps button:not(:last-child)::after { content:""; position:absolute; top:24px; left:calc(50% + 28px); right:calc(-50% + 28px); height:4px; border-radius:2px; background:#ffffff40; }
-  .steps .n { width:50px; height:50px; border-radius:50%; background:#ffffff26; display:grid; place-items:center; font-size:1.5rem; border:3px solid transparent; }
-  .steps small { font-weight:700; font-size:.95rem; }
-  .steps .on { opacity:1; } .steps .on .n { background:var(--a); border-color:#fff; transform:scale(1.08); }
-  .steps .done { opacity:1; } .steps .done .n { background:var(--ok); }
-  .steps .done:not(:last-child)::after { background:var(--ok); }
-  .steps button:disabled { cursor:default; }
+  /* tab tài liệu: bước đang làm dính liền tờ giấy */
+  .top, main { width:min(1200px,100% - 64px); margin:0 auto; }
+  .top { display:flex; align-items:end; justify-content:space-between; gap:24px; padding-top:16px; }
+  .top h1 { font-size:28px; font-weight:800; padding-bottom:12px; }
+  .steps { display:flex; gap:6px; }
+  .steps button { display:flex; align-items:center; gap:8px; min-height:60px; padding:4px 18px; border:0; border-radius:16px 16px 0 0; background:#c8d8ee; color:#33446a; font-weight:600; font-size:17px; }
+  .steps small { font-size:17px; }
+  .steps button:hover:not(:disabled):not(.on) { background:#d5e2f5; }
+  .steps .on { background:#fff; color:var(--dam); }
+  .steps .done .n { color:#126632; }
+  .steps .done .n .ic, .steps .n .xong { display:none; } .steps .done .n .xong { display:block; }
+  .steps .n { display:grid; }
+  .steps button:disabled { background:#d3e0f1; color:#66769a; }
+  main { padding:28px 36px 32px; margin-bottom:28px; min-height:600px; background:#fff; border-radius:20px 0 20px 20px; box-shadow:0 2px 10px #1b2a4a1f; }
+  section { display:none; } section.on { display:block; animation:in .3s; }
+  @keyframes in { from { opacity:0; transform:translateY(8px); } }
 
-  main { max-width:1480px; margin:28px auto; padding:0 40px; }
-  section { display:none; animation:in .35s; } section.on { display:block; }
-  section:nth-of-type(1){--a:#1479b8;--at:#e6f2fc} section:nth-of-type(2){--a:#12806f;--at:#e3f5f1} section:nth-of-type(3){--a:#7b4bd1;--at:#f1ebfd} section:nth-of-type(4){--a:#f07c1b;--at:#fff1e4}
-  @keyframes in { from { opacity:0; transform:translateY(10px); } }
-  .ask { display:flex; gap:16px; align-items:center; margin-bottom:24px; }
-  .ask .ic { flex:none; width:64px; height:64px; border-radius:18px; background:var(--a); display:grid; place-items:center; font-size:2rem; box-shadow:0 4px 0 #0002; }
-  .ask h2 { margin:0; font-size:1.7rem; color:var(--a); }
-  .ask p { margin:4px 0 0; font-size:1.15rem; color:var(--mute); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:60px; padding:8px 28px; font-size:22px; font-weight:700; border:2px solid var(--xanh); border-radius:99px; background:#fff; color:var(--dam); transition:background-color .15s; }
+  .btn:hover { background:var(--nhat); }
+  .btn.main { background:var(--xanh); color:#fff; } .btn.main:hover { background:var(--dam); }
+  .btn:active:not(:disabled) { transform:scale(.98); }
+  .btn.main:disabled { background:#e3e8ec; border-color:#e3e8ec; color:#526577; }
+  .go { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
 
-  /* nút chung */
-  .go { display:flex; justify-content:center; gap:14px; margin-top:26px; flex-wrap:wrap; }
-  .btn { border:2px solid var(--a,var(--sea)); background:#fff; color:var(--a,var(--sea)); padding:12px 30px; border-radius:14px; font-weight:700; font-size:1.15rem; }
-  .btn:hover { background:var(--at,#e7f2fa); }
-  .btn.main { background:var(--org); border-color:var(--org); color:#fff; box-shadow:0 4px 0 #b85a0c; }
-  .btn.main:hover { filter:brightness(1.07); }
-  .btn.main:active { transform:translateY(3px); box-shadow:0 1px 0 #b85a0c; }
-  .btn:disabled { opacity:.4; cursor:default; filter:none; transform:none; }
+  /* con trỏ có tên của bạn cùng nhóm */
+  .tro { position:absolute; z-index:2; display:flex; align-items:start; pointer-events:none; font-size:16px; font-weight:600; line-height:1; color:#fff; }
+  .tro svg { width:30px; height:30px; fill:var(--m); stroke:#fff; stroke-width:1.6; stroke-linejoin:round; }
+  .tro b { margin:20px 0 0 -6px; padding:6px 11px 7px; border-radius:4px 12px 12px 12px; background:var(--m); font-weight:600; }
 
-  /* bước 1: thẻ lật, mỗi thẻ một màu */
-  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
-  .card { perspective:900px; height:200px; border:0; background:none; padding:0; }
-  .card:nth-child(1){--c:#1479b8;--t:#e6f2fc} .card:nth-child(2){--c:#f07c1b;--t:#fff1e4} .card:nth-child(3){--c:#12806f;--t:#e3f5f1} .card:nth-child(4){--c:#7b4bd1;--t:#f1ebfd}
-  .card .in { position:relative; width:100%; height:100%; transition:transform .55s; transform-style:preserve-3d; }
-  .card.flip .in { transform:rotateY(180deg); }
-  .card:not(.flip):hover .in { transform:translateY(-4px); }
-  .face { position:absolute; inset:0; -webkit-backface-visibility:hidden; backface-visibility:hidden; border-radius:22px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:18px; text-align:center; }
-  .front { background:var(--c) radial-gradient(circle at 85% 15%,#ffffff30 0 38px,transparent 39px); color:#fff; font-size:clamp(1.1rem,1.75vw,1.45rem); white-space:nowrap; font-weight:800; box-shadow:0 6px 0 #0002; }
-  .front span { font-size:3.2rem; line-height:1; }
-  .front::after { content:"↻"; position:absolute; top:12px; right:14px; width:32px; height:32px; border-radius:50%; background:#fff; color:var(--c); font-size:1.1rem; display:grid; place-items:center; }
-  .back { background:var(--t); border:3px solid var(--c); transform:rotateY(180deg); font-size:1.35rem; line-height:1.4; font-weight:600; }
-  .back small { font-size:.85rem; font-weight:700; color:#fff; background:var(--c); padding:2px 12px; border-radius:20px; }
-  .back b { color:var(--c); }
-  .flipped { text-align:center; font-weight:700; font-size:1.05rem; color:var(--mute); margin:14px 0 0; }
-  h3 { color:var(--a); margin:30px 0 14px; text-align:center; font-size:1.3rem; }
-  .flow { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
-  .flow .st { flex:1 1 130px; background:#fff; border-radius:16px; padding:12px 8px; text-align:center; border:2px solid var(--line); font-size:1rem; color:var(--mute); }
-  .flow .st:nth-of-type(1){border-color:#9cc9ec} .flow .st:nth-of-type(2){border-color:#9fd8cc} .flow .st:nth-of-type(4){border-color:#c9b4f3} .flow .st:nth-of-type(5){border-color:#f5c08f}
-  .flow .st.hl { border-color:var(--org); background:#fff1e4; }
-  .flow .st b { color:var(--ink); font-weight:700; }
-  .flow .st span { display:block; font-size:1.8rem; margin-bottom:2px; }
-  .flow i { align-self:center; color:var(--org); font-weight:800; font-size:1.4rem; font-style:normal; }
+  /* bước 1: bốn thẻ 2x2, quy trình là danh sách việc bên phải */
+  .dau { display:flex; justify-content:space-between; align-items:end; gap:16px; margin-bottom:18px; }
+  .flipped { flex:none; font-weight:600; color:var(--chu2); }
+  .b1 { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr); gap:44px; }
+  .the { position:relative; }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .card { height:206px; padding:0; border:0; background:none; perspective:900px; border-radius:24px; }
+  .card:nth-child(1){--g:#dce8ff;--m:#2457d6} .card:nth-child(2){--g:#ffe1ea;--m:#b02456} .card:nth-child(3){--g:#fff0bf;--m:#805700} .card:nth-child(4){--g:#d5f1f6;--m:#0b6b80}
+  .in { display:block; position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .45s; }
+  .flip .in { transform:rotateX(180deg); }
+  .face { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:16px; text-align:center; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:24px; background:var(--g); border:3px solid var(--g); transition:border-color .15s; }
+  .card:hover .face { border-color:var(--m); }
+  .front { font-size:27px; font-weight:700; line-height:1.15; }
+  .front .ic { box-sizing:content-box; width:46px; height:46px; padding:19px; border-radius:50%; background:var(--m); color:#fff; stroke-width:1.8; }
+  .back { transform:rotateX(180deg); background:#fff; border-color:var(--m); font-size:24px; line-height:1.35; }
+  .back span, .flow b { text-wrap:balance; }
+  .back small { padding:3px 14px; border-radius:99px; background:var(--g); color:var(--m); font-size:17px; font-weight:600; }
+  .back b { color:var(--m); font-weight:700; }
+  .flow { margin:14px 0 0; padding:0; list-style:none; }
+  .flow li { position:relative; display:flex; align-items:center; gap:14px; min-height:66px; font-size:17px; line-height:1.3; color:var(--chu2); }
+  .flow li:not(:last-child)::before { content:""; position:absolute; left:23px; top:57px; height:18px; border-left:3px solid #a9bbd8; }
+  .flow span { flex:none; display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:var(--nhat); color:var(--dam); }
+  .flow .hl span { background:#ffd34d; }
+  .flow b { display:block; color:var(--chu); font-size:18px; font-weight:600; }
+  .cuoi .btn { width:100%; margin-top:14px; }
 
-  /* bước 2: từng tình huống */
-  .dots { display:flex; gap:10px; justify-content:center; margin-bottom:16px; }
-  .dots i { width:16px; height:16px; border-radius:50%; background:var(--line); transition:.2s; }
-  .dots i.cur { background:var(--a); transform:scale(1.3); } .dots i.ok { background:var(--ok); } .dots i.bad { background:var(--bad); }
-  .scene { background:#fff; border-radius:24px; padding:32px 48px; text-align:center; box-shadow:0 4px 16px #12806f1a; border-top:8px solid var(--a); }
-  .scene.ok { border-top-color:var(--ok); background:linear-gradient(#e8f7ee,#fff 40%); } .scene.bad { border-top-color:var(--bad); background:linear-gradient(#fdeaea,#fff 40%); }
-  .scene .t { font-size:1.6rem; font-weight:700; line-height:1.5; margin:4px 0 26px; }
-  .two { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:760px; margin:0 auto; }
-  .two button { border:0; color:#fff; border-radius:16px; padding:18px 8px; font-size:1.25rem; font-weight:800; }
-  .two .yes { background:var(--ok); box-shadow:0 4px 0 #146b39; } .two .no { background:var(--bad); box-shadow:0 4px 0 #9c2f2f; }
-  .two button:hover:not(:disabled) { filter:brightness(1.08); }
-  .two button:disabled { opacity:.3; cursor:default; }
-  .two button.picked { opacity:1; }
-  .why { margin-top:20px; padding:16px 18px; border-radius:14px; background:var(--at); text-align:left; font-size:1.2rem; }
-  .big { font-size:3.8rem; color:var(--a); font-weight:800; }
-
-  /* bước 3: chọn 3 */
-  .count { display:inline-block; background:var(--a); color:#fff; border-radius:20px; padding:2px 14px; font-weight:800; }
-  .count.full { background:var(--ok); }
-  .pick { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  .chip { background:#fff; border:2px solid var(--line); border-radius:16px; padding:18px; text-align:left; font-size:1.2rem; font-weight:600; display:flex; gap:14px; align-items:center; color:var(--ink); }
-  .chip::before { content:""; flex:none; width:32px; height:32px; border-radius:9px; border:2px solid #b3a3d9; display:grid; place-items:center; color:#fff; font-weight:800; }
-  .chip:hover:not(:disabled) { border-color:var(--a); background:var(--at); }
-  .chip.sel { border-color:var(--a); background:var(--at); } .chip.sel::before { content:"✓"; background:var(--a); border-color:var(--a); }
-  .chip.ok { border-color:var(--ok); background:#e8f7ee; } .chip.ok::before { content:"✓"; background:var(--ok); border-color:var(--ok); }
-  .chip.bad { border-color:var(--bad); background:#fdeaea; } .chip.bad::before { content:"✕"; background:var(--bad); border-color:var(--bad); }
-  .chip:disabled { cursor:default; }
-  .chip.miss { border-style:dashed; } .chip.miss::after { content:"Đáp án"; margin-left:auto; background:var(--ok); color:#fff; font-size:.8rem; font-weight:700; padding:2px 8px; border-radius:8px; }
-  .msg { text-align:center; font-weight:700; font-size:1.2rem; margin-top:18px; min-height:1.4em; }
+  /* bước 2, 3: tài liệu bên trái, góp ý bên lề phải */
+  .scene, .b3 { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr); gap:20px 44px; align-items:start; }
+  .scene { margin-top:18px; padding-top:20px; border-top:2px solid var(--ke); }
+  .so { font-weight:600; font-size:17px; color:var(--chu2); }
+  .t { min-height:96px; margin:10px 0 44px; font-size:32px; font-weight:600; line-height:1.5; }
+  .chon { background:#cfe0ff; padding:3px 0; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .caret { position:relative; border-left:3px solid var(--m); margin-left:2px; } /* dấu nháy của bạn viết câu này */
+  .caret b { position:absolute; left:-3px; top:100%; padding:5px 10px 6px; border-radius:0 10px 10px 10px; background:var(--m); color:#fff; font-size:16px; font-weight:600; line-height:1; white-space:nowrap; }
+  .dots { display:flex; gap:8px; margin-top:16px; }
+  .dots i { flex:1; display:grid; place-items:center; height:28px; border-radius:99px; background:#e3eaf5; border:2px solid var(--vien); color:#fff; }
+  .dots .ic { width:18px; height:18px; stroke-width:3; }
+  .dots .cur { background:#cfe0ff; border:3px solid var(--xanh); } .dots .ok { background:var(--la); border-color:var(--la); } .dots .bad { background:var(--cam); border-color:var(--cam); }
+  .opts { display:grid; gap:12px; } .scene .opts { grid-template-columns:1fr 1fr; gap:16px; }
+  .opt { display:flex; align-items:center; gap:14px; width:100%; min-height:66px; padding:8px 20px; text-align:left; font-size:22px; font-weight:600; line-height:1.3; border:2px solid var(--vien); border-radius:18px; background:#fff; transition:background-color .15s,border-color .15s; }
+  .scene .opt { min-height:80px; }
+  .opt:hover:not(:disabled) { border-color:var(--xanh); background:var(--nhat); }
+  .opt .o { flex:none; display:grid; place-items:center; width:32px; height:32px; border:2px solid var(--vien); border-radius:50%; color:transparent; }
+  .opt .o .ic { width:20px; height:20px; stroke-width:3; }
+  .opt em { margin-left:auto; font:600 16px "Be Vietnam Pro",sans-serif; white-space:nowrap; }
+  .opt.sel { border-color:var(--xanh); background:var(--nhat); } .opt.sel .o { background:var(--xanh); border-color:var(--xanh); color:#fff; }
+  .opt.ok { border-color:var(--la); background:var(--la-nhat); } .opt.ok em { color:#126632; } .opt.ok .o { background:var(--la); border-color:var(--la); color:#fff; }
+  .opt.bad { border-color:var(--cam); background:var(--cam-nhat); } .opt.bad em { color:var(--cam); } .opt.bad .o { background:var(--cam); border-color:var(--cam); color:#fff; }
+  .opt.miss .o { background:#fff; color:var(--la); }
+  .gop { text-align:center; } .gop .may { width:128px; }
+  .gop .go { justify-content:center; } .gop .btn { flex:1 1 auto; }
+  .bao { display:flex; flex-direction:column-reverse; align-items:center; gap:18px; }
+  .bao p { position:relative; width:100%; padding:16px 20px; text-align:left; border:2px solid var(--b); border-radius:20px; background:var(--n); }
+  .bao p::before { content:""; position:absolute; left:50%; bottom:-10px; width:16px; height:16px; margin-left:-8px; background:var(--n); border:solid var(--b); border-width:0 2px 2px 0; transform:rotate(45deg); }
+  .bao.ok { --b:#4f9c6c; --n:var(--la-nhat); } .bao.bad { --b:#c98544; --n:var(--cam-nhat); } .bao.nhac { --b:var(--vien); --n:#fff; }
+  .big { font-size:96px; font-weight:800; line-height:1; color:var(--xanh); } .big + .t { margin:8px 0 0; min-height:0; font-size:26px; }
+  .count { flex:none; font:800 48px/1 "Baloo 2",sans-serif; color:var(--xanh); }
 
   /* hoàn thành */
-  .end { background:#fff; border-radius:24px; padding:28px 24px; text-align:center; box-shadow:0 4px 16px #f07c1b1f; border-top:8px solid var(--a); }
-  .end h2 { color:var(--a); margin:6px 0 20px; font-size:2rem; }
-  .score { display:flex; gap:18px; justify-content:center; flex-wrap:wrap; }
-  .score div { border-radius:18px; padding:16px 26px; min-width:220px; font-size:1.1rem; }
-  .score div:nth-child(1) { background:#e3f5f1; } .score div:nth-child(2) { background:#f1ebfd; }
-  .score div:nth-child(1) b { color:#12806f; } .score div:nth-child(2) b { color:#7b4bd1; }
-  .score b { display:block; font-size:2.4rem; }
-  .sao { font-size:3rem; line-height:1.2; margin-top:20px; }
-  .loi { font-size:1.25rem; font-weight:700; margin:8px 0 0; }
-  .tip { background:var(--deep); color:#fff; border-radius:18px; padding:20px; margin-top:22px; font-size:1.25rem; line-height:1.7; }
-  .tip b { color:#ffc48e; }
+  .end { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:44px; align-items:start; }
+  .kq { order:2; text-align:center; } .kq > .may { width:112px; }
+  .sao { display:flex; justify-content:center; gap:10px; margin:6px 0; }
+  .sao svg { width:68px; height:68px; fill:#fff; stroke:#7d8cab; stroke-width:1.4; stroke-linejoin:round; } .sao .co { fill:#ffc531; stroke:#9a6700; animation:nay .3s; }
+  @keyframes nay { 50% { transform:scale(1.12); } }
+  .loi { font-weight:600; }
+  .kq [type=submit] { border-radius:14px; border-style:solid; font-family:inherit; } /* khung nộp bài dùng chung, chỉ bo nút cho hợp trang này */
+  .nho { padding:22px 24px; border-radius:20px; background:var(--nhat); } .nho .hint { margin:0 0 6px; font-weight:600; }
+  .nho ul { margin:0; padding-left:20px; } .nho li + li { margin-top:8px; }
+  .score { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 16px; font-size:17px; line-height:1.35; color:var(--chu2); }
+  .score b { display:block; font-size:44px; font-weight:800; line-height:1.1; color:var(--xanh); }
 
-  @media (max-width:900px){ .cards { grid-template-columns:repeat(2,1fr); } .pick { grid-template-columns:1fr 1fr; } .top { justify-content:center; } }
-  @media (max-width:520px){ html { font-size:16px; } .two, .pick { grid-template-columns:1fr; } .steps small { font-size:.75rem; } main { padding:0 14px; } .scene { padding:20px; } }
+  @media (max-width:1000px) { .top { flex-wrap:wrap; gap:0 24px; } .b1, .scene, .b3, .end { grid-template-columns:minmax(0,1fr); } .kq { order:0; } }
+  @media (max-width:760px) {
+    body { font-size:18px; } h2 { font-size:26px; } h3 { font-size:23px; }
+    .top, main { width:calc(100% - 16px); } .top { padding-top:10px; } .top h1 { font-size:24px; padding:0 8px 8px; }
+    main { padding:18px 14px 22px; margin-bottom:8px; border-radius:0 0 18px 18px; min-height:0; }
+    .steps { width:100%; gap:4px; } .steps button { flex:1 0 56px; justify-content:center; padding:4px 8px; white-space:nowrap; } .steps .on { flex-grow:2; }
+    .steps button:not(.on) small { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } /* điện thoại: chỉ hiện tên bước đang làm */
+    .dau { display:block; margin-bottom:14px; } .flipped, .count { margin-top:8px; } .count { display:block; font-size:36px; }
+    .b1 { gap:28px; } .cards { gap:12px; } .card { height:172px; } .face { padding:8px; gap:10px; } .front { font-size:22px; } .front .ic { width:36px; height:36px; padding:14px; } .back { font-size:19px; } .back small { font-size:16px; }
+    .tro, .caret, .gop > .may, #msg3 > .may { display:none; }
+    .btn { min-height:56px; } .go .btn { width:100%; }
+    .t { min-height:0; margin:8px 0 20px; font-size:23px; } .big { font-size:72px; } .big + .t { font-size:22px; }
+    .scene .opts { grid-template-columns:1fr; gap:12px; } .opt, .scene .opt { min-height:62px; font-size:20px; padding:8px 14px; }
+    .bao { flex-direction:row; gap:14px; } .bao .may { width:60px; flex:none; } .bao p { padding:12px 16px; }
+    .bao p::before { left:-10px; top:50%; bottom:auto; margin:-8px 0 0; border-width:0 0 2px 2px; }
+    .sao svg { width:56px; height:56px; }
+  }
+  @media (prefers-reduced-motion:reduce) { *, ::before, ::after { animation:none !important; transition:none !important; } }
+
+  /* chất liệu: nét mực, thước tài liệu, hình vẽ ở lề */
+  body { --muc:#1b2a4a; position:relative; overflow-x:clip; background:var(--nen) radial-gradient(#8fabd6 1.5px,transparent 2px) 0 0/24px 24px; }
+  main { position:relative; margin-bottom:14px; padding-top:44px; border:2.5px solid var(--muc); box-shadow:6px 6px 0 #9db7de; }
+  main::before { content:""; position:absolute; inset:0 0 auto; height:20px; border-bottom:2px solid var(--ke); border-radius:17px 0 0 0; background:repeating-linear-gradient(90deg,#8292b0 0 2px,transparent 2px 60px) 0 100%/100% 12px no-repeat,repeating-linear-gradient(90deg,#b4c1d8 0 2px,transparent 2px 12px) 0 100%/100% 6px no-repeat,#f4f8ff; }
+  .steps button { border:2.5px solid var(--muc); border-bottom:0; }
+  .steps button:nth-child(1){--t:#dce8ff} .steps button:nth-child(2){--t:#ffe1ea} .steps button:nth-child(3){--t:#fff0bf} .steps button:nth-child(4){--t:#d5f1f6}
+  .steps button, .steps button:hover:not(:disabled):not(.on) { background:var(--t); color:var(--chu); }
+  .steps button:not(.on):hover:not(:disabled) { padding-bottom:10px; }
+  .steps button:disabled { background:#e6ecf5; color:#5d6c8c; border-color:#8292b0; }
+  .steps .on, .steps .on:hover { position:relative; z-index:1; margin-bottom:-2.5px; padding-bottom:6.5px; background:#f4f8ff; color:var(--dam); }
+  .nhom { display:flex; margin:0 auto 10px 0; }
+  .nhom b { display:grid; place-items:center; width:42px; height:42px; margin-left:-8px; border:2.5px solid #fff; border-radius:50%; outline:2px solid var(--muc); background:var(--m); color:#fff; font:700 19px/1 "Baloo 2",sans-serif; }
+  h2 { width:fit-content; padding-bottom:8px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='8' fill='none' stroke='%23f2b705' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M0 4q6-5 12 0t12 0 12 0 12 0'/%3E%3C/svg%3E") 0 100%/48px 8px repeat-x; }
+  .kq h2 { margin:0 auto; }
+
+  .face { border:2.5px solid var(--muc); box-shadow:4px 4px 0 var(--m); }
+  .card:hover .face { border-color:var(--m); }
+  .front { background-color:var(--g); }
+  .front .ic { border:4px solid #fff; outline:2.5px solid var(--muc); }
+  .front span { padding:3px 16px 1px; border:2.5px solid var(--muc); border-radius:12px; background:#fff; }
+  .back { background:#fff; border-color:var(--m); }
+
+  .flow span { border:2.5px solid var(--muc); background:var(--n,#dce8ff); }
+  .flow li:nth-child(2){--n:#ffe1ea} .flow li:nth-child(4){--n:#d5f1f6} .flow li:nth-child(5){--n:#dff3dc}
+  .flow li:not(:last-child)::before { border-left:3px dashed var(--muc); }
+  .btn { border:2.5px solid var(--muc); box-shadow:3px 3px 0 #9db7de; } .btn:active:not(:disabled) { transform:translate(2px,2px); box-shadow:1px 1px 0 #9db7de; }
+  .btn.main:disabled { border-color:#8292b0; box-shadow:none; }
+  .opt { border:2.5px solid #5d6c8c; } .opt .o { border-color:#5d6c8c; background:#fff; }
+  .dots i { border-color:#5d6c8c; background:repeating-linear-gradient(135deg,#d3def0 0 6px,#eef3fb 6px 12px); }
+
+  /* khung góp ý bên lề: giấy kẻ dòng, dán băng keo */
+  .gop { position:relative; padding:34px 22px 22px; border:2.5px solid var(--muc); border-radius:8px 8px 26px 8px; background:#fffbe9 repeating-linear-gradient(transparent 0 30px,#f0e2b0 30px 32px); }
+  .gop::before { content:""; position:absolute; top:-14px; left:50%; width:104px; height:26px; margin-left:-52px; background:repeating-linear-gradient(90deg,#ff9db8 0 10px,#ffc3d2 10px 20px); transform:rotate(-2deg); }
+  .bao p, .bao p::before { border-width:2.5px; } .bao p::before { border-width:0 2.5px 2.5px 0; bottom:-11px; }
+  .nho { border:2.5px solid var(--muc); border-radius:8px 8px 26px 8px; background:#fffbe9; box-shadow:4px 4px 0 #f0d98a; }
+  .top h1 { margin-bottom:8px; padding:0 8px 4px 0; background:var(--nen); }
+
+  /* hình vẽ nét ở lề và chân trang */
+  .ve svg, .chan svg { width:52px; height:52px; fill:var(--f,#fff); stroke:var(--dam); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .ve svg { position:absolute; } .chan { display:flex; justify-content:space-around; width:min(1100px,100% - 64px); margin:0 auto; padding-bottom:10px; }
+  .chan svg:nth-child(odd) { transform:rotate(-10deg); } .chan svg:nth-child(even) { transform:rotate(9deg) translateY(4px); }
+  @media (max-width:1339px) { .ve { display:none; } }
+
+  /* mức đậm */
+  .dam { --nen:#b5cff6; } .dam.dam { background-image:radial-gradient(#7fa3dc 1.5px,transparent 2px); }
+  .dam main, .dam .btn { box-shadow:6px 6px 0 #17357f; } .dam .btn { box-shadow:3px 3px 0 #17357f; }
+  .dam .card:nth-child(1){--g:#a9c6ff} .dam .card:nth-child(2){--g:#ffb3c8} .dam .card:nth-child(3){--g:#ffdc66} .dam .card:nth-child(4){--g:#94dfec}
+  .dam .steps button:nth-child(1){--t:#a9c6ff} .dam .steps button:nth-child(2){--t:#ffb3c8} .dam .steps button:nth-child(3){--t:#ffdc66} .dam .steps button:nth-child(4):not(:disabled){--t:#94dfec}
+  .dam .back small { background:#fff; border:2px solid var(--m); }
+  .dam :is(.ve,.chan) svg:nth-child(4n+1){--f:#ffdc66} .dam :is(.ve,.chan) svg:nth-child(4n+2){--f:#ffb3c8} .dam :is(.ve,.chan) svg:nth-child(4n+3){--f:#94dfec} .dam :is(.ve,.chan) svg:nth-child(4n){--f:#dff3dc}
+
+  @media (max-width:760px) {
+    main { padding-top:34px; box-shadow:none; } main::before { border-radius:0; }
+    .nhom, .chan { display:none; } .top h1 { margin:0 0 6px 8px; } .steps button { padding:4px 6px; }
+    .front span { padding:3px 8px 1px; } .front .ic { width:32px; height:32px; padding:11px; }
+    .gop { padding:0; border:0; background:none; } .gop::before { display:none; }
+    .bao p::before { border-width:0 0 2.5px 2.5px; bottom:auto; left:-11px; }
+  }
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>Ôn tập <span class="k">Cộng tác</span></h1>
+  <h1>Ôn tập Cộng tác</h1>
+  <div class="nhom" aria-hidden="true"><b style="--m:#17357f">A</b><b style="--m:#b02456">B</b><b style="--m:#0b6b80">C</b></div>
   <nav class="steps" aria-label="Các bước">
-    <button data-go="0"><span class="n">🃏</span><small>Thẻ nhớ</small></button>
-    <button data-go="1"><span class="n">🔍</span><small>Bạn góp ý?</small></button>
-    <button data-go="2"><span class="n">🧩</span><small>Chọn 3 yếu tố</small></button>
-    <button data-go="3"><span class="n">🏁</span><small>Hoàn thành</small></button>
+    <button data-go="0"><span class="n" data-ic="note"></span><small>Thẻ nhớ</small></button>
+    <button data-go="1"><span class="n" data-ic="users"></span><small>Bạn góp ý?</small></button>
+    <button data-go="2"><span class="n" data-ic="list"></span><small>Chọn 3 yếu tố</small></button>
+    <button data-go="3"><span class="n" data-ic="flag"></span><small>Hoàn thành</small></button>
   </nav>
 </header>
 
+<div class="ve" aria-hidden="true"><svg viewBox="0 0 24 24" style="left:14px;top:150px;transform:rotate(-8deg)"><path d="M17 3a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5Z"/><path d="m14 6 4 4"/></svg><svg viewBox="0 0 24 24" style="left:16px;top:330px;transform:rotate(7deg)"><path d="M21 14a2 2 0 0 1-2 2H8l-5 5V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8M8 12h5"/></svg><svg viewBox="0 0 24 24" style="left:12px;top:510px;transform:rotate(-12deg)"><path d="M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.400 6.100 20.500l1.200-6.500L2.500 9.400l6.600-.9z"/></svg><svg viewBox="0 0 24 24" style="right:12px;top:130px;transform:rotate(10deg)"><path d="M9 18h6M10 21.500h4"/><path d="M8.500 15C6.500 13.500 5 11.500 5 9a7 7 0 0 1 14 0c0 2.500-1.500 4.500-3.500 6z"/></svg><svg viewBox="0 0 24 24" style="right:14px;top:310px;transform:rotate(-9deg)"><path d="M4 7h4a2.500 2.500 0 1 1 5 0h4v4a2.500 2.500 0 1 1 0 5v4H4z"/></svg><svg viewBox="0 0 24 24" style="right:12px;top:500px"><path d="M4 3l17 8-7 2.500-3 7z"/></svg></div>
 <main>
   <section>
-    <div class="ask"><span class="ic">🃏</span><div><h2>Bốn khái niệm cần nhớ</h2><p>Bấm vào <span class="k">từng thẻ</span> để lật xem nghĩa.</p></div></div>
-    <div class="cards" id="cards"></div>
-    <p class="flipped" id="flipped"></p>
-    <h3>Quy trình cộng tác</h3>
-    <div class="flow">
-      <div class="st"><span>🎯</span><b>Chung mục tiêu</b></div><i>›</i>
-      <div class="st"><span>👂</span><b>Lắng nghe, góp sức, tập trung</b></div><i>›</i>
-      <div class="st hl"><span>👀</span><b>Bạn góp ý</b><br>peer review</div><i>›</i>
-      <div class="st"><span>✏️</span><b>Sửa bài</b><br>editing</div><i>›</i>
-      <div class="st"><span>🚀</span><b>Xuất bản</b></div>
-    </div>
-    <div class="go"><button class="btn main" data-go="1">Tiếp tục →</button></div>
+    <div class="dau"><div><h2>Bốn khái niệm cần nhớ</h2><p class="hint">Bấm vào <mark>từng thẻ</mark> để lật xem nghĩa.</p></div><p class="flipped" id="flipped" role="status"></p></div>
+    <div class="b1">
+    <div class="the"><div class="cards" id="cards"></div><div class="tro" aria-hidden="true" style="--m:#17357f;left:41%;top:37%"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-4 7z"/></svg><b>An</b></div><div class="tro" aria-hidden="true" style="--m:#0b6b80;right:-34px;bottom:4px"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-4 7z"/></svg><b>Chi</b></div></div>
+    <div><h3>Quy trình cộng tác</h3>
+    <ol class="flow">
+      <li><span data-ic="target"></span><div><b>Chung mục tiêu</b></div></li>
+      <li><span data-ic="ear"></span><div><b>Lắng nghe, góp sức, tập trung</b></div></li>
+      <li class="hl"><span data-ic="users"></span><div><b>Bạn góp ý</b>peer review</div></li>
+      <li><span data-ic="pencil"></span><div><b>Sửa bài</b>editing</div></li>
+      <li><span data-ic="send"></span><div><b>Xuất bản</b></div></li>
+    </ol>
+    <div class="cuoi"><button class="btn main" data-go="1">Tiếp tục <i data-ic="arrow"></i></button></div>
+    </div></div>
   </section>
 
   <section>
-    <div class="ask"><span class="ic">🔍</span><div><h2>Đây có phải là đánh giá ngang hàng?</h2><p>Peer review = <span class="k">bạn học</span> xem và góp ý sản phẩm của nhau.</p></div></div>
+    <h2>Đây có phải là đánh giá ngang hàng?</h2>
+    <p class="hint">Peer review = <mark>bạn học</mark> xem và góp ý sản phẩm của nhau.</p>
     <div id="sort"></div>
   </section>
 
   <section>
-    <div class="ask"><span class="ic">🧩</span><div><h2>Ba yếu tố để cộng tác thành công</h2><p>Chọn đúng <span class="k">3</span> ô rồi bấm Kiểm tra. <span class="count" id="cnt">0/3</span></p></div></div>
-    <div class="pick" id="pick3"></div>
-    <div class="msg" id="msg3"></div>
-    <div class="go">
-      <button class="btn" id="reset3">↺ Làm lại</button>
-      <button class="btn main" id="check3" disabled>Kiểm tra</button>
-      <button class="btn main" id="next3" data-go="3" hidden>Xem kết quả →</button>
+    <div class="dau"><div><h2>Ba yếu tố để cộng tác thành công</h2><p class="hint">Chọn đúng <mark>3</mark> ô rồi bấm Kiểm tra.</p></div><span class="count" id="cnt">0/3</span></div>
+    <div class="b3">
+      <div class="pick opts" id="pick3"></div>
+      <div class="gop">
+        <div id="msg3" role="status"></div>
+        <div class="go">
+          <button class="btn main" id="check3" disabled>Kiểm tra</button>
+          <button class="btn main" id="next3" data-go="3" hidden>Xem kết quả <i data-ic="arrow"></i></button>
+          <button class="btn" id="reset3"><i data-ic="rotate"></i> Làm lại</button>
+        </div>
+      </div>
     </div>
   </section>
 
   <section>
     <div class="end">
-      <div style="font-size:3.5rem">🎉</div>
-      <h2>Em đã ôn xong!</h2>
-      <div class="score">
-        <div><b id="s2">–</b>tình huống peer review</div>
-        <div><b id="s3">–</b>yếu tố cộng tác</div>
+      <div class="kq">
+        <svg class="may" data-may="ok"></svg>
+        <h2>Em đã ôn xong!</h2>
+        <div class="sao" id="sao" role="img"></div>
+        <p class="loi" id="loi"></p>
       </div>
-      <div class="sao" id="sao" role="img"></div>
-      <p class="loi" id="loi"></p>
-      <div class="tip">Cộng tác = <b>chung mục tiêu</b> · Peer review = <b>bạn học</b> góp ý<br>Thành công nhờ: <b>lắng nghe & góp sức</b>, <b>mục tiêu rõ ràng</b>, <b>tập trung</b></div>
-      <div class="go"><button class="btn" id="again">↺ Ôn lại từ đầu</button></div>
+      <div>
+        <div class="nho">
+          <div class="score">
+            <div><b id="s2">–</b>tình huống peer review</div>
+            <div><b id="s3">–</b>yếu tố cộng tác</div>
+          </div>
+          <p class="hint">Em nhớ nhé</p>
+          <ul><li>Cộng tác = <b>chung mục tiêu</b></li><li>Peer review = <b>bạn học</b> góp ý</li><li>Thành công nhờ: <b>lắng nghe &amp; góp sức</b>, <b>mục tiêu rõ ràng</b>, <b>tập trung</b></li></ul>
+        </div>
+        <div class="go"><button class="btn" id="again"><i data-ic="rotate"></i> Ôn lại từ đầu</button></div>
+      </div>
     </div>
   </section>
 </main>
+<div class="chan" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5z"/><path d="M15 2v5h5M8.500 12h7M8.500 16h5"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.400 6.100 20.500l1.200-6.500L2.500 9.400l6.600-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><svg viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H8l-5 5V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8M8 12h5"/></svg><svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5Z"/><path d="m14 6 4 4"/></svg><svg viewBox="0 0 24 24"><path d="M4 7h4a2.500 2.500 0 1 1 5 0h4v4a2.500 2.500 0 1 1 0 5v4H4z"/></svg><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21.500h4"/><path d="M8.500 15C6.500 13.500 5 11.500 5 9a7 7 0 0 1 14 0c0 2.500-1.500 4.500-3.500 6z"/></svg><svg viewBox="0 0 24 24"><path d="M4 3l17 8-7 2.500-3 7z"/></svg></div>
 
 <script src="../../gui-sao.js"></script>
 <script>
+// hình nét (Lucide) và bạn máy tính, cùng kiểu với bộ hanh-trinh
+const ICON = {
+  note: '<path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"/><path d="M15 3v4a2 2 0 0 0 2 2h4"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  list: '<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+  flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+  shake: '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
+  chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/>',
+  pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  ear: '<path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  rotate: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  home: '<path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/>',
+  star: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+};
+const ic = (ten, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[ten]}</svg>`;
+const MAT = {
+  ok: '<path d="M20 58C8 54 4 42 8 30M112 58c12-4 16-16 12-28"/><path d="M46 54q6-8 12 0M74 54q6-8 12 0"/><path d="M56 62h20q-2 12-10 12t-10-12z" fill="#16324a" stroke-width="3"/>',
+  bad: '<path d="M20 62C8 64 5 74 8 82M112 60c12-3 15-12 11-22"/><path d="M52 47v6M80 47v6" stroke-width="7"/><path d="M58 68h15"/>',
+  nhac: '<path d="M20 62C8 64 5 74 8 82M112 62c12 2 15 12 12 20"/><path d="M52 50v5M80 50v5" stroke-width="7"/><path d="M58 65q8 6 16 0"/>',
+};
+const may = mat => `<svg class="may" viewBox="0 0 132 124" aria-hidden="true" fill="none" stroke="#16324a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M54 92h24l4 16H50z" fill="#8dbbf5"/><path d="M36 110h60"/><rect x="20" y="20" width="92" height="72" rx="17" fill="#a9cdfa"/><rect x="31" y="31" width="70" height="50" rx="9" fill="#fff"/>${MAT[mat]}</svg>`;
+const bao = (mat, loi) => `<div class="bao ${mat}">${may(mat)}<p>${loi}</p></div>`;
+document.querySelectorAll("i[data-ic]").forEach(e => e.outerHTML = ic(e.dataset.ic));
+document.querySelectorAll("span[data-ic]").forEach(e => e.innerHTML = ic(e.dataset.ic) + (e.className === "n" ? ic("check", "xong") : ""));
+document.querySelector("[data-may]").outerHTML = may("ok");
 const CARDS = [
-  ["🤝","Cộng tác","Collaboration","Cùng làm vì <b>mục tiêu chung</b>"],
-  ["💬","Phản hồi","Feedback","<b>Góp ý</b> để làm tốt hơn"],
-  ["👀","Đánh giá ngang hàng","Peer review","<b>Bạn học</b> góp ý bài của nhau"],
-  ["✏️","Chỉnh sửa","Editing","<b>Sửa lỗi</b> cho bài hoàn chỉnh"],
+  ["shake","Cộng tác","Collaboration","Cùng làm vì <b>mục tiêu chung</b>"],
+  ["chat","Phản hồi","Feedback","<b>Góp ý</b> để làm tốt hơn"],
+  ["users","Đánh giá ngang hàng","Peer review","<b>Bạn học</b> góp ý bài của nhau"],
+  ["pencil","Chỉnh sửa","Editing","<b>Sửa lỗi</b> cho bài hoàn chỉnh"],
 ];
 const SORT = [
   ["Nhận phản hồi từ bạn học trước khi xuất bản bài luận.", true, "Bạn học góp ý trước khi xuất bản → đúng là peer review."],
@@ -212,7 +343,7 @@ function go(i) {
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (i === 3) ketQua();
 }
-// màn Hoàn thành: tính sao (ngưỡng như bộ hanh-trinh), đủ 3 sao mới hiện ô nộp bài
+// màn Hoàn thành: tính sao (ngưỡng như bộ hanh-trinh), từ 2 sao thì hiện ô nộp bài
 let dungB3 = null, khungGui = null, diemGui = -1;
 function boGui() { khungGui?.remove(); khungGui = null; diemGui = -1; }
 function ketQua() {
@@ -220,12 +351,13 @@ function ketQua() {
   $("#s2").textContent = du2 ? `${sortRight}/${SORT.length}` : "–";
   $("#s3").textContent = dungB3 === null ? "–" : dungB3 + "/3";
   const sao = !du ? 0 : dung / tong >= .85 ? 3 : dung / tong >= .6 ? 2 : 1;
-  $("#sao").textContent = "★".repeat(sao) + "☆".repeat(3 - sao); $("#sao").style.color = sao ? "#f5a800" : "#9fb0bd";
+  $("#sao").innerHTML = [1, 2, 3].map(k => `<svg viewBox="0 0 24 24"${k <= sao ? ' class="co"' : ""}>${ICON.star}</svg>`).join("");
   $("#sao").setAttribute("aria-label", sao + " trên 3 sao");
   $("#loi").textContent = !du ? `Em làm xong ${du2 ? "bước Chọn 3 yếu tố" : "bước Bạn góp ý?"} rồi quay lại đây để nhận sao nhé!`
     : sao === 3 ? `Em đúng ${dung}/${tong} câu, đạt 3 sao. Em nộp bài ở khung dưới đây nhé!`
-    : `Em đúng ${dung}/${tong} câu. Đúng từ ${Math.ceil(tong * .85)} câu là đạt 3 sao và được nộp bài. Em ôn lại rồi thử tiếp nhé!`;
-  if (sao < 3) return boGui();
+    : sao === 2 ? `Em đúng ${dung}/${tong} câu, đạt 2 sao. Em nộp bài ở khung dưới đây, hoặc ôn lại để đạt 3 sao nhé!`
+    : `Em đúng ${dung}/${tong} câu. Đúng từ ${Math.ceil(tong * .6)} câu là đạt 2 sao và được nộp bài. Em ôn lại rồi thử tiếp nhé!`;
+  if (sao < 2) return boGui();
   if (diemGui === dung) return; // xem lại bước khác rồi quay về: giữ khung đã nộp
   boGui(); diemGui = dung;
   khungGui = guiSao($("#loi"), "spark2-b28-29", "Bài 28–29: Cộng tác (Collaboration)", sao, null, { dung, tong });
@@ -233,7 +365,7 @@ function ketQua() {
 const finish = i => { done[i] = true; stepBtns[i].classList.add("done"); stepBtns[3].disabled = !done[2]; };
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b && !b.disabled) go(+b.dataset.go); });
 function resetAll() {
-  flipped.clear(); document.querySelectorAll(".card").forEach(c => c.classList.remove("flip")); showFlipped();
+  document.querySelectorAll(".card.flip").forEach(c => c.click()); flipped.clear(); showFlipped();
   si = 0; sortRight = 0; results = []; showSort();
   boGui(); $("#reset3").click(); done.fill(false); $("#s2").textContent = $("#s3").textContent = "–";
   go(0);
@@ -241,74 +373,79 @@ function resetAll() {
 
 // 1. thẻ lật
 const flipped = new Set();
-const showFlipped = () => $("#flipped").textContent = flipped.size < 4 ? `Đã lật ${flipped.size}/4 thẻ` : "✅ Đã lật đủ 4 thẻ!";
-CARDS.forEach(([ic, vi, en, def], i) => {
+const showFlipped = () => $("#flipped").textContent = flipped.size < 4 ? `Đã lật ${flipped.size}/4 thẻ` : "Đã lật đủ 4 thẻ!";
+CARDS.forEach(([hinh, vi, en, def], i) => {
   const c = h("button", "card");
-  c.setAttribute("aria-label", vi + ": bấm để lật");
-  c.innerHTML = `<div class="in"><div class="face front"><span>${ic}</span>${vi}</div><div class="face back"><small>${en}</small>${def}</div></div>`;
-  c.onclick = () => { c.classList.toggle("flip"); flipped.add(i); showFlipped(); if (flipped.size === 4) finish(0); };
+  const nhan = () => c.setAttribute("aria-label", c.classList.contains("flip") ? `${vi} (${en}): ${def.replace(/<.*?>/g, "")}` : vi + ": bấm để lật");
+  nhan();
+  c.innerHTML = `<span class="in"><span class="face front">${ic(hinh)}<span>${vi}</span></span><span class="face back"><small>${en}</small><span>${def}</span></span></span>`;
+  c.onclick = () => { c.classList.toggle("flip"); nhan(); flipped.add(i); showFlipped(); if (flipped.size === 4) finish(0); };
   $("#cards").append(c);
 });
 showFlipped();
 
 // 2. từng tình huống peer review
+const BAN = [["An", "#17357f"], ["Bình", "#b02456"], ["Chi", "#0b6b80"]]; // bạn cùng nhóm, chỉ để trang trí
+const o = ten => `<span class="o">${ic(ten)}</span>`;
 let si = 0, sortRight = 0, results = [];
+const dau = kq => kq ? ic(kq === "ok" ? "check" : "pencil") : "";
 function showSort() {
   const box = $("#sort"); box.innerHTML = "";
-  box.append(h("div", "dots", SORT.map((_, i) => `<i class="${results[i] || (i === si ? "cur" : "")}"></i>`).join("")));
+  box.append(h("div", "dots", SORT.map((_, i) => `<i class="${results[i] || (i === si ? "cur" : "")}">${dau(results[i])}</i>`).join("")));
   if (si >= SORT.length) {
     finish(1);
-    const r = h("div", "scene", `<div class="big">${sortRight}/${SORT.length}</div><p class="t">tình huống phân loại đúng</p>`);
-    const go = h("div", "go", `<button class="btn">↺ Làm lại</button><button class="btn main" data-go="2">Tiếp tục →</button>`);
+    const r = h("div", "scene", `<div><div class="big">${sortRight}/${SORT.length}</div><p class="t">tình huống phân loại đúng</p></div>`);
+    const go = h("div", "go", `<button class="btn">${ic("rotate")} Làm lại</button><button class="btn main" data-go="2">Tiếp tục ${ic("arrow")}</button>`);
     go.firstChild.onclick = () => { si = 0; sortRight = 0; results = []; showSort(); };
-    r.append(go); box.append(r); return;
+    const g = h("div", "gop", may("ok")); g.append(go); r.append(g); box.append(r); return;
   }
   const [text, yes, why] = SORT[si];
-  const sc = h("div", "scene", `<p class="t">${text}</p>`), two = h("div", "two");
-  const y = h("button", "yes", "👀 Là peer review"), n = h("button", "no", "🚫 Không phải");
+  const sc = h("div", "scene", `<div><p class="so">Tình huống ${si + 1}/${SORT.length}</p><p class="t"><span class="chon">${text}</span><span class="caret" aria-hidden="true" style="--m:${BAN[si % 3][1]}"><b>${BAN[si % 3][0]}</b></span></p></div>`), gop = h("div", "gop", may("nhac")), two = h("div", "opts");
+  const y = h("button", "opt", o("check") + "Là peer review"), n = h("button", "opt", o("check") + "Không phải");
   const pick = (v, b) => {
     const right = v === yes; if (right) sortRight++;
     results[si] = right ? "ok" : "bad";
-    y.disabled = n.disabled = true; b.classList.add("picked");
-    sc.classList.add(right ? "ok" : "bad");
-    box.firstChild.children[si].className = results[si];
-    const fb = h("div", "why", (right ? "✅ <b>Đúng!</b> " : "❌ <b>Chưa đúng.</b> ") + why);
-    const nx = h("div", "go", `<button class="btn main">${si === SORT.length - 1 ? "Xem kết quả" : "Tình huống tiếp →"}</button>`);
+    y.disabled = n.disabled = true; b.classList.add(right ? "ok" : "bad");
+    if (!right) { b.firstChild.innerHTML = ic("pencil"); (yes ? y : n).classList.add("ok", "miss"); (yes ? y : n).append(h("em", "", "Đáp án")); }
+    const cham = box.firstChild.children[si]; cham.className = results[si]; cham.innerHTML = dau(results[si]);
+    const fb = h("div", "", bao(results[si], (right ? "<b>Đúng!</b> " : "<b>Chưa đúng.</b> ") + why));
+    const nx = h("div", "go", `<button class="btn main">${si === SORT.length - 1 ? "Xem kết quả" : "Tình huống tiếp"} ${ic("arrow")}</button>`);
     nx.firstChild.onclick = () => { si++; showSort(); };
-    sc.append(fb, nx); nx.firstChild.focus();
+    gop.replaceChildren(fb, nx); nx.firstChild.focus();
   };
   y.onclick = () => pick(true, y); n.onclick = () => pick(false, n);
-  two.append(y, n); sc.append(two); box.append(sc);
+  two.append(y, n); sc.firstChild.append(two); sc.append(gop); box.append(sc);
 }
 showSort();
 
 // 3. chọn 3 yếu tố (không cho chọn quá 3)
 const chips = FACTORS.map(([t]) => {
-  const c = h("button", "chip", t);
+  const c = h("button", "opt", o("check") + t); c.setAttribute("aria-pressed", false);
   c.onclick = () => {
     const n = chips.filter(x => x.classList.contains("sel")).length;
-    if (!c.classList.contains("sel") && n >= 3) { $("#msg3").textContent = "Chỉ chọn 3 ô thôi! Bỏ bớt một ô trước nhé."; return; }
-    c.classList.toggle("sel"); count();
+    if (!c.classList.contains("sel") && n >= 3) { $("#msg3").innerHTML = bao("nhac", "Chỉ chọn 3 ô thôi! Bỏ bớt một ô trước nhé."); return; }
+    c.setAttribute("aria-pressed", c.classList.toggle("sel")); count();
   };
   $("#pick3").append(c); return c;
 });
 function count() {
   const n = chips.filter(c => c.classList.contains("sel")).length;
-  $("#cnt").textContent = n + "/3"; $("#cnt").classList.toggle("full", n === 3);
-  $("#check3").disabled = n !== 3; $("#msg3").textContent = "";
+  $("#cnt").textContent = n + "/3";
+  $("#check3").disabled = n !== 3; $("#msg3").innerHTML = may("nhac");
 }
 $("#check3").onclick = () => {
   let right = 0;
   chips.forEach((c, i) => {
     c.disabled = true;
-    if (FACTORS[i][1]) c.classList.add("ok", ...(c.classList.contains("sel") ? [] : ["miss"])); else if (c.classList.contains("sel")) c.classList.add("bad");
+    if (FACTORS[i][1]) c.classList.add("ok", ...(c.classList.contains("sel") ? [] : ["miss"])); else if (c.classList.contains("sel")) { c.classList.add("bad"); c.firstChild.innerHTML = ic("pencil"); c.append(h("em", "", "Chưa đúng")); }
+    if (c.classList.contains("miss")) c.append(h("em", "", "Đáp án"));
     if (FACTORS[i][1] && c.classList.contains("sel")) right++;
   });
   dungB3 = right;
-  $("#msg3").textContent = right === 3 ? "🎉 Chính xác cả 3! Lắng nghe và góp sức, biết rõ cần làm gì, tập trung làm thì nhóm sẽ thành công." : `Đúng ${right}/3. Ô xanh là đáp án đúng. Nhóm không cần là bạn bè hay từng làm chung.`;
+  $("#msg3").innerHTML = bao(right === 3 ? "ok" : "bad", right === 3 ? "Chính xác cả 3! Lắng nghe và góp sức, biết rõ cần làm gì, tập trung làm thì nhóm sẽ thành công." : `Đúng ${right}/3. Ô xanh là đáp án đúng. Nhóm không cần là bạn bè hay từng làm chung.`);
   $("#check3").hidden = true; $("#next3").hidden = false; finish(2);
 };
-$("#reset3").onclick = () => { dungB3 = null; chips.forEach(c => { c.disabled = false; c.className = "chip"; }); $("#check3").hidden = false; $("#next3").hidden = true; count(); };
+$("#reset3").onclick = () => { dungB3 = null; chips.forEach(c => { c.disabled = false; c.className = "opt"; c.firstChild.innerHTML = ic("check"); c.querySelector("em")?.remove(); c.setAttribute("aria-pressed", false); }); $("#check3").hidden = false; $("#next3").hidden = true; count(); };
 $("#again").onclick = resetAll;
 
 go(0);
