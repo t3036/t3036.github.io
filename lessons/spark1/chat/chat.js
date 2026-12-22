@@ -17,7 +17,9 @@ function chatLesson(L){
   const N=L.convs.length;
   const ASK='Học lại từ đầu? Tiến độ đã học sẽ bị xóa.';
   let prog=[],cur=0,ticket=0,hit={}; // hit["phần.bước"]: câu hỏi đó em trả lời đúng ngay lần đầu không
-  try{const s=JSON.parse(localStorage.getItem(L.key));if(s){prog=s.prog||[];cur=s.cur||0;hit=s.hit||{};}}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem(L.key));if(s){prog=Array.isArray(s.prog)?s.prog:[];cur=s.cur||0;hit=s.hit||{};}}catch(e){}
+  // Bài thêm bước sau khi em đã học: phần đứng trước phần xa nhất em từng tới vẫn tính là xong, không khóa lại
+  for(let i=Math.min(Math.max(cur,prog.reduce((m,v,i)=>v>0?i:m,0)),N-1)-1;i>=0;i--)prog[i]=Math.max(prog[i]||0,L.convs[i].steps.length);
   const save=()=>{try{localStorage.setItem(L.key,JSON.stringify({prog,cur,hit}));}catch(e){}};
   const done=i=>(prog[i]||0)>=L.convs[i].steps.length;
   const open=i=>i===0||done(i-1);
@@ -36,6 +38,7 @@ function chatLesson(L){
   const down=()=>{const m=feed.lastElementChild;if(top||!m)return;feed.scrollTop=Math.min(m.offsetTop+m.offsetHeight+40-feed.clientHeight,m.offsetTop-12);};
   const near=e=>{if(!top)e.scrollIntoView({block:'nearest'});};
   const say=(html,cls='',who='bot')=>{
+    html=html.replace(/(<b class="term">[^<(]*)(\([^<]*\))/g,'$1<small>$2</small>'); // tên tiếng Anh: chữ phụ
     const m=el('div','msg '+who,(who!=='me'?'<img class="ava" src="../chat/bong.webp" alt="">':'')+`<div class="bubble ${cls}">${html}</div>`);
     feed.append(m);m.querySelectorAll('img').forEach(i=>i.addEventListener('load',down));down();return m;
   };
@@ -57,7 +60,7 @@ function chatLesson(L){
   /* Câu hỏi: bấm đúng thì xanh, sai thì rung đỏ để thử lại; tìm đủ đáp án đúng là xong. */
   function quiz(s,old){return new Promise(res=>{
     const ans=[].concat(s.a??[]);
-    const tag=s.tap?'👆 Bấm từng nút để xem':'❓ Câu hỏi'+(ans.length>1?` · chọn ${ans.length} đáp án`:'');
+    const tag=s.tap?'👆 Bấm từng nút để xem':'❔ Câu hỏi'+(ans.length>1?` · chọn ${ans.length} đáp án`:'');
     const box=say(`<p class="tag">${tag}</p><p class="q">${s.pick||s.rows||s.tap}</p>`,'poll').lastChild;
     const tryMsg=el('p','try');tryMsg.setAttribute('role','status');
     let left=0,miss=0;
@@ -81,7 +84,7 @@ function chatLesson(L){
       near(box.lastChild);res(!miss);
     }
     if(old)box.querySelectorAll('[data-ok]').forEach(b=>b.click());
-    else dock.innerHTML='<p class="hint">☝️ Em hãy trả lời câu hỏi của Bông nhé!</p>';
+    else dock.innerHTML=`<p class="hint">☝️ Em hãy ${s.tap?'bấm hết các nút ở trên':'trả lời câu hỏi của Bông'} nhé!</p>`;
   });}
 
   function show(s,old){
