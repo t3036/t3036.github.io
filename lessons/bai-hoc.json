@@ -6,5 +6,7 @@
   { "ma": "spark1-b29", "khoi": 3, "ten": "Bài 29: Giao tiếp và ứng xử trên môi trường số", "url": "lessons/spark1/bai-29/index.html" },
   { "ma": "spark1-b30", "khoi": 3, "ten": "Bài 30: Hành vi trực tuyến", "url": "lessons/spark1/bai-30/index.html" },
   { "ma": "spark1-b31", "khoi": 3, "ten": "Bài 31: Danh tính kĩ thuật số", "url": "lessons/spark1/bai-31/index.html" },
-  { "ma": "spark1-on-tap-5", "khoi": 3, "kiemTra": "spark1-kiem-tra-5", "ten": "Ôn tập Chủ đề 5: Công dân số", "url": "lessons/spark1/on-tap-5/index.html" }
+  { "ma": "spark1-on-tap-5", "khoi": 3, "kiemTra": "spark1-kiem-tra-5", "ten": "Ôn tập Chủ đề 5: Công dân số", "url": "lessons/spark1/on-tap-5/index.html" },
+  { "ma": "spark1-b32", "khoi": 3, "ten": "Bài 32: Truyền thông kĩ thuật số", "url": "lessons/spark1/bai-32/index.html" },
+  { "ma": "spark1-b33", "khoi": 3, "ten": "Bài 33: Phương pháp truyền thông kĩ thuật số", "url": "lessons/spark1/bai-33/index.html" }
 ]

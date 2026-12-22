@@ -1052,11 +1052,11 @@ const LESSON_INDEX = {
               },
               {
                   "stt":  "32",
-                  "name":  "Truyền thông điện tử",
+                  "name":  "Truyền thông kĩ thuật số",
                   "links":  [
                                 {
                                     "text":  "Bài học",
-                                    "href":  ""
+                                    "href":  "lessons/spark1/bai-32/index.html"
                                 },
                                 {
                                     "text":  "Ôn tập",
@@ -1065,12 +1065,12 @@ const LESSON_INDEX = {
                             ]
               },
               {
-                  "stt":  "33, 34",
-                  "name":  "Thư điện tử",
+                  "stt":  "33",
+                  "name":  "Phương pháp truyền thông kĩ thuật số",
                   "links":  [
                                 {
                                     "text":  "Bài học",
-                                    "href":  ""
+                                    "href":  "lessons/spark1/bai-33/index.html"
                                 },
                                 {
                                     "text":  "Ôn tập",
@@ -1079,8 +1079,8 @@ const LESSON_INDEX = {
                             ]
               },
               {
-                  "stt":  "35",
-                  "name":  "Các phương pháp truyền thông điện tử",
+                  "stt":  "34, 35",
+                  "name":  "Truyền thông kĩ thuật số qua thư điện tử",
                   "links":  [
                                 {
                                     "text":  "Bài học",

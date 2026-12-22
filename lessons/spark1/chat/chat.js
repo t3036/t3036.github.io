@@ -123,7 +123,9 @@ function chatLesson(L){
     else{
       const m=say(L.end,'box win');burst(m.lastChild);
       if(kq)guiSao(m,L.ma,L.ten,kq[0],undefined,{dung:kq[1],tong:kq[2]});
-      for(;;){await chip('↺ Học lại từ đầu');if(my!==ticket)return;if(confirm(ASK)){again();return;}}
+      // Máy chủ giữ lần gửi cao nhất, nên làm lại không sợ mất sao
+      if(c.score)chip(`↺ Làm lại ${c.name}`).then(()=>redo(i));
+      const b=el('button','again','Học từ đầu');b.onclick=askAgain;dock.prepend(b);
     }
   }
 
@@ -133,7 +135,9 @@ function chatLesson(L){
     feed.replaceChildren();dock.replaceChildren();run(i);
   }
   function again(){prog=[];hit={};go(0);}
-  $('.again').onclick=()=>{if(confirm(ASK))again();};
+  function redo(i){prog[i]=0;for(const k in hit)if(k.startsWith(i+'.'))delete hit[k];go(i);} // chỉ làm lại phần i
+  const askAgain=()=>{if(confirm(ASK))again();};
+  $('.again').onclick=askAgain;
   // Nút ẩn cho giáo viên: nhấp chuột phải 2 lần liền vào "Học lại từ đầu" để mở sẵn mọi phần và mọi nội dung.
   let rc=-1e9;
   $('.again').oncontextmenu=e=>{e.preventDefault();if(e.timeStamp-rc<500){prog=L.convs.map(c=>c.steps.length);go(cur);}rc=e.timeStamp;};
