@@ -2,8 +2,10 @@
    Trang khai báo: <body data-ma data-ten>, các <section class="tram" data-icon (tên trong ICON) data-ten>, trong đó các <div class="hd" id>.
    K.tao({id: spec}) dựng hoạt động có sẵn; hoạt động tự viết gọi K.xong(hd). Cuối trang gọi K.batDau().
    Hoạt động trong một trạm hiện lần lượt; trạm xong mới mở trạm sau. Trạm cuối có <div id="ketQua"> để chấm sao.
+   Làm sai thì hiện lời mách: mach (cả câu), hoặc riêng từng thẻ/dòng/cặp ở phần tử thứ ba [chữ, đáp án, mách]; câu chon dùng luôn goiY nếu không có mach.
    Câu có diem:true được tính sao (đúng ngay lần đầu mới tính đúng).
-   shortcut: không lưu tiến độ, tải lại trang là học lại từ đầu; thêm localStorage nếu cần. */
+   Tiến độ lưu trong trình duyệt (TD): tải lại thì mỗi hoạt động đã xong được giải lại bằng hd.giai(v); hoạt động tự viết phải tự gán hd.giai, v là giá trị đưa vào K.xong(hd, v).
+   Giáo viên: bấm đúp chuột phải vào tựa bài để mở khóa toàn bộ trang, làm lại lần nữa để khóa. */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const tron = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const tao = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -50,35 +52,54 @@ const ic = (ten, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hi
 
 const K = { dung: 0, tong: 0 };
 
+// tiến độ: xong {id: giá trị em chọn}, sai {id: 1} (đã sai ít nhất một lần), viec [ô vận dụng đã đánh dấu]
+const KHOA = 'hanh-trinh:' + document.body.dataset.ma;
+const TD = { xong: {}, sai: {}, viec: [], tram: 0, moHet: false, daGui: false };
+try {
+  const cu = JSON.parse(localStorage.getItem(KHOA));
+  for (const k in TD) if (cu && typeof cu[k] === typeof TD[k] && cu[k] && Array.isArray(cu[k]) === Array.isArray(TD[k])) TD[k] = cu[k];
+} catch { /* dữ liệu hỏng hoặc trình duyệt chặn lưu: học như lần đầu */ }
+const luu = () => { try { localStorage.setItem(KHOA, JSON.stringify(TD)); } catch { /* không lưu được vẫn học bình thường */ } };
+let dangKhoiPhuc = false;
+// mở hai tab: tab kia vừa lưu thì tải lại tab này, không thì bản cũ ở đây ghi đè mất tiến độ
+addEventListener('storage', e => { if (e.key === KHOA) location.reload(); });
+// bấm Back mà trình duyệt trả lại trang giữ sẵn: tiến độ trong đó có thể đã cũ
+addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+
 const NHAN = { chon: ['help', 'Đố em'], dungSai: ['listCheck', 'Đúng hay sai'], phanLoai: ['layers', 'Xếp vào nhóm'], keoTu: ['pencil', 'Ghi nhớ'], ghep: ['link', 'Nối cặp'], thuTu: ['listOrder', 'Xếp thứ tự'], tuDanhGia: ['message', 'Em nghĩ sao'] };
 
 function khung(hd, s) {
   const cu = [...hd.childNodes];   // phần viết sẵn trong HTML (vd. hình data-sau) để xuống cuối
   const [icon, nhan] = s.diem ? ['star', s.ic3 ? 'Câu hỏi IC3' : 'Tính sao'] : [s.icon || NHAN[s.loai][0], s.nhan || NHAN[s.loai][1]];
+  hd.dataset.loai = s.loai;   // kit.css vẽ mỗi dạng một kiểu
   hd.innerHTML = `<div class="hd-dau"><span class="the${s.diem ? ' ic3' : ''}">${ic(icon)}${nhan}</span></div><p class="de">${s.de}</p>`;
-  // có hình: hình một cột bên trái, đáp án và lời báo ở cột phải
-  let noi = hd;
-  if (s.hinh) {
-    const img = tao('img', 'hinh-de phong'); img.src = s.hinh; img.alt = '';
+  let noi = hd, noiGoiY, img;
+  if (s.hinh) { img = tao('img', 'hinh-de phong'); img.src = s.hinh; img.alt = ''; }
+  if (s.loai === 'chon') {   // thẻ câu hỏi (kèm hình, gợi ý) bên trái, đáp án và lời báo bên phải
+    noiGoiY = tao('div', 'hd-trai'); noiGoiY.append(...hd.childNodes); if (img) noiGoiY.append(img);
+    noi = tao('div', 'hd-phai'); hd.append(noiGoiY, noi);
+  } else if (img) {
     noi = tao('div', 'cot-phai'); const w = tao('div', 'co-hinh'); w.append(img, noi); hd.append(w);
   }
   const than = tao('div', 'than'); noi.append(than);
   if (s.goiY) {
     const b = tao('button', 'nut-goi-y', ic('bulb') + 'Xin gợi ý'), p = tao('p', 'goi-y', s.goiY);
     p.hidden = true; b.onclick = () => { p.hidden = false; b.remove(); };
-    noi.append(b, p);
+    (noiGoiY || noi).append(b, p);
   }
   const bao = tao('p', 'bao'); bao.setAttribute('role', 'status'); noi.append(bao);
   hd.append(...cu);
   return { than, bao };
 }
 function hoanThanh(hd, s, sai, bao) {
+  if (hd.classList.contains('xong')) return;
+  sai = sai || !!TD.sai[hd.id];   // đã sai trước khi tải lại trang thì vẫn tính là sai
   if (s.diem) { K.tong++; if (!sai) K.dung++; }
   bao.className = 'bao dung';
-  bao.innerHTML = (sai ? 'Đúng rồi' : 'Chính xác') + (s.giai ? '<br>' + s.giai : '');
+  bao.innerHTML = `<span class="khen">${sai ? 'Đúng rồi' : 'Chính xác'}</span>` + (s.giai || '');
   K.xong(hd);
 }
-const saiRoi = (bao, txt = 'Chưa đúng, em thử lại nhé') => { bao.className = 'bao sai'; bao.textContent = txt; };
+const saiRoi = (bao, txt, mach) => { TD.sai[bao.closest('.hd').id] = 1; luu(); bao.className = 'bao sai'; bao.innerHTML = txt + (mach ? `<span class="mach">${mach}</span>` : ''); };
 
 const LOAI = {
   chon(hd, s) {
@@ -88,10 +109,11 @@ const LOAI = {
       const b = tao('button', 'lc', `<span class="chu">${'ABCDE'[i]}</span><span>${c}</span>`);
       b.onclick = () => {
         if (i === s.dung) { b.classList.add('dung'); $$('button', than).forEach(x => x.disabled = true); hoanThanh(hd, s, sai, bao); }
-        else { sai = true; b.classList.add('sai'); b.disabled = true; lac(b); saiRoi(bao); }
+        else { sai = true; b.classList.add('sai'); b.disabled = true; lac(b); saiRoi(bao, 'Chưa đúng, em thử lại nhé', s.mach || s.goiY); }
       };
       than.append(b);
     });
+    return () => $$('button', than)[s.dung].click();
   },
 
   dungSai(hd, s) {
@@ -111,28 +133,29 @@ const LOAI = {
     });
     than.append(kt);
     kt.onclick = () => {
-      let ok = true;
+      let ok = true; const mach = [];
       $$('.ds-dong', than).forEach((dong, r) => {
         if (chon[r] === s.cau[r][1]) { $$('.o-ds', dong).forEach(x => x.disabled = true); return dong.classList.add('dung'); }
-        ok = false; dong.classList.add('sai'); lac(dong); chon[r] = null;
+        ok = false; if (s.cau[r][2]) mach.push(s.cau[r][2]); dong.classList.add('sai'); lac(dong); chon[r] = null;
         $$('.o-ds', dong).forEach(x => x.classList.remove('chon'));
       });
       if (ok) { kt.remove(); $$('.o-ds', than).forEach(x => x.disabled = true); hoanThanh(hd, s, sai, bao); }
-      else { sai = true; kt.disabled = true; saiRoi(bao, 'Có dòng chưa đúng (tô đỏ), em chọn lại dòng đó nhé'); }
+      else { sai = true; kt.disabled = true; saiRoi(bao, 'Có dòng chưa đúng (có dấu ✗), em chọn lại dòng đó nhé', mach.join('<br>') || s.mach); }
     };
+    return () => { $$('.ds-dong', than).forEach((dong, r) => $$('.o-ds', dong)[s.cau[r][1]].click()); kt.click(); };
   },
 
   phanLoai(hd, s) {
     const { than, bao } = khung(hd, s); let sai = false, dang = null;
     const kho = tao('div', 'kho-the'), gios = tao('div', 'cac-gio');
-    than.append(tao('p', 'huong-dan', 'Bấm một thẻ, rồi bấm vào nhóm đúng (hoặc kéo thả)'), kho, gios);
+    than.append(tao('p', 'huong-dan', 'Bấm một thẻ, rồi bấm vào nhóm đúng'), kho, gios);
     const tha = (gio, i) => {
       const c = dang; if (!c) { lac(gio); return; }
       dang = null; c.classList.remove('chon'); gios.classList.remove('cho-tha');
       if (+c.dataset.g === i) {
         c.draggable = false; c.disabled = true; $('.gio-trong', gio).append(c); bao.textContent = '';
         if (!kho.children.length) { kho.remove(); hoanThanh(hd, s, sai, bao); }
-      } else { sai = true; lac(c); lac(gio); saiRoi(bao, 'Thẻ này không thuộc nhóm đó, em thử nhóm khác nhé'); }
+      } else { sai = true; lac(c); lac(gio); saiRoi(bao, 'Thẻ này không thuộc nhóm đó, em thử nhóm khác nhé', c.mach || s.mach); }
     };
     s.gio.forEach((g, i) => {
       const gio = tao('div', 'gio gio' + i, `<div class="gio-dau">${g}</div><div class="gio-trong"></div>`);
@@ -143,45 +166,55 @@ const LOAI = {
       gio.ondrop = e => { e.preventDefault(); tha(gio, i); };
       gios.append(gio);
     });
-    tron(s.the).forEach(([txt, g]) => {
-      const c = tao('button', 'the-pl', txt); c.draggable = true; c.dataset.g = g;
-      const nhat = () => { $$('.the-pl', kho).forEach(x => x.classList.remove('chon')); dang = c; c.classList.add('chon'); gios.classList.add('cho-tha'); };
-      c.onclick = nhat; c.ondragstart = e => { nhat(); e.dataTransfer.setData('text/plain', ''); };
+    tron(s.the).forEach(([txt, g, mach]) => {
+      const c = tao('button', 'the-pl', txt); c.draggable = true; c.dataset.g = g; c.mach = mach;
+      const nhat = () => {
+        if (bao.classList.contains('sai')) bao.textContent = '';   // lời báo dính đáy màn hình, cất đi để thấy các nhóm
+        $$('.the-pl', kho).forEach(x => x.classList.remove('chon')); dang = c; c.classList.add('chon'); gios.classList.add('cho-tha'); };
+      c.onclick = () => { nhat(); gios.scrollIntoView({ block: 'nearest' }); }; c.ondragstart = e => { nhat(); e.dataTransfer.setData('text/plain', ''); };
       kho.append(c);
     });
+    return () => $$('.the-pl', kho).forEach(c => { c.click(); gios.children[c.dataset.g].click(); });
   },
 
   keoTu(hd, s) {
     const { than, bao } = khung(hd, s); let sai = false, oChon = null; const dapAn = [];
-    const cau = tao('p', 'cau-kt', s.cau.replace(/\[([^\]]+)\]/g, (_, w) => (dapAn.push(w), `<button class="o-trong" data-i="${dapAn.length - 1}" aria-label="ô trống"></button>`)));
+    // câu mở đầu bằng emoji là một ý riêng: xuống dòng cho dễ đọc
+    const cau = tao('p', 'cau-kt', `<span class="dong">${s.cau.replace(/\. (?=\p{Extended_Pictographic})/gu, '.</span> <span class="dong">')}</span>`.replace(/\[([^\]]+)\]/g, (_, w) => (dapAn.push(w), `<button class="o-trong" data-i="${dapAn.length - 1}" aria-label="ô trống"></button>`)));
     const kho = tao('div', 'kho-tu');
     than.append(tao('p', 'huong-dan', 'Bấm từ ở dưới để điền vào ô trống, bấm ô đã điền để gỡ ra'), cau, kho);
     const o = $$('.o-trong', cau);
-    const go = x => { if (x.chip) x.chip.hidden = false; x.chip = null; x.textContent = ''; };
+    const go = x => { if (x.chip) x.chip.hidden = false; x.chip = null; x.textContent = ''; x.setAttribute('aria-label', 'ô trống'); };
+    const cat = () => { if (bao.classList.contains('sai')) bao.textContent = ''; };   // lời báo dính đáy màn hình, cất đi để thấy kho từ
     o.forEach(x => x.onclick = () => {
+      cat();
       if (x.textContent) return go(x);
       o.forEach(y => y.classList.remove('chon')); oChon = x; x.classList.add('chon');
     });
     tron([...dapAn, ...(s.thua || [])]).forEach(w => {
       const c = tao('button', 'tu', w);
-      c.onclick = () => {
+      c.onclick = e => {
+        if (e.detail > 1) return;   // bấm đúp: từ bên cạnh vừa dồn vào chỗ này
         const dich = oChon && !oChon.textContent ? oChon : o.find(x => !x.textContent);
         if (!dich) return;
-        dich.classList.remove('chon'); oChon = null; dich.textContent = w; dich.chip = c; c.hidden = true;
+        cat();
+        dich.classList.remove('chon'); oChon = null; dich.textContent = w; dich.removeAttribute('aria-label'); dich.chip = c; c.hidden = true;
         kiemTra();
       };
       kho.append(c);
     });
+    const giai = () => dapAn.forEach(w => $$('.tu', kho).find(c => !c.hidden && c.textContent === w).click());
     function kiemTra() {
       if (o.some(x => !x.textContent)) return;
       let ok = true;
       o.forEach(x => {
         if (x.textContent === dapAn[x.dataset.i]) { x.classList.add('dung'); x.disabled = true; }
-        else { ok = false; lac(x); x.classList.add('sai'); setTimeout(() => { x.classList.remove('sai'); go(x); }, 700); }
+        else { ok = false; lac(x); x.classList.add('sai'); x.disabled = true; setTimeout(() => { x.classList.remove('sai'); x.disabled = false; go(x); }, 700); }
       });
       if (ok) { kho.remove(); $('.huong-dan', than).remove(); hoanThanh(hd, s, sai, bao); }
-      else { sai = true; saiRoi(bao, 'Có ô chưa đúng, em chọn lại nhé'); }
+      else { sai = true; saiRoi(bao, 'Có ô chưa đúng, em chọn lại nhé', s.mach); }
     }
+    return giai;
   },
 
   ghep(hd, s) {
@@ -189,64 +222,88 @@ const LOAI = {
     const cT = tao('div', 'cot'), cP = tao('div', 'cot');
     than.append(tao('p', 'huong-dan', 'Bấm một ô bên trái, rồi bấm ô bên phải khớp với nó'), tao('div', 'ghep'));
     $('.ghep', than).append(cT, cP);
+    // dây nối các cặp đúng, vẽ lại khi khung đổi cỡ
+    const g = $('.ghep', than), day = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), noi = [];
+    day.setAttribute('class', 'day'); day.setAttribute('aria-hidden', 'true'); g.prepend(day);
+    const veDay = () => {
+      day.innerHTML = noi.map(([a, b, m]) => {
+        const x1 = a.offsetLeft + a.offsetWidth, y1 = a.offsetTop + a.offsetHeight / 2, x2 = b.offsetLeft, y2 = b.offsetTop + b.offsetHeight / 2, x = (x1 + x2) / 2;
+        return `<path class="${m}" d="M${x1} ${y1}C${x} ${y1} ${x} ${y2} ${x2} ${y2}"/>`;
+      }).join('');
+    };
+    new ResizeObserver(veDay).observe(g);
     s.cap.forEach(([a], i) => {
       const b = tao('button', 'muc', a); b.dataset.i = i;
       b.onclick = () => { $$('.muc', cT).forEach(x => x.classList.remove('chon')); trai = b; b.classList.add('chon'); };
       cT.append(b);
     });
+    const phai = [];
     tron(s.cap.map((c, i) => [c[1], i])).forEach(([p, i]) => {
-      const b = tao('button', 'muc', p);
+      const b = tao('button', 'muc', p.includes('20-20-20') ? `<span>${p.replace('20-20-20', '<span class="lien">$&</span>')}</span>` : p);
       b.onclick = () => {
         if (!trai) { lac(b); bao.className = 'bao'; bao.textContent = 'Em chọn một ô bên trái trước nhé'; return; }
-        if (+trai.dataset.i !== i) { sai = true; lac(b); saiRoi(bao, 'Chưa khớp, em thử ô khác nhé'); return; }
+        if (+trai.dataset.i !== i) { sai = true; lac(b); saiRoi(bao, 'Chưa khớp, em thử ô khác nhé', s.cap[trai.dataset.i][2] || s.mach); return; }
         const m = 'm' + (so % 5);
         trai.classList.remove('chon'); trai.classList.add('khop', m); b.classList.add('khop', m);
-        trai.disabled = b.disabled = true; trai = null; bao.textContent = '';
+        trai.disabled = b.disabled = true; noi.push([trai, b, m]); veDay(); trai = null; bao.textContent = '';
         if (++so === s.cap.length) hoanThanh(hd, s, sai, bao);
       };
-      cP.append(b);
+      cP.append(phai[i] = b);
     });
+    return () => phai.forEach((b, i) => { cT.children[i].click(); b.click(); });
   },
 
   thuTu(hd, s) {
     const { than, bao } = khung(hd, s); let sai = false, k = 0;
-    const ds = tao('div', 'thu-tu'); than.append(tao('p', 'huong-dan', 'Bấm lần lượt từ bước 1 đến bước cuối'), ds);
+    const dung = [], ds = tao('div', 'thu-tu'); than.append(tao('p', 'huong-dan', 'Bấm lần lượt từ bước 1 đến bước cuối'), ds);
     tron(s.buoc.map((b, i) => [b, i])).forEach(([txt, i]) => {
       const b = tao('button', 'buoc', `<span class="so">?</span><span>${txt}</span>`);
-      b.onclick = () => {
-        if (i !== k) { sai = true; lac(b); saiRoi(bao, 'Chưa đúng thứ tự, em nghĩ xem bước nào làm trước nhé'); return; }
-        b.disabled = true; b.classList.add('dung'); $('.so', b).textContent = ++k; b.style.order = k; bao.textContent = '';
+      b.onclick = e => {
+        if (e.detail > 1) return;   // bấm đúp: ô khác vừa dời vào chỗ này
+        if (i !== k) { sai = true; lac(b); saiRoi(bao, 'Chưa đúng thứ tự, em nghĩ xem bước nào làm trước nhé', s.mach); return; }
+        b.disabled = true; b.classList.add('dung'); $('.so', b).textContent = ++k; b.style.order = k; b.style.setProperty('--k', k); bao.textContent = '';
         if (k === s.buoc.length) hoanThanh(hd, s, sai, bao);
       };
-      ds.append(b);
+      ds.append(dung[i] = b);
     });
+    return () => dung.forEach(b => b.click());
   },
 
   tuDanhGia(hd, s) {
     const { than, bao } = khung(hd, s);
     than.classList.add('tu-dg');
-    s.cac.forEach(([txt, phanHoi]) => {
-      const b = tao('button', 'lc lc-tu', txt);
+    s.cac.forEach(([txt, phanHoi], i) => {
+      const b = tao('button', 'lc lc-tu', txt.replace(/^(\S+) (.+)$/, '<span class="emo-to emo">$1</span> <span>$2</span>'));
       b.onclick = () => {
         $$('button', than).forEach(x => x.disabled = true); b.classList.add('chon-tu');
-        bao.className = 'bao dung'; bao.innerHTML = phanHoi; K.xong(hd);
+        bao.className = 'bao'; bao.innerHTML = phanHoi; K.xong(hd, i);
       };
       than.append(b);
     });
+    return v => $$('button', than)[v]?.click();
   },
 };
 
-K.tao = specs => { for (const [id, s] of Object.entries(specs)) LOAI[s.loai]($('#' + id), s); };
+K.tao = specs => { for (const [id, s] of Object.entries(specs)) { const hd = $('#' + id); hd.giai = LOAI[s.loai](hd, s); } };
 
 let trams, chips;
 function capNhat(t, cuon) {
+  if (TD.moHet) {
+    $$('.hd', t).forEach(hd => hd.hidden = false);
+    chips[trams.indexOf(t)].classList.toggle('xong', $$('.hd:not(.xong)', t).length === 0 && $$('.hd', t).length > 0);
+    return;
+  }
   let truoc = true, moi = null;
   for (const hd of $$('.hd', t)) {
     if (truoc && hd.hidden) moi = hd;
     hd.hidden = !truoc;
     if (!hd.classList.contains('xong')) truoc = false;
   }
-  if (moi && cuon) setTimeout(() => moi.getBoundingClientRect().top > innerHeight * .6 && moi.scrollIntoView({ behavior: 'smooth', block: 'center' }), 1300);
+  if (moi && cuon) {   // không tự cuộn: em đọc xong lời giải thích rồi tự bấm
+    const b = tao('button', 'nut-cau-sau', 'Câu tiếp theo ' + ic('arrow'));
+    b.onclick = () => { b.remove(); moi.scrollIntoView({ block: 'start' }); };
+    moi.before(b);
+  }
   const i = trams.indexOf(t);
   if (!truoc || t.dataset.xong || t.hidden) return;
   t.dataset.xong = 1; chips[i].classList.add('xong');
@@ -255,32 +312,112 @@ function capNhat(t, cuon) {
   const b = tao('button', 'nut nut-tiep', `Đi tiếp: Trạm ${i + 2} · ${sau.dataset.ten} ${ic('arrow')}`);
   b.onclick = () => { b.remove(); mo(i + 1); };
   t.append(b);
-  if (cuon) setTimeout(() => b.scrollIntoView({ behavior: 'smooth', block: 'center' }), 1300);
 }
 function mo(i) {
   const t = trams[i];
+  if (i > TD.tram) { TD.tram = i; luu(); }
+  $('.hoc-tiep')?.remove();
   t.hidden = false; chips[i].disabled = false;
   chips.forEach((c, j) => c.classList.toggle('dang', j === i));
   capNhat(t);
-  t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  if (i === trams.length - 1) ketThuc();
+  t.scrollIntoView({ block: 'start' });
+  ketThuc();
 }
-K.xong = hd => {
+K.xong = (hd, v = 1) => {
   if (hd.classList.contains('xong')) return;
   hd.classList.add('xong');
   $$('[data-sau]', hd).forEach(e => e.hidden = false);
   $$('.nut-goi-y', hd).forEach(e => e.remove());
+  if (dangKhoiPhuc) return;
+  TD.xong[hd.id] = v; luu();
+  $('.hoc-tiep')?.remove();
+  $$('.nut-cau-sau').forEach(e => e.remove());   // em tự cuộn xuống làm luôn thì nút cũ không còn cần
   capNhat(hd.closest('.tram'), true);
+  if (TD.moHet) {   // làm xong câu cuối: ô gửi sao tự cuộn tới nó, trả lại chỗ em đang đọc lời giải thích
+    const y = scrollY; ketThuc();
+    if ($('.sao-to')) { scrollTo({ top: y, behavior: 'instant' }); baoNho('Em đã làm hết bài, xem sao ở cuối trang nhé'); }
+  }
+  $('.bao', hd).scrollIntoView({ block: 'nearest' });   // lời giải thích luôn nằm trong màn hình
 };
 
 function ketThuc() {
-  const kq = $('#ketQua'); if (!kq || kq.dataset.xong) return; kq.dataset.xong = 1;
+  const kq = $('#ketQua'); if (!kq || kq.dataset.xong || trams.at(-1).hidden) return;
+  if ($$('.hd:not(.xong)').length) { kq.innerHTML = '<p>Em làm hết các hoạt động trong bài thì số sao sẽ hiện ở đây nhé.</p>'; return; }
+  kq.dataset.xong = 1;
   const tile = K.tong ? K.dung / K.tong : 1, sao = tile >= .85 ? 3 : tile >= .6 ? 2 : 1;
   kq.innerHTML = `<div class="sao-to" aria-label="${sao} sao">${[1, 2, 3].map(k => `<svg viewBox="0 0 24 24"${k > sao ? ' class="tat"' : ''}>${ICON.star}</svg>`).join('')}</div>
     <p class="kq-chu">Em làm đúng ngay lần đầu <strong>${K.dung}/${K.tong}</strong> câu tính sao.</p>
     <p>${['', 'Cố lên, em học lại bài rồi thử lần nữa nhé.', 'Giỏi lắm, em đã nắm được phần lớn bài học.', 'Xuất sắc, em là chuyên gia sức khỏe số.'][sao]}</p>
-    <button class="nut nut-phu" onclick="location.reload()">${ic('rotate')}Học lại từ đầu</button>`;
-  guiSao(kq, document.body.dataset.ma, document.body.dataset.ten, sao, null, { dung: K.dung, tong: K.tong });
+    <button class="nut nut-phu" onclick="hocLai()">${ic('rotate')}Học lại từ đầu</button>`;
+  // đã gửi rồi thì tải lại không hiện ô gửi nữa, để bạn dùng máy sau không gửi nhầm sao của bạn trước
+  if (TD.daGui) { kq.append(tao('p', '', 'Sao của lần học này đã được gửi. Muốn làm lại thì bấm “Học lại từ đầu” nhé.')); return; }
+  if (vuaMoLai) kq.append(nhacMayChung());
+  const f = guiSao(kq, document.body.dataset.ma, document.body.dataset.ten, sao, () => {
+    if ($('[role=status]', f).textContent.startsWith('✅')) { TD.daGui = true; luu(); }   // học tự do thì không tính là đã gửi
+  }, { dung: K.dung, tong: K.tong });
+}
+
+// máy dùng chung: mở lại trang thì cho biết đây là phần đã làm từ trước
+let vuaMoLai = false;
+function nhacMayChung() {
+  const p = tao('p', 'hoc-tiep', '<span>Đây là phần đã làm trước đó trên máy này. Nếu không phải bài của em, em bấm:</span> '), b = tao('button', 'nut-lai', ic('rotate') + 'Học lại từ đầu');
+  b.onclick = hocLai; p.append(b); return p;
+}
+
+function hocLai() {
+  const d = tao('dialog', 'hop-hoi', `<p>Em muốn học lại từ đầu? Những phần đã làm trong bài này sẽ bị xóa.</p>
+    <div><button class="nut nut-phu" value="khong">Không, học tiếp</button><button class="nut" value="co">Học lại từ đầu</button></div>`);
+  $$('button', d).forEach(b => b.onclick = () => d.close(b.value));
+  d.onclose = () => {
+    d.remove();
+    if (d.returnValue !== 'co') return;
+    Object.assign(TD, { xong: {}, sai: {}, viec: [], tram: 0, moHet: false, daGui: false }); luu();
+    location.reload();
+  };
+  document.body.append(d); d.showModal();
+}
+
+function moHet() {
+  trams.forEach(t => { t.hidden = false; capNhat(t); });
+  chips.forEach(c => c.disabled = false);
+  $$('.nut-tiep, .nut-cau-sau').forEach(e => e.remove());
+  ketThuc();
+}
+function baoNho(txt) {
+  $('.bao-nho')?.remove();
+  const e = tao('div', 'bao-nho', txt); e.setAttribute('role', 'status'); document.body.append(e); setTimeout(() => e.remove(), 2500);
+}
+
+// giải lại các hoạt động đã xong, mở lại các trạm đã tới
+function khoiPhuc() {
+  dangKhoiPhuc = true;
+  for (const hd of $$('.hd')) if (hd.id in TD.xong) try { hd.giai(TD.xong[hd.id]); } catch (e) { console.error(hd.id, e); }
+  dangKhoiPhuc = false;
+  // không vượt quá trạm còn việc chưa làm, phòng khi bài được sửa sau lúc em học
+  const conViec = trams.findIndex(t => $('.hd:not(.xong)', t)), toi = Math.max(0, Math.min(TD.tram | 0, conViec < 0 ? trams.length - 1 : conViec));
+  trams.forEach((t, i) => { if (i <= toi) { t.hidden = false; chips[i].disabled = false; } capNhat(t); if (i < toi) $('.nut-tiep', t)?.remove(); });
+  chips.forEach((c, i) => c.classList.toggle('dang', i === toi));
+  $$('.van-dung input').forEach((o, i) => {
+    o.checked = TD.viec.includes(i);
+    o.onchange = () => { TD.viec = $$('.van-dung input').flatMap((x, j) => x.checked ? [j] : []); luu(); };
+  });
+  vuaMoLai = !!$('.hd.xong');
+  if (TD.moHet) moHet();
+  else if (vuaMoLai) {
+    history.scrollRestoration = 'manual';
+    ketThuc();
+    if (!$('.sao-to')) ($$('.hd:not(.xong)', trams[toi])[0] || $('.nut-tiep', trams[toi])).before(nhacMayChung());
+    const nhac = $('.hoc-tiep');   // đã gửi sao thì chưa có, lời nhắc đặt ở đầu trang bên dưới
+    if (nhac) {
+      // hình tải chậm, cán cân giãn ra làm trang đổi chiều cao: giữ đúng chỗ tới khi em tự cuộn hay bấm
+      let emCham = false; for (const k of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(k, () => emCham = true, { once: true, passive: true });
+      const cuon = () => { if (!emCham && nhac.isConnected) nhac.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+      new ResizeObserver(() => requestAnimationFrame(cuon)).observe(document.body);
+    }
+  }
+  vuaMoLai = false;
+  // trang đang mở khóa, đã gửi sao, hoặc mới chỉ làm sai: nhắc ngay đầu trang
+  if (!$('.hoc-tiep') && (Object.keys(TD.xong).length || Object.keys(TD.sai).length)) $('.hero').after(nhacMayChung());
 }
 
 K.batDau = () => {
@@ -290,7 +427,7 @@ K.batDau = () => {
   chips = trams.map((t, i) => {
     const c = tao('button', 'chip', `<span class="chip-o">${ic(t.dataset.icon)}</span><span class="chip-ten">${t.dataset.ten}</span>`);
     c.title = `Trạm ${i + 1}: ${t.dataset.ten}`;
-    c.disabled = i > 0; c.onclick = () => t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    c.disabled = i > 0; c.onclick = () => t.scrollIntoView({ block: 'start' });
     nav.append(c);
     t.hidden = i > 0;
     t.insertAdjacentHTML('afterbegin', `<div class="tram-so">Trạm ${i + 1}/${trams.length}</div>`);
@@ -300,7 +437,17 @@ K.batDau = () => {
   $$('[data-ic]').forEach(e => e.insertAdjacentHTML('afterbegin', ic(e.dataset.ic)));
   chips[0].classList.add('dang');
   $$('.hd [data-sau]').forEach(e => e.hidden = true);
-  trams.forEach(t => capNhat(t));
+  khoiPhuc();
+  const lai = tao('button', 'nut-lai', ic('rotate') + 'Học lại từ đầu'); lai.onclick = hocLai; $('.hero').append(lai);
+  // giáo viên: bấm đúp chuột phải vào tựa bài
+  let lanTruoc = -1e9;
+  $('.hero h1').addEventListener('contextmenu', e => {
+    e.preventDefault();
+    if (e.timeStamp - lanTruoc > 700) { lanTruoc = e.timeStamp; return; }
+    lanTruoc = -1e9; TD.moHet = !TD.moHet; luu();
+    if (!TD.moHet) return location.reload();   // khóa lại: dựng lại trang theo tiến độ đã lưu
+    moHet(); baoNho('Đã mở khóa toàn bộ trang');
+  });
   // phóng to hình
   document.addEventListener('click', e => {
     const img = e.target.closest('img.phong'); if (!img) return;

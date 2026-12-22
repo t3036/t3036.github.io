@@ -5,30 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spark 2 - Bài 30</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../hanh-trinh/kit.css">
 <style>
   /* điện thoại Night Mode */
-  .dt { width: 190px; height: 340px; padding: 12px; border-radius: 34px; background: #111827; box-shadow: 0 10px 30px #0006; flex: none; }
+  .dt { width: 190px; height: 340px; padding: 12px; border-radius: 34px; background: #0b1526; flex: none; }
   .dt-man { position: relative; height: 100%; border-radius: 24px; overflow: hidden; background: linear-gradient(160deg, #e0f2fe, #93c5fd); transition: filter .4s; display: flex; flex-direction: column; align-items: center; padding-top: 34px; color: #0f172a; }
   .dt-man .dt-gio { font: 600 44px 'Baloo 2', sans-serif; }
   .dt-man .ung-dung { display: grid; grid-template-columns: repeat(3, 38px); gap: 12px; margin-top: 26px; font-size: 26px; text-align: center; }
   .dt-man::after { content: ''; position: absolute; inset: 0; background: #f59e0b; mix-blend-mode: multiply; opacity: var(--am, 0); transition: opacity .4s; }
   .dt-sang { position: absolute; inset: -30px; z-index: -1; border-radius: 50%; }
-  .cong-tac { display: flex; align-items: center; gap: 12px; font-weight: 600; padding: 8px 0; }
-  .cong-tac button { width: 74px; height: 40px; border-radius: 99px; border: 0; background: #cbd5e1; position: relative; transition: .3s; }
-  .cong-tac button::after { content: ''; position: absolute; top: 4px; left: 4px; width: 32px; height: 32px; border-radius: 50%; background: #fff; transition: .3s; }
+  .cong-tac { display: flex; align-items: center; gap: 16px; font-weight: 600; font-size: 20px; padding: 8px 0; }
+  .cong-tac button { flex: none; width: 100px; height: 56px; border-radius: 99px; border: 0; background: #73879a; position: relative; transition: .3s; }
+  .cong-tac button::after { content: ''; position: absolute; top: 4px; left: 4px; width: 48px; height: 48px; border-radius: 50%; background: #fff; transition: .3s; }
   .cong-tac button[aria-pressed=true] { background: var(--la); }
-  .cong-tac button[aria-pressed=true]::after { left: 38px; }
-  .canh-dem { background: linear-gradient(180deg, #0b1d3a, #1e3a6b); border-radius: 22px; padding: 22px; position: relative; }
-  .canh-dem::before { content: '🌙 ✦ · ✦'; position: absolute; top: 10px; left: 16px; color: #fde68a; letter-spacing: 6px; }
-  .canh-dem .dieu-khien { background: #fff; border-radius: 18px; padding: 12px 16px; }
+  .cong-tac button[aria-pressed=true]::after { left: 48px; }
+  .canh-dem { background: #17305a; border-radius: 16px; padding: 28px; position: relative; }
+  .canh-dem .dieu-khien { background: #fff; border-radius: 16px; padding: 16px 24px; }
   /* tư thế */
-  .tu-the-svg { flex: 1 1 360px; max-width: 580px; background: #f0f9ff; border-radius: 16px; border: 1px solid var(--vien); }
-  .diem-tt { font-weight: 600; font-size: 19px; color: var(--xanh-dam); margin: 8px 0 0; }
+  .tu-the-svg { flex: 1 1 360px; max-width: 580px; background: #f0f9ff; border-radius: 16px; }
+  @media (max-width: 600px) { .tu-the-svg { position: sticky; top: 48px; z-index: 2; } }
+  .diem-tt { font-weight: 700; font-size: 22px; color: var(--xanh-dam); margin: 8px 0 0; }
   /* đồng hồ 20 giây */
   .dem-nguoc { text-align: center; padding: 16px; margin-top: 16px; border-radius: 12px; background: #eef6fb; }
-  .dem-nguoc .so-lon { font: 600 64px/1 'Baloo 2', sans-serif; color: var(--xanh-dam); }
+  .dem-nguoc .so-lon { font: 800 88px/1.1 'Baloo 2', sans-serif; color: var(--xanh-dam); }
 </style>
 </head>
 <body data-ma="spark2-b30" data-ten="Bài 30: Ánh sáng xanh và công thái học">
@@ -36,6 +36,7 @@
   <p class="so-bai">Bài 30 · An toàn và bảo mật</p>
   <h1>Ánh sáng xanh &amp; <em>công thái học</em></h1>
   <p>Đi qua 6 trạm để biết cách bảo vệ đôi mắt và ngồi học thật khỏe nhé.</p>
+  <div class="hero-hinh" aria-hidden="true"><span data-ic="sun"></span><span data-ic="monitor"></span><span data-ic="armchair"></span></div>
 </header>
 <nav id="banDo" aria-label="Các trạm"></nav>
 
@@ -71,7 +72,7 @@
   </div>
   <div class="hd" id="asx4">
     <div class="dem-nguoc" data-sau>
-      <p style="margin:0 0 8px;font-weight:600">Thử ngay: bấm nút rồi nhìn ra cửa sổ, nhìn thật xa trong 20 giây</p>
+      <p style="margin:0 0 8px;font-weight:600">Thử ngay: bấm nút rồi nhìn ra cửa sổ, nhìn thật xa trong 20 giây. Nghe tiếng “ting” là hết giờ</p>
       <div class="so-lon" id="soGiay">20</div>
       <button class="nut" id="nutNghi" data-ic="eye">Bắt đầu nghỉ mắt</button>
     </div>
@@ -103,7 +104,7 @@
 <!-- TRẠM 4 -->
 <section class="tram" data-icon="bot" data-ten="AI giúp em khỏe">
   <h2><span class="bieu-tuong"></span>Thiết bị công thái học có tích hợp AI</h2>
-  <p class="loi-dan">Nhiều thiết bị và ứng dụng có <b>AI</b> để giúp em khỏe mạnh khi dùng thiết bị số.</p>
+  <p class="loi-dan">Nhiều thiết bị và ứng dụng có <b>AI</b> để giúp em khỏe mạnh khi dùng thiết bị số. AI là <b>trí tuệ nhân tạo</b>, giúp máy biết nhận ra và nhắc em.</p>
   <div class="hd" id="ai1"></div>
   <div class="hd" id="ai2"></div>
   <div class="hd" id="ai3">
@@ -130,7 +131,10 @@
     <label><input type="checkbox"><span>Điều chỉnh lại tư thế và vị trí màn hình theo quy tắc công thái học.</span></label>
     <label><input type="checkbox"><span>Tìm tính năng Screen Time (iPhone) hoặc Digital Wellbeing (Android) trên điện thoại.</span></label>
     <label><input type="checkbox"><span>Xem: hôm nay em dùng ứng dụng nào nhiều nhất? Tổng cộng bao nhiêu giờ?</span></label>
+    <p style="margin:4px 0"><b>Gợi ý:</b> em mở Cài đặt của điện thoại, gõ “Screen Time” hoặc “Digital Wellbeing” vào ô tìm kiếm. Số giờ này cho em biết mình có dùng màn hình quá nhiều không.</p>
     <h4>2. Thực hành với AI về sức khỏe khi dùng thiết bị</h4>
+    <p style="margin:4px 0"><b>Chatbot AI</b> là chương trình trò chuyện, em gõ câu hỏi thì nó trả lời.</p>
+    <p style="margin:4px 0">Em nhờ bố mẹ mở cùng nhé. AI có thể trả lời sai, nên em so lại với bài học: ánh sáng xanh buổi tối làm em khó ngủ.</p>
     <label><input type="checkbox"><span>Mở chatbot AI và hỏi: “Ánh sáng xanh từ điện thoại ảnh hưởng đến giấc ngủ như thế nào?”</span></label>
     <label><input type="checkbox"><span>Đọc câu trả lời – AI có giải thích rõ không? Có khớp với bài học không?</span></label>
     <label><input type="checkbox"><span>Hỏi thêm: “Gợi ý 3 thói quen giúp bảo vệ mắt khi học online cho học sinh lớp 4”.</span></label>
@@ -161,61 +165,77 @@ K.tao({
     'Chỉ từ mặt trời', 'Chỉ từ điện thoại', 'Từ mặt trời và các thiết bị điện tử như TV, màn hình máy tính, điện thoại, máy tính bảng', 'Từ bóng đèn ngủ màu vàng'],
     dung: 2, goiY: 'Ánh sáng xanh có cả <b>ngoài trời</b> lẫn <b>trong nhà</b> đấy.',
     giai: '<b>Ánh sáng xanh</b> là loại ánh sáng phát ra từ <b>mặt trời</b> hoặc từ <b>các thiết bị điện tử</b> như TV, màn hình máy tính, điện thoại, máy tính bảng.' },
-  asx2: { loai: 'phanLoai', de: 'Ánh sáng xanh <b>tự nhiên</b> và ánh sáng xanh <b>nhân tạo</b> ảnh hưởng đến em thế nào? Em hãy xếp mỗi thẻ vào đúng nhóm.',
+  asx2: { loai: 'phanLoai', mach: 'Em nghĩ xem: việc này do nắng ban ngày hay do nhìn màn hình lâu?', de: 'Ánh sáng xanh <b>tự nhiên</b> và ánh sáng xanh <b>nhân tạo</b> ảnh hưởng đến em thế nào? Em hãy xếp mỗi thẻ vào đúng nhóm.',
     gio: [anh('ngay') + '☀️ Từ mặt trời (ban ngày)', anh('dem') + '🌙 Từ thiết bị điện tử (dùng lâu, buổi tối)'],
-    the: [['✅ Có lợi khi tiếp xúc đúng lúc', 0], ['🛏️ Giúp điều chỉnh giấc ngủ', 0], ['🙂 Cải thiện tâm trạng và tinh thần', 0], ['🍃 Tạo cảm giác tự nhiên, gần gũi', 0],
-      ['👁️ Mỏi mắt, khô mắt, căng thẳng mắt', 1], ['😪 Dùng điện thoại tối làm khó ngủ', 1], ['😟 Có thể gây lo lắng, căng thẳng', 1]],
-    giai: 'Ánh sáng xanh <b>có lợi</b> khi tiếp xúc đúng lúc vào ban ngày, nhưng <b>gây hại</b> nếu dùng thiết bị điện tử quá nhiều vào buổi tối.' },
-  asx3: { loai: 'ghep', de: 'Có <b>4 cách bảo vệ mắt</b>. Em hãy nối mỗi hình với cách bảo vệ mắt đúng.', cap: [
+    the: [['✅ Có lợi khi tiếp xúc đúng lúc', 0], ['🛏️ Giúp điều chỉnh giấc ngủ', 0, 'Nắng ban ngày giúp cơ thể biết lúc nào thức, lúc nào ngủ.'], ['🙂 Cải thiện tâm trạng và tinh thần', 0], ['🍃 Tạo cảm giác tự nhiên, gần gũi', 0],
+      ['👁️ Mỏi mắt, khô mắt, căng thẳng mắt', 1], ['😪 Dùng điện thoại tối làm khó ngủ', 1], ['😟 Có thể gây lo lắng, căng thẳng', 1, 'Lo lắng, căng thẳng là tác động xấu. Em nghĩ xem bên nào gây tác động xấu?']],
+    giai: 'Ánh sáng xanh <b>có lợi</b> khi tiếp xúc đúng lúc vào ban ngày, nhưng <b>gây hại</b> nếu dùng thiết bị điện tử quá nhiều vào buổi tối. <b>Vì sao khó ngủ?</b> Ánh sáng xanh buổi tối làm cơ thể tưởng trời vẫn còn sáng nên chưa buồn ngủ. Ban ngày em cũng nên <b>tránh nắng trực tiếp quá nhiều</b> và không nhìn thẳng vào mặt trời.' },
+  asx3: { loai: 'ghep', mach: 'Em nhìn kĩ hình: có biển cấm, công tắc, mặt trời nhỏ hay đồng hồ?', de: 'Có <b>4 cách bảo vệ mắt</b>. Em hãy nối mỗi hình với cách bảo vệ mắt đúng.', cap: [
     [anh('bv-1'), 'Không dùng điện thoại hoặc máy tính ít nhất 1 tiếng trước khi ngủ'],
     [anh('bv-2'), 'Bật Night Mode hoặc Blue Light Filter vào buổi tối'],
     [anh('bv-3'), 'Điều chỉnh độ sáng màn hình phù hợp'],
     [anh('bv-4'), 'Nghỉ mắt theo quy tắc 20-20-20']],
-    giai: 'Em hãy nhớ <b>4 cách bảo vệ mắt</b> này mỗi ngày nhé.' },
-  asx4: { loai: 'keoTu', icon: 'timer', nhan: 'Quy tắc 20-20-20', de: 'Quy tắc 20-20-20 giúp mắt thư giãn. Em hãy điền cho đúng.',
-    cau: 'Cứ [20 phút] dùng máy, em nhìn ra xa khoảng [6 mét] trong [20 giây].', thua: ['2 giờ', '10 cm', '5 phút'],
-    giai: 'Quy tắc 20-20-20 giúp mắt <b>thư giãn</b>, giảm <b>mỏi mắt</b> và tăng khả năng tập trung.' },
-  asx5: { loai: 'keoTu', de: 'Em hãy hoàn thành câu ghi nhớ về ánh sáng xanh.',
-    cau: 'Ánh sáng xanh có [lợi] khi tiếp xúc đúng lúc vào [ban ngày], nhưng có thể gây [hại] nếu dùng thiết bị điện tử quá nhiều vào [buổi tối].',
-    thua: ['mùa hè', 'màu đỏ'], giai: 'Hãy bảo vệ <b>đôi mắt</b> và <b>giấc ngủ</b> của mình mỗi ngày nhé.' },
+    giai: '<b>Night Mode</b> (chế độ ban đêm) và <b>Blue Light Filter</b> (bộ lọc ánh sáng xanh) đều làm màn hình bớt ánh sáng xanh. Độ sáng vừa phải thì mắt không bị chói. Em hãy nhớ <b>4 cách bảo vệ mắt</b> này mỗi ngày nhé.' },
+  asx4: { loai: 'keoTu', mach: 'Ba ô đều có số 20: một ô là thời gian dùng máy, một ô là khoảng cách, một ô là thời gian nghỉ.', icon: 'timer', nhan: 'Quy tắc 20-20-20', de: 'Quy tắc 20-20-20 giúp mắt thư giãn. Em hãy điền cho đúng.',
+    cau: 'Cứ [20 phút] dùng máy, em nhìn ra xa [20 feet] (khoảng 6 mét) trong [20 giây].', thua: ['2 giờ', '10 cm', '5 phút'],
+    giai: 'Ba số 20 là <b>20 phút, 20 feet, 20 giây</b>. Feet là đơn vị đo độ dài của nước ngoài, 20 feet dài khoảng 6 mét. Quy tắc này giúp mắt <b>thư giãn</b>, giảm <b>mỏi mắt</b> và tăng khả năng tập trung.' },
+  asx5: { loai: 'thuTu', mach: 'Em nhớ: học một lúc thì nghỉ mắt, và phải cất thiết bị trước khi ngủ 1 tiếng.', de: 'Buổi tối, bạn An cần học bài trên máy tính. Em hãy sắp xếp các việc để An vừa học xong bài, vừa bảo vệ mắt và giấc ngủ.',
+    buoc: ['💻 Ngồi vào bàn, học trên máy tính 20 phút', '👀 Nghỉ mắt: nhìn ra xa trong 20 giây rồi học tiếp', '📵 Học xong, cất hết thiết bị khi còn 1 tiếng nữa mới ngủ', '😴 Lên giường đi ngủ'],
+    giai: 'An nghỉ mắt sau <b>20 phút</b> và cất thiết bị <b>1 tiếng trước khi ngủ</b>, nên mắt đỡ mỏi và dễ ngủ hơn.' },
 
   cth1: { loai: 'chon', de: 'Đoán xem: <b>Công thái học (Ergonomics)</b> là gì?', cac: [
     'Một bài thể dục buổi sáng', 'Khoa học nghiên cứu và thiết kế công cụ giúp làm việc với máy tính an toàn, thoải mái hơn', 'Cách chơi game nhanh hơn', 'Tên một loại máy tính mới'],
     dung: 1, goiY: 'Nó giúp em ngồi học máy tính <b>thoải mái</b> và <b>an toàn</b> hơn.',
     giai: 'Công thái học giúp người dùng <b>làm việc thoải mái hơn</b> và <b>giảm nguy cơ chấn thương</b> do lặp lại thao tác nhiều giờ.' },
-  cth2: { loai: 'ghep', de: 'Đây là <b>các thiết bị công thái học phổ biến</b>. Em hãy nối mỗi thiết bị với điểm đặc biệt của nó.', cap: [
+  cth2: { loai: 'ghep', mach: 'Em nghĩ xem thiết bị đó đỡ phần nào của cơ thể: lưng, cổ tay hay bàn tay?', de: 'Đây là <b>các thiết bị công thái học phổ biến</b>. Em hãy nối mỗi thiết bị với điểm đặc biệt của nó.', cap: [
     [anh('ghe', 'Ghế công thái học'), 'Có đệm lưng, điều chỉnh được độ cao và độ ngả'],
     [anh('ban-phim', 'Bàn phím công thái học'), 'Thiết kế cong giúp cổ tay ít căng hơn'],
     [anh('chuot', 'Chuột công thái học'), 'Phù hợp bàn tay, giảm mỏi cổ tay']],
-    giai: 'Các thiết bị này được thiết kế để <b>vừa với cơ thể</b> em hơn.' },
-  cth3: { loai: 'keoTu', de: 'Em hãy hoàn thành câu ghi nhớ về công thái học.',
-    cau: 'Công thái học là khoa học nghiên cứu và thiết kế các [công cụ] nhằm tăng sự [an toàn] và giảm sự không thoải mái, [chấn thương] khi làm việc với máy tính trong thời gian dài.',
-    thua: ['trò chơi', 'tốc độ'], giai: 'Em đã hiểu công thái học rồi đấy.' },
+    giai: 'Ghế đỡ <b>lưng</b>, bàn phím cong và chuột vừa tay đỡ <b>cổ tay</b>. Các thiết bị này được thiết kế để <b>vừa với cơ thể</b> người dùng.' },
+  cth3: { loai: 'keoTu', mach: 'Công thái học giúp em khỏe hơn, không phải để chơi hay làm nhanh hơn.', de: 'Em hãy hoàn thành câu ghi nhớ về công thái học.',
+    cau: 'Công thái học là khoa học nghiên cứu và thiết kế các [công cụ] giúp em làm việc với máy tính [an toàn], thoải mái hơn và ít bị [chấn thương] hơn.',
+    thua: ['trò chơi', 'tốc độ'], giai: '<b>Chấn thương</b> ở đây là đau mỏi tay, cổ, lưng do ngồi sai hoặc lặp lại một thao tác quá lâu.' },
 
-  ai1: { loai: 'ghep', de: 'Mỗi thiết bị AI giúp em điều gì? Em hãy nối cho đúng.', cap: [
+  ai1: { loai: 'ghep', mach: 'Em nhìn hình: thiết bị đang đếm giờ, đổi màu hay theo dõi cách ngồi?', de: 'Mỗi thiết bị AI giúp em điều gì? Em hãy nối cho đúng.', cap: [
     [anh('ai-1', 'Ứng dụng nhắc nghỉ giải lao'), 'Theo dõi thời gian dùng màn hình và nhắc nghỉ đúng lúc'],
     [anh('ai-2', 'Screen Time / Digital Wellbeing'), 'Thống kê thời gian dùng ứng dụng, giúp quản lí giới hạn'],
     [anh('ai-3', 'Night Mode tự động'), 'Phát hiện buổi tối và tự chỉnh màu màn hình sang vàng ấm'],
     [anh('ai-4', 'Camera theo dõi tư thế'), 'Nhận biết tư thế ngồi và cảnh báo khi ngồi sai'],
-    [anh('ai-5', 'Ghế thông minh'), 'Có cảm biến theo dõi áp lực và nhắc điều chỉnh tư thế']] },
+    [anh('ai-5', 'Ghế thông minh'), 'Có cảm biến theo dõi áp lực và nhắc điều chỉnh tư thế']],
+    giai: 'Thiết bị chỉ <b>nhắc</b> em thôi. Nghỉ mắt và ngồi thẳng lại vẫn là việc <b>em tự làm</b>.' },
   ai2: { loai: 'chon', de: 'Bạn Nam đã học trên máy tính <b>liên tục 20 phút</b>. Ứng dụng AI nào sẽ nhắc Nam nghỉ mắt?', cac: [
-    'Ghế thông minh', 'Ứng dụng nhắc nghỉ giải lao', 'Camera theo dõi tư thế', 'Night Mode tự động'],
-    dung: 1, goiY: 'Ứng dụng này có hình cái cây nhỏ và cái chuông.', giai: 'Ứng dụng nhắc nghỉ giải lao: “<b>Đã dùng 20 phút! Hãy nghỉ ngơi nhé!</b>”' },
-  ai3: { loai: 'keoTu', nhan: 'Ghi nhớ: thói quen của em', de: 'Em hãy hoàn thành 4 thói quen bảo vệ sức khỏe khi dùng thiết bị số.',
+    'Ứng dụng nhắc nghỉ giải lao', 'Ghế thông minh', 'Camera theo dõi tư thế', 'Night Mode tự động'],
+    dung: 0, goiY: 'Em tìm thứ biết <b>đếm thời gian</b> dùng máy.', giai: 'Ứng dụng này đếm thời gian dùng màn hình, đủ 20 phút thì nhắc: “<b>Đã dùng 20 phút! Hãy nghỉ ngơi nhé!</b>”' },
+  ai3: { loai: 'keoTu', mach: 'Em nhớ lại: ngồi thế nào, bao lâu thì nghỉ mắt, lúc nào nên cất máy?', nhan: 'Ghi nhớ: thói quen của em', de: 'Em hãy hoàn thành 4 thói quen bảo vệ sức khỏe khi dùng thiết bị số.',
     cau: '🧍 Ngồi đúng [tư thế] ngay từ đầu. ⏱️ Nghỉ mắt sau mỗi [20 phút]. 🌙 Không dùng thiết bị quá lâu, đặc biệt vào [buổi tối]. 🛡️ Tự biết [giới hạn] thời gian dùng màn hình.',
     thua: ['3 tiếng', 'buổi sáng'], giai: 'AI là người bạn thông minh giúp em dùng thiết bị số <b>an toàn và khỏe mạnh</b> mỗi ngày.' },
 
-  q1: { loai: 'chon', diem: true, de: 'Khi nào ánh sáng xanh <b>có lợi</b> cho em?', cac: [
-    'Khi xem điện thoại lúc nửa đêm', 'Khi tiếp xúc với ánh nắng mặt trời đúng lúc vào ban ngày', 'Khi chơi game trong phòng tối', 'Khi để mắt sát vào màn hình'], dung: 1 },
-  q2: { loai: 'chon', diem: true, de: 'Dùng điện thoại nhiều vào buổi tối có thể khiến em:', cac: ['Ngủ ngon hơn', 'Khó ngủ', 'Cao lớn hơn', 'Mắt sáng hơn'], dung: 1 },
-  q3: { loai: 'chon', diem: true, de: 'Màn hình máy tính nên đặt ở đâu?', cac: [
-    'Cao hơn đầu em', 'Ngang tầm mắt hoặc thấp hơn một chút', 'Sát mặt bàn, phải cúi xuống mới thấy', 'Lệch hẳn sang một bên'], dung: 1 },
-  q4: { loai: 'chon', diem: true, de: 'Khoảng cách từ mắt đến màn hình máy tính nên là bao nhiêu?', cac: ['10 – 20 cm', '50 – 70 cm', '2 – 3 m', 'Càng gần càng tốt'], dung: 1 },
-  q5: { loai: 'chon', diem: true, de: 'Quy tắc <b>20-20-20</b> nghĩa là gì?', cac: [
-    'Học 20 giờ mỗi ngày', 'Cứ 20 phút, nhìn xa khoảng 6 mét trong 20 giây', 'Đi ngủ lúc 20 giờ', 'Chơi 20 ván game rồi nghỉ'], dung: 1 },
-  q6: { loai: 'chon', diem: true, de: 'Thiết bị nào giúp <b>cổ tay ít căng hơn</b> khi gõ phím?', cac: ['Loa máy tính', 'Bàn phím công thái học có thiết kế cong', 'Tai nghe', 'Máy in'], dung: 1 },
-  q7: { loai: 'chon', diem: true, de: 'Tính năng nào trên điện thoại cho em biết hôm nay em dùng <b>ứng dụng nào nhiều nhất</b>?', cac: [
-    'Đèn pin', 'Máy ảnh', 'Screen Time (iPhone) hoặc Digital Wellbeing (Android)', 'Máy tính bỏ túi'], dung: 2 },
+  q1: { loai: 'dungSai', diem: true, de: 'Với mỗi câu về ánh sáng xanh, em hãy chọn <b>Đúng</b> hoặc <b>Sai</b>.',
+    cau: [['Ánh sáng xanh chỉ có trong điện thoại và máy tính', 1, 'Em nhớ lại trạm 2: ngoài trời có ánh sáng xanh không?'], ['Ánh sáng xanh từ mặt trời có lợi khi tiếp xúc đúng lúc vào ban ngày', 0, 'Nắng ban ngày giúp em điều chỉnh giấc ngủ, thấy vui hơn.'], ['Dùng điện thoại nhiều vào buổi tối có thể làm em khó ngủ', 0, 'Vì sao buổi tối mình nên bật Night Mode nhỉ?']],
+    giai: 'Ánh sáng xanh có cả từ <b>mặt trời</b>. Ban ngày tiếp xúc đúng lúc thì có lợi, buổi tối dùng thiết bị nhiều thì có hại.' },
+  q2: { loai: 'chon', mach: 'Em nghĩ xem việc nào có ánh sáng xanh chiếu vào mắt ngay trước khi ngủ.', diem: true, de: 'Đã 22 giờ mà bạn Lan nằm mãi không ngủ được. Việc nào có thể là nguyên nhân?', cac: [
+    'Buổi chiều Lan chơi ngoài trời', 'Lan xem điện thoại tới sát giờ ngủ', 'Lan đọc truyện giấy sau bữa tối', 'Lan tắt đèn phòng trước khi nằm'], dung: 1,
+    giai: '<b>Ánh sáng xanh</b> từ điện thoại làm Lan khó ngủ. Lan nên cất điện thoại ít nhất <b>1 tiếng trước khi ngủ</b>.' },
+  q3: { loai: 'chon', mach: 'Đặt sao cho em không phải ngẩng, cúi hay xoay cổ.', diem: true, de: 'Màn hình máy tính nên đặt ở đâu?', cac: [
+    'Ngang tầm mắt hoặc thấp hơn một chút', 'Cao hơn đầu để em ngẩng lên nhìn', 'Sát mặt bàn để em cúi xuống nhìn', 'Lệch hẳn sang một bên cho đỡ chói'], dung: 0,
+    giai: 'Đặt như vậy thì em không phải ngẩng, cúi hay xoay cổ, nên <b>đỡ mỏi cổ</b>.' },
+  q4: { loai: 'phanLoai', mach: 'Em nhớ lại 5 điểm đã chỉnh cho bạn nhỏ ở trạm 3 nhé.', diem: true, de: 'Bạn nào ngồi học máy tính <b>đúng cách</b>, bạn nào <b>cần sửa</b>? Em hãy xếp vào đúng nhóm.',
+    gio: ['✅ Đúng cách', '🔧 Cần sửa'],
+    the: [['Mai để mắt cách màn hình 50 – 70 cm', 0, 'Em nhớ khoảng cách đã chỉnh cho bạn nhỏ ở trạm 3 nhé.'], ['Tú gập khuỷu tay khoảng 90°', 0], ['Hà đặt bàn chân phẳng trên sàn', 0],
+      ['Bình để mắt cách màn hình 20 cm', 1, '20 cm chỉ dài bằng một cây thước ngắn, có gần quá không?'], ['Khoa cong lưng, cúi về trước', 1], ['Vy ngồi để chân lơ lửng', 1]],
+    giai: 'Bình cần lùi ra <b>50 – 70 cm</b>, Khoa cần <b>thẳng lưng, tựa vào ghế</b>, Vy cần đặt chân trên <b>sàn hoặc bệ đỡ chân</b>.' },
+  q5: { loai: 'chon', mach: 'Em nghĩ xem: mắt đỡ mỏi khi nhìn gần hay nhìn xa? Dùng máy bao lâu thì nên nghỉ một chút?', diem: true, de: 'Quy tắc <b>20-20-20</b> nghĩa là gì?', cac: [
+    'Cứ 20 giây, nhìn xa 20 feet (khoảng 6 mét) trong 20 phút', 'Cứ 20 phút, nhìn gần 20 cm trong 20 giây', 'Cứ 20 giờ, nhìn xa 20 feet (khoảng 6 mét) trong 20 phút', 'Cứ 20 phút, nhìn xa 20 feet (khoảng 6 mét) trong 20 giây'], dung: 3,
+    giai: 'Dùng máy <b>20 phút</b>, nhìn xa <b>20 feet</b> (khoảng 6 mét), trong <b>20 giây</b>. Nhìn xa thì mắt mới được thư giãn.' },
+  q6: { loai: 'ghep', mach: 'Em nghĩ xem bạn ấy cần đỡ tay, xem giờ, nhắc cách ngồi hay đổi màu màn hình.', diem: true, de: 'Mỗi bạn đang gặp một chuyện. Em hãy nối với thứ giúp được bạn ấy.', cap: [
+    ['Gõ phím nhiều nên căng cổ tay', 'Bàn phím công thái học'],
+    ['Muốn biết hôm nay dùng ứng dụng nào nhiều nhất', 'Screen Time (iPhone) hoặc Digital Wellbeing (Android)'],
+    ['Hay ngồi sai tư thế mà không biết', 'Camera theo dõi tư thế'],
+    ['Buổi tối màn hình nhiều ánh sáng xanh', 'Night Mode']],
+    giai: 'Bàn phím cong giúp <b>cổ tay ít căng</b>, Screen Time <b>thống kê thời gian</b>, camera <b>cảnh báo khi ngồi sai</b>, Night Mode chuyển màn hình sang <b>vàng ấm</b>.' },
+  q7: { loai: 'chon', mach: 'Công thái học lo cho cơ thể người dùng, không phải cho cái máy.', diem: true, de: 'Công thái học giúp ích gì cho người dùng máy tính?', cac: [
+    'Giúp máy tính chạy nhanh hơn', 'Giúp dùng máy cả ngày mà không cần nghỉ', 'Giúp làm việc thoải mái hơn và giảm nguy cơ chấn thương', 'Giúp màn hình không còn ánh sáng xanh'], dung: 2,
+    giai: 'Công thái học giúp em <b>an toàn, thoải mái</b> hơn. Dù có ghế tốt, bàn phím tốt, em vẫn cần <b>nghỉ giải lao</b>.' },
 });
 
 /* Night Mode */
@@ -228,19 +248,26 @@ K.tao({
     $('#chuDem').textContent = 'Night Mode: ' + (dem ? 'Bật' : 'Tắt');
     $('#soSang').textContent = s + '%';
     if (hd.classList.contains('xong')) return;
-    if (dem && s <= 50) { bao.className = 'bao dung'; bao.innerHTML = 'Tuyệt vời. Màn hình đã <b>vàng ấm</b> và <b>dịu hơn</b>, mắt em sẽ đỡ mỏi và dễ ngủ hơn.'; K.xong(hd); }
+    if (dem && s <= 50) { bao.className = 'bao dung'; bao.innerHTML = 'Tuyệt vời. <b>Night Mode</b> là chế độ ban đêm: màn hình bớt ánh sáng xanh, chuyển sang <b>vàng ấm</b>. Giảm độ sáng thì màn hình <b>dịu hơn</b>, mắt em đỡ mỏi và dễ ngủ hơn. Trên iPhone, chế độ này tên là Night Shift.'; K.xong(hd); }
     else bao.className = 'bao', bao.textContent = !dem ? 'Màn hình còn xanh và chói quá, em bật Night Mode nhé.' : 'Đã vàng ấm rồi, giờ em kéo độ sáng xuống 50% hoặc thấp hơn.';
   };
   nut.onclick = () => { nut.setAttribute('aria-pressed', nut.getAttribute('aria-pressed') !== 'true'); ve(); };
   sang.oninput = ve;
+  hd.giai = () => { sang.value = 50; nut.click(); };
 }
 
 /* Đếm ngược 20 giây */
 $('#nutNghi').onclick = function () {
   let s = 20; this.disabled = true; const so = $('#soGiay');
+  let am; try { am = new AudioContext(); } catch { /* máy không có âm thanh: vẫn đếm bình thường */ }
   const t = setInterval(() => {
     so.textContent = --s;
     if (s) return;
+    if (am) {   // tiếng "ting"
+      const o = am.createOscillator(), g = am.createGain();
+      o.frequency.value = 1047; g.gain.setValueAtTime(.3, am.currentTime); g.gain.exponentialRampToValueAtTime(.001, am.currentTime + 1);
+      o.connect(g).connect(am.destination); o.onended = () => am.close(); o.start(); o.stop(am.currentTime + 1);
+    }
     clearInterval(t); so.textContent = 'Xong'; this.disabled = false; this.lastChild.textContent = 'Làm lại';
   }, 1000);
 };
@@ -249,11 +276,11 @@ $('#nutNghi').onclick = function () {
 {
   const hd = $('#tuThe');
   const DK = [
-    ['man', 'Màn hình đặt ở đâu?', ['Cao hơn đầu', 'Ngang tầm mắt', 'Thấp sát bàn'], 1],
-    ['xa', 'Mắt cách màn hình bao xa?', ['Khoảng 20 cm', '50 – 70 cm', 'Khoảng 1,5 m'], 1],
-    ['lung', 'Lưng thế nào?', ['Cong, cúi về trước', 'Thẳng, tựa vào ghế'], 1],
-    ['tay', 'Khuỷu tay thế nào?', ['Gập khoảng 90° (như chữ L)', 'Duỗi thẳng, với xa'], 0],
-    ['chan', 'Bàn chân thế nào?', ['Lơ lửng, không chạm sàn', 'Đặt phẳng trên sàn hoặc bệ đỡ chân'], 1],
+    ['man', 'Màn hình đặt ở đâu?', ['Cao hơn đầu', 'Ngang tầm mắt', 'Thấp sát bàn'], 1, 'Màn hình cao quá hay thấp quá đều làm bạn ấy mỏi cổ.'],
+    ['xa', 'Mắt cách màn hình bao xa?', ['Khoảng 20 cm', '50 – 70 cm', 'Khoảng 1,5 m'], 1, 'Gần quá thì mỏi mắt, xa quá thì khó đọc chữ.'],
+    ['lung', 'Lưng thế nào?', ['Cong, cúi về trước', 'Thẳng, tựa vào ghế'], 1, 'Ngồi cong lưng lâu sẽ đau lưng, đau cổ.'],
+    ['tay', 'Khuỷu tay thế nào?', ['Gập khoảng 90° (như chữ L)', 'Duỗi thẳng, với xa'], 0, 'Với tay ra xa lâu sẽ mỏi vai, mỏi tay.'],
+    ['chan', 'Bàn chân thế nào?', ['Lơ lửng, không chạm sàn', 'Đặt phẳng trên sàn hoặc bệ đỡ chân'], 1, 'Chân lơ lửng thì ngồi không vững và mỏi chân.'],
   ];
   const st = { man: 2, xa: 0, lung: 0, tay: 1, chan: 0 };
   const L = (a, b, w, c) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
@@ -262,20 +289,22 @@ $('#nutNghi').onclick = function () {
     // lưng thẳng: ngồi sâu, lưng áp vào tựa ghế (mép phải tựa ghế ở x = 79); lưng cong: ngồi mép ghế, cúi về trước
     const hong = thang ? [94, 188] : [120, 190];
     const vai = thang ? [92, 118] : [140, 130], dau = thang ? [96, 92] : [158, 108], mat = [dau[0] + 9, dau[1] - 2];
-    const mx = [196, 288, 366][st.xa], my = [52, mat[1], 140][st.man];
-    const khuyu = st.tay === 0 ? [vai[0] + 4, 162] : [(vai[0] + mx - 18) / 2, 146];
-    const ban = st.tay === 0 ? [Math.max(vai[0] + 58, 164), 164] : [mx - 18, 164];
+    // tỉ lệ hình: bàn cao 102 đơn vị ≈ 65 cm, nên 1 cm ≈ 1,6 đơn vị; khoảng cách tính từ mắt
+    const mx = Math.min(366, Math.max(146, mat[0] + [32, 96, 236][st.xa])), my = [52, mat[1], 140][st.man];
+    const ban = [st.tay === 0 ? Math.max(vai[0] + 58, 164) : Math.max(164, Math.min(vai[0] + 104, mx - 14)), 164];
+    const khuyu = st.tay === 0 ? [vai[0] + 4, 162] : [(vai[0] + ban[0]) / 2, 146];
+    const phim = Math.max(140, Math.min(ban[0] - 20, mx - 44));
     const goi = [184, 194], bc = st.chan === 1 ? [[182, 268], [204, 270]] : [[172, 246], [180, 260]];
     const dungMat = st.man === 1 && st.xa === 1;
     $('#hinhTT').innerHTML = `
       <rect x="0" y="272" width="400" height="18" fill="#e7d8bd"/>
       ${st.chan === 1 ? '' : '<circle cx="200" cy="250" r="9" fill="#dc2626"/><text x="200" y="255" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">!</text>'}
-      <rect x="155" y="170" width="236" height="9" rx="3" fill="#b7793f"/>${L([382, 178], [382, 272], 7, '#8a5a2b')}
-      <rect x="160" y="163" width="44" height="7" rx="2" fill="#475569"/>
+      <rect x="138" y="170" width="253" height="9" rx="3" fill="#b7793f"/>${L([382, 178], [382, 272], 7, '#8a5a2b')}
+      <rect x="${phim}" y="163" width="44" height="7" rx="2" fill="#475569"/>
       ${L([mx + 4, my + 25], [mx + 4, 170], 5, '#334155')}${L([mx - 8, 169], [mx + 16, 169], 5, '#334155')}
       <rect x="${mx}" y="${my - 26}" width="9" height="52" rx="2" fill="#1e293b"/>
       <line x1="${mat[0]}" y1="${mat[1]}" x2="${mx}" y2="${my}" stroke="${dungMat ? '#16a34a' : '#dc2626'}" stroke-width="3" stroke-dasharray="7 5"/>
-      <text x="${(mat[0] + mx) / 2}" y="${Math.min(mat[1], my) - 24}" text-anchor="middle" font-size="14" font-weight="800" fill="${dungMat ? '#16a34a' : '#dc2626'}">${['≈20 cm', '50–70 cm', '≈1,5 m'][st.xa]}</text>
+      <text x="${(mat[0] + mx) / 2}" y="${Math.min(mat[1] - 24, my - 32)}" text-anchor="middle" font-size="14" font-weight="800" fill="${dungMat ? '#16a34a' : '#dc2626'}">${['≈20 cm', '50–70 cm', '≈1,5 m'][st.xa]}</text>
       <rect x="68" y="104" width="11" height="96" rx="5" fill="#334155"/>
       <rect x="74" y="194" width="104" height="11" rx="5" fill="#334155"/>${L([126, 205], [126, 252], 7, '#334155')}${L([94, 258], [158, 258], 6, '#334155')}
       <circle cx="98" cy="264" r="6" fill="#334155"/><circle cx="154" cy="264" r="6" fill="#334155"/>
@@ -294,15 +323,18 @@ $('#nutNghi').onclick = function () {
       K.xong(hd);
     }
   }
-  DK.forEach(([k, ten, cac]) => {
+  DK.forEach(([k, ten, cac, dung, mach]) => {
     const r = tao('div', 'dong-dk', `<span>${ten}</span><div class="nhom-nut"></div>`);
     cac.forEach((c, v) => {
       const b = tao('button', st[k] === v ? 'chon' : '', c);
-      b.onclick = () => { if (hd.classList.contains('xong')) return; st[k] = v; $$('button', r).forEach(x => x.classList.toggle('chon', x === b)); ve(); };
+      b.onclick = () => { if (hd.classList.contains('xong')) return; st[k] = v; $$('button', r).forEach(x => x.classList.toggle('chon', x === b));
+        if (v === dung) { $('#baoTT').className = 'bao'; $('#baoTT').textContent = ''; } else saiRoi($('#baoTT'), mach);
+        ve(); };
       $('.nhom-nut', r).append(b);
     });
     $('#dkTT').append(r);
   });
+  hd.giai = () => $$('.dong-dk', $('#dkTT')).forEach((r, i) => $$('button', r)[DK[i][3]].click());
   ve();
 }
 
