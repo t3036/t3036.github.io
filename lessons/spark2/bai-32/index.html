@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spark 2 - Bài 32</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../hoc-nhanh/kit.css">
+</head>
+<body>
+<template id="buoc2">
+<div class="pb doi">
+  <div class="cot" style="--g:#ffe1ea;--m:#b02456">
+    <h3>Là bắt nạt trực tuyến</h3>
+    <div class="luoi" style="--c:2">
+      <figure><img src="img/tin-ac-y.webp" alt=""><figcaption>Tin nhắn, hình ảnh, video ác ý</figcaption></figure>
+      <figure><img src="img/rieng-tu.webp" alt=""><figcaption>Chia sẻ thông tin riêng tư để gây bẽ mặt</figcaption></figure>
+      <figure><img src="img/loai-tru.webp" alt=""><figcaption>Loại trừ khỏi nhóm trực tuyến</figcaption></figure>
+      <figure><img src="img/gia-mao.webp" alt=""><figcaption>Giả mạo danh tính</figcaption></figure>
+      <figure><img src="img/mia-mai.webp" alt=""><figcaption>Bình luận mỉa mai, xúc phạm liên tục</figcaption></figure>
+      <figure><img src="img/de-doa.webp" alt=""><figcaption>Đe dọa qua tin nhắn hoặc bình luận</figcaption></figure>
+    </div>
+  </div>
+  <div class="cot" style="--g:#dce8ff;--m:#17357f">
+    <h3>Không phải bắt nạt</h3>
+    <div class="luoi mot" style="--c:1">
+      <figure><img src="img/choi-game.webp" alt=""><figcaption>Chơi game theo luật<small>Thắng bạn khác, kể cả người mới chơi, là bình thường.</small></figcaption></figure>
+      <figure><img src="img/gop-y.webp" alt=""><figcaption>Góp ý lịch sự</figcaption></figure>
+      <figure><img src="img/khong-dong-y.webp" alt=""><figcaption>Không đồng ý nhưng nêu quan điểm rõ ràng</figcaption></figure>
+    </div>
+  </div>
+</div>
+<div class="pb"><div class="meo">
+  <p><b>Cũng là bắt nạt trực tuyến:</b> quay video người khác mà họ không biết rồi đăng lên mạng, lan truyền tin đồn trên mạng.</p>
+  <p><b>Bắt nạt ngoài đời thì khác:</b> nói lời gây tổn thương trước mặt bạn, để giấy ghi chú xấu trên bàn bạn. Việc này cũng sai, nhưng không xảy ra trên mạng.</p>
+</div></div>
+</template>
+
+<script src="../../gui-sao.js"></script>
+<script src="../hoc-nhanh/kit.js"></script>
+<script>
+const CO = ["Có", "Không"], DS = ["Đúng", "Sai"];
+const H1 = "Đây có phải ví dụ về bắt nạt trên mạng?", H2 = "Em chọn Đúng hoặc Sai", H3 = "Chọn Đúng nếu là hành vi bắt nạt trực tuyến, Sai nếu không phải";
+hocNhanh({
+  ma: "spark2-b32", ten: "Bài 32: Các hành vi bắt nạt trực tuyến",
+  tua: "Bắt nạt trực tuyến", buoc2: "Phân biệt", h1: "Bốn điều cần nhớ", h2: "Thế nào là bắt nạt trực tuyến?",
+  the: [
+    ["chat", "Bắt nạt trực tuyến", "Cyberbullying", "Dùng công nghệ và Internet để <b>làm tổn thương</b> người khác"],
+    ["globe", "Xảy ra ở đâu?", "Online", "<b>Mạng xã hội, tin nhắn, email, diễn đàn, trò chơi</b> trực tuyến"],
+    ["scale", "Có nghiêm trọng?", "Illegal", "<b>Trái luật</b>, bị xử lí. Không phải chuyện bình thường"],
+    ["bot", "AI gây hại", "Deepfake", "Ảnh, video <b>giả như thật</b>. Không tạo, chia sẻ, cổ vũ"],
+  ],
+  viec: { ten: "Khi em bị bắt nạt trực tuyến", ds: [
+    ["hand", "Dừng lại", "không trả lời, không trả đũa"],
+    ["camera", "Lưu bằng chứng", "chụp màn hình"],
+    ["ban", "Chặn"],
+    ["flag", "Báo cáo"],
+    ["users", "Tìm người lớn", "bố mẹ, giáo viên"],
+  ] },
+  // lời câu hỏi giữ nguyên theo K4_B32_BatNatTrucTuyen.pptx
+  cau: [
+    { hoi: H1, t: "Đăng video gây bẽ mặt về một người nào đó trên mạng xã hội", o: CO, d: 0, g: "Video làm người khác xấu hổ, lại đăng lên mạng cho nhiều người xem." },
+    { hoi: H1, t: "Gửi các hình ảnh gây tổn thương qua các tin nhắn/bình luận trên mạng", o: CO, d: 0, g: "Hình ảnh ác ý gửi qua mạng cũng là bắt nạt trực tuyến." },
+    { hoi: H1, t: "Đánh bại người chơi mới trong trò chơi điện tử", o: CO, d: 1, g: "Chơi đúng luật thì có thắng, có thua. Không ai bị xúc phạm cả." },
+    { hoi: H2, t: "Bắt nạt trên mạng xảy ra trong tình huống gặp mặt trực tiếp", o: DS, d: 1, g: "Bắt nạt trên mạng diễn ra qua Internet, không cần gặp mặt." },
+    { hoi: H2, t: "Bắt nạt trên mạng là một điều bình thường diễn ra với trẻ nhỏ", o: DS, d: 1, g: "Đây là hành vi sai và trái luật, không bao giờ là chuyện bình thường." },
+    { hoi: H2, t: "Bắt nạt trên mạng chỉ xảy ra trên mạng xã hội", o: DS, d: 1, g: "Nó còn xảy ra trong tin nhắn, email, diễn đàn và trò chơi trực tuyến." },
+    { hoi: H3, t: "Hành vi cố ý gây bẽ mặt người khác bằng cách chia sẻ thông tin riêng tư", o: DS, d: 0, g: "Cố ý đưa chuyện riêng của bạn lên mạng để bạn xấu hổ là bắt nạt." },
+    { hoi: H3, t: "Đây là hành vi trái luật và bị cơ quan hành pháp xử lí nghiêm trọng", o: DS, d: 0, g: "Bắt nạt trực tuyến là trái luật và sẽ bị cơ quan hành pháp xử lí." },
+    { hoi: H3, t: "Hành vi gửi, đăng hoặc chia sẻ nội dung ác ý", o: DS, d: 0, g: "Gửi, đăng hay chia sẻ lại nội dung ác ý đều là bắt nạt trực tuyến." },
+    { hoi: "Em chọn một đáp án", t: "Tùy chọn nào dưới đây KHÔNG phải là một ví dụ về Cyberbullying?", d: 3, g: "Nói trong bữa ăn là gặp mặt trực tiếp, không dùng Internet. Việc này vẫn sai, nhưng không phải Cyberbullying.",
+      o: ["Gửi tin nhắn Email gây tổn thương cho ai đó", "Quay Video của mọi người mà họ không biết và đăng nó lên mạng", "Lan truyền tin đồn về ai đó trên phương tiện truyền thông xã hội", "Nói những điều gây tổn thương về ai đó trong bữa ăn trưa"] },
+    { hoi: "Em chọn một đáp án", t: "Tùy chọn nào dưới đây là một ví dụ về Cyberbullying?", d: 3, g: "Chỉ có tin nhắn gửi trực tuyến là dùng Internet. Ba việc kia xảy ra ngoài đời.",
+      o: ["Lan truyền tin đồn về ai đó trong giờ học.", "Để lại những ghi chú gây tổn thương trên bàn của ai đó ở trường.", "Nói những điều gây tổn thương về ai đó trong bữa ăn trưa.", "Gửi tin nhắn gây tổn thương cho ai đó trực tuyến."] },
+    { hoi: "Em chọn một đáp án", t: "Phản ứng thích hợp nếu em bị bắt nạt trực tuyến (Cyberbullying) là gì?", d: 2, g: "Em dừng lại, không trả đũa, rồi kể với bố mẹ hoặc giáo viên để được giúp.",
+      o: ["Ngừng sử dụng máy tính", "Làm gì đó để trả thù", "Dừng lại, tạm dừng, nói chuyện với người lớn", "Bỏ qua nó và không làm gì cả"] },
+  ],
+  nho: ["Cyberbullying = dùng <b>Internet</b> để làm tổn thương người khác", "Đây là hành vi <b>trái luật</b>, không phải chuyện bình thường", "Bị bắt nạt: <b>dừng lại, lưu bằng chứng, chặn, báo cáo, tìm người lớn</b>"],
+});
+</script>
+</body>
+</html>

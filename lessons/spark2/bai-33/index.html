@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spark 2 - Bài 33</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../hoc-nhanh/kit.css">
+</head>
+<body>
+<template id="buoc2">
+<div class="pb">
+  <div class="cot" style="--g:#d5f1f6;--m:#0b566b">
+    <h3>Thiết bị nào quay video, thiết bị nào ghi âm?</h3>
+    <div class="luoi mot">
+      <figure><img src="img/chuong.webp" alt=""><figcaption>Chuông cửa thông minh<small>Quay và thu âm người ở trước nhà</small></figcaption><ul class="cn"><li>Quay video</li><li>Ghi âm</li></ul></figure>
+      <figure><img src="img/loa.webp" alt=""><figcaption>Loa thông minh<small>Ghi âm người ở gần khi nghe từ kích hoạt</small></figcaption><ul class="cn"><li class=kh>Không quay video</li><li>Ghi âm</li></ul></figure>
+      <figure><img src="img/webcam.webp" alt=""><figcaption>Webcam<small>Quay người ngồi trước bàn phím, thu âm vùng gần xung quanh</small></figcaption><ul class="cn"><li>Quay video</li><li>Ghi âm</li></ul></figure>
+    </div>
+  </div>
+  <div class="meo">
+    <p><b>Có camera:</b> chuông cửa thông minh, webcam, điện thoại (Apple iPhone), máy tính xách tay (Google Chromebook).</p>
+    <p><b>Không có camera:</b> tai nghe Bluetooth (Bluetooth Headset), chỉ để nghe và nói.</p>
+  </div>
+  <div class="cot" style="--g:#fff0bf;--m:#6b4900">
+    <h3>Thiết bị thông minh khác có AI</h3>
+    <div class="luoi" style="--c:4">
+      <figure><img src="img/dong-ho.webp" alt=""><figcaption>Đồng hồ thông minh<small>Theo dõi sức khỏe, cảnh báo bất thường</small></figcaption></figure>
+      <figure><img src="img/robot.webp" alt=""><figcaption>Robot hút bụi<small>Lập bản đồ phòng, tự hút bụi theo lịch</small></figcaption></figure>
+      <figure><img src="img/hoc-tap.webp" alt=""><figcaption>Thiết bị học tập<small>Gợi ý bài tập hợp với em</small></figcaption></figure>
+      <figure><img src="img/suc-khoe.webp" alt=""><figcaption>Thiết bị sức khỏe<small>Đo nhiệt độ, huyết áp, gửi lên điện thoại</small></figcaption></figure>
+    </div>
+  </div>
+</div>
+</template>
+
+<script src="../../gui-sao.js"></script>
+<script src="../hoc-nhanh/kit.js"></script>
+<script>
+const NEN = ["Nên", "Không nên"], N1 = "Em nên hay không nên làm việc này?";
+const N2 = "Ghép thiết bị với khả năng thu hình/tiếng tương ứng";
+const KN = ["Có thể quay Video và thu âm những người ở trước nhà", "Có thể ghi âm những người ở gần xung quanh và thường không quay được Video", "Có thể quay Video những người ngồi trước bàn phím và thu âm vùng gần xung quanh"];
+hocNhanh({
+  ma: "spark2-b33", ten: "Bài 33: Các thiết bị thông minh",
+  tua: "Thiết bị thông minh", buoc2: "Các thiết bị", h1: "Bốn điều cần nhớ", h2: "Thiết bị nào làm được gì?",
+  the: [
+    ["wifi", "Thiết bị thông minh", "Smart Device", "<b>Kết nối Internet</b>, thu thập dữ liệu, tự động giúp em"],
+    ["eye", "Cảm biến", "Sensor", "Nhận biết <b>âm thanh, hình ảnh, nhiệt độ, vị trí</b>"],
+    ["bot", "Tích hợp AI", "Artificial Intelligence", "<b>Học thói quen</b> của em để phục vụ tốt hơn"],
+    ["lock", "Dữ liệu ghi lại", "Data", "<b>Hình ảnh, giọng nói, vị trí</b> và thói quen dùng máy"],
+  ],
+  viec: { ten: "Năm quy tắc an toàn", ds: [
+    ["sliders", "Không tự đổi cài đặt", "khi chưa được phép"],
+    ["lock", "Không chia sẻ mật khẩu"],
+    ["users", "Hỏi người lớn", "khi máy xin quyền camera, micro, vị trí"],
+    ["mic", "Loa có thể ghi âm", "khi nghe từ kích hoạt"],
+    ["camera", "Che hoặc tắt webcam", "khi không dùng"],
+  ] },
+  cau: [
+    // 4 câu đầu giữ nguyên lời K4_B33_CacThietBiThongMinh.pptx, 4 câu sau soạn thêm từ slide quy tắc an toàn
+    { hoi: "Em chọn một đáp án", t: "Thiết bị nào KHÔNG có camera?", d: 3, g: "Tai nghe Bluetooth chỉ để nghe và nói. Ba thiết bị kia đều có camera.",
+      o: ["Chuông cửa thông minh (Smart doorbell)", "Google Chromebook", "Apple iPhone", "Tai nghe Bluetooth (Bluetooth Headset)"] },
+    { hoi: N2, t: "Chuông cửa thông minh", o: KN, d: 0, g: "Chuông gắn ở cửa nên quay và thu âm người đứng trước nhà." },
+    { hoi: N2, t: "Webcam", o: KN, d: 2, g: "Webcam gắn ở máy tính nên quay người ngồi trước bàn phím." },
+    { hoi: N2, t: "Loa thông minh", o: KN, d: 1, g: "Loa có micro để nghe em nói, nhưng thường không có camera." },
+    { hoi: N1, t: "Tự thay đổi cài đặt của thiết bị thông minh khi chưa được phép", o: NEN, d: 1, g: "Em hỏi bố mẹ trước khi đổi cài đặt nhé." },
+    { hoi: N1, t: "Hỏi bố mẹ khi thiết bị yêu cầu quyền truy cập camera, micro, vị trí", o: NEN, d: 0, g: "Người lớn sẽ giúp em xem có nên cho phép hay không." },
+    { hoi: N1, t: "Chia sẻ mật khẩu của thiết bị cho bạn bè", o: NEN, d: 1, g: "Người khác biết mật khẩu thì có thể xem dữ liệu của gia đình em." },
+    { hoi: N1, t: "Đậy kính hoặc tắt camera khi không dùng webcam", o: NEN, d: 0, g: "Làm vậy thì webcam không quay được em khi em không muốn." },
+  ],
+  nho: ["Thiết bị thông minh = <b>kết nối Internet</b>, có <b>cảm biến</b>, tự động giúp em", "Chuông cửa, webcam: <b>quay video và ghi âm</b>. Loa: thường <b>chỉ ghi âm</b>", "Giữ kín <b>mật khẩu</b>, hỏi <b>người lớn</b> khi máy xin quyền, <b>che webcam</b> khi không dùng"],
+});
+</script>
+</body>
+</html>
