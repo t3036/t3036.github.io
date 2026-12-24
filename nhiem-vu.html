@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nhiệm vụ hôm nay &mdash; Vui học Tin học</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .khung.spark .nut-hd{font-size:1rem}
+  .chon-lop{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.4rem}
+  .chon-lop a{background:#fff;color:var(--vang-dam);border:3px solid #F5C879;border-radius:16px;
+    padding:.9rem;text-align:center;text-decoration:none;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.5rem}
+  .chon-lop a:hover{background:var(--vang-nhat)}
+  body:has(#\33 a3:target) .chon-lop a[href="#3a3"],
+  body:has(#\34 a1:target) .chon-lop a[href="#4a1"]{background:var(--vang-dam);border-color:var(--vang-dam);color:#fff}
+  .nhac-chon{text-align:center;font-weight:600;font-size:1.1rem}
+  .lop{display:none;scroll-margin-top:100vh}
+  .lop:target{display:block}
+  body:has(.lop:target) .nhac-chon{display:none}
+</style>
+</head>
+<body>
+
+<div data-include="site-header"></div>
+
+<!-- Trang riêng cho lớp dạy trám: không gắn link ở trang chủ. Mỗi buổi thay tên lớp và các dòng trong từng section.lop;
+     nút lớp mở bằng #id nên id, href và CSS :target phải khớp nhau. -->
+<main class="chuong-trinh muc-spark2">
+  <div class="khung spark">
+
+    <div class="dau-bai">
+      <h1><span class="bieu-tuong" aria-hidden="true">📋</span> Nhiệm vụ hôm nay</h1>
+    </div>
+
+    <nav class="chon-lop" aria-label="Chọn lớp">
+      <a href="#3a3">Lớp 3A3</a>
+      <a href="#4a1">Lớp 4A1</a>
+    </nav>
+    <p class="nhac-chon">Em bấm vào tên lớp của mình để xem nhiệm vụ nhé!</p>
+
+    <section class="lop" id="3a3" aria-label="Nhiệm vụ lớp 3A3">
+    <div class="danh-sach-bai">
+      <div class="dong-bai">
+        <div class="thong-tin-bai">
+          <span class="stt">Việc 1</span>
+          <span class="nhan">Thực hành Word</span>
+        </div>
+        <div class="hanh-dong-bai">
+          <a href="https://snowt.tuyethn3136.workers.dev/products/msoffice/word/word-simulator" class="nut-hd" target="_blank" rel="noopener">Thực hành</a>
+        </div>
+      </div>
+      <div class="dong-bai">
+        <div class="thong-tin-bai">
+          <span class="stt">Việc 2</span>
+          <span class="nhan">Chơi game Bay tới Mặt Trăng</span>
+        </div>
+        <div class="hanh-dong-bai">
+          <a href="https://snowt.tuyethn3136.workers.dev/products/bay-toi-mat-trang/?lv=1" class="nut-hd" target="_blank" rel="noopener">Chơi</a>
+        </div>
+      </div>
+      <div class="dong-bai">
+        <div class="thong-tin-bai">
+          <span class="stt">Việc 3</span>
+          <span class="nhan">Khám phá khác</span>
+        </div>
+        <div class="hanh-dong-bai">
+          <a href="https://snowt.tuyethn3136.workers.dev/products/kiem-tra-mat-khau/" class="nut-hd" target="_blank" rel="noopener">Thử mật khẩu mạnh</a>
+          <a href="https://nv992.github.io/ic3/climbing" class="nut-hd" target="_blank" rel="noopener">Phân loại thiết bị</a>
+        </div>
+      </div>
+    </div>
+    </section>
+
+    <section class="lop" id="4a1" aria-label="Nhiệm vụ lớp 4A1">
+    <div class="danh-sach-bai">
+      <div class="dong-bai">
+        <div class="thong-tin-bai">
+          <span class="stt">Việc 1</span>
+          <span class="nhan">Thực hành Word</span>
+        </div>
+        <div class="hanh-dong-bai">
+          <a href="https://snowt.tuyethn3136.workers.dev/products/msoffice/word/word-simulator" class="nut-hd" target="_blank" rel="noopener">Thực hành</a>
+        </div>
+      </div>
+      <div class="dong-bai">
+        <div class="thong-tin-bai">
+          <span class="stt">Việc 2</span>
+          <span class="nhan">Chơi game Bay tới Mặt Trăng</span>
+        </div>
+        <div class="hanh-dong-bai">
+          <a href="https://snowt.tuyethn3136.workers.dev/products/bay-toi-mat-trang/?lv=2" class="nut-hd" target="_blank" rel="noopener">Chơi</a>
+        </div>
+      </div>
+      <div class="dong-bai">
+        <div class="thong-tin-bai">
+          <span class="stt">Việc 3</span>
+          <span class="nhan">Khám phá khác</span>
+        </div>
+        <div class="hanh-dong-bai">
+          <a href="https://snowt.tuyethn3136.workers.dev/products/kiem-tra-mat-khau/" class="nut-hd" target="_blank" rel="noopener">Thử mật khẩu mạnh</a>
+          <a href="https://nv992.github.io/ic3/climbing" class="nut-hd" target="_blank" rel="noopener">Phân loại thiết bị</a>
+        </div>
+      </div>
+    </div>
+    </section>
+
+  </div>
+</main>
+
+<div data-include="site-footer"></div>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
