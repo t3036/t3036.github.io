@@ -151,6 +151,8 @@ body:has(.thanh-menu)>.chan-trang{margin-top:auto}
   font-weight:700;font-size:1.15rem;box-shadow:0 6px 16px rgba(20,30,60,.08);
   transition:transform .15s,background .15s,color .15s}
 .nut-tra-cuu:hover{transform:translateY(-3px);background:var(--vang);color:#fff;border-color:var(--vang)}
+.nut-nhiem-vu{background:var(--xanh-nhat);color:var(--xanh-dam);border-color:#A9B9F2}
+.nut-nhiem-vu:hover{background:var(--xanh);border-color:var(--xanh)}
 
 .spark1{background:linear-gradient(160deg,#F2B135,#C98200)}
 .spark2{background:linear-gradient(160deg,#FF9F4A,#E17300)}
