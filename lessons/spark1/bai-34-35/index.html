@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spark 1 - Bài 34-35</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@800&family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chat/chat.css">
+<link rel="stylesheet" href="hop-thu.css">
+</head>
+<body>
+<noscript>Em hãy bật JavaScript để học bài này nhé.</noscript>
+<script src="../../gui-sao.js"></script>
+<script src="../chat/chat.js"></script>
+<script src="hop-thu.js"></script>
+<script>
+const HOC='📖 Bông giảng bài · chạm để xem';
+const APP=(t,ten)=>`<img class="app-ic" src="img/app-${t}.webp" alt="Biểu tượng ${ten}"> <b>${ten}</b>`;
+const CO='cothuong@school.com';
+const PHONG=[1,2,3,4].map(i=>`<span class="phong"><img src="img/phong-${i}.webp" alt="Dòng chữ Dear Miss Thuong, mẫu phông chữ ${i}"></span>`);
+chatLesson({key:'spark1-b34-35-chat-6',ma:'spark1-b34-35',ten:'Bài 34-35: Truyền thông kĩ thuật số qua thư điện tử',title:'Bài 34 + 35 · Thư điện tử',
+end:'<h3>🏆 Em đã học xong Bài 34 và 35!</h3><p>Từ nay em biết <mark>viết, gửi và nhận thư điện tử</mark> đúng cách rồi! 💌</p>',
+convs:[
+{icon:'📧',name:'Thư điện tử (Email)',steps:[
+  'Chào em! Mình là <b>Bông</b> 🐥. Hôm nay mình tập gửi <mark>thư điện tử</mark> nhé!',
+  {me:'Chào Bông! Bắt đầu thôi 👋'},
+  {img:'email.webp',alt:'Thư, hình ảnh và video bay ra từ máy tính',say:'<b class="term">📧 Thư điện tử (Email)</b>Thư <mark>gửi qua mạng máy tính</mark>.'},
+  {pick:'Bà ở xa. Thư nào tới tay bà nhanh hơn?',o:['Thư điện tử','Thư giấy'],a:0,why:'Thư điện tử bay qua mạng, thường chỉ mất vài giây.',goi:'Thư giấy phải đi xe, đi máy bay mới tới.'},
+  {tag:HOC,tap:'Muốn gửi thư điện tử, em cần những gì?',items:[['👤 Tài khoản Email','Hộp thư của riêng em.'],['🔑 Mật khẩu','Chìa khóa mở hộp thư.'],['🌐 Internet','Con đường để thư đi.']],why:'Đủ 3 món là gửi được thư!'},
+  {pick:'Muốn gửi thư điện tử, em KHÔNG cần thứ nào?',o:['Tem thư','Tài khoản Email','Mật khẩu','Kết nối Internet'],a:0,why:'Tem chỉ dán lên thư giấy thôi!',goi:'Thứ nào chỉ dán lên thư giấy?'},
+  {tag:HOC,tap:'Người ta gửi thư điện tử bằng ứng dụng nào?',items:[[APP('gmail','Gmail'),'Của <b>Google</b>.'],[APP('outlook','Outlook'),'Của <b>Microsoft</b>.'],[APP('icloud','iCloud Mail'),'Của <b>Apple</b>.']]},
+  {noi:'Mỗi ứng dụng thư do công ty nào làm ra? Em nối từng cặp nhé!',items:[[APP('gmail','Gmail'),'Google'],[APP('outlook','Outlook'),'Microsoft'],[APP('icloud','iCloud Mail'),'Apple']],why:'Nhìn biểu tượng là em biết ngay ứng dụng thư rồi!',goi:'em xem lại ba thẻ Bông vừa giảng ở trên nhé.'}
+]},
+{icon:'🏷️',name:'Địa chỉ và mật khẩu',steps:[
+  {tag:HOC,lam:'Địa chỉ thư điện tử (Email Address) gồm những phần nào?',sim:chamHoc({kieu:'ngang',
+    phan:[['Tên Email','truongtieuhoc','tên riêng của hộp thư này.'],['Kí hiệu @','@','địa chỉ thư nào cũng phải có.'],['Tên miền','gmail.com','nơi cung cấp dịch vụ thư.']],
+    hoi:[['Kí hiệu nào địa chỉ thư nào cũng phải có?',1],['Phần nào là tên miền?',2],['Phần nào là tên Email?',0]]})},
+  {lam:'Địa chỉ thư của Minh bị rời thành 3 mảnh. Mỗi mảnh nằm ở ô nào?',sim:keoTha([['Tên Email','minh','là tên riêng của hộp thư.'],['Kí hiệu','@','là kí hiệu địa chỉ thư nào cũng phải có.'],['Tên miền','school.com','là nơi cung cấp dịch vụ thư.']]),why:'Em ghép được địa chỉ thư minh@school.com rồi!'},
+  {pick:'Địa chỉ nào viết đúng?',o:['minh@school.com','minh.school.com','minh @school.com'],a:0,why:'Có @ và không có khoảng trắng.',goi:'phải có @, và không có khoảng trắng.'},
+  '<b>Mật khẩu</b> (Password) là <b>chìa khóa</b> mở hộp thư. Ai đoán ra là mở được thư của em!',
+  {tag:'❔ Câu hỏi',lam:'Cáo 🦊 đoán ra mật khẩu “meo” nên đọc trộm được thư. Đổi mật khẩu thế nào để Cáo không đoán ra?',sim:luyenMatKhau,why:'Mật khẩu mạnh có chữ thường, chữ HOA, số, kí tự đặc biệt (như # @ !) và từ 8 kí tự trở lên.'},
+  {rows:'Mật khẩu nào khó đoán, mật khẩu nào dễ đoán?',labels:['🔒 Khó đoán','🔓 Dễ đoán'],items:[['Cam5!qua',0],['12345678',1],['minh',1]],why:'Khó đoán là mật khẩu mạnh, dễ đoán là mật khẩu yếu.',goi:'khó đoán thì có đủ chữ thường, chữ HOA, số và kí tự đặc biệt.'},
+  {pick:'Bạn thân hỏi mật khẩu hộp thư của em. Em làm gì?',o:['Không nói, mật khẩu là bí mật','Nói nhỏ cho bạn nghe','Ghi ra giấy đưa bạn'],a:0,why:'Mật khẩu (Password) là bí mật, bạn thân cũng không nói.',goi:'ai biết mật khẩu là mở được hộp thư của em.'}
+]},
+{icon:'🔐',name:'Đăng nhập',steps:[
+  'Hộp thư giống như ngôi nhà có khóa. Muốn vào, em phải <b>đăng nhập</b> (Sign in).',
+  {tag:'❔ Câu hỏi',lam:'Bạn Minh muốn mở hộp thư của mình. Minh đăng nhập thế nào?',sim:dangNhap,why:'Đăng nhập cần địa chỉ thư và mật khẩu.'},
+  {pick:'Minh gõ đúng địa chỉ thư nhưng vẫn không vào được. Minh nên kiểm tra gì trước?',o:['Mật khẩu có gõ đúng chữ HOA, chữ thường không','Máy tính có bị hỏng không','Nhờ bạn thân đoán giúp mật khẩu'],a:0,why:'“Meo7#bay” khác “meo7#bay”. Sai một chữ là không vào được.',goi:'mật khẩu của Minh có chữ M viết HOA.'},
+  {pick:'Minh dùng xong máy tính chung ở trường. Làm sao để người sau không mở được hộp thư của Minh?',o:['Đăng xuất (Sign out)','Tắt màn hình rồi về','Để nguyên, không sao đâu'],a:0,why:'Đăng xuất là khóa hộp thư lại trước khi rời máy.',goi:'tắt màn hình thì hộp thư vẫn đang mở.'}
+]},
+{icon:'📥',name:'Hộp thư điện tử',steps:[
+  'Đăng nhập xong, màn hình <b>hộp thư</b> sẽ hiện ra. Trong đó có gì nhỉ?',
+  {tag:HOC,lam:'Màn hình hộp thư điện tử có những gì?',sim:chamHoc({kieu:'hop',
+    phan:[['Ô tìm kiếm','🔍 Tìm kiếm trong thư','gõ vào đây để tìm lại thư cũ.'],['Tài khoản','👤 minh@school.com','cho biết hộp thư này của ai.'],['Nút Soạn thư','✏️ Soạn thư','bấm vào để viết thư mới.'],['Các mục','📥 Hộp thư đến\n📤 Đã gửi\n📝 Thư nháp\n🗑️ Thùng rác','mỗi mục giữ một loại thư.'],['Danh sách thư','<i><b>Cô Thương</b> Lịch học tuần này</i><i><b>Lan</b> Đọc truyện cùng mình nhé</i><i><b>Thư viện</b> Sách mới về</i>','mỗi dòng là một lá thư, có tên người gửi và tiêu đề.']],
+    hoi:[['Muốn viết thư mới, em bấm vào đâu?',2],['Muốn xem ai gửi thư cho em, em nhìn vào đâu?',4],['Muốn tìm lại một lá thư cũ, em dùng gì?',0]]}),why:'Em quen màn hình hộp thư rồi!'},
+  'Bông làm sẵn một <mark>hộp thư giả</mark> để em thực hành. Em cứ bấm thoải mái, thư không gửi đi thật đâu!',
+  {lam:'Hộp thư giả bên dưới có 4 mục. Mỗi mục giữ loại thư nào?',sim:hopThu({
+    thu:{den:[{ai:'Cô Thương',td:'Lịch học tuần này',nd:''},{ai:'Lan',td:'Đọc truyện cùng mình nhé',nd:''}],gui:[{ai:'Đến: Cô Thương',td:'Em gửi bài vẽ',nd:''}],nhap:[{ai:'Đến: Bà ngoại',td:'Cháu chào bà… (viết dở)',nd:''}],rac:[{ai:'Quảng cáo',td:'Giảm giá lớn',nd:''}]},
+    buoc:[{n:'Trong mỗi mục có thư gì? Em mở từng mục ra xem nhé!',a:['muc:den','muc:gui','muc:nhap','muc:rac']}]}),why:'Em xem đủ 4 mục rồi!'},
+  {noi:'Mỗi lá thư nằm ở mục nào? Em nối từng cặp nhé!',items:[['Thư cô Thương gửi cho em','📥 Hộp thư đến'],['Bài vẽ em đã gửi cho cô','📤 Đã gửi'],['Thư em viết cho bà, chưa gửi','📝 Thư nháp'],['Thư quảng cáo em vừa xóa','🗑️ Thùng rác']],why:'Em xếp đúng chỗ cả 4 lá thư rồi!',goi:'em nhận, em đã gửi, em viết dở, hay em đã xóa?'},
+  {lam:'Vì sao hộp thư bên dưới có 2 thư in đậm? Đọc thư rồi, chữ có còn đậm không?',sim:hopThu({
+    thu:{den:[{ai:'Cô Thương',td:'Mang sách Tin học',nd:'Mai em nhớ mang sách Tin học nhé!',moi:1},{ai:'Thư viện',td:'Lịch mở cửa',nd:''},{ai:'Lan',td:'Đọc truyện',nd:'Ra chơi mình đọc truyện nhé!',moi:1},{ai:'Cô Hà',td:'Lịch sinh hoạt',nd:''}]},
+    buoc:[{n:'Cô Thương và Lan viết gì cho em? Em mở 2 thư in đậm ra đọc nhé!',a:['mo:0','mo:2']}]}),why:'Đọc xong, chữ hết đậm và con số ở Hộp thư đến cũng giảm.'},
+  {pick:'Em nhớ lại 2 lá thư vừa mở ở hộp thư phía trên. Lúc còn in đậm, đó là thư gì?',o:['Thư chưa đọc','Thư đã đọc','Thư quan trọng'],a:0,why:'Đọc rồi thì chữ hết đậm, con số cũng giảm.',goi:'lúc nãy em mở thư ra đọc thì chữ còn đậm không?'}
+]},
+{icon:'✏️',name:'Các ô khi soạn thư',steps:[
+  'Bấm nút <b>Soạn thư</b> thì cửa sổ <b>Thư mới</b> hiện ra.',
+  {tag:HOC,lam:'Một lá thư mới có những ô nào?',sim:chamHoc({kieu:'soan',
+    phan:[['Ô Đến (To)','<b>Đến (To):</b> lan@school.com','ghi địa chỉ người nhận.'],['Ô Cc','<b>Cc:</b> huy@school.com','gửi thêm bản sao, ai cũng thấy tên.'],['Ô Bcc','<b>Bcc:</b> an@school.com','gửi thêm bản sao, nhưng giấu tên.'],['Ô Tiêu đề (Subject)','<b>Tiêu đề (Subject):</b> Các loài hoa vườn nhà em','thư nói về chuyện gì, viết vài từ thôi.'],['Nội dung (Message Body)','Vườn nhà em có hoa hồng, hoa sen và hoa cúc.','điều em muốn nói.'],['Chữ ký (Signature)','Minh, lớp 3A','tên người gửi, nằm ở cuối thư.'],['Nút Gửi (Send)','Gửi ➤','viết xong thì bấm vào đây.']],
+    hoi:[['Địa chỉ người nhận nằm ở ô nào?',0],['Chủ đề của thư nằm ở đâu?',3],['Thư này gửi cho Lan, Huy và An. Bạn nào được giấu tên?',2],['Nhìn vào đâu để biết ai viết thư này?',5]]}),why:'Em thuộc các ô của lá thư rồi!'},
+  {pick:'Em nhìn 3 ô địa chỉ của lá thư này. Khi Lan mở thư, Lan KHÔNG thấy tên bạn nào?<span class="la-thu"><b>Đến (To):</b> lan@school.com\n<b>Cc:</b> huy@school.com\n<b>Bcc:</b> an@school.com</span>',o:['An','Huy'],a:0,why:'An nằm ở ô Bcc nên được giấu tên.',goi:'ô nào dùng để giấu tên?'},
+  {noi:'Trong hộp thư tiếng Anh, mỗi từ này nghĩa là gì? Em nối từng cặp nhé!',items:[['To','Đến'],['Subject','Tiêu đề'],['Send','Gửi']],why:'Giờ hộp thư tiếng Anh em cũng dùng được!',goi:'xem lại lá thư ở trên, bên cạnh có chữ tiếng Anh đó.'},
+  {pick:'Đây là hộp thư Outlook. Em viết chủ đề thư vào ô nào? Em chạm vào ô đó trong hình nhé!',hinh:'cau-to.webp',alt:'Cửa sổ soạn thư Outlook: To, Cc, Add a subject, vùng nội dung',o:[['Ô To, chữ A',1,1,97,13],['Ô Cc, chữ B',1,14.6,97,13.5],['Ô Add a subject',1,28.6,97,15],['Vùng nội dung, chữ C',1,44.5,97,54]],a:2,why:'Add a subject nghĩa là “thêm chủ đề”.',goi:'em tìm chữ subject.'}
+]},
+{icon:'💌',name:'Viết một lá thư',steps:[
+  {tag:HOC,lam:'Một lá thư đầy đủ có 5 phần. Đó là những phần nào?',sim:chamHoc({
+    phan:[['Người nhận (Recipient)','lan@school.com','thư gửi cho ai.'],['Chủ đề (Subject)','Mời bạn dự sinh nhật','thư về chuyện gì.'],['Lời chào (Greeting)','Chào Lan,','đứng đầu thư.'],['Nội dung (Message Body)','Thứ Bảy này bạn tới nhà mình chơi nhé.','điều muốn nói.'],['Lời kết (Closing)','Hẹn gặp bạn! Minh','đứng cuối thư, kèm tên em.']],
+    hoi:[['Đâu là lời chào?',2],['Đâu là chủ đề?',1],['Đâu là lời kết?',4]]}),why:'Lời chào ở đầu thư, lời kết ở cuối thư.'},
+  {rows:'Câu này đứng đầu thư hay cuối thư?',labels:['👋 Đầu thư','🌷 Cuối thư'],items:[['Em chào cô ạ,',0],['Em cảm ơn cô ạ.',1],['Dear Lan, (Lan thân mến,)',0],['Best wishes, (Chúc mọi điều tốt đẹp,)',1],['Sincerely yours, (Trân trọng,)',1]],why:'Best wishes và Sincerely yours đều để kết thư đó em!',goi:'câu để chào thì ở đầu, câu cảm ơn và chúc thì ở cuối.'},
+  {rows:'Lời chào này hợp với ai?',labels:['👩‍🏫 Thầy cô','🧒 Bạn thân'],items:[['Em kính chào thầy ạ,',0],['Ê, khỏe không bạn hiền?',1],['Hi Lan! Dạo này sao rồi?',1]],why:'Với thầy cô thì lễ phép, với bạn thân thì thoải mái.',goi:'với thầy cô, em phải nói lễ phép.'},
+  {pick:'Cô phải đọc rất nhiều thư. Chữ nào dễ đọc hơn?',o:PHONG.slice(0,2),a:0,why:'Chữ rõ ràng, không uốn lượn thì đỡ mỏi mắt.',goi:'chữ uốn lượn đọc lâu sẽ mỏi mắt.'},
+  {lam:'Em muốn hỏi cô Thương về bài tập Tin học. Trong hộp thư giả bên dưới, em viết thư thế nào cho đủ 5 phần?',sim:hopThu({
+    thu:{den:[{ai:'Cô Thương',td:'Lịch học tuần này',nd:''}]},
+    co:[{ai:'Cô Hà',td:'Lịch trực tuần này',nd:''},{ai:'Thư viện',td:'Sách mới về',nd:''}],
+    buoc:[
+      {n:'Muốn viết thư mới, em bấm nút Soạn thư nhé!',a:'soan'},
+      {n:`Thư này gửi tới đâu? Em gõ địa chỉ có sẵn của cô Thương là <mark>${CO}</mark> vào ô Đến, thấy gợi ý hiện ra thì chọn nhé!`,go:CO},
+      {n:'Thư nói về chuyện gì? Em gõ vài từ vào ô Tiêu đề, bí thì bấm 💡',td:'Hỏi về bài tập Tin học'},
+      {n:'Viết cho cô thì chào thế nào?',chon:[['Ê, sao rồi?','Câu này chỉ hợp với bạn thân.'],['Em chào cô ạ,'],['Cô gửi bài cho em đi!','Đây là nội dung, lại chưa lễ phép.']]},
+      {n:'Câu nào hỏi cô lịch sự?',chon:[['Em muốn hỏi lại nhiệm vụ trên LMS ạ.'],['EM KHÔNG BIẾT LÀM BÀI!!!','Viết toàn chữ IN HOA giống như đang la hét.']]},
+      {n:'Kết thư bằng câu nào?',chon:[['Em chào cô ạ,','Lời chào đứng đầu thư rồi.'],['Em cảm ơn cô ạ.\nMinh, lớp 3A']]},
+      {n:'Thư đủ 5 phần rồi. Em bấm Gửi rồi xem máy của cô có gì mới nhé!',a:'gui'}
+    ]}),why:'Em vừa gửi lá thư đầu tiên đó!'}
+]},
+{icon:'🚨',name:'Gửi và nhận thư đúng cách',steps:[
+  'Chuyện gấp! Chiều nay diễn văn nghệ mà em chưa biết mặc áo màu gì. 😱',
+  {lam:'Cô đang có rất nhiều thư. Em đặt chữ KHẨN CẤP ở đâu trong lá thư viết sẵn để cô thấy sớm nhất?',sim:hopThu({
+    soan:{to:CO,td:'Áo diễn văn nghệ',nd:['Em chào cô ạ,','Chiều nay em mặc áo màu gì ạ?','Em cảm ơn cô ạ. Minh, lớp 3A']},
+    co:[{ai:'Văn phòng',td:'Danh sách câu lạc bộ',nd:'',moi:1},{ai:'Thầy Nam',td:'Họp tổ thứ Sáu',nd:'',moi:1},{ai:'Cô Hà',td:'Lịch trực',nd:'',moi:1},{ai:'Thư viện',td:'Sách mới về',nd:'',moi:1}],
+    buoc:[{n:'Em kéo thẻ KHẨN CẤP vào một ô nét đứt, rồi bấm Gửi nhé!',gap:[{ai:'Nhà bếp',td:'Thực đơn tuần sau',nd:''},{ai:'Cô Mai',td:'Mượn sách',nd:''}]}]}),why:'Tiêu đề hiện ngay trong hộp thư, chưa mở thư cũng thấy!'},
+  {pick:'Thư nào làm cô thấy như bị la hét?',o:['<span class="la-thu">CÔ ƠI EM HỎI BÀI Ạ!</span>','<span class="la-thu">Cô ơi, em hỏi bài ạ.</span>'],a:0,why:'Chỉ viết hoa cụm KHẨN CẤP thôi, đừng IN HOA cả lá thư.',goi:'em nhìn xem thư nào toàn chữ IN HOA.'},
+  {pick:'Thư này sắp gửi đi mà còn thiếu 2 thứ. Đó là 2 thứ nào?<span class="la-thu"><b>Đến:</b> cothuong@school.com\n<b>Tiêu đề:</b>\nEm chào cô ạ, em gửi cô bài vẽ đính kèm.\nEm cảm ơn cô ạ. Minh, lớp 3A</span>',o:['Chủ đề','Tệp bài vẽ đính kèm 📎','Lời chào','Địa chỉ người nhận'],a:[0,1],why:'Trước khi gửi, em nhớ xem lại địa chỉ, chủ đề, chính tả và tệp đính kèm.',goi:'ô nào còn trống? Bài vẽ đã kẹp vào chưa?'},
+  {pick:'Người lạ gửi thư: “Em trúng 1000 đô la, bấm vào đây!”. Em làm gì?',o:['Không mở, và báo cho người lớn','Bấm vào xem thử','Trả lời để hỏi cho rõ'],a:0,why:'Thư lạ có thể chứa chương trình gây hại cho máy.',goi:'thư lạ hứa cho tiền thường là lừa đảo.'},
+  {rows:'Bạn Huy kể 3 điều về thư điện tử. Điều nào đúng, điều nào sai?',labels:['✅ Đúng','❌ Sai'],items:[['Nhận thư là phải trả lời ngay lập tức',1],['Máy em tắt mạng, thư gửi tới vẫn nằm chờ trong hộp thư',0],['Gửi mật khẩu qua thư thì an toàn',1]],why:'Rảnh rồi trả lời cũng được, có mạng lại là xem được thư.',goi:'thư điện tử nằm chờ được, và mật khẩu luôn là bí mật.'}
+]},
+{icon:'↩️',name:'Trả lời và chuyển tiếp',steps:[
+  {lam:'Lan gửi thư mời em. Trong hộp thư giả bên dưới, em làm sao để trả lời Lan, rồi cho mẹ xem lá thư đó?',sim:hopThu({
+    thu:{den:[{ai:'Lan',td:'Mời bạn dự sinh nhật',nd:'Thứ Bảy này bạn tới nhà mình chơi nhé!',moi:1,dc:'lan@school.com'}]},
+    buoc:[
+      {n:'Lan viết gì cho em? Em mở thư ra đọc nhé!',a:'mo:0'},
+      {n:'Muốn viết lại cho Lan, em bấm nút Trả lời (Reply) nhé!',a:'traloi'},
+      {n:'Câu nào cho Lan biết em có tới hay không?',chon:[['Ừ, mình đọc rồi.','Lan vẫn chưa biết em có tới không.'],['Cảm ơn Lan, mình sẽ tới! Minh']]},
+      {n:'Viết xong rồi, em bấm Gửi cho Lan nhé!',a:'gui'},
+      {n:'Muốn gửi thư của Lan cho mẹ xem, em bấm nút Chuyển tiếp (Forward) nhé!',a:'chuyen'},
+      {n:'Thư này gửi tới đâu? Em gõ địa chỉ có sẵn của mẹ là <mark>mehoa@school.com</mark> vào ô Đến, thấy gợi ý hiện ra thì chọn nhé!',go:'mehoa@school.com'},
+      {n:'Xong rồi, em bấm Gửi cho mẹ nhé!',a:'gui'},
+      {n:'Hai thư em vừa gửi nằm ở mục nào? Em mở mục đó ra xem nhé!',a:'muc:gui'}
+    ]}),why:'Em gửi được cả hai thư rồi!'},
+  {pick:'Em nhớ lại 2 thư vừa gửi cho Lan và mẹ ở hộp thư phía trên. Nút nào làm địa chỉ người nhận tự hiện ra?',o:['↩️ Trả lời','↪️ Chuyển tiếp'],a:0,why:'Trả lời thì gửi lại đúng người vừa viết cho em.',goi:'lúc gửi cho mẹ, em phải tự gõ địa chỉ mà.'},
+  {rows:'Mỗi việc sau, em dùng Trả lời hay Chuyển tiếp?',labels:['↩️ Trả lời','↪️ Chuyển tiếp'],items:[['Cô hỏi em đã nộp bài chưa',0],['Em muốn cho bố xem thư mời họp của cô',1],['Lan hỏi em mấy giờ tới',0]],why:'Chính xác!',goi:'viết lại cho người gửi, hay đưa thư cho người khác xem?'}
+]},
+{icon:'🤖',name:'Nhờ AI giúp viết thư',steps:[
+  {img:'ai-giup.webp',alt:'Bạn nhỏ và rô-bốt AI cùng viết thư bên máy tính',say:'<b>AI</b> gợi ý được <mark>chủ đề, lời chào, lời cảm ơn</mark> cho thư của em.'},
+  {pick:'Em nhờ AI sửa câu “Cô gửi bài cho em đi”. Câu nào lịch sự hơn?',o:['Em chào cô, cô có thể hướng dẫn em xem lại bài trên LMS được không ạ?','Cô ơi gửi bài lẹ đi cô!'],a:0,why:'Có lời chào, có “ạ”, nói rõ cần gì.',goi:'câu nào có lời chào và có “ạ”?'},
+  {pick:'AI viết xong rồi. Em làm gì tiếp?',o:['Đọc lại, sửa lại rồi mới gửi','Gửi ngay cho nhanh'],a:0,why:'AI chỉ viết nháp, có thể sai. Em là người kiểm tra!',goi:'AI cũng có thể viết sai đó.'},
+  {rows:'Có nên đưa thông tin này cho AI không?',labels:['👍 Được','🔒 Không đưa'],items:[['Mật khẩu của em',1],['Em muốn cảm ơn cô',0],['Địa chỉ nhà, số điện thoại',1]],why:'Chuyện riêng tư thì giữ cho mình.',goi:'cái nào là chuyện riêng tư, bí mật?'},
+  {pick:'Bạn rủ em nhờ AI viết thư giả làm cô giáo để trêu cả lớp. Em nói sao?',o:['Không làm, giả danh người khác là sai','Làm cho vui, có sao đâu'],a:0,why:'Thư giả danh làm người khác lo lắng và hiểu sai.',goi:'cả lớp tin là thật thì sao?'}
+]},
+{icon:'🏁',name:'Vận dụng',score:true,steps:[
+  'Em học xong cả bài rồi! Giờ mình cùng làm <b>9 câu vận dụng</b> để ôn lại nhé! 💪',
+  {xo:true,rows:'Câu 1. Hầu hết các thư và Email đều có lời chào và lời kết thúc. Em hãy chọn Câu chào hỏi hoặc Câu kết thúc cho mỗi tùy chọn sau.',labels:['Câu chào hỏi (Greetings)','Câu kết thúc (Closing statements)'],items:[['Những lời chúc tốt đẹp nhất (Best wishes),',1],['Trân trọng (Sincerely yours),',1],['Cô Thương thân mến (Dear Miss Thuong),',0],['Xin chào (Good morning),',0]],why:'Lời chào ở đầu thư, lời kết ở cuối thư.'},
+  {pick:'Câu 2. Em là đội trưởng của đội bóng đá. Em cần thay mặt đội bóng hỏi huấn luyện viên của mình một câu hỏi khẩn cấp. Em nên đặt cụm từ KHẨN CẤP ở vị trí nào để đảm bảo rằng huấn luyện viên của em nhận được thông báo và mở Email một cách nhanh chóng?',hinh:'cau-khan-cap.webp',alt:'Cửa sổ New message: ô A cạnh To, ô B cạnh Subject, ô C và ô D ở phần nội dung',o:[['Vị trí A, ô To',1,10.5,80,13.5],['Vị trí B, ô Subject',1,24.5,80,13.5],['Vị trí C',1,40,76,14.5],['Vị trí D',1,55.5,98,36]],a:1,why:'Huấn luyện viên thấy tiêu đề (Subject) trước khi mở thư.'},
+  {pick:'Câu 3. Bạn Minh cần gửi Email cảm ơn đến giáo viên của mình nhưng bạn ấy không biết nên sử dụng phông chữ nào. Theo em, phông chữ nào thích hợp nhất cho thông điệp thư?',o:PHONG,a:0,why:'Phông chữ rõ ràng, không uốn lượn giúp người đọc không mỏi mắt.'},
+  {pick:'Câu 4. Bạn Ken đang gửi một Email cho cô Thương và bạn ấy biết có năm phần quan trọng cần đưa vào Email. Theo em, vị trí dòng nội dung nào là lời chào của Email?',hinh:'cau-ken.webp',alt:'Thư của Ken. A: thuong.vnh@school.com. B: Exercise 5. C: Dear Miss Thuong. D: I would like to submit my exercise. E: Thank you, Ken',o:[['Dòng A',.5,18.5,98,14],['Dòng B',.5,33,98,14],['Dòng C',.5,47.5,98,13.5],['Dòng D',.5,61.5,98,14.5],['Dòng E',.5,76.5,98,20]],a:2,why:'Dear Miss Thuong là lời chào cô Thương.'},
+  {pick:'Câu 5. Em cần gửi một Email cho giáo viên của mình. Em hãy chọn vào vị trí mà em nên đặt địa chỉ Email của giáo viên?',hinh:'cau-to.webp',alt:'Cửa sổ soạn thư Outlook: A cạnh To, B cạnh Cc, C ở vùng nội dung',o:[['Vị trí A, ô To',1,1,97,13],['Vị trí B, ô Cc',1,14.6,97,13.5],['Ô Add a subject',1,28.6,97,15],['Vị trí C, vùng nội dung',1,44.5,97,54]],a:0,why:'Địa chỉ người nhận đặt ở ô To (Đến).'},
+  {noi:'Câu 6. Em hãy ghép mỗi thuật ngữ ở cột bên trái với định nghĩa tương ứng ở cột bên phải.',items:[['Dòng chủ đề (Subject Line)','Nêu chủ đề của Email bằng một vài từ'],['Nội dung thư (Message Body)','Nơi em nhập thông điệp thực sự em muốn gửi'],['Người nhận (Recipient)','Người nhận thư (địa chỉ Email em nhập vào trường To)'],['Lời chào (Greeting)','Điều đầu tiên được đọc trong một cuộc giao tiếp; Có thể không chính thức hoặc trang trọng tùy thuộc vào đối tượng']],why:'Em ghép đúng hết rồi!'},
+  {rows:'Câu 7. Em hãy chọn Có nếu là những thành phần cơ bản của thư điện tử và chọn Không nếu không phải.',labels:['Có','Không'],items:[['Chủ đề (Subject)',0],['Chữ ký (Signature)',0],['Nội dung thư (Message Body)',0],['Mật khẩu (Passwords)',1],['Mã QR (QR Codes)',1]],why:'Mật khẩu dùng để đăng nhập, không nằm trong thư.'},
+  {pick:'Câu 8. Em hãy chọn lời chào thích hợp nhất khi học sinh gửi Email cho người bạn thân nhất của họ?',o:["Chào! Thế nào rồi? (Hey! How's it going?)",'Thưa giáo sư, (Dear Professor,)','Khi nào nhiệm vụ đến hạn?'],a:0,why:'Với bạn thân thì chào thoải mái.'},
+  {pick:'Câu 9. Em hãy chọn lời chào thích hợp nhất khi học sinh gửi Email cho giáo viên/giảng viên?',o:['Thưa giáo sư, (Dear Professor,)',"Chào! Thế nào rồi? (Hey! How's it going?)",'Khi nào nhiệm vụ đến hạn?'],a:0,why:'Với thầy cô thì chào trang trọng, lễ phép.'}
+]}
+]});
+</script>
+</body>
+</html>
