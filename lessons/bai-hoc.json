@@ -4,6 +4,7 @@
   { "ma": "spark2-b31", "khoi": 4, "ten": "Bài 31: Ảnh hưởng của sử dụng thiết bị điện tử đến sức khỏe", "url": "lessons/spark2/bai-31/index.html" },
   { "ma": "spark2-b32", "khoi": 4, "ten": "Bài 32: Các hành vi bắt nạt trực tuyến", "url": "lessons/spark2/bai-32/index.html" },
   { "ma": "spark2-b33", "khoi": 4, "ten": "Bài 33: Các thiết bị thông minh", "url": "lessons/spark2/bai-33/index.html" },
+  { "ma": "spark1-b21", "khoi": 3, "ten": "Bài 21: Nhập, chọn và tìm kiếm văn bản", "url": "lessons/spark1/bai-21/index.html" },
   { "ma": "spark1-b28", "khoi": 3, "ten": "Bài 28: Công dân số", "url": "lessons/spark1/bai-28/index.html" },
   { "ma": "spark1-b29", "khoi": 3, "ten": "Bài 29: Giao tiếp và ứng xử trên môi trường số", "url": "lessons/spark1/bai-29/index.html" },
   { "ma": "spark1-b30", "khoi": 3, "ten": "Bài 30: Hành vi trực tuyến", "url": "lessons/spark1/bai-30/index.html" },

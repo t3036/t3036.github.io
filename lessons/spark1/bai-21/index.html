@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spark 1 - Bài 21</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../spark2/hoc-nhanh/kit.css">
+<style>
+.flow li:not(:last-child)::before { display:none; } /* bốn phím, không phải các bước nối nhau */
+/* một đường nhìn từ trên xuống: lời giao việc, tờ giấy, phím sáng */
+section:has(#noiDung2) h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } /* tên bước đã có trên tab */
+section:has(#noiDung2) > .go { display:none; } section:has(#ai:not([hidden])) > .go { display:flex; }
+.lam { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-top:12px; }
+.lam .gop { display:grid; grid-template-columns:84px minmax(0,1fr) auto; gap:4px 18px; align-items:center; min-height:124px; padding:12px 20px; text-align:left; background:#ffe9a3; border-radius:18px; }
+.lam .gop::before { display:none; } .lam .gop .may { display:block; width:84px; }
+.bp { width:min(760px,100%); margin:0 auto; }
+.chang { display:flex; gap:8px; margin:0; }
+.chang button { min-height:56px; padding:4px 20px; border:2.5px solid var(--muc); border-radius:14px; background:#fff; font-weight:600; }
+.chang button[aria-pressed=true] { background:#17357f; color:#fff; } .chang [aria-pressed=true] .ic { color:#fff; }
+.chang .ic { width:22px; height:22px; margin-left:6px; vertical-align:-5px; color:#126632; stroke-width:3; }
+.viec { margin:4px 0 0; font:700 30px/1.45 "Baloo 2",sans-serif; }
+.viec kbd { padding:0 9px; border:2px solid var(--muc); border-radius:8px; background:#fff; font:inherit; line-height:1.25; display:inline-block; white-space:nowrap; }
+.loinhan:empty { display:none; }
+.loinhan.ok { color:#126632; font-weight:600; } .loinhan.bad { color:var(--cam); font-weight:600; }
+.lam .gop .go { margin:0; } .lam .gop .boqua { min-height:56px; padding:4px 12px; border:0; background:none; color:#33446a; font-weight:600; text-decoration:underline; }
+
+.word { border:2.5px solid var(--muc); border-radius:14px; overflow:hidden; background:#dfe5ee; }
+.rb { display:flex; align-items:center; justify-content:space-between; padding:0 8px 0 16px; background:#17357f; color:#fff; font-weight:600; }
+.rb span { padding:4px 14px; border-radius:8px; background:#fff; color:#17357f; }
+.rb { min-height:44px; } .rb button[hidden] { display:none; } .rb button { display:flex; align-items:center; gap:8px; min-height:56px; padding:0 16px; border:0; background:none; color:#fff; font-weight:600; }
+.rb button:hover { background:#2457d6; } .rb :focus-visible { outline-color:#fff; outline-offset:-4px; }
+.giua { display:grid; grid-template-columns:minmax(0,1fr); } .giua.tim { grid-template-columns:200px minmax(0,1fr); }
+.nav { padding:12px; background:#f4f8ff; border-right:2px solid var(--vien); } .nav label { display:block; font-weight:600; }
+.nav input { width:100%; min-height:56px; margin:6px 0; padding:4px 12px; border:2.5px solid #5d6c8c; border-radius:10px; font:inherit; font-size:22px; }
+.giay { display:grid; grid-template-columns:minmax(0,1fr) 130px; gap:20px; align-items:center; min-height:150px; margin:10px 16px 0; padding:8px 24px; background:#fff; cursor:text; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
+.giay p { font-size:24px; line-height:1.7; } .giay p.lui { text-indent:2.2em; }
+.giay svg { width:100%; border-radius:8px; }
+.tu { padding:5px 0; } .xanh { background:#a9cbff; } .vang b { background:#ffe066; } .mot b { background:#a9cbff; } .tu b { font-weight:inherit; padding:5px 0; }
+.giay:focus-visible { outline-offset:-3px; }
+.tro { display:inline-block; width:3px; height:1.25em; margin:0 -1.5px; vertical-align:-.25em; background:#d01f4e; animation:nhay 1s steps(1) infinite; }
+@keyframes nhay { 50% { opacity:0; } }
+
+/* bàn phím thu gọn: phím nằm đúng chỗ như bàn phím thật để em dễ tìm */
+.bp { display:grid; grid-template-columns:repeat(34,minmax(0,1fr)); gap:6px 4px; padding:12px; border:2.5px solid var(--muc); border-radius:16px; background:#5d6c8c; }
+.bp i { grid-column:span 2; border-radius:8px; background:#7c8aa8; }
+.bp button { min-height:56px; padding:0 4px; border:0; border-bottom:4px solid #b4c1d8; border-radius:9px; background:#fff; font-size:16px; font-weight:600; line-height:1.1; }
+.bp .trong { background:none; }
+.bp button:disabled { min-height:30px; border-bottom-width:2px; font-size:15px; }
+.bp button { color:#33446a; background:#c3cde0; border-color:#97a5c0; }  .bp button.nhan { background:#a9cbff; border-bottom-width:1px; } .bp button.goi { background:#ffd34d; border-color:#b88600; color:var(--chu); animation:goi 1.2s infinite; } .bp button.goi.nhan { background:#a9cbff; }
+@keyframes goi { 50% { transform:translateY(-4px); box-shadow:0 0 0 4px #fff; } }
+.dich { border-bottom:4px dashed #b88600; }
+.bp :focus-visible { outline-color:#fff; }
+.ghi { text-align:center; margin-top:4px; font-size:17px; color:var(--chu2); }
+
+.ai { display:grid; grid-template-columns:minmax(0,1fr) 250px; gap:20px; align-items:center; margin-top:14px; }
+.ai > svg { width:100%; border:2.5px solid var(--muc); border-radius:14px; }
+.cau { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.cau li { padding:10px 14px; border-radius:12px; background:#fff; border:2.5px solid var(--k); } .cau b { display:block; font-size:20px; } .cau small { font-size:17px; color:var(--chu2); }
+.cam4 { --c:4; } .cam4 .ic { width:56px; height:56px; stroke-width:1.6; color:#b02456; }
+
+/* thông báo chọn tên khi học xong */
+#hopTen { width:min(560px,100% - 24px); padding:24px; border:2.5px solid var(--muc); border-radius:24px; background:#fff; color:var(--chu); text-align:center; }
+#hopTen::backdrop { background:#1b2a4aa6; }
+#hopTen h2 { margin:0 auto 6px; font-size:32px; }
+.nopTen { display:grid; gap:14px; margin:18px 0 12px; text-align:left; }
+.nopTen label { font-weight:600; } .nopTen select { display:block; width:100%; min-height:60px; margin-top:6px; padding:4px 14px; border:2.5px solid #5d6c8c; border-radius:14px; background:#fff; color:inherit; font:600 20px "Be Vietnam Pro",sans-serif; }
+.nopTen [hidden] { display:none; } .nopTen .btn { width:100%; } .nopTen .bao2 { margin:0; font-weight:600; text-align:center; } .nopTen .bao2:empty { display:none; } .nopTen .loi2 { color:var(--cam); } .nopTen .duoc { color:#126632; }
+.phu { min-height:56px; padding:4px 14px; border:0; background:none; color:#33446a; font-weight:600; text-decoration:underline; }
+
+@media (max-width:760px) {
+  .chang { gap:6px; } .chang button { flex:1; padding:4px; font-size:17px; } .chang .ic { width:18px; height:18px; margin-left:2px; }
+   .viec { font-size:22px; } .lam .gop { grid-template-columns:52px minmax(0,1fr); gap:4px 12px; min-height:176px; padding:10px 12px; border:2.5px solid var(--muc); } .lam .gop .may { width:52px; } .lam .gop .go { grid-column:1 / 3; } .lam .gop .boqua { margin:0 auto; }
+  .giua.tim { grid-template-columns:minmax(0,1fr); } .nav { border:0; }
+  .giay { grid-template-columns:minmax(0,1fr) 72px; gap:10px; min-height:190px; margin:8px 8px 0; padding:12px; } .giay p { font-size:20px; }
+  .bp { display:flex; flex-wrap:wrap; } .bp i { display:none; } .bp button { flex:1 0 72px; }
+  .ai, .cau { grid-template-columns:minmax(0,1fr); } .ai > svg { max-width:250px; margin:0 auto; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="meo" viewBox="0 0 160 110" preserveAspectRatio="none">
+    <rect width="160" height="110" fill="#bfe3f5"/><path d="M0 78h160v32H0z" fill="#a8d99a"/><circle cx="136" cy="20" r="11" fill="#ffd34d"/>
+    <g stroke="#1b2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#f7a94b">
+      <path d="M118 84c20 2 24-14 14-22" fill="none" stroke="#1b2a4a" stroke-width="11"/><path d="M118 84c20 2 24-14 14-22" fill="none" stroke="#f7a94b" stroke-width="5"/>
+      <path d="M52 92c-2-28 14-40 36-40s38 14 36 40z"/><path d="M97 54l-3 11M109 60l-6 10"/>
+      <path d="M30 40l1-23 15 11q9-3 18 0l15-11 1 23q6 34-25 34T30 40z"/>
+      <path d="M46 92c0-9 16-9 16 0zM66 92c0-9 16-9 16 0z" fill="#fff"/>
+      <path d="M44 45v5M66 45v5" stroke-width="5"/><path d="M52 55h6l-3 4zM55 59q-4 6-8 2M55 59q4 6 8 2" fill="none"/><path d="M36 56l-13-2M36 61l-12 3M74 56l13-2M74 61l12 3" stroke-width="2"/>
+    </g>
+  </symbol>
+</svg>
+
+<template id="buoc2">
+<div class="chang" id="chang" role="group" aria-label="Chọn phần làm thử"></div>
+<div class="lam">
+  <div class="gop"><div id="mat"></div><div><p class="so" id="so"></p><p class="viec" id="viec"></p><p class="loinhan" id="loinhan" role="status"></p></div><div class="go" id="nutViec"></div></div>
+  <div class="word">
+    <div class="rb"><span>Home</span><button id="nutFind" type="button" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Find</button></div>
+    <div class="giua" id="giua">
+      <div class="nav" id="nav" hidden><label for="oTim">Navigation</label><input id="oTim" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20"><p id="soKq" role="status"></p></div>
+      <div class="giay" id="giay" tabindex="0" role="group" aria-label="Trang giấy"><div id="chu"></div><svg viewBox="0 0 160 110" aria-hidden="true"><use href="#meo" width="160" height="110"/></svg></div>
+    </div>
+  </div>
+  <div id="khoiPhim"><div class="bp" id="bp"></div><p class="ghi">Em nhấn phím trên bàn phím thật, hoặc bấm vào phím trong hình.</p></div>
+</div>
+
+<div class="pb" id="ai" hidden>
+  <div class="cot" style="--g:#d5f1f6;--m:#0b566b">
+    <h3>Nhờ AI vẽ hình minh họa</h3>
+    <p>Yêu cầu gửi cho AI để tạo hình ảnh được gọi là <b>prompt</b>. Prompt nên rõ ràng, ngắn gọn và an toàn. Em mô tả đủ 4 ý:</p>
+    <div class="ai">
+      <ul class="cau">
+        <li style="--k:#15803d"><small>Đối tượng cần vẽ</small><b>“Tạo minh họa một cây xanh</b></li>
+        <li style="--k:#2457d6"><small>Bối cảnh</small><b>trong sân trường,</b></li>
+        <li style="--k:#b02456"><small>Phong cách hình ảnh</small><b>phong cách hoạt hình,</b></li>
+        <li style="--k:#b88600"><small>Mục đích sử dụng trong học tập</small><b>phù hợp với học sinh tiểu học.”</b></li>
+      </ul>
+      <svg viewBox="0 0 250 170" role="img" aria-label="Hình hoạt hình một cây xanh trong sân trường"><path d="M0 0h250v170H0z" fill="#bfe3f5"/><path d="M0 124h250v46H0z" fill="#a8d99a"/><g stroke="#1b2a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M112 70h128v58H112z" fill="#ffe3a8"/><path d="M104 70l16-24h112l16 24z" fill="#ef6f6c"/><path d="M152 82h18v18h-18zM206 82h18v18h-18z" fill="#fff"/><path d="M179 94h18v34h-18z" fill="#c98a52"/><path d="M188 46V20h22v13h-22" fill="#ef6f6c"/><path d="M62 98h20l5 52H57z" fill="#a8703c"/><path d="M34 102c-24-2-28-32-8-38-4-24 22-36 38-24 14-18 46-8 42 16 20 6 18 40-6 42-16 14-50 16-66 4z" fill="#58b368"/><path d="M48 70q6-6 12 0M80 70q6-6 12 0M62 82q8 8 16 0" fill="none"/></g></svg>
+    </div>
+  </div>
+  <div class="cot" style="--g:#ffe1ea;--m:#b02456"><h3>Em không nên dùng AI để tạo hình ảnh</h3><div class="luoi cam4" id="cam4"></div></div>
+</div>
+</template>
+
+<script src="../../gui-sao.js"></script>
+<script src="../../spark2/hoc-nhanh/kit.js"></script>
+<script>
+// Học xong: hiện thông báo hỏi lớp, em bấm "Em học lớp 3A3" mới tải danh sách tên (họ tên thật, đừng tải sẵn).
+// Danh sách trống, bị chặn hay mất mạng thì về khung nộp bài cũ, gõ tên K12.
+const guiGoc = guiSao, MAY_CHU = "https://snowt.tuyethn3136.workers.dev";
+guiSao = function (sau, bai, ten, sao, daGui, cau) {
+  const cu = guiGoc(sau, bai, ten, sao, daGui, cau), giu = document.createElement("div"); // giu: chỗ đứng trên trang, kit gỡ khi học lại
+  cu.replaceWith(giu);
+  const f = document.createElement("form"), hop = document.createElement("dialog"); f.className = "nopTen"; hop.id = "hopTen"; hop.setAttribute("aria-labelledby", "tenHop");
+  f.innerHTML = `<button class="btn main" type="button" data-lop>Em học lớp 3A3</button><label hidden>Tên của em<select required><option value="">Chọn tên của em</option></select></label><button class="btn main" type="submit" hidden>Nộp bài</button><p class="bao2" role="status"></p><button class="btn" type="button" data-khac>Em học lớp khác</button>`;
+  hop.innerHTML = `<h2 id="tenHop">Em đã học xong!</h2><p>Em nộp ${sao} sao cho thầy cô nhé.</p><button class="phu" type="button" data-dong>Để sau</button>`;
+  const lop = f.querySelector("[data-lop]"), chon = f.querySelector("select"), nut = f.querySelector("[type=submit]"), bao = f.querySelector("p"), khac = f.querySelector("[data-khac]"), dong = hop.querySelector("[data-dong]");
+  const noi = (t, c = "") => { bao.textContent = t; bao.className = "bao2 " + c; };
+  const goK12 = () => { f.remove(); giu.append(cu); hop.close(); cu.querySelector("[data-ai=truong]").click(); cu.scrollIntoView({ block: "center" }); };
+  lop.onclick = async () => {
+    lop.disabled = true; noi("Đang tìm lớp của em…");
+    try {
+      const r = await fetch(MAY_CHU + "/api/tram?lv=1"), ds = r.ok ? await r.json() : [];
+      if (!ds.length) return goK12();
+      ds.forEach(x => chon.append(new Option(x.n, x.u))); // Option: tên luôn là chữ, không thành mã
+      noi(""); lop.hidden = true; chon.parentNode.hidden = nut.hidden = false; khac.textContent = "Em không thấy tên mình"; chon.focus();
+    } catch { goK12(); }
+  };
+  chon.onchange = () => { noi(""); nut.disabled = false; };
+  f.onsubmit = async e => {
+    e.preventDefault(); nut.disabled = true; noi("Đang nộp…");
+    try {
+      const r = await fetch(MAY_CHU + "/api/bai-hoc/sao", { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ username: chon.value, bai, ten, sao, ...cau }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.name) throw new Error(d.error || "Chưa nộp được, em thử lại nhé!");
+      noi(`Đã nộp ${sao} sao cho ${d.name}, lớp ${d.class}.`, "duoc"); khac.hidden = true; dong.textContent = "Đóng"; dong.focus(); daGui?.();
+    } catch (err) { noi(err instanceof TypeError ? "Không kết nối được, em thử lại nhé!" : err.message, "loi2"); nut.disabled = false; }
+  };
+  khac.onclick = goK12;
+  dong.onclick = () => hop.close();
+  hop.onclose = () => { if (!cu.isConnected) giu.append(f); hop.remove(); }; // đóng hộp thì khung chọn tên vẫn nằm trên trang
+  hop.querySelector("p").after(f); document.body.append(hop); hop.showModal();
+  return giu;
+};
+Object.assign(ICON, {
+  tro: '<path d="M12 4v16" stroke-width="3"/><path d="M3 8h4M3 16h4M17 8h4M17 16h4"/>',
+  chuI: '<path d="M8 3c2 0 4 1 4 3 0-2 2-3 4-3M8 21c2 0 4-1 4-3 0 2 2 3 4 3M12 6v12"/>',
+  shift: '<path d="M12 4 4 12h4v7h8v-7h4z"/>',
+  caps: '<path d="M12 3 4 11h4v5h8v-5h4zM8 20h8"/>',
+  tab: '<path d="M3 5v14M8 12h13M16 7l5 5-5 5"/>',
+  xoaTrai: '<path d="M21 5H9l-7 7 7 7h12zM17 9l-6 6M11 9l6 6"/>',
+  xoaPhai: '<path d="M3 5h12l7 7-7 7H3zM7 9l6 6M13 9l-6 6"/>',
+  enter: '<path d="M20 5v8H5M10 8l-5 5 5 5"/>',
+  buon: '<circle cx="12" cy="12" r="9"/><path d="M8 17q4-4 8 0M9 9v1M15 9v1"/>',
+  ma: '<path d="M5 21V11a7 7 0 0 1 14 0v10l-3-2-2 2-2-2-2 2-2-2zM10 10v1M14 10v1"/>',
+  the: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16q3-3 6 0M14 10h5M14 14h4"/>',
+});
+hocNhanh({
+  ma: "spark1-b21", ten: "Bài 21: Nhập, chọn và tìm kiếm văn bản",
+  tua: "Nhập, chọn và tìm kiếm văn bản", buoc2: "Làm thử", h1: "Bốn điều cần nhớ", h2: "Em làm thử nhé",
+  the: [
+    ["tro", "Con trỏ soạn thảo", "Vạch đứng nhấp nháy", "Cho biết <b>vị trí</b> chữ sẽ hiện ra khi em gõ"],
+    ["chuI", "Con trỏ chuột", "Dạng chữ I", "Ra ngoài vùng soạn thảo có thể đổi thành <b>mũi tên</b>"],
+    ["shift", "Phím Shift", "Nhấn giữ", "Viết hoa <b>một hoặc vài chữ</b>. Thả ra là chữ thường"],
+    ["caps", "Phím Caps Lock", "Bật, tắt", "Viết hoa <b>nhiều chữ liên tục</b>. Nhấn lại để tắt"],
+  ],
+  viec: { ten: "Bốn phím hay dùng", ds: [
+    ["tab", "Tab", "thụt lề: đẩy đầu dòng lùi vào nửa inch (hơn 1 cm)"],
+    ["xoaTrai", "Backspace", "xóa kí tự bên trái con trỏ"],
+    ["xoaPhai", "Delete", "xóa kí tự bên phải con trỏ"],
+    ["enter", "Enter", "xuống dòng, bắt đầu đoạn mới. Máy Apple ghi là Return"],
+  ] },
+  // câu 1-3 giữ nguyên lời K3_B21.pptx (slide 21-23), chỉ đổi thứ tự phương án vì ppt để đáp án đều ở A; câu 4-8 dezine soạn thêm
+  cau: [
+    { hoi: "Em chọn một đáp án", t: "Bạn nên nhấn phím đặc biệt nào trên bàn phím tiêu chuẩn để bắt đầu một đoạn mới trong tài liệu văn bản?", o: ["Backspace/Delete", "Tab", "Enter/Return", "Esc", "Caps Lock"], d: 2, g: "Phím Enter xuống dòng và bắt đầu đoạn mới. Máy Apple ghi phím này là Return." },
+    { hoi: "Em chọn một đáp án", t: "Nhi muốn tham gia một trang mạng xã hội mới nổi tiếng. Để đăng ký, cô ấy phải điền vào một biểu mẫu trực tuyến. Nhi nên giữ phím nào trong khi gõ để chỉ viết hoa chữ cái đầu tiên trong tên của cô ấy?", o: ["Shift", "Alt", "Caps Lock", "Enter"], d: 0, g: "Giữ Shift để viết hoa một chữ. Caps Lock thì viết hoa mọi chữ." },
+    { hoi: "Em chọn một đáp án", t: "Nhi đang viết một báo cáo trên máy tính của mình. Bạn ấy được yêu cầu thụt lề dòng đầu tiên của mỗi đoạn một nửa inch. Nhi nên nhấn phím nào (một lần) để thụt lề chính xác dòng đầu tiên?", o: ["Caps Lock", "Alt", "Shift", "Tab"], d: 3, g: "Nhấn Tab một lần, đầu dòng lùi vào nửa inch." },
+    { hoi: "Em chọn một đáp án", t: "Em gõ nhầm một chữ. Con trỏ soạn thảo đang đứng ngay sau chữ đó. Em nhấn phím nào để xóa?", o: ["Delete", "Backspace", "Tab", "Enter"], d: 1, g: "Chữ nhầm nằm bên trái con trỏ, nên em nhấn Backspace." },
+    { hoi: "Em chọn một đáp án", t: "Em muốn chọn một từ trong tài liệu. Em làm cách nào?", o: ["Nhấn Ctrl + A", "Nhấn phím Tab", "Nhấp đúp vào từ đó", "Nhấp 3 lần vào từ đó"], d: 2, g: "Nhấp đúp là chọn một từ. Nhấp 3 lần thì chọn cả đoạn." },
+    { hoi: "Em chọn một đáp án", t: "Em muốn tìm một từ trong tài liệu dài. Em nhấn tổ hợp phím nào?", o: ["Ctrl + F", "Ctrl + A", "Shift + A", "Shift + F"], d: 0, g: "Ctrl + F mở ô tìm kiếm. F là chữ đầu của Find, nghĩa là tìm." },
+    { hoi: "Em chọn một đáp án", t: "Yêu cầu em gửi cho AI để tạo hình ảnh được gọi là gì?", o: ["Find", "Home", "Tab", "Prompt"], d: 3, g: "Prompt nên rõ ràng, ngắn gọn và an toàn." },
+    { hoi: "Em chọn một đáp án", t: "Việc nào em không nên nhờ AI làm?", o: ["Vẽ cây xanh cho bài học", "Tạo hình làm bạn xấu hổ", "Vẽ con mèo hoạt hình", "Vẽ sân trường buổi sáng"], d: 1, g: "Hình làm người khác xấu hổ sẽ khiến bạn buồn, em không nên tạo." },
+  ],
+  nho: ["<b>Backspace</b> xóa bên trái, <b>Delete</b> xóa bên phải con trỏ", "<b>Nhấp đúp</b> chọn một từ, <b>nhấp 3 lần</b> chọn một đoạn, <b>Ctrl + A</b> chọn tất cả", "<b>Ctrl + F</b> để tìm chữ trong tài liệu", "<b>Prompt</b> gửi cho AI phải rõ ràng, ngắn gọn, an toàn"],
+});
+
+document.querySelector("#cam4").innerHTML = [["users", "Giống bạn bè, giáo viên hoặc người thật", "nếu chưa được phép"], ["buon", "Làm người khác xấu hổ"], ["ma", "Gây sợ hãi, xúc phạm hoặc không phù hợp"], ["the", "Có thông tin cá nhân"]]
+  .map(([i, t, n]) => `<figure><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[i]}</svg><figcaption>${t}${n ? `<small>${n}</small>` : ""}</figcaption></figure>`).join("");
+
+/* Làm thử trên trang giấy. Dấu | là con trỏ soạn thảo, mỗi phần tử là một đoạn, \t đầu đoạn là thụt lề. */
+(() => {
+  const $ = s => document.querySelector(s);
+  const A = "Nhi có một chú mèo con. Mèo con thích nằm ngoài sân.", B = "Buổi sáng, mèo con chạy theo bướm. Buổi tối, mèo con ngủ trong giỏ.";
+  const k = t => `<kbd>${t}</kbd>`;
+  const VIEC = [
+    ["Nhập", { v: `Nhấn phím ${k("Tab")} để đầu dòng lùi vào`, phim: "Tab", truoc: ["|" + A], sau: ["\t|" + A], ok: "Đầu dòng đã lùi vào. Đó là thụt lề." },
+      { v: `Nhấn ${k("Backspace")} để xóa chữ o thừa bên trái con trỏ`, phim: "Backspace", truoc: ["Nhi có một chú mèoo| con."], sau: ["Nhi có một chú mèo| con."], ok: "Backspace xóa kí tự bên trái con trỏ." },
+      { v: `Nhấn ${k("Delete")} để xóa chữ m thừa bên phải con trỏ`, phim: "Delete", truoc: ["Nhi có một chú |mmèo con."], sau: ["Nhi có một chú |mèo con."], ok: "Delete xóa kí tự bên phải con trỏ." },
+      { v: `Nhấn ${k("Enter")} để bắt đầu đoạn mới`, phim: "Enter", truoc: [A + " |" + B], sau: [A, "|" + B], ok: "Đã có đoạn mới. Máy Apple ghi phím này là Return." },
+      { v: `Giữ ${k("Shift")} rồi gõ ${k("N")} để viết hoa tên Nhi`, phim: "N", kem: "Shift", truoc: ["|hi có một chú mèo con."], sau: ["N|hi có một chú mèo con."], ok: "Chỉ một chữ viết hoa. Thả Shift ra là chữ thường trở lại." }],
+    ["Chọn", { v: "Nhấp đúp vào từ “bướm”", chon: "tu", ok: "Em đã chọn một từ." },
+      { v: `Giữ ${k("Ctrl")} rồi nhấp vào câu đầu tiên`, chon: "cau", kem: "Ctrl", ok: "Em đã chọn cả câu." },
+      { v: "Nhấp 3 lần vào đoạn đầu tiên", chon: "doan", ok: "Em đã chọn cả đoạn. Cách khác: nhấp đúp ở lề bên trái đoạn văn." },
+      { v: `Giữ ${k("Shift")} rồi nhấp vào từ “sáng”`, chon: "lien", kem: "Shift", ok: "Em đã chọn văn bản liên tục từ con trỏ tới từ “sáng”." },
+      { v: `Nhấn ${k("Ctrl")} + ${k("A")} để chọn hết`, phim: "A", kem: "Ctrl", chon: "het", ok: "Em đã chọn hết. Cách khác: nhấp 3 lần ở lề bên trái đoạn văn." }],
+    ["Tìm", { v: `Nhấn ${k("Ctrl")} + ${k("F")}, hoặc bấm Find`, phim: "F", kem: "Ctrl", tim: true, ok: "Em tìm thấy rồi. Các từ “con” được tô vàng." }],
+  ];
+  const TAC = { Tab: "Tab dùng để thụt lề.", Backspace: "Backspace xóa bên trái con trỏ.", Delete: "Delete xóa bên phải con trỏ.", Enter: "Enter dùng để xuống dòng.", "Caps Lock": "Caps Lock viết hoa mọi chữ." };
+  const xong = VIEC.map(([, ...d]) => d.map(() => false));
+  let veXong = false, xemAi = false, c = 0, i = 0, giu = new Set(), lan = 0, luc = 0, tuTruoc = -1, tu = [];
+  const viec = () => VIEC[c][i + 1];
+
+  // bàn phím: số là số ô trống nằm trước phím
+  const phim = (t, o) => `<button type="button" data-p="${t}" style="grid-column:span ${o}">${t}</button>`, trong = n => "<i></i>".repeat(n);
+  $("#bp").innerHTML = trong(12) + phim("Backspace", 6) + phim("Delete", 4)
+    + phim("Tab", 4) + trong(13) + `<i class="trong" style="grid-column:span 4"></i>`
+    + phim("Caps Lock", 5) + phim("A", 2) + trong(2) + phim("F", 2) + trong(7) + phim("Enter", 5) + `<i class="trong" style="grid-column:span 2"></i>`
+    + phim("Shift", 6) + trong(5) + phim("N", 2) + trong(4) + `<i style="grid-column:span 5"></i><i class="trong" style="grid-column:span 3"></i>`
+    + phim("Ctrl", 5) + trong(2) + `<i style="grid-column:span 13"></i>` + trong(4) + `<i class="trong" style="grid-column:span 4"></i>`;
+  const nutPhim = t => $(`#bp [data-p="${t}"]`);
+  const giuPhim = (t, co) => { co ? giu.add(t) : giu.delete(t); nutPhim(t).classList.toggle("nhan", co); nutPhim(t).setAttribute("aria-pressed", co); };
+  const thaHet = () => { giuPhim("Shift", false); giuPhim("Ctrl", false); };
+
+  function ve(doan, tach) {
+    tu = []; let cau = 0;
+    $("#chu").innerHTML = doan.map((d, p) => {
+      const lui = d[0] === "\t", tro = '<span class="tro"></span>'; if (p) cau++;
+      if (!tach) return `<p${lui ? ' class="lui"' : ""}>${d.replace("\t", "").replace("|", tro)}</p>`;
+      return "<p>" + (p === 0 ? '<span id="troDau"></span>' : "") + d.split(" ").map(w => { tu.push({ w: w.replace(/[.,]/g, "").toLowerCase(), p, cau }); if (w.endsWith(".")) cau++; return `<span class="tu" data-i="${tu.length - 1}">${w.replace(/^[^.,]+/, "<b>$&</b>")} </span>`; }).join("") + "</p>";
+    }).join("");
+  }
+  const to = (loc, mau = "xanh") => document.querySelectorAll("#chu .tu").forEach(e => { e.classList.remove("xanh", "vang", "mot"); if (loc(tu[e.dataset.i], +e.dataset.i)) e.classList.add(mau); });
+  const noi = (t, kieu = "") => { $("#loinhan").className = "loinhan " + kieu; $("#loinhan").innerHTML = t;
+    $("#mat").innerHTML = `<svg class="may" viewBox="0 0 132 124" aria-hidden="true" fill="none" stroke="#16324a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M54 92h24l4 16H50z" fill="#8dbbf5"/><path d="M36 110h60"/><rect x="20" y="20" width="92" height="72" rx="17" fill="#a9cdfa"/><rect x="31" y="31" width="70" height="50" rx="9" fill="#fff"/>${MAT[kieu || "nhac"]}</svg>`; };
+  const moTim = co => { $("#nav").hidden = !co; $("#giua").classList.toggle("tim", co); };
+
+  const tich = `<svg class="ic" viewBox="0 0 24 24" role="img" aria-label="đã xong">${ICON.check}</svg>`;
+  const veChang = () => $("#chang").innerHTML = [...VIEC.map(x => x[0]), "Nhờ AI"].map((t, j) => `<button type="button" data-c="${j}" aria-pressed="${j === (xemAi ? VIEC.length : c)}">${t}${xong[j]?.every(Boolean) ? tich : ""}</button>`).join("");
+  function moAi(co) { xemAi = co; $("#ai").hidden = !co; $(".lam").hidden = co; if (co) { veChang(); scrollTo({ top: 0 }); } }
+  function veViec(focus = true) {
+    moAi(false); const v = viec(), n = xong[c].length;
+    thaHet(); lan = 0; document.querySelectorAll(".goi").forEach(e => e.classList.remove("goi"));
+    veChang();
+    $("#so").textContent = `${VIEC[c][0]} văn bản: việc ${i + 1}/${n}`; $("#viec").innerHTML = v.v; noi("");
+    moTim(false); $("#nutFind").hidden = !v.tim; $("#khoiPhim").hidden = !v.phim && !v.kem; document.querySelectorAll("#bp button").forEach(b => b.disabled = ![v.phim, v.kem].includes(b.dataset.p)); $("#oTim").value = ""; $("#soKq").textContent = "";
+    ve(v.truoc || [A, B], !v.truoc);
+    if (v.chon === "lien") $("#troDau").className = "tro";
+    goi(); nut(false);
+    if (focus) $("#giay").focus({ preventScroll: true });
+  }
+  function nut(da) {
+    const cuoi = i === xong[c].length - 1, het = cuoi && c === VIEC.length - 1;
+    $("#nutViec").innerHTML = het && da ? '<button type="button" class="btn main" data-ai>Sang phần Nhờ AI</button>'
+      : `<button type="button" class="${da ? "btn main" : "boqua"}" data-tiep>${!da ? "Bỏ qua" : cuoi ? `Sang phần ${VIEC[c + 1]?.[0]}` : "Việc tiếp theo"}</button>`;
+    if (da) $("#nutViec").firstChild.focus({ preventScroll: true });
+  }
+  function dat() {
+    xong[c][i] = true; const v = viec(); thaHet();
+    if (v.sau) ve(v.sau);
+    document.querySelectorAll(".goi, .dich").forEach(e => e.classList.remove("goi", "dich"));
+    veChang();
+    noi(v.ok, "ok"); veXong = true; nut(true);
+  }
+    const moi = f => { veXong = false; veViec(f); };
+  const goi = () => { const v = viec(); [v.phim, v.kem].forEach(p => p && nutPhim(p).classList.add("goi"));
+    document.querySelectorAll("#chu .tu").forEach(e => e.classList.toggle("dich", { tu: x => x.w === "bướm", cau: x => x.cau === 0, doan: x => x.p === 0, lien: x => x.w === "sáng" }[v.chon]?.(tu[e.dataset.i]) || false)); };
+  const sai = t => { noi(t, "bad"); goi(); };
+
+  function moFind() { moTim(true); $("#khoiPhim").hidden = true; $("#oTim").focus({ preventScroll: true }); $("#viec").innerHTML = `Gõ chữ ${k("con")} vào ô tìm kiếm`; noi(""); thaHet(); document.querySelectorAll(".goi").forEach(e => e.classList.remove("goi")); }
+  function bam(p) {
+    const v = viec(); if (veXong || (v.tim && !$("#nav").hidden)) return;
+    if (p === v.phim && (!v.kem || giu.has(v.kem))) return v.tim ? moFind() : (v.chon && to(() => true), dat());
+    if (p === v.phim) return sai(`Em giữ phím ${v.kem} trước, rồi mới nhấn ${p} nhé.`);
+    if (TAC[p]) sai(TAC[p]);
+    else if (v.phim) sai(`Em tìm phím ${v.phim} đang sáng nhé.`);
+  }
+
+  const TEN = { Shift: "Shift", Control: "Ctrl", Meta: "Ctrl", CapsLock: "Caps Lock" }, CHU = { KeyA: "A", KeyF: "F", KeyN: "N" }; // dùng code cho chữ cái để Unikey không làm lệch
+  const dangXem = () => $("#giay").offsetWidth > 0;
+  document.addEventListener("keydown", e => {
+    if (!dangXem()) return;
+    const p = CHU[e.code] || TEN[e.key] || e.key, ctrl = e.ctrlKey || e.metaKey;
+    if (e.repeat) { if (["Enter", "Tab", "Backspace"].includes(p) && e.target.id !== "oTim") e.preventDefault(); return; } // giữ lì phím không được nhảy việc
+    if (p === "Shift" || p === "Ctrl") return giuPhim(p, true);
+    if (e.target.id === "oTim" && !(ctrl && p === "F")) return;
+    if (ctrl && !["A", "F"].includes(p) || e.altKey) return;
+    if (p === "Tab" && (viec().phim !== "Tab" || veXong || e.shiftKey)) return; // chỉ việc thụt lề mới dùng Tab, còn lại để di chuyển như thường
+    if (p === "Enter" && e.target.closest("button")) return;
+    if (!nutPhim(p)) return;
+    if (p !== "Caps Lock") e.preventDefault();
+    const b = nutPhim(p); b.classList.add("nhan"); setTimeout(() => b.classList.remove("nhan"), 180);
+    bam(p);
+  });
+  document.addEventListener("keyup", e => { const p = TEN[e.key]; if (p === "Shift" || p === "Ctrl") giuPhim(p, false); });
+  addEventListener("blur", thaHet);
+  $("#bp").addEventListener("click", e => {
+    const p = e.target.closest("button")?.dataset.p; if (!p) return;
+    p === "Shift" || p === "Ctrl" ? giuPhim(p, !giu.has(p)) : bam(p);
+  });
+  $("#nutFind").onclick = () => viec().tim ? !veXong && $("#nav").hidden && moFind() : noi("Find dùng để tìm chữ. Em sẽ thử ở phần Tìm nhé.");
+
+  $("#giay").addEventListener("click", e => {
+    const v = viec(), s = e.target.closest(".tu"); if (!s || !v.chon || veXong) return;
+    const n = +s.dataset.i, t = tu[n], shift = e.shiftKey || giu.has("Shift"), ctrl = e.ctrlKey || e.metaKey || giu.has("Ctrl");
+    lan = e.timeStamp - luc < 600 && (n === tuTruoc || v.chon === "doan" && tu[tuTruoc]?.p === t.p) ? lan + 1 : 1; luc = e.timeStamp; tuTruoc = n;
+    if (ctrl) { to(x => x.cau === t.cau); return v.chon !== "cau" ? sai("Giữ Ctrl rồi nhấp là chọn một câu.") : t.cau === 0 ? dat() : sai("Đây là câu khác. Em nhấp vào câu đầu tiên nhé."); }
+    if (shift && v.chon === "lien") { to((x, j) => j <= n); return t.w === "sáng" ? dat() : sai("Gần đúng rồi. Em nhấp vào từ “sáng” nhé."); }
+    if (lan === 1) { to(() => false); return v.kem && v.chon !== "het" ? sai(`Em giữ phím ${v.kem} rồi mới nhấp nhé.`) : 0; }
+    if (lan === 2) { to((x, j) => j === n, "mot"); return v.chon !== "tu" ? 0 : t.w === "bướm" ? dat() : sai("Em vừa chọn từ khác. Em nhấp đúp vào từ “bướm” nhé."); }
+    to(x => x.p === t.p); if (v.chon === "doan") t.p === 0 ? dat() : sai("Đây là đoạn thứ hai. Em nhấp 3 lần vào đoạn đầu tiên nhé.");
+  });
+  $("#oTim").addEventListener("input", e => {
+    const q = e.target.value.trim().toLowerCase().normalize("NFC"), so = q ? tu.filter(x => x.w.includes(q)).length : 0;
+    to(x => q && x.w.includes(q), "vang"); $("#soKq").textContent = q ? `${so} kết quả` : "";
+    if (q === "con" && !veXong) dat();
+  });
+  $("#chang").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (+b.dataset.c === VIEC.length) return moAi(true); c = +b.dataset.c; i = 0; moi(); });
+  $("#nutViec").addEventListener("click", e => {
+    if (e.target.closest("[data-ai]")) return moAi(true);
+    if (!e.target.closest("[data-tiep]")) return;
+    if (++i === xong[c].length) { if (c === VIEC.length - 1) { i--; return moAi(true); } c++; i = 0; } moi();
+  });
+  $("#again").addEventListener("click", () => { xong.forEach(x => x.fill(false)); c = i = 0; moi(false); });
+  moi(false);
+})();
+</script>
+</body>
+</html>
