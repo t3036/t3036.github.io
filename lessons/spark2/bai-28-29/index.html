@@ -77,6 +77,8 @@ figcaption{font-size:16px;text-align:center;margin-top:6px;opacity:.75}
 .ctx{display:block;font-weight:600;font-size:.88em;color:#46557f;margin-bottom:6px}
 .fb{min-height:32px;font-weight:900;margin-top:8px}
 .fb.good{color:var(--ok)}.fb.bad{color:var(--no)}
+.gt{display:block;margin-top:4px;font-weight:600;font-size:19px;line-height:1.5;color:#33406b}
+.sort-item .fb{grid-column:1/-1;margin:0}.sort-item .fb:empty{display:none}
 .shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .nextbar{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
@@ -329,6 +331,29 @@ const Q = {
   nen:{q:'Tập tin tài liệu của em quá lớn.\nCách nào giúp giảm kích thước tập tin?',o:['Lưu dưới dạng tài liệu hỗ trợ Macro','Ẩn tất cả các đánh dấu (Markup)','Hạn chế chỉnh sửa (Restrict Editing)','Nén ảnh (Compress the Pictures) trong tài liệu'],a:[3]},
 };
 
+// Lời mách khi sai và lời giải thích khi xong, theo mã câu: [mách, vì sao]
+const GT = {
+  congtac:['Em nhớ lại: cộng tác là làm một mình hay làm cùng nhau?','Cộng tác là nhiều người cùng làm và <b>chia sẻ ý tưởng</b> để hoàn thành việc chung. Làm nhanh hay điểm cao không phải là cộng tác.'],
+  thichhop:['Việc nào giúp em học tốt mà không làm phiền ai?','Làm bài nhóm bằng công nghệ giúp cả nhóm <b>học tốt hơn</b>. Quay phim, ghi âm người khác khi chưa xin phép là không tôn trọng họ.'],
+  binhduyet:['Bình duyệt là xem sản phẩm hay chấm điểm con người?','Bình duyệt là xem và góp ý <b>sản phẩm</b> của bạn học, không phải chấm điểm hay xếp loại bạn.'],
+  quytrinh:['Các bạn đang đọc và góp ý bài của nhau. Việc đó tên là gì?','Bạn học <b>đọc, sửa và bình luận</b> bài của nhau chính là bình duyệt.'],
+  phanhoi:['Phản hồi là lời nói giúp bài của bạn tốt hơn.','Phản hồi là lời <b>nhận xét, đề xuất</b> để kết quả tốt hơn, không phải để hơn thua.'],
+  chiase:['Các bạn cùng lớp là những người “ngang hàng” với em.','Bạn cùng lớp là người <b>ngang hàng</b> với em, nên gọi là đánh giá ngang hàng. <b>Xuất bản</b> là đưa bài đã hoàn chỉnh cho mọi người xem.'],
+  vidubd:['Em tìm câu có đủ hai ý: bạn học góp ý, và bài chưa đưa ra cho mọi người xem.','Bạn học góp ý <b>trước khi xuất bản</b> (đưa bài ra cho mọi người xem) thì em còn kịp sửa. Cha mẹ, giáo viên không phải bạn ngang hàng. Còn “đưa ra ý kiến về sản phẩm của từng người khác” chỉ nói chung chung, không rõ là bạn học góp ý để sửa bài.'],
+  chinhsua:['Sau khi chỉnh sửa, bài của em thay đổi thế nào?','Chỉnh sửa là <b>tìm lỗi và sửa lỗi</b> để bài hoàn chỉnh hơn.'],
+  hai:['Tìm hai việc giúp các bạn trong nhóm hiểu nhau.','<b>Lắng nghe</b> và <b>nói rõ ràng</b> giúp cả nhóm hiểu nhau. Chỉnh câu chữ, cấu trúc bài là việc sửa bài.'],
+  quantrong:['Việc nào giúp cả nhóm chọn được ý tưởng tốt?','<b>Xác thực ý tưởng</b> là cùng xem ý tưởng có điểm mạnh, điểm yếu nào rồi cả nhóm đồng ý.'],
+  quamang:['Làm việc qua mạng thì có cần ở gần nhau hay cùng tuổi không?','Qua mạng, mọi người ở đâu, bao nhiêu tuổi cũng làm chung được, miễn là <b>ai cũng góp sức</b> và làm phần việc của mình.'],
+  ba:['Bạn thân hay từng làm chung có bắt buộc không? Em chọn những việc cả nhóm cần <b>làm</b>.','Nhóm giỏi cần <b>lắng nghe và góp sức, mục tiêu rõ ràng, tập trung</b>. Chưa quen nhau vẫn cộng tác tốt được.'],
+  khong:['Câu hỏi có chữ KHÔNG. Em tìm việc làm nhóm mất vui.','Phải <b>hiểu ý bạn trước</b> rồi mới góp ý. Phê bình khi chưa hiểu dễ sai và làm bạn buồn.'],
+  loiich:['Cần có gì thì mới mở được tài liệu trên đám mây?','Tài liệu trên đám mây mở được ở <b>nơi có Internet</b>, và mọi người <b>thấy các thay đổi đã lưu</b>. Đám mây không phải lúc nào cũng miễn phí, và dùng Wi-Fi vẫn được, không cần dây.'],
+  quyen:['Em nhớ ba quyền: xem, bình luận, chỉnh sửa.','<b>Quyền chia sẻ</b> cho em chọn mỗi người được xem, bình luận hay chỉnh sửa. Xuất và nhập chỉ là đưa tài liệu ra hoặc vào một chương trình.'],
+  thaido:['Em chọn những việc làm cả nhóm vui và ai cũng có phần.','Nhóm tốt thì <b>tôn trọng, lắng nghe</b>, ai cũng làm phần của mình. Để một người làm hết là không công bằng.'],
+  batdong:['Làm sao để Minh hiểu ý Lan mà không buồn?','Lan <b>nghe hết rồi góp ý nhẹ nhàng</b> thì Minh không buồn và nhóm tìm được cách hay hơn.'],
+  nen:['Phần nào trong tài liệu thường nặng nhất?','Ảnh thường nặng nhất, <b>nén ảnh</b> làm tập tin nhỏ lại. Macro là chuỗi thao tác máy tự làm, Markup là dấu sửa bài, hạn chế chỉnh sửa là khóa không cho sửa: cả ba không làm tập tin nhẹ đi.'],
+};
+const gt=(key,i)=>`<span class="gt">${GT[key][i]}</span>`;
+
 // ---------- Trạng thái & tiện ích ----------
 const KEY='spark2-b28-29';
 const save=JSON.parse(localStorage.getItem(KEY)||'{}'); // {done:{id:true}, stars:n, best:n}
@@ -396,10 +421,10 @@ function mcq(key,act,oneShot){ // một câu trắc nghiệm; nhiều đáp án 
     [...box.children].forEach((b,i)=>{b.disabled||b.classList.remove('nope');if(pick.includes(i)&&!a.includes(i))b.classList.add('nope')});
     if(!right)[...box.children].forEach((b,i)=>{if(pick.includes(i)&&!a.includes(i)){b.classList.remove('sel');b.disabled=true}});
     if(right){el.dataset.over=1;[...box.children].forEach((b,i)=>{b.classList.toggle('yes',a.includes(i));b.classList.remove('sel')});
-      fb.className='fb good';fb.textContent=['🎉 Chính xác!','🌟 Giỏi quá!','👏 Đúng rồi!'][tries%3];beep(true);
+      fb.className='fb good';fb.innerHTML=['🎉 Chính xác!','🌟 Giỏi quá!','👏 Đúng rồi!'][tries%3]+gt(key,1);beep(true);
       el.dispatchEvent(new CustomEvent('done',{detail:{first:tries===1}}));act&&finish(act)}
-    else if(oneShot){el.reveal();fb.className='fb bad';fb.textContent='😮 Chưa đúng – đáp án đúng được tô xanh. Ghi nhớ nhé!';beep(false);el.dispatchEvent(new CustomEvent('done',{detail:{first:false}}))}
-    else{fb.className='fb bad';fb.textContent=multi?'🤔 Đáp án sai đã được gạch bỏ, em chọn thêm cho đủ nhé!':'🤔 Chưa đúng, thử lại nào!';beep(false);shake(el)}
+    else if(oneShot){el.reveal();fb.className='fb bad';fb.innerHTML='😮 Chưa đúng – đáp án đúng được tô xanh. Ghi nhớ nhé!'+gt(key,1);beep(false);el.dispatchEvent(new CustomEvent('done',{detail:{first:false}}))}
+    else{fb.className='fb bad';fb.innerHTML=(multi?'🤔 Đáp án sai đã được gạch bỏ, em chọn thêm cho đủ nhé!':'🤔 Chưa đúng, thử lại nào!')+gt(key,0);beep(false);shake(el)}
   }
   ($('.check',el).onclick=()=>{if(el.dataset.over)return;const pick=[...box.children].flatMap((b,i)=>b.classList.contains('sel')?[i]:[]);
     if(pick.length!==a.length){fb.className='fb bad';fb.textContent=multi?`👉 Em chọn đúng ${a.length} ô rồi bấm Kiểm tra nhé! (đang chọn ${pick.length})`:'👉 Em chọn một đáp án rồi bấm Kiểm tra nhé!';shake(el);return} // chưa chọn đủ thì không chấm
@@ -411,24 +436,25 @@ function quizCard(keys,title='Thử tài nào!'){
   const act=h(`<div class="card act lav"><h3>✏️ ${title}</h3></div>`);
   let left=keys.length;
   const ms=keys.map((k,i)=>{const m=mcq(k);m.classList.add('mot');if(i)m.style.marginTop='22px';m.addEventListener('done',()=>{mark(act,i);--left?cauTiep(m):finish(act)});act.append(m);return m});
-  act.restore=(l,all)=>(all&&act.classList.add('xem'),ms.forEach((m,i)=>{if(all||l.includes(i)){m.classList.add('xong');m.reveal();$('.fb',m).className='fb good';$('.fb',m).textContent='✅ Em đã trả lời đúng câu này.';left--}}));
+  act.restore=(l,all)=>(all&&act.classList.add('xem'),ms.forEach((m,i)=>{if(all||l.includes(i)){m.classList.add('xong');m.reveal();$('.fb',m).className='fb good';$('.fb',m).innerHTML='✅ Em đã trả lời đúng câu này.'+gt(keys[i],1);left--}}));
   return act;
 }
-function sorter(title,hint,bins,items){ // items: [text, chỉ số rổ đúng]
+function sorter(title,hint,bins,items){ // items: [text, chỉ số rổ đúng, vì sao]
   const act=h(`<div class="card act"><h3>${title}</h3><p class="say">${hint}</p></div>`);let left=items.length;
-  const rows=items.map(([t,k],j)=>{
-    const row=h(`<div class="sort-item mot"><span>${t}</span><div class="bins"></div></div>`);
-    row.solve=()=>{row.classList.add('right');$('.bins',row).children[k].classList.add('pick');left--};
+  const rows=items.map(([t,k,g],j)=>{
+    const row=h(`<div class="sort-item mot"><span>${t}</span><div class="bins"></div><div class="fb" aria-live="polite"></div></div>`);
+    const noi=(dung)=>{const f=$('.fb',row);f.className='fb '+(dung?'good':'bad');f.innerHTML=(dung?'✅ Đúng rồi!':'🤔 Chưa đúng, em chọn lại nhé!')+`<span class="gt">${g}</span>`};
+    row.solve=()=>{row.classList.add('right');$('.bins',row).children[k].classList.add('pick');noi(true);left--};
     bins.forEach((b,i)=>{const btn=h(`<button type="button">${b}</button>`);$('.bins',row).append(btn);
       btn.onclick=()=>{if(row.classList.contains('right'))return;
         if(i===k){row.solve();mark(act,j);beep(true);left?cauTiep(row):finish(act)}
-        else{beep(false);shake(row)}}});
+        else{noi(false);beep(false);shake(row)}}});
     return row});
   tron(rows).forEach(r=>act.append(r));
   act.restore=(l,all)=>(all&&act.classList.add('xem'),rows.forEach((r,j)=>(all||l.includes(j))&&(r.classList.add('xong'),r.solve())));
   return act;
 }
-function matcher(title,hint,pairs){ // bài nối: pairs [trái, phải]; cột phải được xáo trộn, nối đúng thì vẽ đường
+function matcher(title,hint,pairs){ // bài nối: pairs [trái, phải, lời mách]; cột phải được xáo trộn, nối đúng thì vẽ đường
   const act=h(`<div class="card act"><h3>${title}</h3><p class="say">${hint}</p><div class="match"><div class="mL"></div><svg class="mS" aria-hidden="true"></svg><div class="mR"></div></div><div class="fb" aria-live="polite"></div></div>`);
   const L=$('.mL',act),R=$('.mR',act),svg=$('.mS',act),fb=$('.fb',act),done=[];let sel=null,left=pairs.length;
   const cols=['#2f8cff','#13b5a6','#8b6cf6','#ff7a6b','#f59e0b','#16a34a'],col=i=>cols[i%cols.length];
@@ -439,7 +465,7 @@ function matcher(title,hint,pairs){ // bài nối: pairs [trái, phải]; cột 
     b.onclick=()=>{if(b.disabled)return;
       if(sel===null){say('👈 Em chọn một công cụ ở cột trái trước nhé!',false);shake(b);return}
       if(sel===i){link(i);mark(act,i);beep(true);say(left?'✅ Nối đúng rồi!':'🎉 Em đã nối đúng tất cả!',true);left||finish(act)}
-      else{beep(false);shake(b);shake(lb[sel]);say('🤔 Chưa đúng, em thử công dụng khác nhé!',false)}};return b});
+      else{beep(false);shake(b);shake(lb[sel]);say('🤔 Chưa đúng. '+pairs[sel][2],false)}};return b});
   [...rb].sort(()=>Math.random()-.5).forEach(b=>R.append(b));
   function link(i){[lb[i],rb[i]].forEach(b=>{b.disabled=true;b.classList.remove('on');b.classList.add('done');b.style.setProperty('--mc',col(i))});done.push(i);sel=null;left--;draw()}
   function draw(){const o=svg.getBoundingClientRect();
@@ -469,7 +495,7 @@ function fill(title,parts,chips){ // parts: chuỗi và {a:'đáp án'}
   chips.sort(()=>Math.random()-.5).forEach(c=>{const b=h(`<button type="button">${c}</button>`);$('.chips',act).append(b);
     b.onclick=()=>{const g=gaps[n];if(!g)return;
       if(c===g.ans){put(b);mark(act,n-1);beep(true);if(n===gaps.length){$('.fb',act).className='fb good';$('.fb',act).textContent='🎉 Em đã hoàn thành định nghĩa!';finish(act)}}
-      else{beep(false);shake(b);$('.fb',act).className='fb bad';$('.fb',act).textContent='Chưa hợp, thử từ khác nhé!'}}});
+      else{beep(false);shake(b);$('.fb',act).className='fb bad';$('.fb',act).textContent='Chưa hợp, em đọc lại cả câu rồi thử từ khác nhé!'}}});
   act.restore=(l,all)=>{const cnt=all?gaps.length:l.length;while(n<cnt){const ans=gaps[n].ans;put([...$('.chips',act).children].find(b=>b.textContent===ans))}};
   return act;
 }
@@ -529,9 +555,9 @@ const S=[
   const hieu=h('<p style="text-align:center;margin:20px 0 0"><button type="button" class="read" style="background:var(--sun);font-weight:900;font-size:24px">✅ Em đã đọc và hiểu</button></p>');
   $('button',hieu).onclick=()=>{beep(true);finish(doc)};doc.append(hieu);m.append(doc);
   m.append(sorter('🧺 Đâu là cộng tác?','Với mỗi tình huống, chọn 🤝 nếu là cộng tác, 🙅 nếu không phải.',['🤝 Cộng tác','🙅 Không phải'],[
-    ['Hai bạn cùng nhau vẽ một bức tranh cầu vồng',0],['Một bạn làm hết bài nhóm, các bạn khác ngồi chơi',1],
-    ['Nhóm bạn cùng xây mô hình ngôi nhà bằng bìa',0],['Mỗi bạn tự làm một kiểu, không ai nói chuyện với ai',1],
-    ['Cả nhóm cùng bàn cách giải một bài toán khó',0],['Chép bài của bạn khác mà không hỏi',1]]));
+    ['Hai bạn cùng nhau vẽ một bức tranh cầu vồng',0,'Hai bạn cùng làm một việc chung.'],['Một bạn làm hết bài nhóm, các bạn khác ngồi chơi',1,'Chỉ một bạn làm thì không phải là cùng nhau làm.'],
+    ['Nhóm bạn cùng xây mô hình ngôi nhà bằng bìa',0,'Cả nhóm góp sức làm ra một sản phẩm chung.'],['Mỗi bạn tự làm một kiểu, không ai nói chuyện với ai',1,'Không trao đổi thì không chia sẻ được ý tưởng.'],
+    ['Cả nhóm cùng bàn cách giải một bài toán khó',0,'Cả nhóm chia sẻ ý tưởng để giải một bài chung.'],['Chép bài của bạn khác mà không hỏi',1,'Chép bài là lấy công sức của bạn, không phải góp sức cùng bạn.']]));
   m.append(quizCard(['congtac']));
 }},
 {id:'kts',n:'Cộng tác số',em:'💻',les:'Bài 28',t:'Cộng tác kĩ thuật số',build(m){
@@ -564,10 +590,10 @@ const S=[
   roles.classList.add('big-flips');m.append(roles);
   m.append(daDoc());
   m.append(sorter('🎭 Việc này của ai?','Đọc từng việc và chọn đúng người phụ trách.',['⭐ Nhóm trưởng','✏️ Thư ký','⚙️ Thực hiện','🔍 Kiểm tra'],[
-    ['Điều phối công việc, phân chia nhiệm vụ cho các bạn',0],['Ghi lại ý kiến, quyết định và kế hoạch của nhóm',1],
-    ['Hoàn thành phần việc của mình đúng hạn',2],['Đọc lại, kiểm tra chất lượng sản phẩm',3],
-    ['Giải quyết khi nhóm gặp khó khăn hoặc bất đồng',0],['Lưu trữ tài liệu và kết quả của nhóm',1],
-    ['Đóng góp ý kiến và ý tưởng',2],['Góp ý để cải thiện sản phẩm trước khi nộp',3]]));
+    ['Điều phối công việc, phân chia nhiệm vụ cho các bạn',0,'Đây là người dẫn dắt, sắp xếp việc cho cả nhóm.'],['Ghi lại ý kiến, quyết định và kế hoạch của nhóm',1,'Đây là người ghi chép để cả nhóm không quên.'],
+    ['Hoàn thành phần việc của mình đúng hạn',2,'Đây là người trực tiếp làm ra sản phẩm.'],['Đọc lại, kiểm tra chất lượng sản phẩm',3,'Đây là người soát lại xem còn lỗi không.'],
+    ['Giải quyết khi nhóm gặp khó khăn hoặc bất đồng',0,'Bất đồng là khi các bạn không cùng ý. Lúc đó cần người dẫn dắt nhóm.'],['Lưu trữ tài liệu và kết quả của nhóm',1,'Người ghi chép cũng giữ tài liệu để cả nhóm tìm lại.'],
+    ['Đóng góp ý kiến và ý tưởng',2,'Người làm ra sản phẩm cũng góp ý tưởng cho sản phẩm đó.'],['Góp ý để cải thiện sản phẩm trước khi nộp',3,'Người soát lại sẽ chỉ ra chỗ cần sửa trước khi nộp.']]));
   m.append(quizCard(['thaido','batdong'],'Thái độ cần có khi làm việc nhóm'));
 }},
 {id:'cc',n:'Công cụ',em:'🧰',les:'Bài 28',t:'Công cụ cộng tác kĩ thuật số',build(m){
@@ -579,12 +605,13 @@ const S=[
     ['<b>☁️</b>Google Drive / OneDrive','<b>Lưu trữ và chia sẻ file</b> chung cho cả nhóm.','#d7f5f2',['cong-cu-2.jpg',[738,18,690,335]]]],null,true)),{className:'card tools5'}));
   m.append(daDoc());
   m.append(matcher('🔗 Nối công cụ với công dụng','Bấm một công cụ ở cột trái, rồi bấm công dụng đúng của nó ở cột phải.',[
-    ['📄 Google Docs / Google Slides','✍️ Nhiều người cùng chỉnh sửa tài liệu, slide'],['🎥 Google Meet / Zoom','📹 Họp nhóm qua video'],
-    ['🎓 Google Classroom / Microsoft Teams','🏫 Quản lí bài tập nhóm và trao đổi'],['🗂️ Trello / Padlet','📌 Sắp xếp, theo dõi tiến độ nhiệm vụ'],
-    ['☁️ Google Drive / OneDrive / Dropbox','📁 Lưu trữ và chia sẻ file chung']]));
+    ['📄 Google Docs / Google Slides','✍️ Nhiều người cùng chỉnh sửa tài liệu, slide','Docs là tài liệu chữ, Slides là bài trình chiếu.'],['🎥 Google Meet / Zoom','📹 Họp nhóm qua video','Meet trong tiếng Anh nghĩa là gặp gỡ.'],
+    ['🎓 Google Classroom / Microsoft Teams','🏫 Quản lí bài tập nhóm và trao đổi','Classroom trong tiếng Anh nghĩa là lớp học.'],['🗂️ Trello / Padlet','📌 Sắp xếp, theo dõi tiến độ nhiệm vụ','Công cụ này giống tấm bảng dán các việc cần làm.'],
+    ['☁️ Google Drive / OneDrive / Dropbox','📁 Lưu trữ và chia sẻ file chung','Drive giống một chiếc tủ chung trên mạng.']]));
 }},
 {id:'dm',n:'Đám mây',em:'☁️',les:'Bài 28',t:'Cộng tác trên đám mây',build(m){
   m.append(h(`<div class="card mint"><p class="big"><b>Cộng tác trên đám mây</b> là dùng công cụ và dịch vụ đám mây để <span class="hl">chia sẻ tài liệu</span>, <span class="hl">trao đổi ý kiến</span> và <span class="hl">theo dõi tiến độ</span> dự án.</p>
+  <p>☁️ <b>Đám mây</b> không phải là mây trên trời. Tài liệu được cất trên máy chủ ở Internet, không chỉ nằm trong máy của em, nên máy nào có mạng và được cho phép cũng mở được.</p>
   <p>✅ Truy cập tài liệu <b>ở bất cứ đâu</b> bằng thiết bị có kết nối Internet.<br>✅ Mọi người được chia sẻ tài liệu đều <b>xem được các thay đổi đã lưu</b>.</p></div>`));
   m.append(daDoc());
   // Mô phỏng chia sẻ
@@ -651,13 +678,13 @@ const S=[
     <div class="story"><span class="who" aria-hidden="true">👦</span><p class="bubble">Nhóm An chèn <b>12 bức ảnh</b> vào bài <b>bai2-Word</b>. An gửi bài cho cô giáo qua email thì máy báo lỗi:<span class="err">⚠️ Không gửi được! Tệp lớn hơn 25 MB.</span>An cần giúp đỡ!</p></div>
     <p class="say">👉 Chọn cách làm tệp <b>nhẹ hơn</b>:</p>
     <div class="opts4"></div><div class="fb" aria-live="polite"></div></div>`);
-  const fixes=[['💾','Lưu kiểu Macro','Đổi kiểu lưu tệp'],['🙈','Ẩn đánh dấu','Giấu dấu sửa bài'],['🔒','Hạn chế chỉnh sửa','Khóa không cho sửa'],['🖼️','Nén ảnh','Làm ảnh nhẹ hơn',1]];
+  const fixes=[['💾','Lưu kiểu Macro','Đổi kiểu lưu tệp',0,'Macro là chuỗi thao tác máy tự làm, ảnh trong tệp vẫn nặng như cũ.'],['🙈','Ẩn đánh dấu','Giấu dấu sửa bài',0,'Cách này chỉ giấu dấu sửa bài, ảnh trong tệp vẫn nặng như cũ.'],['🔒','Hạn chế chỉnh sửa','Khóa không cho sửa',0,'Cách này chỉ khóa không cho sửa, ảnh trong tệp vẫn nặng như cũ.'],['🖼️','Nén ảnh','Làm ảnh nhẹ hơn',1]];
   function shrink(){$('.opts4 [data-good]',cp).classList.add('right');const er=$('.err',cp);er.classList.add('sent');er.textContent='✅ Đã gửi! Tệp đã nhẹ hơn 25 MB.';
     const fb=$('.fb',cp);fb.className='fb good';fb.textContent='✅ Đúng rồi! Ảnh là phần nặng nhất – nén ảnh làm tệp nhẹ hẳn.'}
-  tron(fixes).forEach(([e,t,d,ok])=>{const b=h(`<button type="button" class="opt4"><span class="e">${e}</span><b>${t}</b><small>${d}</small></button>`);ok&&(b.dataset.good=1);$('.opts4',cp).append(b);
+  tron(fixes).forEach(([e,t,d,ok,g])=>{const b=h(`<button type="button" class="opt4"><span class="e">${e}</span><b>${t}</b><small>${d}</small></button>`);ok&&(b.dataset.good=1);$('.opts4',cp).append(b);
     b.onclick=()=>{const fb=$('.fb',cp);if(cp.classList.contains('ok'))return;
       if(ok){shrink();beep(true);finish(cp)}
-      else{b.classList.add('wrong');fb.className='fb bad';fb.textContent='😕 Tệp vẫn quá nặng – cách này không làm ảnh nhẹ hơn.';beep(false);shake(b)}}});
+      else{b.classList.add('wrong');fb.className='fb bad';fb.textContent='😕 Tệp vẫn quá nặng. '+g;beep(false);shake(b)}}});
   cp.restore=shrink;
   m.append(cp);
   m.append(quizCard(['loiich','quyen']));
@@ -672,7 +699,7 @@ const S=[
     ['<b>💬</b>Bình duyệt & phản hồi','','#ece5ff',['ai-giai-doan.webp',[20,418,694,286]]],
     ['<b>✏️</b>Chỉnh sửa & hoàn thiện','','#ffe3df',['ai-giai-doan.webp',[732,418,696,286]]]],null,true));
   st4.classList.add('big-flips','ai4');m.append(st4,daDoc());
-  const vp=h(`<div class="card tint"><h3>💬 Ví dụ câu lệnh (prompt)</h3><p class="bubble">“Nhóm 4 người làm dự án về môi trường trong 1 tuần. Gợi ý kế hoạch chia việc.”</p><p class="bubble" style="margin-top:12px">“Tạo 5 câu hỏi thảo luận cho chủ đề bảo vệ rừng mưa nhiệt đới, lớp 4.”</p></div>`);
+  const vp=h(`<div class="card tint"><h3>💬 Ví dụ câu lệnh (prompt)</h3><p class="say">Câu lệnh là lời em gõ để nhờ AI làm một việc. Em nói càng rõ, AI giúp càng đúng ý.</p><p class="bubble">“Nhóm 4 người làm dự án về môi trường trong 1 tuần. Gợi ý kế hoạch chia việc.”</p><p class="bubble" style="margin-top:12px">“Tạo 5 câu hỏi thảo luận cho chủ đề bảo vệ rừng mưa nhiệt đới, lớp 4.”</p></div>`);
   vp.append(pics([['ai-nhom.webp',[540,662,895,415],'<b>🤖 AI là công cụ hỗ trợ cho nhóm!</b>Cả nhóm cùng làm, AI chỉ giúp gợi ý.'],
     ['ai-giai-doan.webp',[460,725,472,322],'<b>👀 Cả nhóm cùng kiểm tra kết quả AI</b>Thảo luận xem gợi ý của AI có phù hợp không.']]));
   m.append(vp);
@@ -681,10 +708,10 @@ const S=[
     <p>✔️ Phản hồi cuối cùng cần do con người đưa ra – dựa trên quan sát thật và sự tôn trọng bạn học.<br>✔️ Không dùng AI để chấm điểm bạn theo cảm tính.<br>✔️ Không dùng AI để viết phản hồi mỉa mai hoặc xúc phạm.<br>✔️ Không để AI thay mình đọc sản phẩm của bạn mà không tự đọc.</p></div>`));
   m.append(daDoc());
   m.append(sorter('🚦 Nên hay không nên?','Bạn nhóm em dùng AI như thế này – đúng hay sai?',['✅ Nên','⛔ Không nên'],[
-    ['Nhờ AI gợi ý kế hoạch chia việc cho nhóm 4 bạn',0],['Dùng AI chấm điểm bạn theo cảm tính',1],
-    ['Nhờ AI tạo 5 câu hỏi thảo luận về rừng mưa nhiệt đới',0],['Nhờ AI viết lời phản hồi mỉa mai bạn',1],
-    ['Cả nhóm kiểm tra kết quả AI và thảo luận xem có phù hợp không',0],['Để AI đọc bài của bạn thay mình, mình không đọc',1],
-    ['Ghi rõ phần nào là ý tưởng của nhóm, phần nào AI hỗ trợ',0]]));
+    ['Nhờ AI gợi ý kế hoạch chia việc cho nhóm 4 bạn',0,'AI chỉ gợi ý, nhóm vẫn tự quyết định.'],['Dùng AI chấm điểm bạn theo cảm tính',1,'Cảm tính là theo ý thích, không dựa vào bài làm thật, nên không công bằng.'],
+    ['Nhờ AI tạo 5 câu hỏi thảo luận về rừng mưa nhiệt đới',0,'AI gợi câu hỏi, còn cả nhóm tự thảo luận để trả lời.'],['Nhờ AI viết lời phản hồi mỉa mai bạn',1,'Lời mỉa mai làm bạn buồn, dù là AI viết hay em viết.'],
+    ['Cả nhóm kiểm tra kết quả AI và thảo luận xem có phù hợp không',0,'AI có thể trả lời sai, nên nhóm phải tự kiểm tra.'],['Để AI đọc bài của bạn thay mình, mình không đọc',1,'Không tự đọc thì em không biết bài bạn hay ở đâu, cần sửa gì.'],
+    ['Ghi rõ phần nào là ý tưởng của nhóm, phần nào AI hỗ trợ',0,'Ghi rõ như vậy là trung thực.']]));
 }},
 {id:'bd',n:'Bình duyệt',em:'🔍',les:'Bài 29',t:'Bình duyệt · Phản hồi · Chỉnh sửa',build(m){
   m.append(h(`<div class="card tint note"><p>📝 <span class="hl">Bình duyệt</span> còn gọi là <span class="hl">Đánh giá ngang hàng</span> (Peer Review).<br>“Ngang hàng” là những người cùng vai với em, như bạn cùng lớp. Các bạn đọc bài của nhau và góp ý để bài tốt hơn.</p></div>`));
@@ -703,9 +730,9 @@ const S=[
     ['phan-hoi.webp',[735,725,685,335],'<b>❌ Phản hồi chưa tốt</b>Chê bai, không giúp bạn sửa']]);bdEx.style.cssText='--h:230px;grid-template-columns:1fr 1fr;margin-top:20px';fb4.append(bdEx);m.append(fb4);
   m.append(daDoc());
   m.append(sorter('🎙️ Phản hồi nào tốt?','Đọc lời nhận xét về tờ báo tường của nhóm bạn.',['👍 Phản hồi tốt','👎 Chưa tốt'],[
-    ['“Màu sắc rất đẹp, nhưng có thể thêm vài hình ảnh vui nhộn cho sinh động hơn.”',0],['“Bài bạn xấu, không hiểu gì cả.”',1],
-    ['“Câu này dài quá, bạn có thể chia thành 2 câu.”',0],['“Dở lắm!”',1],
-    ['“Dẫn chứng tốt! Bạn có thể thêm ví dụ ở đoạn 2.”',0],['“Tớ không thích bạn nên bài này kém.”',1]]));
+    ['“Màu sắc rất đẹp, nhưng có thể thêm vài hình ảnh vui nhộn cho sinh động hơn.”',0,'Có khen, có gợi ý cách làm cho đẹp hơn.'],['“Bài bạn xấu, không hiểu gì cả.”',1,'Câu này chê chung chung, bạn không biết phải sửa chỗ nào.'],
+    ['“Câu này dài quá, bạn có thể chia thành 2 câu.”',0,'Chỉ rõ chỗ cần sửa và cách sửa.'],['“Dở lắm!”',1,'Câu này làm bạn buồn mà không giúp bạn sửa được gì.'],
+    ['“Dẫn chứng tốt! Bạn có thể thêm ví dụ ở đoạn 2.”',0,'Khen đúng điểm hay và nói rõ cần thêm gì, ở đâu.'],['“Tớ không thích bạn nên bài này kém.”',1,'Nhận xét phải dựa vào bài làm, không dựa vào việc thích hay ghét bạn.']]));
   // Thám tử chính tả
   const words='Con mèo nhà em có bộ lông màu vàng óng. Mỗi |sán|sáng| nó thích nằm phơi nắng trên |hiêng|hiên| nhà. Em |dất|rất| |iêu|yêu| chú mèo này. Nó là người bạn thân thiết của em.';
   const es=h(`<div class="card act"><h3>🕵️ Thám tử chính tả – Chỉnh sửa (Editing)</h3><p class="say">Bài viết của bạn có <b>4 lỗi chính tả</b>. Bấm vào từ sai để sửa giúp bạn nhé!</p><p class="essay"></p><div class="fb" aria-live="polite">Đã sửa: 0/4</div></div>`);
@@ -721,16 +748,16 @@ const S=[
 }},
 {id:'yt',n:'5 yếu tố',em:'⭐',les:'Bài 29',t:'5 yếu tố cộng tác thành công',build(m){
   m.append(Object.assign(titled('🖐️ Năm ngón tay của một nhóm giỏi – lật thẻ nhé',flips([
-    ['🎯 Mục tiêu và kì vọng rõ ràng','Cả nhóm biết <b>cần làm gì, đến khi nào</b> và sản phẩm trông như thế nào.','#dbe9ff',['5-yeu-to.webp',[28,372,265,200]]],
+    ['🎯 Mục tiêu và kì vọng rõ ràng','Cả nhóm biết <b>cần làm gì, đến khi nào</b> và sản phẩm trông như thế nào. <b>Kì vọng</b> là điều nhóm mong đạt được.','#dbe9ff',['5-yeu-to.webp',[28,372,265,200]]],
     ['💬 Lắng nghe và giao tiếp rõ ràng','Chia sẻ ý kiến <b>thẳng thắn, lịch sự</b> và <b>lắng nghe người khác</b>.','#d9f7e5',['5-yeu-to.webp',[310,358,258,214]]],
     ['👥 Ai cũng có vai trò, trách nhiệm','Mọi người đều <b>đóng góp</b> – <b>không để một người làm tất cả</b>.','#fff1c2',['5-yeu-to.webp',[585,365,262,207]]],
     ['⏰ Tập trung hoàn thành nhiệm vụ','Giữ <b>đúng tiến độ</b>, không lan man.','#ece5ff',['5-yeu-to.webp',[865,345,258,227]]],
-    ['👍 Bình duyệt và phản hồi','Tìm điểm mạnh, điểm yếu của ý tưởng để cả nhóm đồng thuận – gọi là <b>xác thực ý tưởng</b>.','#ffe3df',['5-yeu-to.webp',[1140,340,286,232]]]])),{className:'card tools5'}));
+    ['👍 Bình duyệt và phản hồi','Tìm điểm mạnh, điểm yếu của ý tưởng để cả nhóm đồng thuận (cùng đồng ý) – gọi là <b>xác thực ý tưởng</b>.','#ffe3df',['5-yeu-to.webp',[1140,340,286,232]]]])),{className:'card tools5'}));
   m.append(daDoc());
   m.append(sorter('🧪 Cần thiết hay không?','Yếu tố này có cần để nhóm cộng tác thành công không?',['✅ Cần thiết','❌ Không cần'],[
-    ['Lắng nghe và tham gia đóng góp',0],['Cả nhóm có cùng niềm tin hay sở thích',1],['Mục tiêu và kì vọng rõ ràng',0],
-    ['Tất cả đã từng làm việc với nhau trước đây',1],['Tập trung hoàn thành nhiệm vụ',0],['Cả nhóm đều là bạn bè thân thiết',1],
-    ['Phê bình ý kiến của bạn trước khi hiểu nó',1]]));
+    ['Lắng nghe và tham gia đóng góp',0,'Có lắng nghe và góp sức thì nhóm mới dùng được ý hay của mọi người.'],['Cả nhóm có cùng niềm tin hay sở thích',1,'Khác sở thích vẫn làm chung tốt, có khi còn nhiều ý tưởng hơn.'],['Mục tiêu và kì vọng rõ ràng',0,'Ai cũng biết cần làm gì thì không làm lệch nhau.'],
+    ['Tất cả đã từng làm việc với nhau trước đây',1,'Mới quen nhau vẫn có thể cộng tác tốt.'],['Tập trung hoàn thành nhiệm vụ',0,'Tập trung thì nhóm mới xong việc đúng hạn.'],['Cả nhóm đều là bạn bè thân thiết',1,'Không thân vẫn làm chung được, miễn là tôn trọng nhau.'],
+    ['Phê bình ý kiến của bạn trước khi hiểu nó',1,'Cần hiểu ý bạn trước rồi mới góp ý.']]));
   m.append(quizCard(['ba','quantrong','khong']));
   const yt=pics([['5-yeu-to.webp',[432,598,510,488],'<b>🤝 Cùng nhau – Tôn trọng – Trách nhiệm – Hiệu quả!</b>Kế hoạch của nhóm gồm: Mục tiêu · Nhiệm vụ · Thời gian · Sản phẩm.']]);
   const hai=h(`<div class="grid"><div class="card mint" style="margin:0"><h3>⭐ Yếu tố CỐT YẾU nhất</h3>👂 Lắng nghe và tham gia đóng góp<br>🎯 Mục tiêu và kì vọng rõ ràng<br>⏰ Tập trung hoàn thành nhiệm vụ</div>
@@ -787,9 +814,17 @@ const S=[
       .forEach(([e,t])=>{const d=document.createElement('div');d.textContent=`${e} ${t}`;card.append(d)});
     $('.out',pl).replaceChildren(card);beep(true);finish(pl)};
   m.append(pl);
+  // Vận dụng ở nhà: lời của slide bài 29, không tính huy hiệu
+  const vn=h(`<div class="card tint"><h3>🏠 Vận dụng ở nhà: Dùng AI tạo mẫu phản hồi lịch sự</h3>
+    <p class="say">Em nhờ bố mẹ mở chatbot AI cùng nhé. Chatbot AI là chương trình trò chuyện, em gõ câu hỏi thì nó trả lời.</p>
+    <p>1️⃣ Mở chatbot AI và hỏi:<br><i>“Tạo mẫu phản hồi lịch sự để học sinh lớp 4 dùng khi đánh giá bài viết của bạn”</i></p>
+    <p>2️⃣ Đọc mẫu AI tạo – có lịch sự và cụ thể không?</p>
+    <p>3️⃣ Nhận xét: mẫu AI có giúp em phản hồi tốt hơn so với khi không có mẫu không?</p>
+    <p class="say">💡 Mẫu chỉ để tham khảo. Em vẫn phải tự đọc bài của bạn thì lời góp ý mới đúng và thật lòng.</p></div>`);
+  m.append(vn);
   // Gửi sao (hoặc chọn học tự do) rồi mới hiện các nhiệm vụ sau (giáo viên mở khóa tất cả thì bỏ qua)
   const note=h('<p class="big" style="text-align:center;font-weight:900">🔒 Làm xong Thử thách 16 câu và chọn em là ai để mở hai nhiệm vụ tiếp theo nhé!</p>');
-  const khoa=on=>[fw,pl].forEach(c=>{c.hidden=on});
+  const khoa=on=>[fw,pl,vn].forEach(c=>{c.hidden=on});
   if(!save.sent&&!save.all){khoa(true);fw.before(note)}
   function mo(){save.sent=true;persist();khoa(false);note.remove()}
 }},
