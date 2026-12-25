@@ -67,7 +67,7 @@ h1{margin:6px 0;font-size:clamp(26px,6vw,38px);font-weight:900;color:var(--main2
 .rv-a{font-size:clamp(14px,1.3vw,17px);line-height:1.4;background:#dcfce7;color:#14532d;border-radius:10px;padding:8px 12px}
 /* ===== PHONG CÁCH (chọn ngẫu nhiên) ===== */
 body[data-theme=space]{--bg1:#1e1b4b;--bg2:#4c1d95;--ink:#1e1b4b;--main:#7c3aed;--main2:#5b21b6;--acc:#fbbf24;--soft:#f1ecff}
-body[data-theme=space] h1,body[data-theme=space] a.back{color:#fff}
+body[data-theme=space] a.back{color:#fff}
 body[data-theme=space] .stats{color:#fff}
 body[data-theme=jungle]{--bg1:#bbf7d0;--bg2:#fef08a;--main:#16a34a;--main2:#166534;--acc:#f97316;--soft:#ecfdf3}
 body[data-theme=candy]{--bg1:#fbcfe8;--bg2:#ddd6fe;--main:#ec4899;--main2:#be185d;--acc:#38bdf8;--soft:#fff0f8}
@@ -96,6 +96,7 @@ a.back{font-size:19px}
 h1{font-size:clamp(30px,5vw,52px)}
 .mascot{font-size:100px}
 .story{display:flex;gap:18px;align-items:flex-start;text-align:left;background:var(--soft);border-radius:24px;padding:20px 24px;margin:16px auto;max-width:960px}
+@media(max-width:600px){.story{flex-direction:column;align-items:center;gap:8px;padding:16px}}
 .story .face{font-size:64px;flex:none}
 .story .say{font-size:clamp(18px,2vw,24px);line-height:1.55}
 .story .say b{color:var(--main2)}

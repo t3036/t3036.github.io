@@ -121,7 +121,7 @@ button{font:inherit;cursor:pointer}
 .path .nd{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.85rem;background:var(--lock);color:var(--mute);font-weight:700}
 .path .nd.done{background:var(--green);color:#fff}.path .nd.cur{background:var(--blue);color:#fff;box-shadow:0 0 0 4px var(--blue-l)}
 .path .ln{flex:1;height:4px;background:var(--lock)}.path .ln.done{background:var(--green)}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 20px;border-radius:14px;z-index:9999;font-weight:600;animation:rise .35s ease-out;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 20px;border-radius:14px;z-index:9999;font-weight:600;animation:rise .35s ease-out;width:max-content;max-width:90vw;text-align:center}
 @keyframes rise{from{opacity:0;transform:translate(-50%,14px)}}
 @media(prefers-reduced-motion:reduce){.mail.shake,.mail.fresh,.mail.fresh .st,.toast{animation:none}}
 

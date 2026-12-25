@@ -44,6 +44,7 @@ mark{background:color-mix(in srgb,var(--sun) 55%,transparent);color:inherit;bord
 .track .lost{position:absolute;right:0;top:0;bottom:0;background:repeating-linear-gradient(45deg,transparent 0 5px,color-mix(in srgb,var(--bad) 35%,transparent) 5px 8px);border-radius:0 999px 999px 0;transition:width .5s}
 .track .passline{position:absolute;top:-6px;bottom:-6px;width:0;border-left:3px dashed var(--brand)}
 .track .passline b{position:absolute;top:-1.15rem;left:50%;transform:translateX(-50%);font-size:.75rem;background:var(--brand);color:var(--brand-ink);border-radius:8px;padding:0 6px;white-space:nowrap}
+@media (max-width:640px){.meter-row{justify-content:flex-start;gap:16px}} /* chừa chỗ cho nhãn 900 */
 .meter{padding-top:14px}
 
 /* ---- main / panel / actions ---- */

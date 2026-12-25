@@ -339,7 +339,7 @@ VIEW.ds=(root,s)=>station(root,s,{title:'Danh sách',sub:'(List)',
   ],
   ex:(box,done)=>quiz(box,[
     {q:'🎒 Đồ trong cặp: vở, hộp bút, thước',a:0,why:'Thứ tự không quan trọng'},
-    {q:'🪥 Các bước đánh răng',a:1,why:'Cần làm theo thứ tự'},
+    {q:'🦷 Các bước đánh răng',a:1,why:'Cần làm theo thứ tự'},
     {q:'🍎 Trái cây em thích: cam, xoài, nho',a:0,why:'Thứ tự không quan trọng'},
     {q:'🌱 Các bước trồng cây',a:1,why:'Cần làm theo thứ tự'}
   ],[{t:'● Ký hiệu',c:'#2fa8ff'},{t:'1 2 3 Số',c:'#19c08a'}],done),

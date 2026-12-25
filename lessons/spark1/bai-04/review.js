@@ -61,7 +61,7 @@ const LESSON = {
           pairs: [
             { icon: '🤖', left: 'Android', right: 'Biểu tượng robot xanh lá' },
             { icon: '🍎', left: 'iOS', right: 'Biểu tượng quả táo' },
-            { icon: '🪟', left: 'Windows', right: 'Biểu tượng 4 ô vuông màu' },
+            { icon: '⊞', left: 'Windows', right: 'Biểu tượng 4 ô vuông màu' },
             { icon: '📟', left: 'Symbian', right: 'Biểu tượng chữ S màu xám' },
             { icon: '🍓', left: 'BlackBerry', right: 'Biểu tượng quả dâu đen' }
           ],

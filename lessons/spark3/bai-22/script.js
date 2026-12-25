@@ -41,7 +41,7 @@ const VIS=[
  /* 3 phím tắt */
  `<table class="tbl"><tr><th>Việc cần làm</th><th>Phím tắt</th></tr><tr><td>Sao chép (Copy)</td><td><span class="kcap">Ctrl</span> + <span class="kcap">C</span></td></tr><tr><td>Cắt (Cut)</td><td><span class="kcap">Ctrl</span> + <span class="kcap">X</span></td></tr><tr><td>Dán (Paste)</td><td><span class="kcap">Ctrl</span> + <span class="kcap">V</span></td></tr><tr><td>Hoàn tác (Undo)</td><td><span class="kcap">Ctrl</span> + <span class="kcap">Z</span></td></tr><tr><td>Lưu (Save)</td><td><span class="kcap">Ctrl</span> + <span class="kcap">S</span></td></tr></table>`,
  /* 4 Windows & Mac */
- `<div class="steps"><div class="st vbox te"><div class="big">🪟</div><b>Windows</b><br><span class="kcap">Ctrl</span> + <span class="kcap">C</span><br><span class="kcap">Alt</span> + <span class="kcap">Tab</span></div>
+ `<div class="steps"><div class="st vbox te"><div class="big">⊞</div><b>Windows</b><br><span class="kcap">Ctrl</span> + <span class="kcap">C</span><br><span class="kcap">Alt</span> + <span class="kcap">Tab</span></div>
    <div class="ar">=</div><div class="st vbox te"><div class="big">🍎</div><b>macOS</b><br><span class="kcap">CMD</span> + <span class="kcap">C</span><br><span class="kcap">CMD</span> + <span class="kcap">Tab</span></div></div>`,
  /* 5 AI */
  `<div class="chat"><div class="chead"><span class="cav">✦</span><b>Trợ lý AI</b></div><div class="cbody">

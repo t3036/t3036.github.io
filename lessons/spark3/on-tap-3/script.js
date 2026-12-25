@@ -16,7 +16,7 @@ const THEMES = {
   space:{m:["🚀","👽","🛸"],f:["⭐","🪐","✨","🌙"]},
   jungle:{m:["🦁","🐵","🦜"],f:["🌴","🍃","🦋","🍌"]},
   candy:{m:["🍭","🦄","🧁"],f:["🍬","🍩","🍓","🍪"]},
-  ocean:{m:["🐙","🐬","🐳"],f:["🐠","🫧","🐚","🦀"]},
+  ocean:{m:["🐙","🐬","🐳"],f:["🐠","🐡","🐚","🦀"]},
   robot:{m:["🤖","🦾","👾"],f:["⚙️","🔩","💾","🔋"]},
   sunset:{m:["🦊","🐯","🦩"],f:["🌅","🎈","🪁","🌻"]}
 };
@@ -53,7 +53,7 @@ const ZONES = [
 const zoneOf = q => ZONES.findIndex(z => z.b === q.b);
 const RIGHT_SAY = ["Chính xác! Lag-Lag bị đẩy lùi một bước! 💥", "Giỏi quá, đặc vụ ơi! ⚡", "Đúng rồi! Thành phố an toàn hơn! 🛡️"];
 const WRONG_SAY = ["Ối, Lag-Lag đang cười đấy! Đọc kĩ lời giải rồi tiếp tục nhé! 👾", "Chưa đúng, nhưng đặc vụ giỏi luôn học từ sai lầm! 💪"];
-function storyBox(html) { const d = h("div", { class: "story" }); d.innerHTML = `<div class="face">🧑‍✈️</div><div class="say">${html}</div>`; return d; }
+function storyBox(html) { const d = h("div", { class: "story" }); d.innerHTML = `<div class="face">👩‍✈️</div><div class="say">${html}</div>`; return d; }
 
 function prepare() {
   return (TEST ? shuffle(BANK) : ZONES.flatMap(z => shuffle(BANK.filter(q => q.b === z.b)))).map(q => {

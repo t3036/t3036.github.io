@@ -40,7 +40,7 @@ mark{background:var(--warn-bg);color:var(--ink);border-bottom:3px solid var(--wa
 #tbar .tb{position:relative;min-width:38px;min-height:38px;padding:0 8px;font-size:.8rem;border-radius:12px;box-shadow:none}
 #tbar .tb::after{content:"";position:absolute;inset:-5px}
 #tbar .pill{min-height:38px;padding:0 10px;font-size:.8rem;gap:4px}
-@media(max-width:700px){.topin{flex-wrap:wrap}.tbar{flex-wrap:wrap;margin-left:0}}
+@media(max-width:700px){.topin{flex-wrap:wrap}.tbar{flex:1 1 100%;flex-wrap:wrap;margin-left:0}}
 #novoice{font-size:.8rem;color:var(--warn);background:var(--warn-bg);padding:6px 12px;border-radius:10px;font-weight:700}
 
 /* ---------- bố cục ---------- */
@@ -312,6 +312,7 @@ mark{padding:.08em .3em;-webkit-box-decoration-break:clone;box-decoration-break:
 #tbar .tb,#tbar .pill{white-space:nowrap}
 #tbar .tb{width:38px;padding:0}
 #top{height:50px;box-sizing:border-box}
+@media(max-width:700px){#top{height:auto}}
 
 /* đáp án: ký hiệu chọn cố định kích thước, không làm chữ/hàng bị xê dịch */
 .opt .mk{flex:0 0 32px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;font-size:1.4rem;line-height:1;overflow:visible}

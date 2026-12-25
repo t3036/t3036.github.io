@@ -74,7 +74,7 @@ const hoc = (q) => Object.assign({}, q, { topic: 'Vận dụng' });
 
 const LESSON = {
   id:    'l1-bai12-may-tinh-va-suc-khoe',
-  icon:  '🧑‍💻',
+  icon:  '👩‍💻',
   title: 'Bài 12 — Máy tính và sức khỏe',
 
   sections: [

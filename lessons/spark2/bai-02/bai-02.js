@@ -28,7 +28,7 @@ const LESSON = {
           content: 'Hai hệ điều hành phổ biến nhất trên máy tính là <b>Windows</b> và <b>macOS</b>.',
           imageUrl: null,
           things: [
-            { icon: '🪟', name: 'Windows', en: 'Do Microsoft phát hành' },
+            { icon: '⊞', name: 'Windows', en: 'Do Microsoft phát hành' },
             { icon: '🍏', name: 'macOS', en: 'Do Apple phát hành' }
           ],
           remember: 'Windows rất phổ biến trên nhiều loại máy, còn macOS chỉ chạy trên các dòng máy Mac (iMac, MacBook) của Apple.'
@@ -57,7 +57,7 @@ const LESSON = {
           topic: 'Vận dụng',
           question: 'Hãy nối Hệ điều hành với công ty phát hành ra nó.',
           pairs: [
-            { icon: '🪟', left: 'Windows', right: 'Microsoft' },
+            { icon: '⊞', left: 'Windows', right: 'Microsoft' },
             { icon: '🍏', left: 'macOS và iOS', right: 'Apple' },
             { icon: '🤖', left: 'Android', right: 'Google' }
           ],

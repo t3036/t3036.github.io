@@ -333,6 +333,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .topbar .score { font-size: 2.2rem; }
 .topbar .meter { margin: 8px 0 20px; }
 .topbar .score-note { margin-top: -14px; font-size: .8rem; }
+@media (max-width: 760px) { .topbar .score-note { margin-top: 0; } } /* không đè lên nhãn 900 */
 .topbar .hearts, .topbar .bulbs { font-size: 1.6rem; }
 @media (max-width: 900px) { .topbar { grid-template-columns: 1fr 1fr; position: static; } .tb-score, .tb-keys { grid-column: 1 / -1; } }
 

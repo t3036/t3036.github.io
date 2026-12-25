@@ -110,7 +110,7 @@ const LESSON = {
           imageUrl: null,
           things: [
             { icon: '⏹️', name: 'Dừng xem ngay', en: 'Dừng xem nội dung đó lập tức' },
-            { icon: '🧑‍🏫', name: 'Nói với người lớn đáng tin cậy', en: 'Kể cho người lớn mà em tin tưởng' },
+            { icon: '👩‍🏫', name: 'Nói với người lớn đáng tin cậy', en: 'Kể cho người lớn mà em tin tưởng' },
             { icon: '🚩', name: 'Báo cáo', en: 'Báo cho người kiểm duyệt trang Web để ngăn nội dung lan truyền' }
           ]
         },

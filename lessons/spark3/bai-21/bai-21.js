@@ -276,7 +276,7 @@ const LESSON = {
           imageUrl: null,
           things: [
             { icon: '🔍', name: 'Kiểm tra', en: 'Kiểm tra lại nội dung AI tạo ra trước khi sử dụng' },
-            { icon: '🪟', name: 'Minh bạch', en: 'Nói rõ em đã dùng AI hỗ trợ' },
+            { icon: '🔎', name: 'Minh bạch', en: 'Nói rõ em đã dùng AI hỗ trợ' },
             { icon: '🚫', name: 'Không sao chép nguyên văn', en: 'Không sao chép nguyên văn AI để nộp như bài của mình' }
           ],
           remember: 'Dùng AI để hỗ trợ thì được, nhưng <b>không</b> nhận nội dung của AI là của mình!'

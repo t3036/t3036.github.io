@@ -63,7 +63,7 @@ const THEORY=[
   t:"<b>Hội nghị truyền hình</b> là cuộc họp, buổi học qua Video. Em cần giữ phép lịch sự để mọi người cùng làm việc tốt.",
   e:"AI hỗ trợ giao tiếp nhưng không thay con người cư xử tử tế. Không ghi âm, quay video hoặc chia sẻ nội dung cuộc họp khi chưa được phép.",
   v:'<div id="rc"></div>'+pic('hoi-nghi.jpeg','3 nguyên tắc khi họp trực tuyến')+'<p><b>Một số tính năng AI trên ứng dụng hội nghị truyền hình:</b></p>'+pic('ai.jpeg','Các tính năng AI trong hội nghị truyền hình')+'<div class="tags"><span class="tag ok">✔ Vào họp đúng giờ, bật/tắt Micro đúng lúc</span><span class="tag no">✘ Ghi hình người khác khi chưa được phép</span><span class="tag no">✘ Chia sẻ bản tóm tắt có thông tin riêng tư</span></div>',
-  cards:[['📷','Bật Camera, nhìn vào Camera','Bật Camera, nhìn thẳng và ngồi ngay ngắn như đang nói chuyện trực tiếp.','ok'],['🎙️','Tắt Micro khi chưa nói','Chỉ mở Micro khi phát biểu.','ok'],['🪴','Gọn gàng, yên tĩnh','Chỗ ngồi gọn gàng, không ồn để tập trung.','ok']]}
+  cards:[['📷','Bật Camera, nhìn vào Camera','Bật Camera, nhìn thẳng và ngồi ngay ngắn như đang nói chuyện trực tiếp.','ok'],['🎙️','Tắt Micro khi chưa nói','Chỉ mở Micro khi phát biểu.','ok'],['🌿','Gọn gàng, yên tĩnh','Chỗ ngồi gọn gàng, không ồn để tập trung.','ok']]}
 ];
 const PRACT=[
  [Q_SAY,Q_WAIT,Q_MEET1,Q_POLITE],

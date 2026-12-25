@@ -42,7 +42,7 @@ window.LESSON = {
         { ic: '👤', t: 'Dùng phần mềm để vào máy tính người khác khi chưa được phép.', b: 0, why: 'Vào máy người khác khi chưa cho phép là Hack.' },
         { ic: '📱', t: 'Tải ứng dụng hợp lệ từ kho ứng dụng chính thức.', b: 1, why: 'Đây là việc làm hợp pháp và an toàn.' },
         { ic: '🦠', t: 'Gửi email chứa virus để làm hỏng máy tính người khác.', b: 0, why: 'Cố ý làm hỏng máy người khác là Hack.' },
-        { ic: '🧑‍💻', t: 'Lập trình tạo ứng dụng của riêng mình.', b: 1, why: 'Tự tạo ứng dụng của mình không xâm phạm ai.' },
+        { ic: '👩‍💻', t: 'Lập trình tạo ứng dụng của riêng mình.', b: 1, why: 'Tự tạo ứng dụng của mình không xâm phạm ai.' },
         { ic: '🔓', t: 'Đoán hoặc dùng công cụ để lấy mật khẩu tài khoản của bạn.', b: 0, why: 'Lấy mật khẩu của người khác là Hack.' },
         { ic: '🎮', t: 'Chơi game trực tuyến với những người khác.', b: 1, why: 'Chơi game bình thường không phải Hack.' }
       ] },
@@ -74,7 +74,7 @@ window.LESSON = {
       pts: [['💬', 'Đặt câu hỏi lịch sự, rõ ràng.'], ['🚫', 'Không yêu cầu AI tạo nội dung xúc phạm, hù dọa hoặc sai sự thật.'], ['🔒', 'Không dùng AI để xâm phạm thông tin riêng tư của người khác.'], ['📝', 'Không dùng kết quả AI để gian lận bài kiểm tra.'], ['🎓', 'Chỉ dùng AI cho mục đích học tập theo hướng dẫn của giáo viên.']],
       img: 'img/ai.png', alt: 'Giao tiếp phù hợp khi dùng AI' },
 
-    { id: 'p3', kind: 'q', tag: 'prac', icon: '🧑‍🏫', title: 'Thực hành: Hỏi AI sao cho đúng?', type: 'sort',
+    { id: 'p3', kind: 'q', tag: 'prac', icon: '👩‍🏫', title: 'Thực hành: Hỏi AI sao cho đúng?', type: 'sort',
       text: 'Em đang dùng trợ lý AI ở lớp. Cách dùng nào là đúng?',
       buckets: ['👍 Dùng AI đúng cách', '👎 Chưa đúng'],
       cards: [
@@ -82,7 +82,7 @@ window.LESSON = {
         { ic: '😡', t: 'Bảo AI viết lời chửi bạn cùng lớp.', b: 1, why: 'Không yêu cầu AI tạo nội dung xúc phạm.' },
         { ic: '✏️', t: 'Nhờ AI sửa lỗi chính tả bài văn của em.', b: 0, why: 'AI có thể giúp chỉnh sửa, em vẫn chịu trách nhiệm bài làm.' },
         { ic: '📝', t: 'Dùng kết quả AI để làm bài kiểm tra thay em.', b: 1, why: 'Gian lận bài kiểm tra là không trung thực.' },
-        { ic: '🧑‍🏫', t: 'Chỉ dùng AI khi cô giáo hướng dẫn.', b: 0, why: 'Dùng AI theo hướng dẫn của giáo viên là tốt.' }
+        { ic: '👩‍🏫', t: 'Chỉ dùng AI khi cô giáo hướng dẫn.', b: 0, why: 'Dùng AI theo hướng dẫn của giáo viên là tốt.' }
       ] },
 
     { id: 'e1', kind: 'q', tag: 'extra', icon: '⭐', title: 'Luyện thêm · Người lạ hỏi địa chỉ', type: 'single',

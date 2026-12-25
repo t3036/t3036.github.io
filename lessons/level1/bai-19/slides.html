@@ -154,6 +154,14 @@ kbd{font:700 26px "Segoe UI",sans-serif;border:2px solid #c7c5d6;border-bottom-w
 #bar .t{flex:1}
 #bar button{--c:transparent;color:var(--ink);box-shadow:none;border:2px solid #d4d2e0;font-size:26px;padding:2px 18px}
 #bar #rst[data-ask]{background:#e11d48;border-color:#e11d48;color:#fff}
+@media (hover:none){#bar{opacity:1}}
+@media (hover:none) and (max-height:500px){#bar button{min-height:72px;min-width:100px}}
+@media (orientation:portrait) and (max-width:700px){
+body::after{content:"📱 Xoay ngang điện thoại để chữ to hơn nhé!";position:fixed;left:16px;right:16px;top:48px;z-index:60;padding:10px 14px;border:2px solid #14203d;border-radius:14px;background:#fff;color:#14203d;font:700 17px/1.4 "Be Vietnam Pro","Segoe UI",sans-serif;text-align:center;pointer-events:none}
+#stage{overflow:visible}
+#bar{top:1004px;bottom:auto;height:auto;flex-wrap:wrap;justify-content:center;gap:40px;padding:50px 32px;font-size:80px}
+#bar .t{display:none}#bar button{min-height:220px;min-width:240px;font-size:76px;border-width:6px;border-radius:40px}
+}
 #pg{min-width:110px;text-align:center;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
 #score{font-weight:900;color:#92400e;background:#fef3c7;padding:4px 18px;border-radius:99px}
 </style>

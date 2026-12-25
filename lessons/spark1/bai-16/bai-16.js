@@ -49,7 +49,7 @@ window.LESSON = {
     ] },
     { t: 'sort', sec: 2, extra: true, h: 'Nên lưu hay Không?', labels: ['✅ Nên lưu', '🚫 Không lưu'], items: [['Trang bài giảng cô giáo cho phép', 0], ['Trang quảng cáo nhấp nháy', 1], ['Trang học tập an toàn của lớp', 0], ['Trang lạ chưa ai biết', 1]] },
     { t: 'learn', sec: 2, h: 'Trò chuyện với AI', lead: 'Có thể lưu, ghim, đặt tên cuộc trò chuyện – nhưng chỉ lưu <b>nội dung học tập an toàn</b>.<br>Không viết vào cuộc trò chuyện AI:', cards: [
-      { ic: '🪪', t: 'Họ và tên đầy đủ', c: '#ffe9e1' }, { ic: '🏫', t: 'Lớp học', c: '#ffe9e1' }, { ic: '🏠', t: 'Địa chỉ', c: '#ffe9e1' },
+      { ic: '📛', t: 'Họ và tên đầy đủ', c: '#ffe9e1' }, { ic: '🏫', t: 'Lớp học', c: '#ffe9e1' }, { ic: '🏠', t: 'Địa chỉ', c: '#ffe9e1' },
       { ic: '🔑', t: 'Mật khẩu', c: '#ffe9e1' }, { ic: '👨‍👩‍👧', t: 'Thông tin gia đình', c: '#ffe9e1' }, { ic: '📷', t: 'Ảnh riêng tư', c: '#ffe9e1' },
     ] },
     { t: 'q', sec: 2, extra: true, q: { q: 'Em muốn nhờ AI giúp làm bài. Em có thể gửi thông tin nào?', o: ['Câu hỏi về bài học', 'Mật khẩu tài khoản của em', 'Địa chỉ nhà và họ tên đầy đủ'], a: 0, why: 'Chỉ chia sẻ nội dung học tập, không chia sẻ thông tin cá nhân.' } },
