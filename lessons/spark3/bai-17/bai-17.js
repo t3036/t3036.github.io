@@ -64,7 +64,7 @@ const LESSON = {
           things: [
             { icon: '🤍', name: 'Tin tặc mũ trắng\n(White Hat)', en: 'Dùng kĩ năng Hack hợp pháp để xác định lỗ hổng bảo mật trong công nghệ' },
             { icon: '🖤', name: 'Tin tặc mũ đen\n(Black Hat)', en: 'Dùng kĩ năng Hack bất hợp pháp và có mục đích xấu' },
-            { icon: '🩶', name: 'Tin tặc mũ xám\n(Gray Hat)', en: 'Tìm lỗ hổng bảo mật mà không có sự cho phép của chủ sở hữu, rồi chia sẻ phát hiện - thường phải trả phí' },
+            { icon: '🔘', name: 'Tin tặc mũ xám\n(Gray Hat)', en: 'Tìm lỗ hổng bảo mật mà không có sự cho phép của chủ sở hữu, rồi chia sẻ phát hiện - thường phải trả phí' },
             { icon: '✊', name: 'Tin tặc kiêm nhà hoạt động\n(Hacktivist)', en: 'Dùng kĩ năng Hack vì mục đích, động cơ chính trị hoặc xã hội' }
           ]
         },
@@ -76,7 +76,7 @@ const LESSON = {
           pairs: [
             { icon: '🔓', left: 'Hành động truy cập trái phép vào thông tin kĩ thuật số', right: 'Hacking' },
             { icon: '🖤', left: 'Người sử dụng các kĩ năng Hack một cách bất hợp pháp và có mục đích xấu', right: 'Hacker (Tin tặc mũ đen)' },
-            { icon: '🩶', left: 'Ai đó sử dụng các kĩ năng Hack để xác định các lỗ hổng bảo mật mà không có sự cho phép của chủ sở hữu, sau đó chia sẻ phát hiện của họ - thường phải trả phí', right: 'Gray Hat Hacker (Tin tặc mũ xám)' },
+            { icon: '🔘', left: 'Ai đó sử dụng các kĩ năng Hack để xác định các lỗ hổng bảo mật mà không có sự cho phép của chủ sở hữu, sau đó chia sẻ phát hiện của họ - thường phải trả phí', right: 'Gray Hat Hacker (Tin tặc mũ xám)' },
             { icon: '🤍', left: 'Người sử dụng các kĩ năng Hack hợp pháp để xác định các lỗ hổng bảo mật trong công nghệ', right: 'White Hat Hacker (Tin tặc mũ trắng)' }
           ],
           hint: 'Hợp pháp = mũ trắng; bất hợp pháp, mục đích xấu = mũ đen; không được phép nhưng chia sẻ phát hiện = mũ xám.',

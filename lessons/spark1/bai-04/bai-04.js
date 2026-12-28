@@ -133,7 +133,7 @@ const LESSON = {
           content: 'Hệ điều hành được chia theo loại thiết bị sử dụng:',
           imageUrl: null,
           things: [
-            { icon: '🪟', name: 'Windows 10', en: 'HĐH trên máy tính' },
+            { icon: '⊞', name: 'Windows 10', en: 'HĐH trên máy tính' },
             { icon: '🍎', name: 'macOS', en: 'HĐH trên máy tính' },
             { icon: '🐧', name: 'Linux', en: 'HĐH trên máy tính' },
             { icon: '📱', name: 'iOS', en: 'HĐH trên thiết bị di động' },
@@ -154,7 +154,7 @@ const LESSON = {
           pairs: [
             { icon: '🤖', left: 'Android', right: 'Biểu tượng robot xanh lá' },
             { icon: '🍎', left: 'iOS', right: 'Biểu tượng quả táo' },
-            { icon: '🪟', left: 'Windows', right: 'Biểu tượng 4 ô vuông màu' },
+            { icon: '⊞', left: 'Windows', right: 'Biểu tượng 4 ô vuông màu' },
             { icon: '📟', left: 'Symbian', right: 'Biểu tượng chữ S màu xám' },
             { icon: '🍓', left: 'BlackBerry', right: 'Biểu tượng quả dâu đen' }
           ],
@@ -341,7 +341,7 @@ const LESSON = {
           imageUrl: null,
           things: [
             { icon: '💻', name: 'Thiết bị', en: 'Máy tính, điện thoại, máy tính bảng' },
-            { icon: '🪟', name: 'Hệ điều hành', en: 'Windows, Android, iOS...' },
+            { icon: '⚙️', name: 'Hệ điều hành', en: 'Windows, Android, iOS...' },
             { icon: '🌐', name: 'Trình duyệt / Ứng dụng', en: 'Chrome, Edge, ứng dụng học tập' },
             { icon: '🤖', name: 'Công cụ AI', en: 'Trợ lý AI hỗ trợ học tập' },
             { icon: '🌟', name: 'Kết quả học tập', en: 'Em hoàn thành bài tốt hơn' }

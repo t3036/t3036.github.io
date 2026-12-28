@@ -13,7 +13,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:5px solid var(--hl);outline-offset:3px}
 p{margin:0}
-#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--desk)}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--desk)}
 .slide{position:absolute;inset:0 0 96px;padding:48px 96px 24px;display:none;flex-direction:column;gap:30px}
 .slide:has(.word){padding-top:28px;gap:18px}
 .slide.on{display:flex;animation:fadein .35s ease-out}
@@ -186,4 +186,14 @@ mark{background:var(--hl);color:var(--ink);border-radius:8px;padding:0 8px}
 .dots i{flex:1;height:16px;border-radius:8px;background:var(--line);cursor:pointer}
 .dots i.seen{background:#8EA6CC}.dots i.cur{background:var(--acc3);height:22px}
 .cnt{font-weight:700;color:var(--mute);min-width:110px;text-align:center}
+/* điện thoại: không có chuột để trỏ nên thanh nút luôn rõ, nút đủ to để chạm */
+@media (hover:none){.bar{opacity:1}}
+@media (hover:none) and (max-height:500px){.bar button{height:88px;min-width:120px}}
+@media (orientation:portrait) and (max-width:700px){
+body::after{content:"📱 Xoay ngang điện thoại để chữ to hơn nhé!";position:fixed;left:16px;right:16px;top:48px;z-index:60;padding:10px 14px;border:2px solid #14203d;border-radius:14px;background:#fff;color:#14203d;font:700 17px/1.4 "Be Vietnam Pro","Segoe UI",sans-serif;text-align:center;pointer-events:none}
+#stage{overflow:visible}
+.bar{top:984px;bottom:auto;height:auto;flex-wrap:wrap;justify-content:center;gap:40px;padding:40px 32px;font-size:80px}
+.bar button{height:220px;min-width:240px;font-size:76px;padding:0 48px;border-radius:40px}
+.bar .nx{min-width:420px}.bar .lb{display:none}.dots{order:-1;flex-basis:100%}
+}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}

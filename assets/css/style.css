@@ -42,7 +42,7 @@ h1:focus-visible{outline:none}
 .quay-lai:hover,.tai-lieu:hover{background:rgba(255,255,255,.36)}
 .tai-lieu{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.45);
   border-radius:999px;padding:.5rem 1rem;font-size:.9rem;font-weight:700;text-decoration:none;transition:background .15s}
-.dau-bai h1{font-size:1.7rem;color:#fff;gap:.6rem}
+.dau-bai h1{font-size:1.7rem;color:#fff;gap:.6rem;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 .dau-bai .bieu-tuong{font-size:2.1rem}
 
 .luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:.9rem}
@@ -325,7 +325,6 @@ body:has(.thanh-menu)>.chan-trang{margin-top:auto}
   .hanh-dong-bai {
     width: 100%;
     justify-content: flex-start;
-    padding-left: 58px; /* Thụt vào bằng chiều rộng của hình tròn số thứ tự */
   }
 }
 

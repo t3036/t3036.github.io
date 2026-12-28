@@ -50,7 +50,7 @@ const LESSON = {
           pairs: [
             { icon: '🔓', left: 'Hành động truy cập trái phép vào thông tin kĩ thuật số', right: 'Hacking' },
             { icon: '🖤', left: 'Người sử dụng các kĩ năng Hack một cách bất hợp pháp và có mục đích xấu', right: 'Hacker (Tin tặc mũ đen)' },
-            { icon: '🩶', left: 'Ai đó sử dụng các kĩ năng Hack để xác định các lỗ hổng bảo mật mà không có sự cho phép của chủ sở hữu, sau đó chia sẻ phát hiện của họ - thường phải trả phí', right: 'Gray Hat Hacker (Tin tặc mũ xám)' },
+            { icon: '🔘', left: 'Ai đó sử dụng các kĩ năng Hack để xác định các lỗ hổng bảo mật mà không có sự cho phép của chủ sở hữu, sau đó chia sẻ phát hiện của họ - thường phải trả phí', right: 'Gray Hat Hacker (Tin tặc mũ xám)' },
             { icon: '🤍', left: 'Người sử dụng các kĩ năng Hack hợp pháp để xác định các lỗ hổng bảo mật trong công nghệ', right: 'White Hat Hacker (Tin tặc mũ trắng)' }
           ],
           hint: 'Hợp pháp = mũ trắng; bất hợp pháp, mục đích xấu = mũ đen; không được phép nhưng chia sẻ phát hiện = mũ xám.',

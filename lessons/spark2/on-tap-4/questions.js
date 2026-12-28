@@ -6,7 +6,7 @@ window.PASS_SCORE = 900;
 window.TOTAL_HINTS = 3;
 
 window.GAME = {
-  id: 'spark2-on-tap-4', finalIcon: '🪪', finalPlace: 'Hộ Chiếu Công Dân Số',
+  id: 'spark2-on-tap-4', finalIcon: '🛂', finalPlace: 'Hộ Chiếu Công Dân Số',
   winSay: 'Chúc mừng em! Em đã được cấp Hộ Chiếu Công Dân Số!',
   winTitle: 'Em đã nhận Hộ Chiếu Công Dân Số!', failTitle: 'Hộ Chiếu Công Dân Số chưa được cấp'
 };

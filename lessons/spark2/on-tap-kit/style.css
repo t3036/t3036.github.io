@@ -320,6 +320,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .meter-pass span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font-size: .75rem; font-weight: 800; color: #b36b00; }
 .topbar .hearts, .topbar .bulbs { font-size: 1.6rem; }
 
+/* điện thoại: thanh điểm và 3 bóng gợi ý vừa một hàng; lời Bit nằm trong trang, không che đáp án */
+@media (max-width: 760px) {
+  .topbar { gap: 18px; }
+  .topbar .meter { width: 170px; }
+  .pane-story .chat { position: static; max-width: none; }
+}
+
 /* ================= Dạng câu hỏi riêng của Spark 2 ================= */
 .clue { display: none; margin: 0 0 16px; padding: 10px 14px; background: #fff7d1; border: 2px dashed var(--gold); border-radius: 12px; }
 .clue.show { display: block; animation: pop .25s ease; }

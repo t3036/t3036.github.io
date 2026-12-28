@@ -19,7 +19,7 @@ stations:[
 {emoji:'🤖',title:'Khi AI tạo nội dung xấu',badge:['🤖','Người điều khiển AI'],recap:'Dừng lại, không chia sẻ, báo người lớn; con người phải kiểm soát cách dùng AI.',steps:[
  {k:'learn',emoji:'⚠️',title:'AI cũng có thể sai',key:1,lines:['**Không phải** mọi nội dung AI tạo ra đều phù hợp.']},
  {k:'learn',emoji:'🛑',title:'Gặp nội dung AI không an toàn?',lines:['**Dừng lại**, không sao chép, **không chia sẻ**, không dùng trong bài học.','**Báo** cho giáo viên hoặc người lớn.']},
- {k:'learn',emoji:'🧑‍💻',title:'Con người kiểm soát AI',lines:['**Con người** phải kiểm soát và chịu trách nhiệm về cách dùng AI.']},
+ {k:'learn',emoji:'👩‍💻',title:'Con người kiểm soát AI',lines:['**Con người** phải kiểm soát và chịu trách nhiệm về cách dùng AI.']},
  {k:'yn',extra:1,q:'Khi AI tạo nội dung không an toàn, chọn **Nên** hoặc **Không nên**:',labels:['Nên','Không nên'],items:[{t:'Dừng lại và báo giáo viên',a:0},{t:'Chia sẻ cho bạn xem cho vui',a:1},{t:'Tiếp tục yêu cầu AI tạo thêm',a:1}],hint:'Đèn đỏ: dừng và nhờ giúp.',why:'Dừng, không chia sẻ, báo người lớn.'}]}
 ],
 game:{name:'Đèn xanh – Đèn đỏ',how:'Chọn: ĐÈN XANH (nên làm) hay ĐÈN ĐỎ (không nên). Em có 3 tim!',labels:['🟢 Nên làm','🔴 Không nên'],items:[

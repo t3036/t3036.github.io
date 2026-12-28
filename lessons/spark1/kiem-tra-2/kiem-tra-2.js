@@ -114,7 +114,7 @@ function render(){
  }
  const hint=q.t==="multi"?`<div class="hint">Chọn đúng ${q.n} đáp án.</div>`:"";
  app.innerHTML=`<div class="card" id="card"><span class="lesson">${esc(q.l)}</span>
-  <div class="hero"><div class="face">🧑‍🚀</div><div><div class="q">${esc(q.q)}</div>${hint}</div></div>${body}
+  <div class="hero"><div class="face">👩‍🚀</div><div><div class="q">${esc(q.q)}</div>${hint}</div></div>${body}
   <div class="fb" id="fb"></div>
   <div class="actions"><button class="btn blue" id="ck" onclick="check()" disabled>Kiểm tra</button><button class="btn" id="nx" onclick="next()" style="display:none">${idx===N-1?"Xem kết quả 🏁":"Câu tiếp ➡️"}</button></div></div>`;
  window.scrollTo(0,0);

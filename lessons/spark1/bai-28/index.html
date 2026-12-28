@@ -38,7 +38,7 @@ dialog:has(#body.two){max-width:1240px}
 .facts:has(>:nth-child(4)) li{display:flex;align-items:center;gap:8px;text-align:left}
 .facts:has(>:nth-child(4)) .e{font-size:1.6rem}
 .row select{flex:0 1 250px}
-@media(max-width:900px){#body.two,#body.two:has(.row){grid-template-columns:1fr}}
+@media(max-width:900px){#body.two,#body.two:has(.row){grid-template-columns:minmax(0,1fr)}}
 #body.two h2,.lead{grid-column:1/-1}
 .lead{background:color-mix(in srgb,var(--c) 18%,#fff);border-left:10px solid var(--c);border-radius:14px;padding:10px 16px;font-size:1.15rem}
 #body.two .task{margin:0;height:100%;display:flex;flex-direction:column}

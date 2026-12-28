@@ -125,7 +125,7 @@ window.LESSON = {
 
     { id: 'i4', kind: 'info', icon: '🤖', title: '04 · Dấu chân kĩ thuật số khi dùng AI',
       lead: 'Khi dùng <span class="en">AI</span>, em cũng để lại dấu vết dữ liệu. “Trực tuyến là mãi mãi” cũng áp dụng với AI!',
-      pts: [['❓', 'Câu hỏi và yêu cầu em nhập vào AI có thể được lưu lại.'], ['☁️', 'Ảnh, tài liệu em tải lên có thể được lưu trữ.'], ['⛔', 'Không nhập họ tên đầy đủ, địa chỉ, số điện thoại, mật khẩu vào AI.'], ['🧑‍🏫', 'Chỉ dùng AI theo hướng dẫn của giáo viên.']],
+      pts: [['❓', 'Câu hỏi và yêu cầu em nhập vào AI có thể được lưu lại.'], ['☁️', 'Ảnh, tài liệu em tải lên có thể được lưu trữ.'], ['⛔', 'Không nhập họ tên đầy đủ, địa chỉ, số điện thoại, mật khẩu vào AI.'], ['👩‍🏫', 'Chỉ dùng AI theo hướng dẫn của giáo viên.']],
       img: 'img/ai.png', alt: 'Dấu chân kĩ thuật số khi dùng AI' },
 
     { id: 'p4', kind: 'q', tag: 'prac', icon: '🤖', title: 'Thực hành: Nhập vào AI được không?', type: 'sort',

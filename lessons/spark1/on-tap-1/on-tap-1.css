@@ -41,6 +41,13 @@ body {
 }
 .hint-btn:disabled { background: #e5e7eb; color: #9ca3af; border-color: #d1d5db; cursor: not-allowed; }
 
+/* Điện thoại: đường đi xuống hàng dưới, chừa chỗ cho nút gợi ý */
+@media (max-width: 640px) {
+    .status-bar { flex-wrap: wrap; justify-content: space-between; padding: 8px; }
+    .route { order: 1; flex-basis: 100%; font-size: 2rem; }
+    .route-bike { font-size: 2rem; }
+}
+
 /* Khu vực đồ họa gọn (18% chiều cao) */
 .game-scene {
     height: 22vh;

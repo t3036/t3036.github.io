@@ -214,6 +214,7 @@ textarea{width:100%;margin-top:6px;border:3px solid var(--ink);border-radius:14p
   .hint{display:none}.head h2{font-size:1.4rem}.ttl h1{font-size:1.1rem}
   .tabs{grid-template-columns:1fr 1fr}.qopts.col{grid-template-columns:minmax(0,1fr)}
   .stage{padding:14px}
+  .top{flex-wrap:wrap}.ttl{flex:1;min-width:0}.tools{flex-basis:100%;flex-wrap:wrap}
 }
 
 /* ---------- bố cục ngang: Đọc | Làm ---------- */

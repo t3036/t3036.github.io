@@ -18,7 +18,7 @@ const LESSON = {
           topic: 'Ôn tập',
           question: 'Hãy nối Hệ điều hành với công ty phát hành ra nó.',
           pairs: [
-            { icon: '🪟', left: 'Windows', right: 'Microsoft' },
+            { icon: '⊞', left: 'Windows', right: 'Microsoft' },
             { icon: '🍏', left: 'macOS và iOS', right: 'Apple' },
             { icon: '🤖', left: 'Android', right: 'Google' }
           ],

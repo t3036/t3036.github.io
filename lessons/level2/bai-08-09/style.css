@@ -125,7 +125,7 @@ h2.title{font:800 clamp(19px,3.4vw,34px)/1.2 var(--sans);margin:0 0 6px}
 #shell.collapsed .sbtoggle::before{left:calc(50% + 9px);transform:rotate(180deg)}
 @media(max-width:860px){.sbtoggle{left:-18px}.sbtoggle::before{left:calc(50% + 9px)}#theme{width:auto;margin-top:0;padding:6px 12px}#shell{grid-template-columns:1fr}
   aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;gap:6px;padding:10px}
-  .brand,.xpbar,.xptxt{display:none}.tab{width:auto;flex:1 1 auto;padding:8px 10px}.tab .t{display:none}.tab.on .t{display:inline}}
+  .brand,.xpbar,.xptxt{display:none}#tabs{display:flex;flex-wrap:wrap;gap:6px}.tab{width:auto;flex:1 1 auto;padding:8px 10px}.tab .t{display:none}.tab.on .t{display:inline}}
 
 /* ---------- quiz ---------- */
 .qb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;color:var(--mute)}
