@@ -153,6 +153,9 @@
   .steps button:disabled { background:#e6ecf5; color:#5d6c8c; border-color:#8292b0; }
   .steps .on, .steps .on:hover { position:relative; z-index:1; margin-bottom:-2.5px; padding-bottom:6.5px; background:#f4f8ff; color:var(--dam); }
   .nhom { display:flex; margin:0 auto 10px 0; }
+  .top .lai { flex:none; align-self:center; gap:6px; min-height:44px; padding:4px 14px; font-size:18px; white-space:nowrap; } .top .lai .ic { width:20px; height:20px; }
+  @media (max-width:1339px) { .nhom { display:none; } } /* chừa chỗ cho nút Học lại */
+  @media (max-width:1140px) { .top { flex-wrap:wrap; gap:0 24px; } .steps { margin-left:auto; } } /* tab xuống hàng riêng, chữ không gãy đôi */
   .nhom b { display:grid; place-items:center; width:42px; height:42px; margin-left:-8px; border:2.5px solid #fff; border-radius:50%; outline:2px solid var(--muc); background:var(--m); color:#fff; font:700 19px/1 "Baloo 2",sans-serif; }
   h2 { width:fit-content; padding-bottom:8px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='8' fill='none' stroke='%23f2b705' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M0 4q6-5 12 0t12 0 12 0 12 0'/%3E%3C/svg%3E") 0 100%/48px 8px repeat-x; }
   .kq h2 { margin:0 auto; }
@@ -163,6 +166,14 @@
   .front .ic { border:4px solid #fff; outline:2.5px solid var(--muc); }
   .front span { padding:3px 16px 1px; border:2.5px solid var(--muc); border-radius:12px; background:#fff; }
   .back { background:#fff; border-color:var(--m); }
+  /* năm thẻ: bốn thẻ 2x2, thẻ đám mây nằm ngang cả hàng dưới */
+  .card { height:150px; } .face { padding:8px 16px; gap:10px; } .front .ic { width:38px; height:38px; padding:13px; }
+  .card:nth-child(5) { --g:#dff3dc; --m:#126632; grid-column:1/-1; height:146px; } .back i { display:block; margin-top:4px; font-style:normal; font-size:18px; line-height:1.4; } .card:nth-child(5) .front { flex-direction:row; gap:18px; }
+  /* thẻ chưa tới lượt: chỉ hiện dấu ? */
+  .front .hoi { display:none; font-size:88px; font-weight:800; line-height:1; color:#5d6c8c; }
+  .card.card:disabled { --g:#eef3fb; --m:#c3cfe2; } .card:disabled .face { border:2.5px dashed #8292b0; }
+  .card:disabled .front > * { display:none; } .card:disabled .front .hoi { display:block; }
+  .card:enabled .front > * { animation:in .4s; }
 
   .flow span { border:2.5px solid var(--muc); background:var(--n,#dce8ff); }
   .flow li:nth-child(2){--n:#ffe1ea} .flow li:nth-child(4){--n:#d5f1f6} .flow li:nth-child(5){--n:#dff3dc}
@@ -194,6 +205,7 @@
   .dam :is(.ve,.chan) svg:nth-child(4n+1){--f:#ffdc66} .dam :is(.ve,.chan) svg:nth-child(4n+2){--f:#ffb3c8} .dam :is(.ve,.chan) svg:nth-child(4n+3){--f:#94dfec} .dam :is(.ve,.chan) svg:nth-child(4n){--f:#dff3dc}
 
   @media (max-width:760px) {
+    .card { height:172px; } .card:nth-child(5) { height:212px; } .back i { font-size:17px; } .face { padding:8px; }
     main { padding-top:34px; box-shadow:none; } main::before { border-radius:0; }
     .nhom, .chan { display:none; } .top h1 { margin:0 0 6px 8px; } .steps button { padding:4px 6px; }
     .front span { padding:3px 8px 1px; } .front .ic { width:32px; height:32px; padding:11px; }
@@ -206,6 +218,7 @@
 <header class="top">
   <h1>Ôn tập Cộng tác</h1>
   <div class="nhom" aria-hidden="true"><b style="--m:#17357f">A</b><b style="--m:#b02456">B</b><b style="--m:#0b6b80">C</b></div>
+  <button class="btn lai" id="lai" title="Học lại từ đầu" aria-label="Học lại từ đầu"><i data-ic="rotate"></i>Học lại</button>
   <nav class="steps" aria-label="Các bước">
     <button data-go="0"><span class="n" data-ic="note"></span><small>Thẻ nhớ</small></button>
     <button data-go="1"><span class="n" data-ic="users"></span><small>Bạn góp ý?</small></button>
@@ -217,9 +230,9 @@
 <div class="ve" aria-hidden="true"><svg viewBox="0 0 24 24" style="left:14px;top:150px;transform:rotate(-8deg)"><path d="M17 3a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5Z"/><path d="m14 6 4 4"/></svg><svg viewBox="0 0 24 24" style="left:16px;top:330px;transform:rotate(7deg)"><path d="M21 14a2 2 0 0 1-2 2H8l-5 5V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8M8 12h5"/></svg><svg viewBox="0 0 24 24" style="left:12px;top:510px;transform:rotate(-12deg)"><path d="M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.400 6.100 20.500l1.200-6.500L2.500 9.400l6.600-.9z"/></svg><svg viewBox="0 0 24 24" style="right:12px;top:130px;transform:rotate(10deg)"><path d="M9 18h6M10 21.500h4"/><path d="M8.500 15C6.500 13.500 5 11.500 5 9a7 7 0 0 1 14 0c0 2.500-1.500 4.500-3.500 6z"/></svg><svg viewBox="0 0 24 24" style="right:14px;top:310px;transform:rotate(-9deg)"><path d="M4 7h4a2.500 2.500 0 1 1 5 0h4v4a2.500 2.500 0 1 1 0 5v4H4z"/></svg><svg viewBox="0 0 24 24" style="right:12px;top:500px"><path d="M4 3l17 8-7 2.500-3 7z"/></svg></div>
 <main>
   <section>
-    <div class="dau"><div><h2>Bốn khái niệm cần nhớ</h2><p class="hint">Bấm vào <mark>từng thẻ</mark> để lật xem nghĩa.</p></div><p class="flipped" id="flipped" role="status"></p></div>
+    <div class="dau"><div><h2>Năm khái niệm cần nhớ</h2><p class="hint">Bấm lật <mark>thẻ đang mở</mark> để xem nghĩa, thẻ dấu ? kế tiếp sẽ hiện ra.</p></div><p class="flipped" id="flipped" role="status"></p></div>
     <div class="b1">
-    <div class="the"><div class="cards" id="cards"></div><div class="tro" aria-hidden="true" style="--m:#17357f;left:41%;top:37%"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-4 7z"/></svg><b>An</b></div><div class="tro" aria-hidden="true" style="--m:#0b6b80;right:-34px;bottom:4px"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-4 7z"/></svg><b>Chi</b></div></div>
+    <div class="the"><div class="cards" id="cards"></div><div class="tro" aria-hidden="true" style="--m:#17357f;left:41%;top:22%"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-4 7z"/></svg><b>An</b></div><div class="tro" aria-hidden="true" style="--m:#0b6b80;right:-34px;bottom:4px"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-4 7z"/></svg><b>Chi</b></div></div>
     <div><h3>Quy trình cộng tác</h3>
     <ol class="flow">
       <li><span data-ic="target"></span><div><b>Chung mục tiêu</b></div></li>
@@ -234,7 +247,7 @@
 
   <section>
     <h2>Đây có phải là đánh giá ngang hàng?</h2>
-    <p class="hint">Peer review = <mark>bạn học</mark> xem và góp ý sản phẩm của nhau.</p>
+    <p class="hint">Peer review (bình duyệt) = <mark>bạn học</mark> xem và góp ý sản phẩm của nhau.</p>
     <div id="sort"></div>
   </section>
 
@@ -268,7 +281,7 @@
             <div><b id="s3">–</b>yếu tố cộng tác</div>
           </div>
           <p class="hint">Em nhớ nhé</p>
-          <ul><li>Cộng tác = <b>chung mục tiêu</b></li><li>Peer review = <b>bạn học</b> góp ý</li><li>Thành công nhờ: <b>lắng nghe &amp; góp sức</b>, <b>mục tiêu rõ ràng</b>, <b>tập trung</b></li></ul>
+          <ul><li>Cộng tác = <b>chung mục tiêu</b></li><li>Peer review = <b>bạn học</b> góp ý</li><li>Chia sẻ tài liệu: chọn quyền <b>Xem</b>, <b>Bình luận</b> hoặc <b>Chỉnh sửa</b></li><li>Thành công nhờ: <b>lắng nghe &amp; góp sức</b>, <b>mục tiêu rõ ràng</b>, <b>tập trung</b></li></ul>
         </div>
         <div class="go"><button class="btn" id="again"><i data-ic="rotate"></i> Ôn lại từ đầu</button></div>
       </div>
@@ -291,6 +304,7 @@ const ICON = {
   target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
   ear: '<path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/>',
   send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
   arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   rotate: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
   home: '<path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/>',
@@ -311,8 +325,9 @@ document.querySelector("[data-may]").outerHTML = may("ok");
 const CARDS = [
   ["shake","Cộng tác","Collaboration","Cùng làm vì <b>mục tiêu chung</b>"],
   ["chat","Phản hồi","Feedback","<b>Góp ý</b> để làm tốt hơn"],
-  ["users","Đánh giá ngang hàng","Peer review","<b>Bạn học</b> góp ý bài của nhau"],
+  ["users","Đánh giá ngang hàng","Bình duyệt · Peer review","<b>Bạn học</b> góp ý bài của nhau"],
   ["pencil","Chỉnh sửa","Editing","<b>Sửa lỗi</b> cho bài hoàn chỉnh"],
+  ["cloud","Cộng tác trên đám mây","Cloud","Cùng làm việc qua <b>Internet</b>, dù ở xa nhau. <i>Khi chia sẻ một <b>tài liệu</b>, em chọn quyền cho tài liệu đó: <b>Xem</b> (chỉ đọc), <b>Bình luận</b> (góp ý) hoặc <b>Chỉnh sửa</b> (sửa bài).</i>"],
 ];
 const SORT = [
   ["Nhận phản hồi từ bạn học trước khi xuất bản bài luận.", true, "Bạn học góp ý trước khi xuất bản → đúng là peer review."],
@@ -335,8 +350,33 @@ const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) 
 const secs = document.querySelectorAll("main section"), stepBtns = document.querySelectorAll(".steps button");
 const done = [false, false, false, false];
 
+// giữ tiến độ khi tải lại trang hay đóng tab; bấm Ôn lại từ đầu thì xóa
+const KHOA = "ghi-nho-spark2-b28-29";
+let buoc = 0, dangNap = true; // đang nạp thì chưa ghi, kẻo đè mất bản đã lưu
+function luu() {
+  if (dangNap) return;
+  const chon = chips.flatMap((c, i) => c.classList.contains("sel") ? [i] : []);
+  try { localStorage.setItem(KHOA, JSON.stringify({ buoc, the: [...flipped], thuTu, results, chon, cham: dungB3 !== null })); } catch (e) {}
+}
+function nap() {
+  try {
+    const cu = JSON.parse(localStorage.getItem(KHOA));
+    if (cu) {
+      cu.the.forEach(i => $("#cards").children[i].click());
+      thuTu = cu.thuTu; results = cu.results; si = results.length; sortRight = results.filter(k => k === "ok").length;
+      showSort();
+      cu.chon.forEach(i => chips[i].click());
+      if (cu.cham) $("#check3").click();
+      buoc = cu.buoc === 3 && !done[2] ? 2 : cu.buoc;
+    }
+  } catch (e) {}
+  dangNap = false;
+  go(buoc);
+}
+
 // chuyển bước: thanh trên hoặc nút data-go
 function go(i) {
+  buoc = i; luu();
   secs.forEach((s, j) => s.classList.toggle("on", j === i));
   stepBtns.forEach((b, j) => { b.classList.toggle("on", j === i); b.classList.toggle("done", done[j] && j !== i); });
   stepBtns[3].disabled = !done[2]; // chưa chấm bước 3 thì chưa vào màn Hoàn thành
@@ -366,20 +406,22 @@ const finish = i => { done[i] = true; stepBtns[i].classList.add("done"); stepBtn
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b && !b.disabled) go(+b.dataset.go); });
 function resetAll() {
   document.querySelectorAll(".card.flip").forEach(c => c.click()); flipped.clear(); showFlipped();
-  si = 0; sortRight = 0; results = []; showSort();
+  lamLaiSort();
   boGui(); $("#reset3").click(); done.fill(false); $("#s2").textContent = $("#s3").textContent = "–";
   go(0);
 }
 
 // 1. thẻ lật
 const flipped = new Set();
-const showFlipped = () => $("#flipped").textContent = flipped.size < 4 ? `Đã lật ${flipped.size}/4 thẻ` : "Đã lật đủ 4 thẻ!";
+function showFlipped() {
+  $("#flipped").textContent = flipped.size < CARDS.length ? `Đã lật ${flipped.size}/${CARDS.length} thẻ` : `Đã lật đủ ${CARDS.length} thẻ!`;
+  document.querySelectorAll(".card").forEach((c, i) => { c.disabled = i > 0 && !flipped.has(i - 1); c.nhan(); }); // lật thẻ trước mới mở thẻ sau
+}
 CARDS.forEach(([hinh, vi, en, def], i) => {
   const c = h("button", "card");
-  const nhan = () => c.setAttribute("aria-label", c.classList.contains("flip") ? `${vi} (${en}): ${def.replace(/<.*?>/g, "")}` : vi + ": bấm để lật");
-  nhan();
-  c.innerHTML = `<span class="in"><span class="face front">${ic(hinh)}<span>${vi}</span></span><span class="face back"><small>${en}</small><span>${def}</span></span></span>`;
-  c.onclick = () => { c.classList.toggle("flip"); nhan(); flipped.add(i); showFlipped(); if (flipped.size === 4) finish(0); };
+  c.nhan = () => c.setAttribute("aria-label", c.disabled ? `Thẻ ${i + 1}: chưa mở, em lật thẻ trước nhé` : c.classList.contains("flip") ? `${vi} (${en}): ${def.replace(/<.*?>/g, "")}` : vi + ": bấm để lật");
+  c.innerHTML = `<span class="in"><span class="face front">${ic(hinh)}<span>${vi}</span><b class="hoi">?</b></span><span class="face back"><small>${en}</small><span>${def}</span></span></span>`;
+  c.onclick = () => { c.classList.toggle("flip"); flipped.add(i); showFlipped(); if (flipped.size === CARDS.length) finish(0); luu(); };
   $("#cards").append(c);
 });
 showFlipped();
@@ -387,7 +429,9 @@ showFlipped();
 // 2. từng tình huống peer review
 const BAN = [["An", "#17357f"], ["Bình", "#b02456"], ["Chi", "#0b6b80"]]; // bạn cùng nhóm, chỉ để trang trí
 const o = ten => `<span class="o">${ic(ten)}</span>`;
-let si = 0, sortRight = 0, results = [];
+const tron = () => SORT.map((_, i) => i).sort(() => Math.random() - .5);
+let si = 0, sortRight = 0, results = [], thuTu = tron(); // thuTu: thứ tự tình huống đã xáo trộn
+function lamLaiSort() { si = 0; sortRight = 0; results = []; thuTu = tron(); showSort(); luu(); }
 const dau = kq => kq ? ic(kq === "ok" ? "check" : "pencil") : "";
 function showSort() {
   const box = $("#sort"); box.innerHTML = "";
@@ -396,15 +440,15 @@ function showSort() {
     finish(1);
     const r = h("div", "scene", `<div><div class="big">${sortRight}/${SORT.length}</div><p class="t">tình huống phân loại đúng</p></div>`);
     const go = h("div", "go", `<button class="btn">${ic("rotate")} Làm lại</button><button class="btn main" data-go="2">Tiếp tục ${ic("arrow")}</button>`);
-    go.firstChild.onclick = () => { si = 0; sortRight = 0; results = []; showSort(); };
+    go.firstChild.onclick = lamLaiSort;
     const g = h("div", "gop", may("ok")); g.append(go); r.append(g); box.append(r); return;
   }
-  const [text, yes, why] = SORT[si];
+  const [text, yes, why] = SORT[thuTu[si]];
   const sc = h("div", "scene", `<div><p class="so">Tình huống ${si + 1}/${SORT.length}</p><p class="t"><span class="chon">${text}</span><span class="caret" aria-hidden="true" style="--m:${BAN[si % 3][1]}"><b>${BAN[si % 3][0]}</b></span></p></div>`), gop = h("div", "gop", may("nhac")), two = h("div", "opts");
   const y = h("button", "opt", o("check") + "Là peer review"), n = h("button", "opt", o("check") + "Không phải");
   const pick = (v, b) => {
     const right = v === yes; if (right) sortRight++;
-    results[si] = right ? "ok" : "bad";
+    results[si] = right ? "ok" : "bad"; luu();
     y.disabled = n.disabled = true; b.classList.add(right ? "ok" : "bad");
     if (!right) { b.firstChild.innerHTML = ic("pencil"); (yes ? y : n).classList.add("ok", "miss"); (yes ? y : n).append(h("em", "", "Đáp án")); }
     const cham = box.firstChild.children[si]; cham.className = results[si]; cham.innerHTML = dau(results[si]);
@@ -431,7 +475,7 @@ const chips = FACTORS.map(([t]) => {
 function count() {
   const n = chips.filter(c => c.classList.contains("sel")).length;
   $("#cnt").textContent = n + "/3";
-  $("#check3").disabled = n !== 3; $("#msg3").innerHTML = may("nhac");
+  $("#check3").disabled = n !== 3; $("#msg3").innerHTML = may("nhac"); luu();
 }
 $("#check3").onclick = () => {
   let right = 0;
@@ -443,12 +487,13 @@ $("#check3").onclick = () => {
   });
   dungB3 = right;
   $("#msg3").innerHTML = bao(right === 3 ? "ok" : "bad", right === 3 ? "Chính xác cả 3! Lắng nghe và góp sức, biết rõ cần làm gì, tập trung làm thì nhóm sẽ thành công." : `Đúng ${right}/3. Ô xanh là đáp án đúng. Nhóm không cần là bạn bè hay từng làm chung.`);
-  $("#check3").hidden = true; $("#next3").hidden = false; finish(2);
+  $("#check3").hidden = true; $("#next3").hidden = false; finish(2); luu();
 };
 $("#reset3").onclick = () => { dungB3 = null; chips.forEach(c => { c.disabled = false; c.className = "opt"; c.firstChild.innerHTML = ic("check"); c.querySelector("em")?.remove(); c.setAttribute("aria-pressed", false); }); $("#check3").hidden = false; $("#next3").hidden = true; count(); };
 $("#again").onclick = resetAll;
+$("#lai").onclick = () => { if (confirm("Em muốn học lại từ đầu? Thẻ đã lật và câu đã làm ở trang này sẽ bị xóa.")) resetAll(); };
 
-go(0);
+nap();
 </script>
 </body>
 </html>
