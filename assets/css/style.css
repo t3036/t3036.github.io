@@ -145,7 +145,9 @@ body:has(.thanh-menu)>.chan-trang{margin-top:auto}
 .the-nut{margin-top:auto;background:rgba(255,255,255,.25);border-radius:999px;
   padding:.45rem 1.1rem;font-weight:700;font-size:.9rem}
 
-.nut-tra-cuu{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:.4rem;
+/* Hai nút chia đôi hàng trên máy tính; ẩn bớt một nút thì nút còn lại tự rộng hết hàng */
+.hang-nut{grid-column:1/-1;display:flex;gap:1.1rem}
+.nut-tra-cuu{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;
   padding:.9rem 1.2rem;border-radius:18px;background:var(--vang-nhat);color:var(--vang-dam);
   border:2px solid #F5C879;text-decoration:none;font-family:"Baloo 2",Bitter,serif;
   font-weight:700;font-size:1.15rem;box-shadow:0 6px 16px rgba(20,30,60,.08);
@@ -174,7 +176,7 @@ body:has(.thanh-menu)>.chan-trang{margin-top:auto}
 .nut-sao-chep{margin-left:.3rem;padding:.25rem .7rem;border:0;border-radius:999px;background:#094d8a;color:#fff;font:inherit;font-size:.85rem;cursor:pointer}
 .nut-sao-chep:hover{opacity:.85}
 
-@media(max-width:760px){.luoi-cap-do{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.luoi-cap-do{grid-template-columns:repeat(2,1fr)}.hang-nut{flex-direction:column}}
 @media(max-width:480px){.luoi-cap-do{grid-template-columns:1fr}.huong-dan{grid-column:auto}}
 /* Trang chủ trên điện thoại: thẻ thấp hơn, chữ và nút dễ đọc hơn */
 @media(max-width:760px){
