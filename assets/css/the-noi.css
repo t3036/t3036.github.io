@@ -10,7 +10,7 @@
 #trang-chu .the-cap-do{background:linear-gradient(var(--n1),var(--n2));border-radius:24px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 6px 16px -4px rgba(var(--bong),.28)}
 #trang-chu .the-cap-do:hover{transform:translateY(-3px)}
 #trang-chu .the-cap-do .the-ten{color:var(--chu);text-shadow:none}
-#trang-chu .the-nuts .the-nut{display:inline-flex;align-items:center;min-height:48px;padding:.35rem 1.15rem;background:#FFFBF0;color:var(--chu);
+#trang-chu .the-nuts .the-nut{display:inline-flex;align-items:center;min-height:56px;padding:.35rem 1.15rem;background:#FFFBF0;color:var(--chu);
   box-shadow:0 2px 5px rgba(var(--bong),.22);transition:transform .15s}
 #trang-chu .the-nuts .the-nut:hover{background:#fff;transform:translateY(-2px)}
 #trang-chu .the-nuts .the-nut:active{transform:none}
