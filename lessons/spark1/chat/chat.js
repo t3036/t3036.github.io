@@ -22,11 +22,11 @@ function chatLesson(L){
   const wait=ms=>new Promise(r=>setTimeout(r,calm?150:ms));
   const N=L.convs.length;
   const ASK='Học lại từ đầu? Tiến độ đã học sẽ bị xóa.';
-  let prog=[],cur=0,ticket=0,hit={}; // hit["phần.bước"]: câu hỏi đó em trả lời đúng ngay lần đầu không
-  try{const s=JSON.parse(localStorage.getItem(L.key));if(s){prog=Array.isArray(s.prog)?s.prog:[];cur=s.cur||0;hit=s.hit||{};}}catch(e){}
+  let prog=[],cur=0,ticket=0,an=false,truoc=null,hit={}; // truoc: tiến độ trước khi giáo viên mở khóa; hit["phần.bước"]: câu hỏi đó em trả lời đúng ngay lần đầu không
+  try{const s=JSON.parse(localStorage.getItem(L.key));if(s){prog=Array.isArray(s.prog)?s.prog:[];cur=s.cur||0;hit=s.hit||{};truoc=s.truoc||null;}}catch(e){}
   // Bài thêm bước sau khi em đã học: phần đứng trước phần xa nhất em từng tới vẫn tính là xong, không khóa lại
   for(let i=Math.min(Math.max(cur,prog.reduce((m,v,i)=>v>0?i:m,0)),N-1)-1;i>=0;i--)prog[i]=Math.max(prog[i]||0,L.convs[i].steps.length);
-  const save=()=>{try{localStorage.setItem(L.key,JSON.stringify({prog,cur,hit}));}catch(e){}};
+  const save=()=>{try{localStorage.setItem(L.key,JSON.stringify({prog,cur,hit,truoc}));}catch(e){}};
   const done=i=>(prog[i]||0)>=L.convs[i].steps.length;
   const open=i=>i===0||done(i-1);
 
@@ -34,7 +34,7 @@ function chatLesson(L){
   <aside class="side"><a class="back" href="../../../spark-lv1.html">⬅ Danh sách bài học</a><h1>${L.title}</h1>
     <div class="meter"><i></i></div><p class="count"></p><nav class="convs" aria-label="Các phần của bài"></nav>
     <button class="again">↺ Học lại từ đầu</button></aside>
-  <main class="chat"><header class="top"><span class="ic"></span><div><h2></h2><small>● Bông đang trò chuyện với em</small></div></header>
+  <main class="chat"><header class="top"><span class="ic"></span><div><h2></h2><small>● Bông đang trò chuyện với em</small></div><button type="button" class="an" hidden></button></header>
     <div class="feed" role="log" aria-live="polite"></div><footer class="dock"></footer></main></div>`;
   const $=s=>document.querySelector(s),feed=$('.feed'),dock=$('.dock');
 
@@ -53,6 +53,7 @@ function chatLesson(L){
 
   function side(){
     const n=L.convs.filter((c,i)=>done(i)).length;
+    $('.an').hidden=!truoc;$('.an').textContent=an?'👀 Hiện đáp án':'🙈 Ẩn đáp án';
     $('.count').textContent=`Đã xong ${n}/${N} phần`;
     $('.meter i').style.width=n/N*100+'%';
     $('.convs').replaceChildren(...L.convs.map((c,i)=>{
@@ -98,7 +99,7 @@ function chatLesson(L){
         };
       }));
       new ResizeObserver(ve).observe(g);
-      if(old)s.items.forEach((_,i)=>ghep(...g.querySelectorAll(`[data-cap="${i}"]`)));
+      if(old&&!an)s.items.forEach((_,i)=>ghep(...g.querySelectorAll(`[data-cap="${i}"]`)));
     }else if(s.hinh){
       const g=el('div','hinh',`<img src="img/${s.hinh}" alt="${s.alt||''}">`);box.append(g);g.firstChild.onload=down;
       s.o.forEach(([t,x,y,w,h],i)=>{const b=el('button','opt');b.setAttribute('aria-label',t);b.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%`;g.append(b);ans.includes(i)?good(b):bad(b);});
@@ -129,7 +130,8 @@ function chatLesson(L){
       if(!old){burst(box);dock.replaceChildren();}
       near(box.lastChild);res(!miss);
     }
-    if(old&&s.noi)fin();
+    if(old&&an)res(true); // ẩn đáp án: câu để trống, vẫn bấm thử được, không chặn bài
+    else if(old&&s.noi)fin();
     else if(old&&s.lam)res(true); // xem lại: hộp thư vẫn làm thử lại được, không chặn bài
     else if(old&&s.xo)box.querySelectorAll('.xo').forEach(c=>{c.value=c.dataset.dung;c.onchange();});
     else if(old)box.querySelectorAll('[data-ok]').forEach(b=>b.click());
@@ -186,13 +188,22 @@ function chatLesson(L){
     $('.top .ic').textContent=L.convs[i].icon;$('.top h2').textContent=L.convs[i].name;
     feed.replaceChildren();dock.replaceChildren();run(i);
   }
-  function again(){prog=[];hit={};go(0);}
+  function again(){prog=[];hit={};truoc=null;an=false;go(0);}
   function redo(i){prog[i]=0;for(const k in hit)if(k.startsWith(i+'.'))delete hit[k];go(i);} // chỉ làm lại phần i
   const askAgain=()=>{if(confirm(ASK))again();};
   $('.again').onclick=askAgain;
-  // Nút ẩn cho giáo viên: nhấp chuột phải 2 lần liền vào "Học lại từ đầu" để mở sẵn mọi phần và mọi nội dung.
+  // Vẽ lại phần đang xem rồi trả về đúng chỗ đang cuộn (các bước cũ vẽ xong trước setTimeout)
+  $('.an').onclick=()=>{const y=feed.scrollTop;an=!an;go(cur);setTimeout(()=>feed.scrollTo({top:y,behavior:'instant'}));};
+  // Nút ẩn cho giáo viên: nhấp chuột phải 2 lần liền vào tựa bài (hoặc "Học lại từ đầu") để mở sẵn mọi phần và mọi nội dung; làm lần nữa thì về lại tiến độ đang học.
   let rc=-1e9;
-  $('.again').oncontextmenu=e=>{e.preventDefault();if(e.timeStamp-rc<500){prog=L.convs.map(c=>c.steps.length);go(cur);}rc=e.timeStamp;};
+  $('.side h1').oncontextmenu=$('.again').oncontextmenu=e=>{
+    e.preventDefault();
+    if(e.timeStamp-rc>=500){rc=e.timeStamp;return;}
+    rc=-1e9;
+    if(truoc){({prog,cur,hit}=truoc);truoc=null;an=false;}
+    else{truoc={prog:[...prog],cur,hit:{...hit}};prog=L.convs.map(c=>c.steps.length);}
+    go(cur);
+  };
   while(cur>0&&!open(cur))cur--;
   go(Math.min(cur,N-1));
 }
