@@ -1,0 +1,65 @@
+/* TẾT: hết Tết thì xóa file này, dòng <link> tet.css ở 8 trang và ../img/tet-*.svg là gỡ sạch */
+/* nền Tết đứng yên phía sau, nội dung nằm đè lên; --le là phần lề trống hai bên khung nội dung */
+#trang-chu{--le:clamp(110px,calc(50vw - 530px),300px)}
+body:has(.chuong-trinh){--le:clamp(100px,calc(50vw - 552px),300px)}
+:is(#trang-chu,body:has(.chuong-trinh))::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    url(../img/tet-mai-trai.svg) left 0 top 78px/var(--le) auto no-repeat,
+    url(../img/tet-mai-phai.svg) right 0 top 78px/var(--le) auto no-repeat,
+    url(../img/tet-de-trai.svg) left 4px bottom 14px/var(--le) auto no-repeat,
+    url(../img/tet-de-phai.svg) right 4px bottom 14px/var(--le) auto no-repeat,
+    url(../img/tet-doi.svg) center bottom/720px 200px repeat-x,
+    url(../img/tet-hoa-roi.svg) left 0 top 300px/var(--le) auto repeat-y,
+    url(../img/tet-hoa-roi.svg) right 0 top 420px/var(--le) auto repeat-y}
+/* trang danh sách bài: bỏ hoa rơi cho đỡ rối mắt */
+body:is(:has(.khung),#x)::before{background:
+    url(../img/tet-mai-trai.svg) left 0 top 78px/var(--le) auto no-repeat,
+    url(../img/tet-mai-phai.svg) right 0 top 78px/var(--le) auto no-repeat,
+    url(../img/tet-de-trai.svg) left 4px bottom 14px/var(--le) auto no-repeat,
+    url(../img/tet-de-phai.svg) right 4px bottom 14px/var(--le) auto no-repeat,
+    url(../img/tet-doi.svg) center bottom/720px 200px repeat-x}
+:is(#trang-chu,body:has(.chuong-trinh)) .chan-trang,:is(#trang-chu,body:has(.chuong-trinh)) .chan-trang *{color:#33401F;opacity:1}
+#trang-chu .luoi-cap-do:not(:has(.k12)) .the-icon{font-size:0;width:84px;height:84px;margin:-.5rem 0 .2rem;
+  background-position:center;background-size:contain;background-repeat:no-repeat}
+#trang-chu .spark1 .the-icon{background-image:url(../img/tet-nu.svg)}
+#trang-chu .spark2 .the-icon{background-image:url(../img/tet-canh.svg)}
+#trang-chu .spark3 .the-icon{background-image:url(../img/tet-cay.svg)}
+#trang-chu .gs61 .the-icon{background-image:url(../img/tet-li-xi-1.svg)}
+#trang-chu .gs62 .the-icon{background-image:url(../img/tet-li-xi-2.svg)}
+#trang-chu .gs63 .the-icon{background-image:url(../img/tet-li-xi-3.svg)}
+/* hình ở đầu trang danh sách bài và ôn luyện, thay emoji */
+.chuong-trinh .bieu-tuong{font-size:0!important;flex:none;width:60px;height:60px;background:center/contain no-repeat}
+.muc-spark1 .bieu-tuong{background-image:url(../img/tet-nu.svg)}
+.muc-spark2 .bieu-tuong{background-image:url(../img/tet-canh.svg)}
+.muc-spark3 .bieu-tuong{background-image:url(../img/tet-cay.svg)}
+.muc-gs61 .bieu-tuong{background-image:url(../img/tet-li-xi-1.svg)}
+.muc-gs62 .bieu-tuong{background-image:url(../img/tet-li-xi-2.svg)}
+.muc-gs63 .bieu-tuong{background-image:url(../img/tet-li-xi-3.svg)}
+/* thẻ Test, Minitest ở trang ôn luyện: Minitest 2 bao lì xì, Minitest 1 bánh chưng, hết Tết tự về màu của Level */
+.chuong-trinh.on-tap .the-cap-do:is(.the-minitest,.the-de){--bong:160,40,30;position:relative;overflow:hidden;justify-content:flex-start;gap:.7rem;min-height:230px;padding:1.6rem 1rem 1.4rem;border-radius:18px;
+  background:linear-gradient(#E4594C,#DA4D41);color:#fff}
+.chuong-trinh.on-tap :is(.the-minitest,.the-de)::before{content:"";position:absolute;inset:0 -8% auto;width:auto;height:4rem;border-radius:0 0 50% 50%;background:#CB4035;border-bottom:3px solid #F7D070}
+.chuong-trinh.on-tap :is(.the-minitest,.the-de) :is(.the-icon,.the-ten){position:relative;z-index:1}
+.chuong-trinh.on-tap :is(.the-minitest,.the-de) .the-icon{box-sizing:border-box;width:4.4rem;height:4.4rem;margin:0;border:3px solid #F7D070;border-radius:50%;font-size:0;
+  background:#FFF8E6 url(../img/tet-bong-mai.svg) center/74% no-repeat}
+.chuong-trinh.on-tap .the-cap-do.the-de{--bong:50,90,30;gap:.4rem;padding:1.3rem 1rem 1.2rem;background:linear-gradient(#DDF0C2,#C8E4A4);color:#2C5220}
+.chuong-trinh.on-tap .the-de::before{content:none}
+.chuong-trinh.on-tap .the-de .the-icon{width:168px;height:125px;border:0;border-radius:0;background:url(../img/tet-banh-chung.svg) center/contain no-repeat}
+/* bông mai ở góc trang vở */
+.chuong-trinh.on-tap .the-cap-do:not(.the-minitest,.the-de)::after{content:"";position:absolute;right:-8px;bottom:-8px;width:46px;height:46px;background:url(../img/tet-bong-mai.svg) center/contain no-repeat}
+.on-tap #luoi-tro-choi .the-cap-do::after{content:none!important}
+/* màn hẹp không có lề: cảnh dời xuống chân trang */
+@media(max-width:1240px){
+  #trang-chu::before{content:none}
+  #trang-chu main{background:url(../img/tet-day-hoa.svg) center top/360px 62px repeat-x}
+  #trang-chu .cap-do{padding-top:4.4rem}
+  #trang-chu .chan-trang{padding:1.5rem 1rem 200px;
+    background:url(../img/tet-nha-de.svg) center bottom 10px/min(380px,94vw) auto no-repeat,url(../img/tet-doi.svg) center bottom/720px 200px repeat-x}}
+@media(max-width:1340px){
+  :is(#trang-chu,body):has(.chuong-trinh)::before{content:none}
+  :is(#trang-chu,body):has(.chuong-trinh) main{background:url(../img/tet-day-hoa.svg) center top/360px 62px repeat-x}
+  .chuong-trinh .khung{margin-top:4.4rem}
+  .chuong-trinh.on-tap{padding-top:4.4rem}
+  :is(#trang-chu,body):has(.chuong-trinh) .chan-trang{padding:1.5rem 1rem 200px;
+    background:url(../img/tet-nha-de.svg) center bottom 10px/min(380px,94vw) auto no-repeat,url(../img/tet-doi.svg) center bottom/720px 200px repeat-x}}
+@media(max-width:760px){#trang-chu .luoi-cap-do:not(:has(.k12)) .the-icon{width:60px;height:60px;margin:0}}

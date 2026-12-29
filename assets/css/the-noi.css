@@ -1,0 +1,134 @@
+/* Kiểu thẻ sáng, bóng nhẹ và thanh menu cho trang chủ, 6 trang danh sách bài, trang ôn luyện. Không liên quan Tết. Nạp sau style.css. */
+/* màu từng cấp: --n1, --n2 nền thẻ; --bong bóng đổ; --chu chữ; --nhat nền nút */
+.spark1,.muc-spark1{--n1:#FFD269;--n2:#FFC548;--dam:#DB7012;--bong:150,95,0;--chu:#6E4600;--nhat:#FFF1CC}
+.spark2,.muc-spark2{--n1:#FFB673;--n2:#FFA557;--dam:#DB7012;--bong:165,72,0;--chu:#7A3400;--nhat:#FFE6CF}
+.spark3,.muc-spark3{--n1:#FFA08B;--n2:#FF8D75;--dam:#E5644C;--bong:160,45,15;--chu:#7A210A;--nhat:#FFE3DC}
+.gs61,.muc-gs61{--n1:#A5DE9C;--n2:#8FD387;--dam:#419A55;--bong:16,95,50;--chu:#14532D;--nhat:#E2F5DE}
+.gs62,.muc-gs62{--n1:#8EDBB0;--n2:#76CF9D;--dam:#33986A;--bong:20,100,58;--chu:#0F4F33;--nhat:#DCF5E7}
+.gs63,.muc-gs63{--n1:#84D6CB;--n2:#6BC9BC;--dam:#229583;--bong:8,85,62;--chu:#0B4A45;--nhat:#DAF3EF}
+.k12{--n1:#A3CDF5;--n2:#8ABDEE;--bong:8,62,115;--chu:#0B3F73}
+#trang-chu .the-cap-do{background:linear-gradient(var(--n1),var(--n2));border-radius:24px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 6px 16px -4px rgba(var(--bong),.28)}
+#trang-chu .the-cap-do:hover{transform:translateY(-3px)}
+#trang-chu .the-cap-do .the-ten{color:var(--chu);text-shadow:none}
+#trang-chu .the-nuts .the-nut{display:inline-flex;align-items:center;min-height:48px;padding:.35rem 1.15rem;background:#FFFBF0;color:var(--chu);
+  box-shadow:0 2px 5px rgba(var(--bong),.22);transition:transform .15s}
+#trang-chu .the-nuts .the-nut:hover{background:#fff;transform:translateY(-2px)}
+#trang-chu .the-nuts .the-nut:active{transform:none}
+#trang-chu .nut-tra-cuu{border-radius:24px;border-width:1.5px;box-shadow:0 6px 16px -4px rgba(150,95,0,.16)}
+#trang-chu .nut-nhiem-vu{box-shadow:0 6px 16px -4px rgba(42,75,216,.16)}
+#trang-chu .huong-dan{border-radius:24px;box-shadow:0 6px 16px -4px rgba(9,77,138,.16)}
+/* thanh menu của trang chủ, danh sách bài, ôn luyện; trang khác vẫn dùng kiểu trong style.css */
+:is(#trang-chu,body:has(.chuong-trinh)) .thanh-menu{background:#FFFBF0;border-bottom:1.5px solid #F3E2BD;box-shadow:0 4px 14px -6px rgba(150,95,0,.2)}
+:is(#trang-chu,body:has(.chuong-trinh)) .menu-trong{padding-top:.6rem;padding-bottom:.6rem}
+:is(#trang-chu,body:has(.chuong-trinh)) .logo{box-sizing:border-box;min-height:56px;padding:.3rem 1.3rem .3rem .9rem;border:1.5px solid #F0D9A8;border-radius:999px;background:#FFF4DA;color:#6E4600;transition:transform .15s}
+:is(#trang-chu,body:has(.chuong-trinh)) .logo:hover{background:#FFE9B8;color:#6E4600;transform:translateY(-2px)}
+:is(#trang-chu,body:has(.chuong-trinh)) .logo.hien-tai{background:#FFD269;border-color:#F0BC45}
+:is(#trang-chu,body:has(.chuong-trinh)) .logo-icon{font-size:0;width:38px;height:38px;flex:none;background:url(../img/menu-nha.svg) center/contain no-repeat}
+:is(#trang-chu,body:has(.chuong-trinh)) .logo[href*="vui-cung"] .logo-icon{background-image:url(../img/menu-bong.svg)}
+@media(max-width:760px){
+  :is(#trang-chu,body:has(.chuong-trinh)) .menu-trong{gap:.5rem;padding:.6rem .8rem}
+  :is(#trang-chu,body:has(.chuong-trinh)) .logo{padding:.3rem .85rem .3rem .55rem;gap:.35rem;font-size:1rem}
+  :is(#trang-chu,body:has(.chuong-trinh)) .logo-icon{width:32px;height:32px}
+  :is(#trang-chu,body:has(.chuong-trinh)) .thanh-menu .logo-chu{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;margin:0;white-space:nowrap}
+}
+@media(max-width:400px){
+  :is(#trang-chu,body:has(.chuong-trinh)) .menu-trong{padding:.6rem .6rem;gap:.4rem}
+  :is(#trang-chu,body:has(.chuong-trinh)) .logo{padding:.3rem .65rem .3rem .4rem;gap:.25rem;font-size:.95rem}
+  :is(#trang-chu,body:has(.chuong-trinh)) .logo-icon{width:28px;height:28px}
+}
+@media(max-width:340px){
+  :is(#trang-chu,body:has(.chuong-trinh)) .menu-trong{padding:.6rem .5rem;gap:.3rem}
+  :is(#trang-chu,body:has(.chuong-trinh)) .logo{padding:.3rem .5rem .3rem .3rem;gap:.2rem;font-size:.88rem}
+  :is(#trang-chu,body:has(.chuong-trinh)) .logo-icon{width:24px;height:24px}
+}
+/* on-luyen/ kết thúc bằng "/" nên site.js tưởng là trang chủ; ở đó không tô nút Trang chủ */
+:is(#trang-chu,body:has(.chuong-trinh)):has(.on-tap) .logo.hien-tai:not(:hover){background:#FFF4DA;border-color:#F0D9A8}
+/* trang danh sách bài và trang ôn luyện */
+.chuong-trinh .dau-bai{background:linear-gradient(var(--n1),var(--n2))!important;color:var(--chu);border-radius:24px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 6px 16px -4px rgba(var(--bong),.28)}
+.chuong-trinh .dau-bai h1{color:var(--chu);text-shadow:none}
+.chuong-trinh .quay-lai,.chuong-trinh .tai-lieu{display:inline-flex;align-items:center;gap:.35rem;min-height:48px;padding:.35rem 1.15rem;border:0;background:#FFFBF0;color:var(--chu);box-shadow:0 2px 5px rgba(var(--bong),.22);transition:transform .15s}
+.chuong-trinh .quay-lai:hover,.chuong-trinh .tai-lieu:hover{background:#fff;transform:translateY(-2px)}
+/* đầu trang list và ôn luyện: bìa quyển vở có gáy, tên Level nằm trên nhãn vở, hai nút dáng phím */
+main.chuong-trinh .dau-bai{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.2rem;padding:1rem 1.3rem 1rem 2.5rem;border-radius:10px 24px 24px 10px;background:linear-gradient(90deg,rgba(var(--bong),.5) 20px,transparent 20px),var(--n1)!important}
+main.chuong-trinh .dau-bai-tren{display:contents}
+main.chuong-trinh .dau-bai h1{grid-area:1/2;justify-self:center;display:flex;align-items:center;justify-content:center;margin:0;padding:.55rem 1.8rem .55rem 1.3rem;border-radius:14px;background:#FFFDF6;font-size:1.6rem;line-height:1.3;outline:1.5px solid var(--n2);outline-offset:-6px}
+main.chuong-trinh .tai-lieu{grid-area:1/3}
+main.chuong-trinh .dau-bai :is(.quay-lai,.tai-lieu){justify-content:center;min-height:56px;padding:.2rem 1.1rem .45rem;border-radius:14px;box-shadow:inset 0 -5px 0 rgba(var(--bong),.4)}
+main.chuong-trinh .dau-bai :is(.quay-lai,.tai-lieu):hover{transform:none}
+main.chuong-trinh .dau-bai :is(.quay-lai,.tai-lieu):active{padding:.4rem 1.1rem .25rem;box-shadow:inset 0 2px 0 rgba(var(--bong),.4)}
+main.chuong-trinh .dau-bai :is(h1,.quay-lai,.tai-lieu){white-space:nowrap}
+@media(max-width:1000px){main.chuong-trinh .dau-bai h1{padding:.55rem 1.1rem;font-size:1.35rem}main.chuong-trinh .dau-bai .bieu-tuong{width:48px!important;height:48px!important}}
+@media(max-width:760px){main.chuong-trinh .dau-bai{grid-template-columns:auto auto;justify-content:space-between;gap:.7rem;padding:.8rem .8rem .8rem calc(14px + .8rem);background:linear-gradient(90deg,rgba(var(--bong),.5) 14px,transparent 14px),var(--n1)!important}main.chuong-trinh .dau-bai h1{grid-area:2/1/3/3;justify-self:stretch;gap:.4rem;padding:.55rem .6rem;font-size:1.15rem}main.chuong-trinh .tai-lieu{grid-area:1/2}main.chuong-trinh .dau-bai .bieu-tuong{width:36px!important;height:36px!important}}
+@media(max-width:380px){main.chuong-trinh .dau-bai h1{font-size:1.05rem}main.chuong-trinh .dau-bai .bieu-tuong{width:32px!important;height:32px!important}main.chuong-trinh .dau-bai :is(.quay-lai,.tai-lieu){padding-inline:.8rem}}
+@media(max-width:340px){main.chuong-trinh .dau-bai{grid-template-columns:repeat(2,minmax(0,1fr))}main.chuong-trinh .dau-bai h1{font-size:.95rem}main.chuong-trinh .dau-bai .bieu-tuong{width:26px!important;height:26px!important}main.chuong-trinh .dau-bai :is(.quay-lai,.tai-lieu){padding-inline:.4rem}}
+/* mỗi chủ đề một màu theo thứ tự; danh sách không chia chủ đề (GS6) dùng màu của Level */
+.khung .tieu-de-nhom:nth-of-type(1),.khung .tieu-de-nhom:nth-of-type(1)+.danh-sach-bai{--n1:#FFD269;--n2:#FFC548;--dam:#DB7012;--bong:150,95,0;--chu:#6E4600;--nhat:#FFF1CC}
+.khung .tieu-de-nhom:nth-of-type(2),.khung .tieu-de-nhom:nth-of-type(2)+.danh-sach-bai{--n1:#A3CDF5;--n2:#8ABDEE;--dam:#4789D2;--bong:8,62,115;--chu:#0B3F73;--nhat:#E1EFFC}
+.khung .tieu-de-nhom:nth-of-type(3),.khung .tieu-de-nhom:nth-of-type(3)+.danh-sach-bai{--n1:#A5DE9C;--n2:#8FD387;--dam:#419A55;--bong:16,95,50;--chu:#14532D;--nhat:#E2F5DE}
+.khung .tieu-de-nhom:nth-of-type(4),.khung .tieu-de-nhom:nth-of-type(4)+.danh-sach-bai{--n1:#FFA08B;--n2:#FF8D75;--dam:#E5644C;--bong:160,45,15;--chu:#7A210A;--nhat:#FFE3DC}
+.khung .tieu-de-nhom:nth-of-type(5),.khung .tieu-de-nhom:nth-of-type(5)+.danh-sach-bai{--n1:#C9BAFA;--n2:#B5A2F5;--dam:#8F72E6;--bong:70,45,150;--chu:#3F2A86;--nhat:#EDE7FE}
+.khung .tieu-de-nhom:nth-of-type(6),.khung .tieu-de-nhom:nth-of-type(6)+.danh-sach-bai{--n1:#84D6CB;--n2:#6BC9BC;--dam:#229583;--bong:8,85,62;--chu:#0B4A45;--nhat:#DAF3EF}
+.khung .tieu-de-nhom:nth-of-type(7),.khung .tieu-de-nhom:nth-of-type(7)+.danh-sach-bai{--n1:#FFBCD4;--n2:#FFA8C7;--dam:#DF5C93;--bong:150,30,80;--chu:#7A1644;--nhat:#FFE6EF}
+.chuong-trinh .khung .tieu-de-nhom{display:flex;align-items:center;gap:.6rem;font-size:1.35rem;color:var(--muc)}
+.chuong-trinh .khung .tieu-de-nhom::before{content:"";flex:none;width:12px;height:1.5em;border-radius:6px;background:var(--n2)}
+/* dòng bài nền trắng cho đỡ mỏi mắt; màu chủ đề ở ô số và viền nút */
+.chuong-trinh .khung .dong-bai{border:1px solid #EFE6D2;border-radius:16px;padding:.7rem 1.1rem;box-shadow:0 2px 6px -2px rgba(90,70,30,.1);background:#fff}
+.chuong-trinh .khung .dong-bai:hover{border-color:var(--n2);box-shadow:0 6px 14px -6px rgba(var(--bong),.3)}
+/* thẻ số bài dáng quyển vở, viền trái dày làm gáy */
+.chuong-trinh .khung .thong-tin-bai .stt{background:var(--nhat);color:var(--chu);border:1.5px solid var(--n2);border-left-width:8px;border-radius:7px 14px 14px 7px;box-sizing:border-box;width:6.3rem;height:56px;padding:3px 0 0;display:flex;align-items:center;justify-content:center;line-height:1}
+.chuong-trinh .khung .thong-tin-bai .nhan{color:var(--muc)}
+/* không đặt display ở .nut-hd: trang gốc ẩn vài nút bằng display:none */
+.chuong-trinh .khung .nut-hd{padding:.68rem 1.1rem;background:#fff;color:var(--chu);font-size:.9rem;box-shadow:inset 0 0 0 1.5px var(--n2)}
+.chuong-trinh .khung .nut-hd:hover{background:var(--nhat);color:var(--chu)}
+/* nút có bài: hình một màu nằm trong nút. Bài học tô màu, chữ trắng đậm từ 19px (nền chỉ cần tương phản 3:1); các nút khác viền màu */
+.chuong-trinh .khung .nut-hd:not([href$="update.html"]){font:700 1.08rem/1.75rem "Baloo 2","Be Vietnam Pro",sans-serif;background:#fff;color:var(--chu);box-shadow:inset 0 0 0 1.5px var(--n2)}
+.chuong-trinh .khung .nut-hd:not([href$="update.html"]):hover{background:var(--nhat);color:var(--chu)}
+.chuong-trinh .khung .nut-hd:not([href$="update.html"]).nut-bai-hoc{background:var(--dam);color:#fff;box-shadow:none}
+.chuong-trinh .khung .nut-hd:not([href$="update.html"]).nut-bai-hoc:hover{background:var(--dam);color:#fff;filter:brightness(1.06)}
+.khung .nut-hd:not([href$="update.html"])::before{--ic:url(../img/on-ic-sach.svg);content:"";display:inline-block;width:1.15em;height:1.15em;margin-right:.4rem;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+@media(max-width:380px){.khung .nut-hd:not([href$="update.html"])::before{width:1em;height:1em;margin-right:.2rem}}
+.khung .nut-hd:not([href$="update.html"]).nut-on-tap::before{--ic:url(../img/on-ic-but.svg)}
+.khung .nut-hd:not([href$="update.html"]).nut-kiem-tra::before{--ic:url(../img/on-ic-phieu.svg)}
+/* nút Thực hành dùng chung lớp nut-kiem-tra, phân biệt bằng link */
+.khung .nut-hd:not([href$="update.html"]).nut-kiem-tra:is([href*="msoffice"],[href*="drive.google"])::before{--ic:url(../img/on-ic-chuot.svg)}
+.khung .nut-hd:not([href$="update.html"]).nut-ghi-nho::before{--ic:url(../img/on-ic-den.svg)}
+.chuong-trinh .khung .nut-hd[href$="update.html"],.chuong-trinh .khung .nut-hd[href$="update.html"]:hover{background:#EFEDE8;color:#666;box-shadow:inset 0 0 0 1.5px #E2DED4}
+/* phần lề trên dư ra để bù font Baloo 2 nằm hơi cao. Mọi nút trong dòng bài cùng một cỡ, kể cả nút xám; điện thoại thì hai nút chia đôi hàng */
+.chuong-trinh .khung .nut-hd:is(a){box-sizing:border-box;border-radius:14px;width:8.8rem;min-width:0;height:56px;padding:calc(.5rem + 4px) 0 0;line-height:1.75rem;text-align:center;white-space:nowrap}
+/* dáng phím bàn phím: mép dưới dày 4px nằm trong nút nên không đổi cỡ, bấm thì lún */
+.chuong-trinh .khung .nut-hd:is(a):not([href$="update.html"]){padding-top:calc(.5rem + 2px);box-shadow:inset 0 0 0 1.5px var(--n2),inset 0 -5px 0 var(--n2)}
+.chuong-trinh .khung .nut-hd:is(a):not([href$="update.html"]).nut-bai-hoc{box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}
+.chuong-trinh .khung .nut-hd:is(a):not([href$="update.html"]):active{padding-top:calc(.5rem + 4px);box-shadow:inset 0 0 0 1.5px var(--n2)}
+.chuong-trinh .khung .nut-hd:is(a):not([href$="update.html"]).nut-bai-hoc:active{box-shadow:inset 0 2px 0 rgba(0,0,0,.18)}
+@media(max-width:480px){.chuong-trinh .khung .nut-hd:is(a){width:calc(50% - .3rem)}.chuong-trinh .khung .hanh-dong-bai{width:100%;gap:.6rem}}
+/* màn 320px: bớt lề để tên bài có từ dài như "(Collaboration)" và nút Thực hành không tràn */
+@media(max-width:340px){.chuong-trinh .khung .dong-bai{padding-inline:.5rem}.chuong-trinh .khung .thong-tin-bai{gap:.5rem}.chuong-trinh .khung .thong-tin-bai .stt{width:5rem}}
+/* dòng Ôn tập cuối mỗi chủ đề: bút chì vẽ thay emoji */
+.khung.spark .tieu-de-nhom+.danh-sach-bai .dong-bai:last-child .stt{font-size:0;background:var(--nhat) url(../img/on-but.svg) center/30px no-repeat}
+.chuong-trinh.on-tap{max-width:calc(1080px + 4rem)}
+.chuong-trinh.on-tap .the-cap-do{border-radius:24px;border:1.5px solid var(--n1);background:var(--nhat);color:var(--chu);box-shadow:0 6px 16px -6px rgba(var(--bong),.25)}
+.chuong-trinh.on-tap .the-cap-do:hover{transform:translateY(-3px);border-color:var(--n2)}
+.chuong-trinh.on-tap .the-ten{text-shadow:none}
+.chuong-trinh.on-tap .the-ghi-chu{opacity:.85}
+.chuong-trinh.on-tap .the-cap-do:is(.the-minitest,.the-de){border:0;background:linear-gradient(var(--n1),var(--n2));color:var(--chu);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 6px 16px -4px rgba(var(--bong),.28)}
+/* bài ôn, chủ đề, bài học, thực hành: trang vở có gáy lò xo màu của Level */
+.chuong-trinh.on-tap .the-cap-do:not(.the-minitest,.the-de){position:relative;overflow:hidden;border-radius:18px;padding-top:calc(1.4rem + 24px);
+  background:radial-gradient(circle,#FFFDF6 4.5px,transparent 5px) center top/26px 24px repeat-x,linear-gradient(var(--n1),var(--n2)) 0 0/100% 24px no-repeat,var(--nhat)}
+.on-tap :is(#luoi,#luoi-chu-de,#luoi-bai-hoc) .the-icon{font-size:0;width:68px;height:68px;background:url(../img/on-but.svg) center/contain no-repeat}
+.on-tap #luoi-bai-hoc .the-icon{background-image:url(../img/on-sach.svg)}
+/* mỗi phần một màu; Bài ôn của Spark giữ màu Level */
+.on-tap:is(.muc-gs61,.muc-gs62,.muc-gs63) #luoi .the-cap-do,.on-tap #luoi-chu-de .the-cap-do{--n1:#FFD269;--n2:#FFC548;--bong:150,95,0;--chu:#6E4600;--nhat:#FFF1CC}
+.on-tap #luoi-bai-hoc .the-cap-do{--n1:#C9BAFA;--n2:#B5A2F5;--bong:70,45,150;--chu:#3F2A86;--nhat:#EDE7FE}
+.on-tap #luoi-thuc-hanh-word .the-cap-do{--n1:#A3CDF5;--n2:#8ABDEE;--bong:8,62,115;--chu:#0B3F73;--nhat:#E1EFFC}
+.on-tap #luoi-thuc-hanh-excel .the-cap-do{--n1:#A5DE9C;--n2:#8FD387;--bong:16,95,50;--chu:#14532D;--nhat:#E2F5DE}
+/* trò chơi Bay tới mặt trăng: bầu trời đêm */
+.on-tap #luoi-tro-choi .the-cap-do{--bong:50,65,140;justify-content:center;min-height:210px;padding:1.4rem 1rem;border:0;border-radius:24px;color:#fff;
+  background:url(../img/on-trang.svg) right 9% center/150px no-repeat,url(../img/on-sao.svg) 0 0/260px 180px,linear-gradient(#4557AD,#6173C6)}
+.on-tap #luoi-tro-choi .the-icon{font-size:0;width:92px;height:92px;background:url(../img/on-ten-lua.svg) center/contain no-repeat;transition:transform .3s}
+.on-tap #luoi-tro-choi .the-cap-do:hover .the-icon{transform:translate(8px,-8px)}
+@media(max-width:600px){.on-tap #luoi-tro-choi .the-cap-do{background-position:right -18px top -18px,0 0,0 0;background-size:112px,260px 180px,auto}}
+@media(prefers-reduced-motion:reduce){.on-tap #luoi-tro-choi .the-icon{transition:none}}
+.chuong-trinh.on-tap .the-minitest::before,.chuong-trinh.on-tap .the-minitest::after{content:none}
+.chuong-trinh.on-tap :is(.the-minitest,.the-de) .the-icon{background:#FFFBF0}
+@media(max-width:760px){#trang-chu .the-nuts .the-nut{padding:.35rem 1rem;font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){:is(#trang-chu,.chuong-trinh) :is(.the-cap-do,.the-nut,.quay-lai,.tai-lieu,.dong-bai),:is(#trang-chu,body:has(.chuong-trinh)) .logo{transition:none}}
