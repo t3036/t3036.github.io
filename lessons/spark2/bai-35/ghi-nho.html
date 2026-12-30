@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spark 2 - Ghi nhớ bài 35</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="phong.css">
+<link rel="stylesheet" href="../ghi-nho/kit.css?v=4">
+</head>
+<body>
+<script>
+const BAI = {
+  khoa: 'ghi-nho-spark2-b35',
+  ten: 'Ghi nhớ bài 35',
+  the: [
+    ['banh', 'Cookies', 'Những điều trang Web <b>tự ghi lại</b> khi em xem, em bấm'],
+    ['nguoi', 'Thông tin xác thực', 'Để biết <b>đúng là em</b>: tên tài khoản, mật khẩu, mã OTP, sinh trắc học'],
+    ['dt', 'Mã OTP', 'Mã chỉ <b>dùng một lần</b>, gửi tới điện thoại của chủ tài khoản'],
+    ['van', 'Sinh trắc học', '<b>Vân tay, khuôn mặt</b> dùng để đăng nhập'],
+    ['phieu', 'Nội dung điền vào biểu mẫu', 'Những gì em <b>tự điền</b> vào ô trống: tên, địa chỉ, số điện thoại, địa chỉ Email'],
+  ],
+  viec: { h: 'Trang Web hỏi thông tin thì làm gì?', y: ['Xem trang này có quen không', 'Trang lạ: thoát ra, hỏi bố mẹ', 'Trang quen: chỉ điền điều cần thiết', 'Nghĩ kĩ rồi mới gửi. Xóa Cookies không xóa được phiếu đã gửi'] },
+  xep: {
+    ten: 'Loại nào?', h: 'Đây là loại thông tin nào?', p: 'Em đọc tình huống, rồi bấm chọn một trong ba ô.', o: ['Cookies', 'Thông tin xác thực', 'Nội dung điền vào biểu mẫu'],
+    y: [
+      ['Lần trước em chọn tiếng Việt. Lần này mở lại, trang Web tự hiện tiếng Việt.', 0, 'Trang Web tự ghi lại điều em đã chọn. Đó là Cookies.'],
+      ['Trang bán sách hiện lại cuốn truyện em vừa bấm xem, dù em không gõ gì.', 0, 'Em không điền gì cả, trang Web tự ghi lại. Đó là Cookies.'],
+      ['Mật khẩu em gõ để vào lớp học trực tuyến.', 1, 'Mật khẩu giúp trang Web biết đúng là em.'],
+      ['Khuôn mặt mẹ quét để đăng nhập tài khoản của mẹ.', 1, 'Khuôn mặt là sinh trắc học, giúp biết đúng là mẹ.'],
+      ['Tên và lớp em ghi khi đăng ký câu lạc bộ cờ vua trên mạng.', 2, 'Em tự điền vào ô trống của phiếu đăng ký.'],
+      ['Địa chỉ Email bố ghi vào phiếu làm thẻ thư viện trên mạng.', 2, 'Bố tự điền Email vào phiếu. Bố không dùng nó để đăng nhập.'],
+    ],
+  },
+  chon: {
+    ten: 'Chọn 3 câu', h: 'Ba câu nào nói đúng?', p: 'Em bấm chọn 3 ô, rồi bấm Kiểm tra.', khen: 'Em đã hiểu trang Web biết gì về mình rồi!',
+    y: [
+      ['Xóa Cookies thì phiếu đã gửi cũng mất.', false, 'Xóa Cookies không xóa được phiếu đã gửi.'],
+      ['Nhờ Cookies, trang Web nhớ video em đã xem.', true],
+      ['Đăng ký thi vẽ thì phải ghi cả mật khẩu.', false, 'Thi vẽ không cần mật khẩu. Phiếu nào hỏi mật khẩu thì em hỏi bố mẹ.'],
+      ['Tài khoản có mã OTP thì chỉ biết mật khẩu chưa vào được.', true],
+      ['Cookies là những gì em tự điền vào ô trống.', false, 'Cookies do trang Web tự ghi, em không điền.'],
+      ['Trang lạ hỏi địa chỉ nhà thì thoát ra, hỏi bố mẹ.', true],
+    ],
+  },
+  nho: [
+    '<b>Cookies</b>: trang Web tự ghi lại khi em xem, em bấm.',
+    '<b>Thông tin xác thực</b>: để biết đúng là em, như mật khẩu, mã OTP, vân tay, khuôn mặt.',
+    '<b>Nội dung điền vào biểu mẫu</b>: em tự điền, như tên, địa chỉ, số điện thoại.',
+    'Trang lạ hỏi thông tin: <b>thoát ra, hỏi bố mẹ</b>.',
+  ],
+};
+</script>
+<script src="../ghi-nho/kit.js?v=4"></script>
+</body>
+</html>
