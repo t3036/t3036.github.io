@@ -46,7 +46,7 @@ const hetBai = () => xong[1]() && xong[2]();
 const dungXep = () => tt.tu.filter((k, i) => tt.tl[i] === XEP.y[k][1]).length;
 const dungChon = () => tt.chon.filter(k => CHON.y[k][1]).length;
 
-document.body.innerHTML = `<header class="top"><h1>${BAI.ten}</h1><button class="btn lai" data-lai>${ic('rotate')}Học lại</button><nav class="steps" aria-label="Các bước"></nav></header><main></main>`;
+document.body.innerHTML = `<header class="top"><h1><span>Ghi nhớ</span> ${BAI.ten}</h1><button class="btn lai" data-lai>${ic('rotate')}Học lại</button><nav class="steps" aria-label="Các bước"></nav></header><main></main>`;
 const main = document.querySelector('main'), nav = document.querySelector('nav');
 const nutDi = (b, t) => `<button class="btn chinh" data-b="${b}">${t} ${ic('arrow')}</button>`;
 const bao = (m, loi) => `${may(m)}<p class="bao ${m}">${loi}</p>`;

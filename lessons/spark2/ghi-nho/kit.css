@@ -15,8 +15,9 @@ button { font:inherit; color:inherit; cursor:pointer; } button:disabled { cursor
 
 /* tab các bước, dính liền tờ giấy */
 .top, main { width:min(1200px,100% - 64px); margin:0 auto; }
-.top { display:flex; flex-wrap:wrap; align-items:end; gap:0 20px; padding-top:16px; }
-.top h1 { margin-bottom:8px; padding:0 8px 4px 0; font-size:28px; font-weight:800; background:var(--nen); }
+.top { position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; padding-top:16px; }
+.top h1 { display:flex; align-items:center; gap:16px; padding-right:8px; font-size:36px; font-weight:800; color:var(--dam); background:var(--nen); }
+.top h1 span { flex:none; padding:8px 20px 4px; border:2.5px solid var(--chu); border-radius:14px; background:var(--xanh); color:#fff; box-shadow:3px 3px 0 var(--bong); }
 .steps { display:flex; gap:6px; margin-left:auto; }
 .steps button { display:flex; align-items:center; gap:8px; min-height:56px; padding:4px 16px; border:2.5px solid var(--chu); border-bottom:0; border-radius:16px 16px 0 0; background:var(--t); font-weight:600; font-size:17px; }
 .steps button:nth-child(1){--t:#dce8ff} .steps button:nth-child(2){--t:#ffe1ea} .steps button:nth-child(3){--t:#fff0bf} .steps button:nth-child(4){--t:#d5f1f6}
@@ -31,7 +32,7 @@ main::before { content:""; position:absolute; inset:0 0 auto; height:20px; borde
 .btn:hover { background:var(--nhat); }
 .btn.chinh { background:var(--xanh); color:#fff; } .btn.chinh:hover { background:var(--dam); }
 .btn.chinh:disabled { background:#e3e8ec; border-color:#8292b0; color:#526577; box-shadow:none; }
-.btn.lai { min-height:44px; margin-bottom:8px; padding:4px 14px; font-size:18px; }
+.btn.lai { min-height:48px; padding:4px 14px; font-size:18px; }
 .nuts { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:20px; } .nuts .btn { flex:1 1 auto; }
 
 /* hai cột: việc cần làm bên trái, giấy ghi chú bên phải */
@@ -90,10 +91,13 @@ main::before { content:""; position:absolute; inset:0 0 auto; height:20px; borde
 .kq { text-align:center; } .kq h2 { margin:0 auto; }
 .nho ul { padding-left:22px; } .nho li + li { margin-top:10px; } .nho h3 { margin-bottom:10px; }
 
-@media (max-width:1000px) { .cot { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:1000px) { .cot { grid-template-columns:minmax(0,1fr); }
+  .top h1 { display:block; text-wrap:balance; } .top h1 span { display:block; width:fit-content; margin-bottom:12px; }
+  .btn.lai { position:absolute; right:0; top:18px; } }
 @media (max-width:760px) {
   body { font-size:18px; } h2 { font-size:26px; } h3 { font-size:23px; }
-  .top, main { width:calc(100% - 16px); } .top { padding-top:10px; justify-content:space-between; } .top h1 { margin-left:8px; font-size:23px; }
+  .top, main { width:calc(100% - 16px); } .top { padding-top:10px; } .top h1 { font-size:25px; } .top h1 span { padding:6px 16px 2px; }
+  .btn.lai { top:10px; min-height:44px; }
   .steps { width:100%; gap:4px; } .steps button { flex:1 0 48px; justify-content:center; padding:4px 6px; white-space:nowrap; } .steps [aria-current] { flex-grow:2; }
   .steps button:not([aria-current]) small { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } /* điện thoại: chỉ hiện tên bước đang làm */
   main { padding:34px 14px 22px; margin-bottom:8px; border-radius:0 0 18px 18px; box-shadow:none; } main::before { border-radius:0; }

@@ -15,7 +15,7 @@ function muc(){
 function ve(cuon){
   const T=NGAY[tt.p];
   ['--n1','--n2','--n3'].forEach((k,i)=>document.body.style.setProperty(k,T.mau[i]));
-  $('#ten').textContent=tt.p?T.ten:'Bài 34. Phân loại nội dung kĩ thuật số';muc();
+  $('#ten').textContent=tt.p?T.ten:'Bài 34. Phân loại nội dung kĩ thuật số';$('#tua').hidden=!tt.p;muc();
   /* Hai nút biểu tượng: mũi tên vòng = học lại ngày đang mở; mũi tên về vạch = học lại từ đầu, xóa hết tiến độ */
   const h=$('#hoc-lai');h.hidden=tt.p<1||tt.p>6;h.title='Học lại ngày '+tt.p;h.setAttribute('aria-label',h.title);
   $('#hoc-dau').hidden=tt.p<1||tt.p===7;
