@@ -28,7 +28,7 @@ function man(tab,noi,trang,mat={},lop=''){
   const i=TAB.findIndex(x=>x[0]===tab);
   $('#hoc').innerHTML=`<div class="hl-lan"><p class="hl-noi" role="status">${noi}</p><div class="hl-nguoi">${nv(mat)}</div></div>
   <div class="hl-may"><div class="hl-tab">${TAB.map(([,t],j)=>`<span class="${j===i?'dang':j<i?'xong':'chua'}" ${j===i?'aria-current="step"':''}>${j<i?`${DAU}<em>${t}</em>`:j===i?t:'?'}</span>`).join('')}</div>
-  <div class="hl-thanh"><i></i><i></i><i></i><span></span>${tt.max&&!tab?'<button data-h="khachsan">Chơi tiếp ở khách sạn</button>':''}${tab?'<button data-h="hoclai">Học lại</button>':''}</div>
+  <div class="hl-thanh"><i></i><i></i><i></i><span></span>${tab?'<button data-h="hoclai">Học lại</button>':''}</div>
   <div class="hl-trang ${lop}">${trang}</div></div>`}
 /* Đổi lời và nét mặt Lan mà không vẽ lại trang */
 function lanNoi(t,mat={}){$('.hl-noi').innerHTML=t;$('.hl-nguoi').innerHTML=nv(mat)}
@@ -88,7 +88,7 @@ function vePhieu(){man('c',tam.i?'Ô tiếp theo hỏi gì? Chọn đúng nhé!'
 
 /* ----- Em chạm vào thì chuyện gì xảy ra ----- */
 const CHAM={
- khachsan(){toi(GIO[tt.max][2])},hoclai(){toi('0')},nhanviec(){toi('1mo')},viec(k){toi('0'+k)},
+ hoclai(){toi('0')},nhanviec(){toi('1mo')},viec(k){toi('0'+k)},
  tieng(k){tt.hoc.tieng=k;buoc('a',1)},
  async xem(k){tt.hoc.vid=k;luu();man('a',`Xem video ${VID[k][0]} nào!`,`<div class="hl-phim">${HINHVID[k][2]}<i></i></div>`,VUI);await cho(1900);buoc('a',2)},
  async tim(_,b){b.innerHTML=TIM(1);b.classList.add('no');lanNoi('Cảm ơn bạn!',VUI);await cho(1100);buoc('a',3)},
@@ -153,7 +153,7 @@ function ganHoc(){
   const h=$('#hoc');let giu;
   h.addEventListener('click',async ev=>{
     const b=ev.target.closest('[data-h]');if(!b||b.disabled)return;const k=b.dataset.h;
-    if(ban2&&k!=='hoclai'&&k!=='khachsan')return;
+    if(ban2&&k!=='hoclai')return;
     if(k==='van'&&ev.detail&&!b.dataset.du)return; /* chuột, ngón tay thì phải giữ; bàn phím thì Enter là được */
     const l=luot;ban2=true;await CHAM[k](b.dataset.v,b);if(l===luot)ban2=false});
   h.addEventListener('pointerdown',ev=>{const b=ev.target.closest('.hl-van');if(!b||ban2)return;b.classList.add('giu');
